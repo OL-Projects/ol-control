@@ -556,6 +556,9 @@ footer { border-top: 1px solid var(--rule); padding: 56px 0 34px; background: va
   text-transform: uppercase; color: var(--slate); line-height: 1.6;
 }
 .form-status { margin-top: 10px; font-size: 12.5px; color: var(--signal); min-height: 18px; }
+/* a11, 2026-12-10: distinguish a received request from a failed one without a second icon set. */
+.form-status.is-ok { color: var(--ink); }
+.form-status.is-error { color: var(--signal); font-weight: 600; }
 
 /* ---------- responsive ---------- */
 

@@ -335,17 +335,17 @@
             <div class="field">
               <label for="service">Service</label>
               <select id="service" name="service">
-                <option>Prise complète — 74,99 $</option>
-                <option>Micro-prise — 25 $</option>
-                <option>Estimation standard — 1 450 $</option>
-                <option>Audit technique — 290 $</option>
-                <option>Je ne sais pas encore</option>
+                <option value="full">Prise complète — 74,99 $</option>
+                <option value="micro">Micro-prise — 25 $</option>
+                <option value="estimate">Estimation standard — 1 450 $</option>
+                <option value="audit">Audit technique — 290 $</option>
+                <option value="other">Je ne sais pas encore</option>
               </select>
             </div>
           </div>
           <div class="field">
             <label>Plans (PDF, DWG, IFC)</label>
-            <p class="form-note" style="margin:0">Après l'envoi, votre application courriel s'ouvre; joignez-y vos plans (PDF, DWG, IFC).</p>
+            <p class="form-note" style="margin:0">Les plans ne passent pas par ce formulaire : après l'envoi, vous recevez une référence — écrivez à support@olcontrol.com en la mentionnant avec vos plans.</p>
           </div>
           <div class="field">
             <label for="portee">Décrivez le mandat</label>
@@ -551,16 +551,94 @@
 </footer>
 
 <script>
+/* Durable intake (a11, 2026-12-10). Before this, the form did nothing but open a mailto: window — a
+   visitor who never pressed "send" in their mail app left no record anywhere, which is exactly the
+   dead form the owner refused to ship. It now POSTs the request to the OL relay topic that
+   scripts/singularity-ntfy-bridge.py reads every five minutes; the bridge turns it into a durable job
+   (SQLite row + priced PDF + Stripe link) through POST /api/v1/intake. The mailto path is kept only
+   as the fallback when the POST fails. The message shape is the one the bridge parses: a
+   "Référence : OL-XXX" line, "Offre demandée :", "Le mandat :", "Nom :" and "Courriel de réponse :". */
 (function () {
   var f = document.getElementById('demande-form') || document.getElementById('request-form');
   if (!f) return;
-  f.addEventListener('submit', function (e) {
-    e.preventDefault();
-    var d = new FormData(f), lines = [];
-    d.forEach(function (v, k) { if (k !== 'plans' && k !== 'drawings' && v) lines.push(k + ': ' + v); });
-    var nl = String.fromCharCode(10);
-    var body = 'Demande de prise de quantités' + nl + nl + lines.join(nl) + nl + nl + '— Joignez vos plans à ce courriel (PDF, DWG, IFC).';
-    location.href = 'mailto:support@olcontrol.com?subject=' + encodeURIComponent('[OL] Demande — ' + (d.get('name') || 'nouveau projet')) + '&body=' + encodeURIComponent(body);
+  var DELIVER = 'https://ntfy.sh/ol-leads-6f8a24d1e93b47c5';
+  var EMAIL = 'support@olcontrol.com';
+  var MAX = 1500;
+  var BUDGET = 3600; /* ntfy turns a body over 4096 bytes into an attachment; stay under it */
+  var OFFERS = {
+    full:     { ref: 'OL-FULL',     label: 'Prise de quantités complète — 74,99 $' },
+    micro:    { ref: 'OL-MICRO',    label: 'Micro-prise de quantités — 25 $' },
+    estimate: { ref: 'OL-ESTIMATE', label: 'Estimation standard — 1 450 $' },
+    audit:    { ref: 'OL-AUDIT',    label: 'Audit technique — 290 $' },
+    other:    { ref: 'OL-OTHER',    label: 'Autre demande — à chiffrer' }
+  };
+  var status = document.getElementById('form-status');
+
+  function clean(s) { return String(s == null ? '' : s).replace(/\r\n?/g, '\n').trim(); }
+  function utf8Len(s) {
+    if (window.TextEncoder) return new TextEncoder().encode(s).length;
+    return unescape(encodeURIComponent(s)).length;
+  }
+  function say(msg, bad) {
+    if (!status) return;
+    status.textContent = msg;
+    status.className = 'form-status' + (bad ? ' is-error' : ' is-ok');
+  }
+  function compose(offer, detail, name, email) {
+    var ref = offer.ref;
+    var subject = 'Demande de prix ' + ref;
+    var body = [
+      'Bonjour / Hello,', '',
+      'Demande de prix — OL Services (Optimization and Logistics)',
+      '---------------------------------------------------------',
+      'Offre demandée : ' + offer.label,
+      'Référence : ' + ref, '',
+      'Le mandat :', detail, '',
+      'Nom : ' + name,
+      'Courriel de réponse : ' + email,
+      '--- fin de la demande ---'
+    ].join('\n');
+    return { subject: subject, body: body, payload: subject + '\n\n' + body };
+  }
+
+  f.addEventListener('submit', function (ev) {
+    ev.preventDefault();
+    var d = new FormData(f);
+    var name = clean(d.get('name')).slice(0, 80);
+    var email = clean(d.get('email')).slice(0, 200);
+    var phone = clean(d.get('phone')).slice(0, 40);
+    var detail = clean(d.get('scope'));
+    var offer = OFFERS[d.get('service')] || OFFERS.other;
+    if (!name) { say('Indiquez votre nom.', true); return; }
+    if (!/^[^@\s]+@[^@\s]+\.[A-Za-z]{2,}$/.test(email)) { say('Ce courriel semble incomplet — vérifiez-le.', true); return; }
+    if (detail.length > MAX) detail = detail.slice(0, MAX);
+    if (phone) detail = (detail ? detail + ' · ' : '') + 'Téléphone : ' + phone;
+    if (!detail) { say('Décrivez le mandat en une ou deux lignes.', true); return; }
+
+    var msg = compose(offer, detail, name, email);
+    var tries = 0;
+    while (utf8Len(msg.payload) > BUDGET && detail.length > 120 && tries < 12) {
+      detail = detail.slice(0, Math.floor(detail.length * 0.9));
+      msg = compose(offer, detail, name, email);
+      tries++;
+    }
+
+    var href = 'mailto:' + EMAIL + '?subject=' + encodeURIComponent(msg.subject) +
+               '&body=' + encodeURIComponent(msg.body);
+    var fallback = function () {
+      window.location.href = href;
+      say('Le relais direct n\'a pas répondu : votre application courriel s\'ouvre avec la demande déjà remplie (référence ' + offer.ref + ').', true);
+    };
+
+    say('Envoi en cours…', false);
+    if (window.fetch) {
+      fetch(DELIVER, { method: 'POST', body: msg.payload, mode: 'cors' }).then(function (res) {
+        if (res && res.ok) {
+          try { f.reset(); } catch (e) {}
+          say('Demande reçue. Référence ' + offer.ref + ' — OL répond en 24 h ouvrées. Pour joindre vos plans (PDF, DWG, IFC), écrivez à ' + EMAIL + ' en mentionnant la référence.', false);
+        } else { fallback(); }
+      }).catch(fallback);
+    } else { fallback(); }
   });
 })();
 </script>

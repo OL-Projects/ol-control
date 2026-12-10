@@ -335,17 +335,17 @@
             <div class="field">
               <label for="service">Service</label>
               <select id="service" name="service">
-                <option>Complete takeoff — $74.99</option>
-                <option>Micro takeoff — $25</option>
-                <option>Standard estimate — $1,450</option>
-                <option>Technical audit — $290</option>
-                <option>I don't know yet</option>
+                <option value="full">Complete takeoff — $74.99</option>
+                <option value="micro">Micro takeoff — $25</option>
+                <option value="estimate">Standard estimate — $1,450</option>
+                <option value="audit">Technical audit — $290</option>
+                <option value="other">I don't know yet</option>
               </select>
             </div>
           </div>
           <div class="field">
             <label>Drawings (PDF, DWG, IFC)</label>
-            <p class="form-note" style="margin:0">After sending, your email app opens; attach your drawings there (PDF, DWG, IFC).</p>
+            <p class="form-note" style="margin:0">Drawings do not travel through this form: after sending you receive a reference — email support@olcontrol.com quoting it, with your drawings attached.</p>
           </div>
           <div class="field">
             <label for="scope">Describe the mandate</label>
@@ -551,16 +551,92 @@
 </footer>
 
 <script>
+/* Durable intake (a11, 2026-12-10). See the FR page's script for the reasoning: this POSTs to the
+   same ntfy relay the French page uses, parsed by scripts/singularity-ntfy-bridge.py into a durable
+   job. The message protocol stays in French (Référence/Offre demandée/Le mandat/Nom/Courriel de
+   réponse) because the bridge's parser keys on those exact labels regardless of UI language — only
+   the on-page copy is English. */
 (function () {
   var f = document.getElementById('demande-form') || document.getElementById('request-form');
   if (!f) return;
-  f.addEventListener('submit', function (e) {
-    e.preventDefault();
-    var d = new FormData(f), lines = [];
-    d.forEach(function (v, k) { if (k !== 'plans' && k !== 'drawings' && v) lines.push(k + ': ' + v); });
-    var nl = String.fromCharCode(10);
-    var body = 'Quantity takeoff request' + nl + nl + lines.join(nl) + nl + nl + '— Attach your drawings to this email (PDF, DWG, IFC).';
-    location.href = 'mailto:support@olcontrol.com?subject=' + encodeURIComponent('[OL] Request — ' + (d.get('name') || 'new request')) + '&body=' + encodeURIComponent(body);
+  var DELIVER = 'https://ntfy.sh/ol-leads-6f8a24d1e93b47c5';
+  var EMAIL = 'support@olcontrol.com';
+  var MAX = 1500;
+  var BUDGET = 3600;
+  var OFFERS = {
+    full:     { ref: 'OL-FULL',     label: 'Prise de quantités complète — 74,99 $ (Complete takeoff)' },
+    micro:    { ref: 'OL-MICRO',    label: 'Micro-prise de quantités — 25 $ (Micro takeoff)' },
+    estimate: { ref: 'OL-ESTIMATE', label: 'Estimation standard — 1 450 $ (Standard estimate)' },
+    audit:    { ref: 'OL-AUDIT',    label: 'Audit technique — 290 $ (Technical audit)' },
+    other:    { ref: 'OL-OTHER',    label: 'Autre demande — à chiffrer (Other request)' }
+  };
+  var status = document.getElementById('form-status');
+
+  function clean(s) { return String(s == null ? '' : s).replace(/\r\n?/g, '\n').trim(); }
+  function utf8Len(s) {
+    if (window.TextEncoder) return new TextEncoder().encode(s).length;
+    return unescape(encodeURIComponent(s)).length;
+  }
+  function say(msg, bad) {
+    if (!status) return;
+    status.textContent = msg;
+    status.className = 'form-status' + (bad ? ' is-error' : ' is-ok');
+  }
+  function compose(offer, detail, name, email) {
+    var ref = offer.ref;
+    var subject = 'Demande de prix ' + ref;
+    var body = [
+      'Bonjour / Hello,', '',
+      'Demande de prix — OL Services (Optimization and Logistics)',
+      '---------------------------------------------------------',
+      'Offre demandée : ' + offer.label,
+      'Référence : ' + ref, '',
+      'Le mandat :', detail, '',
+      'Nom : ' + name,
+      'Courriel de réponse : ' + email,
+      '--- fin de la demande ---'
+    ].join('\n');
+    return { subject: subject, body: body, payload: subject + '\n\n' + body };
+  }
+
+  f.addEventListener('submit', function (ev) {
+    ev.preventDefault();
+    var d = new FormData(f);
+    var name = clean(d.get('name')).slice(0, 80);
+    var email = clean(d.get('email')).slice(0, 200);
+    var phone = clean(d.get('phone')).slice(0, 40);
+    var detail = clean(d.get('scope'));
+    var offer = OFFERS[d.get('service')] || OFFERS.other;
+    if (!name) { say('Enter your name.', true); return; }
+    if (!/^[^@\s]+@[^@\s]+\.[A-Za-z]{2,}$/.test(email)) { say('That email looks incomplete — check it.', true); return; }
+    if (detail.length > MAX) detail = detail.slice(0, MAX);
+    if (phone) detail = (detail ? detail + ' · ' : '') + 'Phone: ' + phone;
+    if (!detail) { say('Describe the mandate in a line or two.', true); return; }
+
+    var msg = compose(offer, detail, name, email);
+    var tries = 0;
+    while (utf8Len(msg.payload) > BUDGET && detail.length > 120 && tries < 12) {
+      detail = detail.slice(0, Math.floor(detail.length * 0.9));
+      msg = compose(offer, detail, name, email);
+      tries++;
+    }
+
+    var href = 'mailto:' + EMAIL + '?subject=' + encodeURIComponent(msg.subject) +
+               '&body=' + encodeURIComponent(msg.body);
+    var fallback = function () {
+      window.location.href = href;
+      say('The direct relay did not answer: your email app opens with the request already filled in (reference ' + offer.ref + ').', true);
+    };
+
+    say('Sending…', false);
+    if (window.fetch) {
+      fetch(DELIVER, { method: 'POST', body: msg.payload, mode: 'cors' }).then(function (res) {
+        if (res && res.ok) {
+          try { f.reset(); } catch (e) {}
+          say('Request received. Reference ' + offer.ref + ' — OL replies within 24 business hours. To attach drawings (PDF, DWG, IFC), email ' + EMAIL + ' quoting the reference.', false);
+        } else { fallback(); }
+      }).catch(fallback);
+    } else { fallback(); }
   });
 })();
 </script>
