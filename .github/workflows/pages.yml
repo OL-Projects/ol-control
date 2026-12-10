@@ -51,3 +51,76 @@ jobs:
         with:
           timeout: 300000
           error_count: 20
+
+      # The rail that tells us whether any of this works can die silently: the tracker 404s, a page
+      # loses the snippet, or the collector stops discriminating and 200s everything. None of those
+      # show up as a broken page. So every deploy proves the rail from outside, where a visitor is.
+      - name: Verify the analytics rail from outside
+        run: |
+          python3 - <<'PY'
+          import hashlib, json, re, sys, time, urllib.request, urllib.error, uuid
+
+          BASE = "https://olcontrol.com"
+          SITE = "abf15bb5-8ba9-4ad2-ba9d-3d8fd84a213e"
+          PAGES = ["/", "/en/", "/privacy.html", "/en/privacy.html", "/services/", "/en/services/"]
+          ATTRS = ['data-exclude-search="true"', 'data-exclude-hash="true"', 'data-do-not-track="true"']
+
+          def fetch(u, tries=6):
+              last = None
+              for i in range(tries):
+                  try:
+                      req = urllib.request.Request(u, headers={"user-agent": "OL-deploy-check",
+                                                              "cache-control": "no-cache"})
+                      with urllib.request.urlopen(req, timeout=30) as r:
+                          return r.status, r.read(400000)
+                  except Exception as e:      # CDN may still be warming the new bytes
+                      last = e
+                      time.sleep(10)
+              raise last
+
+          fails = []
+          proof = json.load(open("proof.json"))
+          want = next((f["sha256"] for f in proof["files"] if f["path"] == "assets/v2/vendor/umami.js"), None)
+          st, js = fetch(BASE + "/assets/v2/vendor/umami.js")
+          got = hashlib.sha256(js).hexdigest()
+          print(f"tracker HTTP {st} sha256 {got[:16]} (receipt {str(want)[:16]})")
+          if st != 200 or got != want:
+              fails.append(f"tracker bytes do not match the receipt ({got[:12]} vs {str(want)[:12]})")
+
+          for p in PAGES:
+              s, body = fetch(BASE + p)
+              html = body.decode("utf-8", "replace")
+              lost = [a for a in ATTRS if a not in html]
+              if s != 200 or SITE not in html or "ol:analytics:start" not in html or lost:
+                  fails.append(f"{p}: status {s}, snippet={'ok' if SITE in html else 'MISSING'}, lost {lost}")
+          print(f"snippet + privacy attributes on {len(PAGES)} live pages checked")
+
+          def post(site):
+              req = urllib.request.Request("https://gateway.umami.is/api/send", method="POST",
+                                           data=json.dumps({"type": "event", "payload": {
+                                               "website": site, "hostname": "olcontrol.com",
+                                               "url": "/__ol-rail-check__", "title": "rail check",
+                                               "referrer": "", "language": "en", "screen": "1x1",
+                                               "name": "rail-check"}}).encode(),
+                                           headers={"content-type": "application/json",
+                                                    "user-agent": "OL-deploy-check"})
+              try:
+                  with urllib.request.urlopen(req, timeout=30) as r:
+                      return r.status
+              except urllib.error.HTTPError as e:
+                  return e.code
+
+          neg, pos = post(str(uuid.uuid4())), post(SITE)
+          print(f"collector: bogus id -> {neg}, real id -> {pos}")
+          if neg not in (400, 403, 404):
+              fails.append(f"collector accepted a non-existent website id (HTTP {neg}) - it is no longer a gate")
+          if pos != 200:
+              fails.append(f"collector refused the real website id (HTTP {pos})")
+
+          if fails:
+              print("ANALYTICS RAIL: FAIL")
+              for f in fails:
+                  print(" -", f)
+              sys.exit(1)
+          print("ANALYTICS RAIL: OK")
+          PY
