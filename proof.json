@@ -1,7 +1,7 @@
 {
  "schema": "ol.control.proof/1",
- "build": "af1a46350e78",
- "generated": "2026-12-10T06:44:53Z",
+ "build": "951ae2fcf157",
+ "generated": "2026-12-10T06:47:47Z",
  "algorithm": "sha256",
  "note": "Recomputed in the visitor's browser and in CI. A mismatch is a refusal, not a warning.",
  "files": [
@@ -87,8 +87,8 @@
   },
   {
    "path": "download.html",
-   "sha256": "45fc7e1af11e33968c1edb012b26ca49f703ce995c393ff9397ab0fbf040e4c6",
-   "bytes": 8322
+   "sha256": "3e2f4d27e6591f6f67b2b43fc714b21291cdb2c8a0a3b050dabd30ea7f02a2b2",
+   "bytes": 9666
   },
   {
    "path": "en/data/index.html",
@@ -97,13 +97,13 @@
   },
   {
    "path": "en/download.html",
-   "sha256": "4bd4aba56e60f76f78e42c7baef51f50573c076c325b97f6e717adb9934e0571",
-   "bytes": 8036
+   "sha256": "8cd682b53b78c53cc5c13596536636d4bb39ac48d988035977a0bf7e8ac31cc9",
+   "bytes": 9367
   },
   {
    "path": "en/index.html",
-   "sha256": "461581d15eb336be5fe618698d9ed47f462701f2d68a9f2713d6875041f37a37",
-   "bytes": 20292
+   "sha256": "08dce6f654a4a2398562ff41df15774cd9cf55891eccea85e962ef28d43950a8",
+   "bytes": 20330
   },
   {
    "path": "en/leads/index.html",
@@ -122,13 +122,13 @@
   },
   {
    "path": "en/start.html",
-   "sha256": "3156bca6bd7dd2615c926fa42706d1551bb83b01fd2ca163ddb749d65c5ad4b8",
-   "bytes": 8605
+   "sha256": "de183b342f7dc4a4ca5cf39e75e1d82d75fd93f4c4f831ecb888dee0d3b97d40",
+   "bytes": 9931
   },
   {
    "path": "index.html",
-   "sha256": "83c0297fa9c71b8f7d6eb13f3cbac0f34d9338730129ee044d0a05335a1e476f",
-   "bytes": 20915
+   "sha256": "c76298cee599ca40366c8383ae97201a5c454364d46604f2126ee93072fd2342",
+   "bytes": 20954
   },
   {
    "path": "leads/index.html",
@@ -187,8 +187,8 @@
   },
   {
    "path": "start.html",
-   "sha256": "7e2673c01d46854f44886117ffe085a258e15ffc3d44cd1e6ee5621ae4373295",
-   "bytes": 9029
+   "sha256": "fe9fe725b70d988875fc6e7edd618e5abe6f449d6f3db92db9abf22964cd0204",
+   "bytes": 10380
   },
   {
    "path": "status.json",

@@ -58,6 +58,63 @@
 }
 </script>
 <!-- ol:page-jsonld:end -->
+<!-- ol:seo-jsonld:start -->
+<script type="application/ld+json">
+{
+ "@context": "https://schema.org",
+ "@graph": [
+  {
+   "@type": "Organization",
+   "@id": "https://olcontrol.com/#org",
+   "name": "OL",
+   "alternateName": "Optimization and Logistics",
+   "url": "https://olcontrol.com/",
+   "logo": {
+    "@type": "ImageObject",
+    "url": "https://olcontrol.com/assets/v2/brand/ol-mark.svg"
+   },
+   "image": "https://olcontrol.com/assets/v2/brand/og-1200x630.png",
+   "email": "support@olcontrol.com",
+   "description": "Quantity takeoffs, estimates and audits for construction, in Montreal.",
+   "areaServed": [
+    {
+     "@type": "AdministrativeArea",
+     "name": "Québec"
+    },
+    {
+     "@type": "Country",
+     "name": "Canada"
+    }
+   ],
+   "knowsLanguage": [
+    "fr-CA",
+    "en-CA"
+   ],
+   "contactPoint": {
+    "@type": "ContactPoint",
+    "contactType": "customer support",
+    "email": "support@olcontrol.com",
+    "availableLanguage": [
+     "fr",
+     "en"
+    ]
+   }
+  },
+  {
+   "@type": "WebSite",
+   "@id": "https://olcontrol.com/#site",
+   "url": "https://olcontrol.com/",
+   "name": "OL",
+   "alternateName": "Download OL 0.17.1 — notarised, macOS Apple Silicon",
+   "inLanguage": "en-CA",
+   "publisher": {
+    "@id": "https://olcontrol.com/#org"
+   }
+  }
+ ]
+}
+</script>
+<!-- ol:seo-jsonld:end -->
 </head>
 <body class="p-download">
 <a class="skip" href="#main">Skip to content</a>
