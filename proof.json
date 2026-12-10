@@ -1,7 +1,7 @@
 {
  "schema": "ol.control.proof/1",
- "build": "c902a9ee0e06",
- "generated": "2026-12-10T14:58:39Z",
+ "build": "29fe005659c2",
+ "generated": "2026-12-10T15:20:26Z",
  "algorithm": "sha256",
  "note": "Recomputed in the visitor's browser and in CI. A mismatch is a refusal, not a warning.",
  "files": [
@@ -247,8 +247,8 @@
   },
   {
    "path": "en/services/index.html",
-   "sha256": "1338825e5351b539b7906dde4257d0fc508b08aa275ee6183c80a821e1577232",
-   "bytes": 30864
+   "sha256": "aa215d9ea1c83d698deb208c746040121e24f0da6bca76c28c21b0582dc95fb6",
+   "bytes": 30935
   },
   {
    "path": "en/services/intel.html",
@@ -284,6 +284,11 @@
    "path": "en/services/rfi-100032851.html",
    "sha256": "9da0ec3029f9d9009d0f0ad0322830ceb7428d69144b06b3bac39698498c34e9",
    "bytes": 33379
+  },
+  {
+   "path": "en/services/sample.html",
+   "sha256": "f34d0ab351efbd1c3a79103c5d46148b9131a446ade4b516b16a50d956fbe4e5",
+   "bytes": 24799
   },
   {
    "path": "en/services/tender-watch.html",
@@ -386,14 +391,19 @@
    "bytes": 12017
   },
   {
+   "path": "services/exemple.html",
+   "sha256": "b862176e29d3d1ed21a517237eff47349484c543279ba8bce756fcb6469d6233",
+   "bytes": 26192
+  },
+  {
    "path": "services/fix-pdf.html",
    "sha256": "0f2182d48582db7fe288c8f9974848990a9d7799d07b78dfd6caee5091962b50",
    "bytes": 12963
   },
   {
    "path": "services/index.html",
-   "sha256": "d9856955bbf6283c97e0c51eb61048afa0f23ebd2a8d17e98f270350ab3f5522",
-   "bytes": 31919
+   "sha256": "dd3ee372c849cf7d70047ebd41fca29b08e4b37f415316ff46b42e9eb68801be",
+   "bytes": 31989
   },
   {
    "path": "services/intel.html",
@@ -437,8 +447,8 @@
   },
   {
    "path": "sitemap.xml",
-   "sha256": "18f3d5918688e33d04b917d0ecec53d77d987a7598b2e5cfaeb9e9451f54765d",
-   "bytes": 7307
+   "sha256": "5054451becdb12098d6a609c9f70db43b740ae3d2711caf3135ebcd232909121",
+   "bytes": 7615
   },
   {
    "path": "start.html",
