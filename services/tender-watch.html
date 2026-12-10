@@ -135,7 +135,10 @@
     "@type": "ImageObject",
     "url": "https://olcontrol.com/assets/v2/brand/og-1200x630.png"
    },
-   "headline": "9 avis de construction ouverts au Québec, lus dans le flux public ce matin."
+   "headline": "9 avis de construction ouverts au Québec, lus dans le flux public ce matin.",
+   "mainEntity": {
+    "@id": "https://olcontrol.com/services/tender-watch.html#service"
+   }
   },
   {
    "@type": "BreadcrumbList",
@@ -158,6 +161,40 @@
      "position": 3,
      "name": "9 avis de construction ouverts au Québec, lus dans le flux public ce matin.",
      "item": "https://olcontrol.com/services/tender-watch.html"
+    }
+   ]
+  },
+  {
+   "@type": "Service",
+   "@id": "https://olcontrol.com/services/tender-watch.html#service",
+   "name": "Veille des appels d'offres",
+   "serviceType": "Veille des appels d'offres",
+   "provider": {
+    "@id": "https://olcontrol.com/#org"
+   },
+   "offers": {
+    "@type": "Offer",
+    "name": "Abonnement mensuel",
+    "price": 49.0,
+    "priceCurrency": "CAD",
+    "availability": "https://schema.org/InStock",
+    "url": "https://olcontrol.com/services/tender-watch.html",
+    "priceSpecification": {
+     "@type": "UnitPriceSpecification",
+     "price": 49.0,
+     "priceCurrency": "CAD",
+     "unitCode": "MON",
+     "billingIncrement": 1
+    }
+   },
+   "areaServed": [
+    {
+     "@type": "AdministrativeArea",
+     "name": "Québec"
+    },
+    {
+     "@type": "Country",
+     "name": "Canada"
     }
    ]
   }

@@ -1,7 +1,7 @@
 {
  "schema": "ol.control.proof/1",
  "build": "02e37320e793",
- "generated": "2026-12-10T19:37:51Z",
+ "generated": "2026-12-10T20:09:59Z",
  "algorithm": "sha256",
  "note": "Recomputed in the visitor's browser and in CI. A mismatch is a refusal, not a warning.",
  "files": [
@@ -247,8 +247,8 @@
   },
   {
    "path": "en/leads/index.html",
-   "sha256": "58152cd54bd242568497450bac24959ab29e6446162cb8e7a902ae8c8fbed3b5",
-   "bytes": 17691
+   "sha256": "43ee9b99545de19d365cb3bf66fb4889880126cd7636825edb99476a1a4a9f3c",
+   "bytes": 18387
   },
   {
    "path": "en/partners/index.html",
@@ -347,8 +347,8 @@
   },
   {
    "path": "en/services/tender-watch.html",
-   "sha256": "df77833259868748c0c010560464d41d31077d8100dcc4539e6c7c6c89b2dd01",
-   "bytes": 22267
+   "sha256": "159287d5f7fb6c79b5eaebff9dd8e6689e2ac35fabe5520e7ab636e88c71b4d3",
+   "bytes": 23165
   },
   {
    "path": "en/start.html",
@@ -367,8 +367,8 @@
   },
   {
    "path": "leads/index.html",
-   "sha256": "8ed830f9869163126f636293f6cd97c2e02f7f8172a5f7bc18815522150762dd",
-   "bytes": 18148
+   "sha256": "1b57415c5e95e0274c042292cee3ae01998900372f549f359c6c537abab5ab34",
+   "bytes": 18849
   },
   {
    "path": "og.png",
@@ -507,8 +507,8 @@
   },
   {
    "path": "services/tender-watch.html",
-   "sha256": "b7f10343228e6d88725c572df07c1281f1309ada3e53187cec7573e439152e61",
-   "bytes": 22664
+   "sha256": "0306fb36b131f096f7ff6ff7496877170b8742eb75e5d49e657aab6848e23a1b",
+   "bytes": 23579
   },
   {
    "path": "sitemap.xml",
@@ -529,6 +529,11 @@
    "path": "status.json",
    "sha256": "14e69df146d4a6a0166ca8d8ba7d437fa17a69a0c6126d0d1993b82d936d9896",
    "bytes": 696
+  },
+  {
+   "path": "tools/add-service-node.py",
+   "sha256": "7dca920e7ad35d9c03d2b953233907e2b3d1fa304a84f82a66812541860747eb",
+   "bytes": 7552
   },
   {
    "path": "tools/build-proof-pages.py",
@@ -557,8 +562,8 @@
   },
   {
    "path": "tools/structured-data-audit.py",
-   "sha256": "ff5d025855aab816bcf47c1fdcce555c255746a7c893c93c520532889eb591a5",
-   "bytes": 10109
+   "sha256": "38330aead0948f42590f8b4033a0ada023666fb6b73bd2b2c5bbbaac9753906b",
+   "bytes": 11183
   },
   {
    "path": "tools/wire-jsonld.py",

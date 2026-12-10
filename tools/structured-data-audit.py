@@ -24,6 +24,7 @@ from __future__ import annotations
 import json
 import re
 import sys
+import urllib.error
 import urllib.parse
 import urllib.request
 from pathlib import Path
@@ -145,7 +146,7 @@ def validate_with_third_party(html: str) -> tuple[int, list[str]]:
     return len(res.get("tripleGroups") or []), errs
 
 
-def check_page(p: str, html_getter, use_validator: bool) -> dict:
+def check_page(p: str, html_getter, use_validator: bool, require_validator: bool = False) -> dict:
     row: dict = {"path": p, "fails": []}
 
     def bad(msg: str) -> None:
@@ -240,13 +241,25 @@ def check_page(p: str, html_getter, use_validator: bool) -> dict:
     if use_validator:
         try:
             n, errs = validate_with_third_party(html)
+            row["validator"] = "ok"
             row["validator_nodes"] = n
             uniq = sorted({re.sub(r"\s+", " ", e)[:160] for e in errs})
             row["validator_errors"] = uniq
             if uniq:
                 bad(f"validator.schema.org errors: {len(uniq)}")
+        except urllib.error.HTTPError as e:
+            # A 4xx/5xx from the vendor is a verdict about the vendor, not about
+            # this page's markup. Measured 2026-12-10: 52/52 pages "failed" with
+            # 405, then 429, while the same bytes passed every local check.
+            row["validator"] = "unavailable"
+            row["validator_reason"] = f"HTTP {e.code} {e.reason}"
+            if require_validator:
+                bad(f"validator unavailable: HTTP {e.code}")
         except Exception as e:
-            bad(f"validator call failed: {type(e).__name__}: {e}")
+            row["validator"] = "unavailable"
+            row["validator_reason"] = f"{type(e).__name__}: {e}"
+            if require_validator:
+                bad(f"validator unavailable: {type(e).__name__}")
 
     return row
 
@@ -254,18 +267,24 @@ def check_page(p: str, html_getter, use_validator: bool) -> dict:
 def main(argv: list[str]) -> int:
     live = "--live" in argv
     use_validator = "--no-validator" not in argv
+    require_validator = "--require-validator" in argv
     out_path = None
     if "--out" in argv:
         out_path = Path(argv[argv.index("--out") + 1])
 
     getter = fetch_live if live else (lambda p: (200, path_to_file(p).read_text(encoding="utf-8")))
-    rows = [check_page(p, getter, use_validator) for p in sitemap_paths()]
+    rows = [check_page(p, getter, use_validator, require_validator) for p in sitemap_paths()]
 
     failing = [r for r in rows if r["fails"]]
+    unavailable = [r for r in rows if r.get("validator") == "unavailable"]
     total_blocks = sum(r.get("blocks") or 0 for r in rows)
-    with_org = sum(1 for r in rows if r.get("org_identifiers") is not None or "no Organization" not in " ".join(r["fails"]))
+    with_service = sum(1 for r in rows if r.get("service_prices"))
     print(f"mode={'live' if live else 'local'} urls={len(rows)} blocks={total_blocks} "
-          f"failing={len(failing)}")
+          f"service_pages={with_service} failing={len(failing)} "
+          f"validator_unavailable={len(unavailable)}")
+    if unavailable:
+        reason = unavailable[0].get("validator_reason")
+        print(f"  NOTE third-party validator unavailable ({reason}) — not counted as a page failure")
     for r in failing:
         print(f"  FAIL {r['path']}")
         for f in r["fails"]:
