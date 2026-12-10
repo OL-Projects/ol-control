@@ -223,6 +223,36 @@
     },
     {
      "@type": "Offer",
+     "@id": "https://olcontrol.com/services/#offer-tender",
+     "name": "Lot de soumission",
+     "description": "Prise de quantités d'un lot d'appel d'offres public (SEAO), dans le format de dépôt — prix tenu 7 jours.",
+     "price": 250.0,
+     "priceCurrency": "CAD",
+     "availability": "https://schema.org/InStock",
+     "url": "https://olcontrol.com/services/#prix",
+     "itemOffered": {
+      "@type": "Service",
+      "@id": "https://olcontrol.com/services/#service-tender",
+      "name": "Prise de quantités — lot d'appel d'offres public",
+      "description": "Les quantités d'un lot SEAO, avec les pertes et les unités, livrées en 48 heures.",
+      "serviceType": "Prise de quantités",
+      "provider": {
+       "@id": "https://olcontrol.com/#org"
+      },
+      "areaServed": [
+       {
+        "@type": "AdministrativeArea",
+        "name": "Québec"
+       },
+       {
+        "@type": "Country",
+        "name": "Canada"
+       }
+      ]
+     }
+    },
+    {
+     "@type": "Offer",
      "@id": "https://olcontrol.com/services/#offer-estimation",
      "name": "Estimation standard",
      "description": "1 501 à 5 000 m², plusieurs corps de métier, révision incluse.",
@@ -378,6 +408,7 @@
                 <option value="full">Prise complète — 74,99 $</option>
                 <option value="micro">Micro-prise — 25 $</option>
                 <option value="estimate">Estimation standard — 1 450 $</option>
+                <option value="tender">Lot de soumission (appel d'offres public) — 250 $</option>
                 <option value="audit">Audit technique — 290 $</option>
                 <option value="other">Je ne sais pas encore</option>
               </select>
@@ -440,7 +471,7 @@
         <div class="index">02</div>
         <h2 class="section-title">Prix fixe. Pas de soumission.</h2>
       </div>
-      <div class="pricing">
+      <div class="pricing is-four">
         <article class="price-card">
           <div class="tag">Entrée</div>
           <h3>Micro-prise</h3>
@@ -467,6 +498,20 @@
           </ul>
           <a class="btn" href="#formulaire">Envoyer un plan</a>
           <a class="pay" href="https://buy.stripe.com/bJeeVf3QJ24Vdws4Q00Fi00?prefilled_amount=7499" rel="noopener">Payer 74,99 $ (carte) →</a>
+        </article>
+        <article class="price-card">
+          <div class="tag">Appels d'offres</div>
+          <h3>Lot de soumission</h3>
+          <p class="sub">Prise de quantités d'un lot SEAO, dans le format de dépôt — de quoi soumissionner sans refaire le métré.</p>
+          <div class="price">250 $ <small>CAD</small></div>
+          <ul>
+            <li>Une division, pertes incluses</li>
+            <li>48 heures · prix tenu 7 jours</li>
+            <li>Chaque ligne liée à sa feuille</li>
+            <li>Questions du devis signalées</li>
+          </ul>
+          <a class="btn ghost" href="#formulaire">Demander</a>
+          <a class="pay" href="https://buy.stripe.com/bJeeVf3QJ24Vdws4Q00Fi00?prefilled_amount=25000" rel="noopener">Payer 250 $ (carte) →</a>
         </article>
         <article class="price-card">
           <div class="tag">Multi-corps</div>
@@ -642,6 +687,7 @@
     full:     { ref: 'OL-FULL',     label: 'Prise de quantités complète — 74,99 $' },
     micro:    { ref: 'OL-MICRO',    label: 'Micro-prise de quantités — 25 $' },
     estimate: { ref: 'OL-ESTIMATE', label: 'Estimation standard — 1 450 $' },
+    tender:   { ref: 'OL-TENDER',   label: 'Lot de soumission (appel d\'offres public) — 250 $' },
     audit:    { ref: 'OL-AUDIT',    label: 'Audit technique — 290 $' },
     other:    { ref: 'OL-OTHER',    label: 'Autre demande — à chiffrer' }
   };

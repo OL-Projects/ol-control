@@ -223,6 +223,36 @@
     },
     {
      "@type": "Offer",
+     "@id": "https://olcontrol.com/en/services/#offer-tender",
+     "name": "Tender lot",
+     "description": "Quantity takeoff for one public-tender (SEAO) lot in bid format — price held 7 days.",
+     "price": 250.0,
+     "priceCurrency": "CAD",
+     "availability": "https://schema.org/InStock",
+     "url": "https://olcontrol.com/en/services/#pricing",
+     "itemOffered": {
+      "@type": "Service",
+      "@id": "https://olcontrol.com/en/services/#service-tender",
+      "name": "Takeoff — public tender lot",
+      "description": "Quantities for one SEAO lot, with waste and units, delivered in 48 hours.",
+      "serviceType": "Quantity takeoff",
+      "provider": {
+       "@id": "https://olcontrol.com/#org"
+      },
+      "areaServed": [
+       {
+        "@type": "AdministrativeArea",
+        "name": "Québec"
+       },
+       {
+        "@type": "Country",
+        "name": "Canada"
+       }
+      ]
+     }
+    },
+    {
+     "@type": "Offer",
      "@id": "https://olcontrol.com/en/services/#offer-estimation",
      "name": "Standard estimate",
      "description": "1,501 to 5,000 m², multiple trades, revision included.",
@@ -378,6 +408,7 @@
                 <option value="full">Complete takeoff — $74.99</option>
                 <option value="micro">Micro takeoff — $25</option>
                 <option value="estimate">Standard estimate — $1,450</option>
+                <option value="tender">Tender lot (public bid) — $250</option>
                 <option value="audit">Technical audit — $290</option>
                 <option value="other">I don't know yet</option>
               </select>
@@ -440,7 +471,7 @@
         <div class="index">02</div>
         <h2 class="section-title">Fixed price. No quote.</h2>
       </div>
-      <div class="pricing">
+      <div class="pricing is-four">
         <article class="price-card">
           <div class="tag">Entry</div>
           <h3>Micro takeoff</h3>
@@ -467,6 +498,20 @@
           </ul>
           <a class="btn" href="#form">Send a drawing</a>
           <a class="pay" href="https://buy.stripe.com/bJeeVf3QJ24Vdws4Q00Fi00?prefilled_amount=7499" rel="noopener">Pay $74.99 (card) →</a>
+        </article>
+        <article class="price-card">
+          <div class="tag">Public tenders</div>
+          <h3>Tender lot</h3>
+          <p class="sub">Quantities for one SEAO lot in bid format — price the submission without re-measuring the drawings.</p>
+          <div class="price">$250 <small>CAD</small></div>
+          <ul>
+            <li>One trade, waste included</li>
+            <li>48 hours · price held 7 days</li>
+            <li>Every line tied to its sheet</li>
+            <li>Open bid questions flagged</li>
+          </ul>
+          <a class="btn ghost" href="#form">Request</a>
+          <a class="pay" href="https://buy.stripe.com/bJeeVf3QJ24Vdws4Q00Fi00?prefilled_amount=25000" rel="noopener">Pay $250 (card) →</a>
         </article>
         <article class="price-card">
           <div class="tag">Multi-trade</div>
@@ -640,6 +685,7 @@
     full:     { ref: 'OL-FULL',     label: 'Prise de quantités complète — 74,99 $ (Complete takeoff)' },
     micro:    { ref: 'OL-MICRO',    label: 'Micro-prise de quantités — 25 $ (Micro takeoff)' },
     estimate: { ref: 'OL-ESTIMATE', label: 'Estimation standard — 1 450 $ (Standard estimate)' },
+    tender:   { ref: 'OL-TENDER',   label: 'Lot de soumission — 250 $ (Tender lot, public bid)' },
     audit:    { ref: 'OL-AUDIT',    label: 'Audit technique — 290 $ (Technical audit)' },
     other:    { ref: 'OL-OTHER',    label: 'Autre demande — à chiffrer (Other request)' }
   };

@@ -448,6 +448,9 @@ section { position: relative; }
 
 /* pricing */
 .pricing { display: grid; grid-template-columns: repeat(3, 1fr); gap: 18px; align-items: stretch; }
+/* a21: a fourth published tier (tender lot, 250 CAD) needs a row that does not leave a hole.
+   auto-fit so 4-up on wide screens, 2-up in the middle, 1-up on phones, without a new media query. */
+.pricing.is-four { grid-template-columns: repeat(auto-fit, minmax(230px, 1fr)); }
 .price-card {
   border: 1px solid var(--rule); border-radius: var(--radius);
   padding: 28px 26px 26px; background: var(--paper-2);
