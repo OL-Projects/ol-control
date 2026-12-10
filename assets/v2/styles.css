@@ -669,3 +669,7 @@ footer { border-top: 1px solid var(--rule); padding: 56px 0 34px; background: va
   .div-hero { padding: 52px 0 36px; }
   .div-lede { font-size: 16px; }
 }
+
+/* payable card links — the money path stays visible */
+.pay { display: inline-flex; align-items: center; gap: 6px; margin-top: 10px; font-family: var(--font-mono); font-size: 10px; letter-spacing: .06em; text-transform: uppercase; color: var(--signal); }
+.pay:hover { text-decoration: underline; text-underline-offset: 3px; }

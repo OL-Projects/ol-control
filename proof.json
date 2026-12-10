@@ -1,7 +1,7 @@
 {
  "schema": "ol.control.proof/1",
  "build": "b863b9016de8",
- "generated": "2026-12-10T06:26:57Z",
+ "generated": "2026-12-10T06:35:12Z",
  "algorithm": "sha256",
  "note": "Recomputed in the visitor's browser and in CI. A mismatch is a refusal, not a warning.",
  "files": [
@@ -67,8 +67,8 @@
   },
   {
    "path": "assets/v2/styles.css",
-   "sha256": "08c4b9bce84c446df83718446cf6b1d0cc0098f289233350bc3c4687d451b932",
-   "bytes": 29072
+   "sha256": "47ca750272a09cf5ddf820d2b38bdeffc73687c31795d473ad4f135b2e752af6",
+   "bytes": 29402
   },
   {
    "path": "avatar-1024.png",
