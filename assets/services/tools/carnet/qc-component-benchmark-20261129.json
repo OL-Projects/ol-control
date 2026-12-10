@@ -1,0 +1,2974 @@
+{
+ "generated": "2026-11-30T04:03:55-05:00",
+ "licence": "CC BY 4.0 — Données Québec / SEAO",
+ "source": "https://www.donneesquebec.ca/recherche/dataset/appel-offres-seao",
+ "weeks_covered": [
+  "20260831",
+  "20261129"
+ ],
+ "n_weekly_files": 13,
+ "releases_raw": 57341,
+ "distinct_ocid_works": 8573,
+ "files": [
+  {
+   "file": "hebdo_20260831_20260906.json",
+   "sha256": "ac4d5e8f6bcc928ebd28cc593941154a4984f53ca3858dce137acb10830f8ab3"
+  },
+  {
+   "file": "hebdo_20260907_20260913.json",
+   "sha256": "857973ac8745913c778a71c7e68b2d344286b375b82b2eabfb6d43def1dc894c"
+  },
+  {
+   "file": "hebdo_20260914_20260920.json",
+   "sha256": "ab183624f30c67c2a138de7d33abd19b86206d26d733980e8a6331cb0560ebac"
+  },
+  {
+   "file": "hebdo_20260921_20260927.json",
+   "sha256": "017f7ecb4bb93263fe5861ad04443baca24efa1c0e5dc6ce322d90832b8d7932"
+  },
+  {
+   "file": "hebdo_20260928_20261004.json",
+   "sha256": "29f0ded125293c0fe846948a35ac231b82d47507466669ec77d86ff576c07486"
+  },
+  {
+   "file": "hebdo_20261005_20261011.json",
+   "sha256": "ceac95128fa7864f957ba025063cfe7d8c19cbc0511e94ee162fa3ed0654e667"
+  },
+  {
+   "file": "hebdo_20261012_20261018.json",
+   "sha256": "76dc08b08a10ba4586fcabffc89a359d3cf5aa2cf08eb7d2321b0f6a12fac0b6"
+  },
+  {
+   "file": "hebdo_20261019_20261025.json",
+   "sha256": "9bb4963fd3537e84d9efb9cca44171a53a60b2fa9d1dc1ec4d22157a0e124a11"
+  },
+  {
+   "file": "hebdo_20261026_20261101.json",
+   "sha256": "952f48f0bf202f2733aabf232194deb42c46e3f111c0b486703e1af3e80b0c25"
+  },
+  {
+   "file": "hebdo_20261102_20261108.json",
+   "sha256": "29ebea43bb65d356b98a0c4944e6e336223bb8623a7bfdabc34de1fad3940da8"
+  },
+  {
+   "file": "hebdo_20261109_20261115.json",
+   "sha256": "9fde2c969bc7b3819ad059f03aa4b292f2eadbaaaa3739f8ec0091f0b63a057b"
+  },
+  {
+   "file": "hebdo_20261116_20261122.json",
+   "sha256": "51e96e6a783f28206bee9b276ce56242bfeda9ee239b12f9f94b9e9073693e88"
+  },
+  {
+   "file": "hebdo_20261123_20261129.json",
+   "sha256": "b6e6738dd7029d0b03059786e00dddb96448b5533ebc289f969aa0a8e759eed8"
+  }
+ ],
+ "works_awards": 8573,
+ "works_with_value": 7316,
+ "component_awards": 1057,
+ "component_awards_with_value": 865,
+ "min_sample": 20,
+ "components": [
+  {
+   "key": "amiante",
+   "label_fr": "Désamiantage",
+   "label_en": "Asbestos abatement",
+   "n_awards": 25,
+   "n_valued": 23,
+   "published": true,
+   "min": 27500.0,
+   "p25": 39816.65,
+   "median": 52540.65,
+   "p75": 266089.5,
+   "max": 6945000.0,
+   "n_under_100k": 14,
+   "rows": [
+    {
+     "t": "Désamiantage et Démolition H13, H14 et H14M ",
+     "v": 6945000.0,
+     "d": "2024-04-05",
+     "b": "Université Concordia",
+     "u": "https://seao.gouv.qc.ca/avis-resultat-recherche/consulter?ItemId=3b171bab-11b6-43fd-bde8-66a175ee5430"
+    },
+    {
+     "t": "École Saint-Sacrement; travaux de ventilation, désamiantage des plafonds et réfection des luminaires",
+     "v": 2669711.18,
+     "d": "2024-05-30",
+     "b": "Centre de services scolaire du Lac-Saint-Jean",
+     "u": "https://seao.gouv.qc.ca/avis-resultat-recherche/consulter?ItemId=b6753fdc-b64b-4d6d-a594-d25bd7524ac4"
+    },
+    {
+     "t": "Désamiantage de plafond et rénovation des finis intérieurs- École de l'Épervière",
+     "v": 1553953.0,
+     "d": "2024-03-19",
+     "b": "Centre de services scolaire des Trois-Lacs",
+     "u": "https://seao.gouv.qc.ca/avis-resultat-recherche/consulter?ItemId=65d34dde-1f81-417f-a873-2dfb8a527950"
+    },
+    {
+     "t": "Travaux de désamiantage des plafonds.",
+     "v": 374114.19,
+     "d": "2026-11-17",
+     "b": "Centre de services scolaire de l'Énergie",
+     "u": "https://seao.gouv.qc.ca/avis-resultat-recherche/consulter?ItemId=9975d419-58e2-419e-b064-085034298e28"
+    },
+    {
+     "t": "Désamiantage et remplacement des plafonds et éclairage – École Notre-Dame-de-la-Paix",
+     "v": 335219.75,
+     "d": "2025-05-28",
+     "b": "Centre de services scolaire Marguerite-Bourgeoys",
+     "u": "https://seao.gouv.qc.ca/avis-resultat-recherche/consulter?ItemId=099ee3aa-df6c-42b8-b07b-d25a006a7b02"
+    },
+    {
+     "t": "AD4 Désamiantage et démolition – LOT 1",
+     "v": 316635.0,
+     "d": "2024-05-27",
+     "b": "Université Concordia (Services Immobiliers)",
+     "u": "https://seao.gouv.qc.ca/avis-resultat-recherche/consulter?ItemId=db7dd251-f749-42b8-999d-0d5c02c6cd12"
+    },
+    {
+     "t": "Désamiantage du huitième étage du pavillon Hall",
+     "v": 215544.0,
+     "d": "2023-08-01",
+     "b": "Universite Concordia - Facilities management",
+     "u": "https://seao.gouv.qc.ca/avis-resultat-recherche/consulter?ItemId=bb07e186-3b14-4772-91a6-d8b3034fdb0b"
+    },
+    {
+     "t": "Désamiantage stationnement édifice Marie-Fitzbach, 1075-1055 Rue de l'Amérique-Française, Québec",
+     "v": 123525.0,
+     "d": "2025-05-09",
+     "b": "Société québécoise des infrastructures",
+     "u": "https://seao.gouv.qc.ca/avis-resultat-recherche/consulter?ItemId=46fc1aa4-5777-4bc8-bf7d-c57b991fbf1a"
+    },
+    {
+     "t": "Désamiantage des systèmes de ventilation et conduits",
+     "v": 118564.0,
+     "d": "2026-10-08",
+     "b": "Société de la Place des Arts de Montréal",
+     "u": "https://seao.gouv.qc.ca/avis-resultat-recherche/consulter?ItemId=7bc03cd7-e729-417c-9bdb-f274049bbbf2"
+    },
+    {
+     "t": "Désamiantage et reconstruction de l'Entrée du Centre Frère Moffet",
+     "v": 88572.17,
+     "d": "2025-09-23",
+     "b": "Centre de services scolaire du Lac-Témiscamingue",
+     "u": "https://seao.gouv.qc.ca/avis-resultat-recherche/consulter?ItemId=3c6d69a7-11bf-4944-8e0c-44143fd80ef2"
+    },
+    {
+     "t": "Désamiantage EM-008.00",
+     "v": 54000.0,
+     "d": "2026-10-19",
+     "b": "CEGEP de Ste-Foy",
+     "u": "https://seao.gouv.qc.ca/avis-resultat-recherche/consulter?ItemId=e871ee46-1b13-4f9a-be00-9c5ed62c1c86"
+    },
+    {
+     "t": "Désamiantage tuyauterie Alma",
+     "v": 52540.65,
+     "d": "2019-09-26",
+     "b": "Santé Québec Saguenay–Lac-Saint-Jean – Universitaire",
+     "u": "https://seao.gouv.qc.ca/avis-resultat-recherche/consulter?ItemId=8a70408e-8394-4bab-a26a-c4f325a02f1b"
+    },
+    {
+     "t": "Travaux de désamiantage escalier Aile D",
+     "v": 50000.0,
+     "d": "2026-01-22",
+     "b": "Santé Québec Saguenay–Lac-Saint-Jean – Universitaire",
+     "u": "https://seao.gouv.qc.ca/avis-resultat-recherche/consulter?ItemId=5467a0c9-899c-4c3d-aaff-78d8302cc7cc"
+    },
+    {
+     "t": "Désamiantage de la salle mécanique et des tunnels à l'école Ste-Marie-Médiatrice",
+     "v": 48976.0,
+     "d": "2026-04-24",
+     "b": "Centre de services scolaire De La Jonquière.",
+     "u": "https://seao.gouv.qc.ca/avis-resultat-recherche/consulter?ItemId=89f1b3b9-bfc1-4505-84bc-ca524db321f1"
+    },
+    {
+     "t": "Travaux de mise en conformité - Désamiantage - C.C. Curé-Soucy",
+     "v": 47531.73,
+     "d": "2026-10-21",
+     "b": "Ville de Rimouski.",
+     "u": "https://seao.gouv.qc.ca/avis-resultat-recherche/consulter?ItemId=ff3be542-8b3a-4e6e-8b58-d76f781f1fe2"
+    },
+    {
+     "t": "Travaux spécialisés en calorifugeage - désamiantage de tuyaux - remplacement des robinets d'isolement  (HMR)",
+     "v": 46584.0,
+     "d": "2025-10-01",
+     "b": "Santé Québec Est-de-l’Île-de-Montréal – Universitaire",
+     "u": "https://seao.gouv.qc.ca/avis-resultat-recherche/consulter?ItemId=02d2ec4c-99a9-4a51-ac93-67daad5cd578"
+    },
+    {
+     "t": "Travaux de désamiantage au 14, rue Léonie ",
+     "v": 42858.31,
+     "d": "2026-06-10",
+     "b": "Ville de Repentigny.",
+     "u": "https://seao.gouv.qc.ca/avis-resultat-recherche/consulter?ItemId=fb55ba7d-570d-47d1-96fd-211176c25c48"
+    },
+    {
+     "t": "Désamiantage d'un plafond au CHSLD Métabetchouane",
+     "v": 36775.0,
+     "d": "2023-01-16",
+     "b": "Santé Québec Saguenay–Lac-Saint-Jean – Universitaire",
+     "u": "https://seao.gouv.qc.ca/avis-resultat-recherche/consulter?ItemId=a80aae15-9bee-4f50-b9f7-e9bd02fa0a41"
+    },
+    {
+     "t": "Désamiantage de la tuyauterie au sous-sol ( SOV HOPITAL DE VERDUN )",
+     "v": 35800.0,
+     "d": "2026-07-06",
+     "b": "Santé Québec - Centre-Sud-de-l’Île-de-Montréal Universitaire",
+     "u": "https://seao.gouv.qc.ca/avis-resultat-recherche/consulter?ItemId=b432ff6b-1393-496f-b21f-a0f71cf37c23"
+    },
+    {
+     "t": "G25-065 - Travaux de désamiantage et de réparations mineures au Centre d'exploitation de Saint-Hubert - Garage 1",
+     "v": 31043.25,
+     "d": "2025-07-17",
+     "b": "Réseau de transport de Longueuil",
+     "u": "https://seao.gouv.qc.ca/avis-resultat-recherche/consulter?ItemId=de48ee06-69d5-4edc-a156-aa9e1b642ce3"
+    },
+    {
+     "t": "Travaux de désamiantage local T0.450",
+     "v": 30767.77,
+     "d": "2026-06-29",
+     "b": "Collège Ahuntsic",
+     "u": "https://seao.gouv.qc.ca/avis-resultat-recherche/consulter?ItemId=a5df7473-bd71-4ec2-b432-a4b80d5d6b3b"
+    },
+    {
+     "t": "Désamiantage à l'Hôpital Saint-Sacrement",
+     "v": 29750.0,
+     "d": "2025-09-09",
+     "b": "Soutien aux opérations de la DST",
+     "u": "https://seao.gouv.qc.ca/avis-resultat-recherche/consulter?ItemId=727bead1-c295-4a42-90db-de5323e7e49d"
+    },
+    {
+     "t": "Travaux de désamiantage à l'école Sacré-Coeur de Princeville (028).",
+     "v": 27500.0,
+     "d": "2026-07-07",
+     "b": "Centre de services scolaire des Bois-Francs",
+     "u": "https://seao.gouv.qc.ca/avis-resultat-recherche/consulter?ItemId=f1196dc1-b73f-47da-8096-1383de7d10fc"
+    }
+   ]
+  },
+  {
+   "key": "toiture",
+   "label_fr": "Toiture",
+   "label_en": "Roofing",
+   "n_awards": 322,
+   "n_valued": 267,
+   "published": true,
+   "min": 2500.0,
+   "p25": 66642.39,
+   "median": 307482.65,
+   "p75": 824710.25,
+   "max": 13350800.0,
+   "n_under_100k": 83,
+   "rows": [
+    {
+     "t": " Lot 1.75 – Toiture (membrane et cuivre) et ornements en cuivre incluant solins et gouttières (L075504) Restauration, mise aux normes et réaménagement au 12, rue Saint-Louis, Québec (Québec) G1R 5L3",
+     "v": 13350800.0,
+     "d": "2023-04-13",
+     "b": "Société québécoise des infrastructures",
+     "u": "https://seao.gouv.qc.ca/avis-resultat-recherche/consulter?ItemId=3717afe0-bc3c-4b9d-a8ea-25c3ea412160"
+    },
+    {
+     "t": "Réfection de la membrane d’étanchéité – Station Rosemont",
+     "v": 11751100.94,
+     "d": "2022-07-20",
+     "b": "Société de transport de Montréal",
+     "u": "https://seao.gouv.qc.ca/avis-resultat-recherche/consulter?ItemId=4f139ad2-35d4-4865-aa5d-16322b8347ec"
+    },
+    {
+     "t": "Remplacement de la couverture toit plat et unités de ventilation – phase 2",
+     "v": 7697000.0,
+     "d": "2026-10-05",
+     "b": "Centre de services scolaire des Mille-Îles",
+     "u": "https://seao.gouv.qc.ca/avis-resultat-recherche/consulter?ItemId=236879fe-4146-4acc-8b8c-4f16a9c5313d"
+    },
+    {
+     "t": "Réfection de la toiture et remplacement de la génératrice du Musée Pointe à Callière",
+     "v": 4820317.55,
+     "d": "2026-06-15",
+     "b": "Ville de Montréal - Service de la Gestion et de la Planification des Immeubles",
+     "u": "https://seao.gouv.qc.ca/avis-resultat-recherche/consulter?ItemId=6520d494-bfdf-4548-a376-ecaf3ec6ddb5"
+    },
+    {
+     "t": "Réfection de toitures des pavillons A, B, C, D, E et F au 2, boulevard de la Salette, Saint-Jérôme (Québec) J7Y 5G5",
+     "v": 4548819.0,
+     "d": "2022-09-26",
+     "b": "SQI-Direction immobilière de Laval, des Laurentides et de Lanaudière",
+     "u": "https://seao.gouv.qc.ca/avis-resultat-recherche/consulter?ItemId=dad0e1c9-138a-4813-b2c2-2e5a86e07f3c"
+    },
+    {
+     "t": "Réfection de la toiture en cuivre - 1025, avenue des Pins Ouest, Montréal (Québec) H3A 1A1  ",
+     "v": 3749183.0,
+     "d": "2025-02-07",
+     "b": "Société québécoise des infrastructures",
+     "u": "https://seao.gouv.qc.ca/avis-resultat-recherche/consulter?ItemId=a8c99aee-ff27-471b-b5fa-e0609191ff00"
+    },
+    {
+     "t": "Réfection toitures et lanterneaux Place St-Henri",
+     "v": 3246382.41,
+     "d": "2026-10-10",
+     "b": "Société de transport de Montréal",
+     "u": "https://seao.gouv.qc.ca/avis-resultat-recherche/consulter?ItemId=92a698b0-ae9b-4420-8262-373fc59a77a1"
+    },
+    {
+     "t": "Lot 320 - Toiture - Agrandissement et réaménagement – Hôpital Fleurimont  - Construction du Centre mère-enfant et de l’urgence au 3001, 12e Avenue Nord, Sherbrooke (Québec) J1H 5H3",
+     "v": 2990621.0,
+     "d": "2021-09-30",
+     "b": "Société québécoise des infrastructures",
+     "u": "https://seao.gouv.qc.ca/avis-resultat-recherche/consulter?ItemId=9aab85d9-21ad-413b-83ee-29dddf901d3f"
+    },
+    {
+     "t": "Lot B-4 - Toiture - Agrandissement et modernisation de l'Hôpital de Verdun au 4000, boulevard Lasalle, Montréal (Québec) H4G 0A2 ",
+     "v": 2779950.0,
+     "d": "2022-09-28",
+     "b": "SQI - Gestion de projets",
+     "u": "https://seao.gouv.qc.ca/avis-resultat-recherche/consulter?ItemId=e5326048-c929-491d-ab83-c158c8f0b660"
+    },
+    {
+     "t": " P-2401 Réfection des bassins de toiture",
+     "v": 2751600.0,
+     "d": "2026-08-11",
+     "b": "Commission Scolaire English-Montreal",
+     "u": "https://seao.gouv.qc.ca/avis-resultat-recherche/consulter?ItemId=6fc6d84b-49be-428f-b5e7-a368502049a7"
+    },
+    {
+     "t": "Réfection des toitures ",
+     "v": 2573000.0,
+     "d": "2026-10-08",
+     "b": "Santé Québec des Îles",
+     "u": "https://seao.gouv.qc.ca/avis-resultat-recherche/consulter?ItemId=c45d801f-10b8-4a10-ab5e-d89900688963"
+    },
+    {
+     "t": "Travaux de mise à niveau des systèmes électromécaniques et réfection de la toiture du Centre Lajeunesse",
+     "v": 2500706.25,
+     "d": "2025-11-18",
+     "b": "Ville de Longueuil",
+     "u": "https://seao.gouv.qc.ca/avis-resultat-recherche/consulter?ItemId=8bc9fc31-f122-49f2-b904-e2dd0d3fe8e1"
+    },
+    {
+     "t": "ÉCOLE SECONDAIRE BEACONSFIELD---RÉFÉCTION DE LA TOITURE, REMPLACEMENT DU SYSTÈME D'INTERCOM ET D'ÉCLAIRAGE EXTÉRIEUR ",
+     "v": 2480405.0,
+     "d": "2026-04-22",
+     "b": "La Commission scolaire Lester-B.-Pearson",
+     "u": "https://seao.gouv.qc.ca/avis-resultat-recherche/consulter?ItemId=76c694cd-35bb-4573-a55e-7810515399fd"
+    },
+    {
+     "t": "Remplacement de toiture et travaux connexes au 1200, boulevard Chomedey",
+     "v": 2260328.02,
+     "d": "2026-11-03",
+     "b": "Ville de Laval",
+     "u": "https://seao.gouv.qc.ca/avis-resultat-recherche/consulter?ItemId=c5eeb744-b9ab-4321-bb70-794a0373fbdf"
+    },
+    {
+     "t": "Réfection de la toiture et remplacement d’équipements mécaniques de la caserne 16",
+     "v": 2259258.75,
+     "d": "2023-04-20",
+     "b": "Ville de Montréal - Service de la Gestion et de la Planification des Immeubles",
+     "u": "https://seao.gouv.qc.ca/avis-resultat-recherche/consulter?ItemId=935c33ee-5295-45ec-ae41-8b79ad1c2275"
+    },
+    {
+     "t": "Mesure Maintien des bâtiments - Remplacement des 6 unités de toiture - Centre d'éducation des adultes des Draveurs (édifice Nouvel-Horizon)",
+     "v": 2215600.0,
+     "d": "2025-11-25",
+     "b": "Centre de services scolaire des Draveurs",
+     "u": "https://seao.gouv.qc.ca/avis-resultat-recherche/consulter?ItemId=c34d813d-1703-459e-81a5-33d2335d1e05"
+    },
+    {
+     "t": "Lot 502 – Étanchéité de toiture - Hôpital Pierre-Le Gardeur-Unités de soins-Terrebonne-Agrandissement et réaménagement - 911, montée des Pionniers, Terrebonne (Québec) J6V 2H2",
+     "v": 2165950.0,
+     "d": "2023-02-08",
+     "b": "SQI - Gestion de projets",
+     "u": "https://seao.gouv.qc.ca/avis-resultat-recherche/consulter?ItemId=94d2a3cd-f034-4340-aa72-5dcd265398fe"
+    },
+    {
+     "t": "ESBG - Réfection de la toiture des gymnases",
+     "v": 2151769.63,
+     "d": "2025-09-08",
+     "b": "Centre de services scolaire de Sorel-Tracy",
+     "u": "https://seao.gouv.qc.ca/avis-resultat-recherche/consulter?ItemId=de4636c8-9b6a-4f75-a790-990fa3b8d512"
+    },
+    {
+     "t": "Réfection de toitures et remplacement d'unités de toits et remplacement de portes intérieures et extérieures à l'école Armand Corbeil",
+     "v": 2053350.0,
+     "d": "2025-02-21",
+     "b": "Centre de services scolaire des Affluents",
+     "u": "https://seao.gouv.qc.ca/avis-resultat-recherche/consulter?ItemId=36a754b6-1a2d-4d7f-8020-c7f8ee00e046"
+    },
+    {
+     "t": "Remplacement de la toiture - 1825, rue Semple, Québec (Québec) G1N 4B7",
+     "v": 1987000.0,
+     "d": "2024-08-29",
+     "b": "SQI-Direction immobilière Sud de Québec",
+     "u": "https://seao.gouv.qc.ca/avis-resultat-recherche/consulter?ItemId=623ff4d4-fb13-4fe2-8c9b-d4183564f9b1"
+    },
+    {
+     "t": "Réfection de toitures et accès au toit aux habitations  Rose-De-Lima A, B, C, D.",
+     "v": 1976879.0,
+     "d": "2026-09-09",
+     "b": "OMH de Montréal (OMHM)",
+     "u": "https://seao.gouv.qc.ca/avis-resultat-recherche/consulter?ItemId=aede9a23-b211-4415-aaf8-599b5c396636"
+    },
+    {
+     "t": "Remplacement de la couverture et diverses interventions des services",
+     "v": 1868868.0,
+     "d": "2024-01-24",
+     "b": "Centre de services scolaire des Samares.",
+     "u": "https://seao.gouv.qc.ca/avis-resultat-recherche/consulter?ItemId=74351396-f7a8-4e88-adb3-ad83d813ca68"
+    },
+    {
+     "t": "Réfection de la toiture | École primaire Monseigneur-Gilles-Gervais",
+     "v": 1848300.0,
+     "d": "2026-06-25",
+     "b": "Centre de services scolaire des Patriotes",
+     "u": "https://seao.gouv.qc.ca/avis-resultat-recherche/consulter?ItemId=f1632a03-7e5e-465b-bdd7-96ab5facf1f7"
+    },
+    {
+     "t": "008-008-45076-45077-Charles-Le Moyne-Remplacement de la couverture de toit plat",
+     "v": 1789400.0,
+     "d": "2026-06-15",
+     "b": "Centre de services scolaire Marie-Victorin",
+     "u": "https://seao.gouv.qc.ca/avis-resultat-recherche/consulter?ItemId=6c101f33-52b3-434c-8112-7f2165100c5b"
+    },
+    {
+     "t": "Réfection des toitures et du système paratonnerre au 170, rue de l’Hôtel-de-Ville, Gatineau (Québec) J8X 4C2",
+     "v": 1739500.0,
+     "d": "2025-10-27",
+     "b": "SQI-Direction immobilière Outaouais",
+     "u": "https://seao.gouv.qc.ca/avis-resultat-recherche/consulter?ItemId=ad21cde8-6381-4edc-b62a-6196982da224"
+    },
+    {
+     "t": "Réfection de la toiture à l'école Henri-Bourassa",
+     "v": 1727000.0,
+     "d": "2026-05-27",
+     "b": "Centre de services scolaire des Affluents",
+     "u": "https://seao.gouv.qc.ca/avis-resultat-recherche/consulter?ItemId=f0929338-00f0-4d65-b184-a3d851d82d86"
+    },
+    {
+     "t": "Réfection de la toiture située au 3950, boulevard Harvey, Jonquière (Québec) G7X 8L6",
+     "v": 1726240.0,
+     "d": "2026-07-09",
+     "b": "SQI-Direction immobilière Saguenay-Lac-Saint-Jean, Côte-Nord",
+     "u": "https://seao.gouv.qc.ca/avis-resultat-recherche/consulter?ItemId=aa4d9644-067e-457c-bcbf-67d8bebd58c5"
+    },
+    {
+     "t": "Réfection de toitures - Monk, Frontenac et Préfontaine",
+     "v": 1710483.08,
+     "d": "2022-07-06",
+     "b": "Société de transport de Montréal",
+     "u": "https://seao.gouv.qc.ca/avis-resultat-recherche/consulter?ItemId=4c499697-1e47-419d-bcea-7f5bb031cec9"
+    },
+    {
+     "t": "Réfection de toitures - Divers bâtiments",
+     "v": 1676278.01,
+     "d": "2025-12-16",
+     "b": "Ville de Blainville",
+     "u": "https://seao.gouv.qc.ca/avis-resultat-recherche/consulter?ItemId=2321720d-aae6-446a-a545-f13b81ababc0"
+    },
+    {
+     "t": "Réfection partielle de la toiture et ajout de passerelles au 5700, 4e Avenue Ouest, Québec (Québec) G1H 6R1",
+     "v": 1674273.0,
+     "d": "2024-05-15",
+     "b": "SQI-Direction immobilière Nord de Québec",
+     "u": "https://seao.gouv.qc.ca/avis-resultat-recherche/consulter?ItemId=259759b9-4f09-41a9-bceb-b42c5a387bda"
+    },
+    {
+     "t": "Remplacement de la maçonnerie, de la couverture de toit, des portes, des fenêtres et des balcons des immeubles situés aux 1904 à 1918, boulevard Notre-Dame Ouest, et au 415, rue Chatham, à Montréal",
+     "v": 1595259.34,
+     "d": "2026-08-06",
+     "b": "Société d'habitation et de développement de Montréal",
+     "u": "https://seao.gouv.qc.ca/avis-resultat-recherche/consulter?ItemId=c71a6283-77f4-43f0-948b-ccffd201c032"
+    },
+    {
+     "t": "Réfection de toiture - Pavillon Y3",
+     "v": 1589352.0,
+     "d": "2026-04-20",
+     "b": "Santé Québec - Institut universitaire de cardiologie et de pneumologie de Québec-Université Laval",
+     "u": "https://seao.gouv.qc.ca/avis-resultat-recherche/consulter?ItemId=cc11d30d-73e8-484e-bbb8-48106aa5d137"
+    },
+    {
+     "t": "REFECTION DES BASSINS DE TOITURE C-3, S-7 ET S-8",
+     "v": 1583872.0,
+     "d": "2025-08-27",
+     "b": "Santé Québec-Institut de Cardiologie de Montréal",
+     "u": "https://seao.gouv.qc.ca/avis-resultat-recherche/consulter?ItemId=50f72a5d-2533-48f7-9964-c87cc57eb607"
+    },
+    {
+     "t": "ÉSASO - Réfection des toitures des ailes A et E",
+     "v": 1517116.48,
+     "d": "2024-10-04",
+     "b": "Centre de services scolaire des Monts et Marées",
+     "u": "https://seao.gouv.qc.ca/avis-resultat-recherche/consulter?ItemId=87e8044c-85ea-4c4e-9902-3c47172d3f44"
+    },
+    {
+     "t": "55842/56070_Réfection toiture 624 et 625",
+     "v": 1497900.0,
+     "d": "2025-11-03",
+     "b": "Université de Montréal - Direction des immeubles",
+     "u": "https://seao.gouv.qc.ca/avis-resultat-recherche/consulter?ItemId=37cbb8f8-a7f1-4ea7-99ac-8b2482660875"
+    },
+    {
+     "t": "Travaux de réfection de la toiture à la station de purification de l'eau",
+     "v": 1492573.41,
+     "d": "2025-12-09",
+     "b": "Ville de Repentigny.",
+     "u": "https://seao.gouv.qc.ca/avis-resultat-recherche/consulter?ItemId=41ef6da0-4ea0-4c4d-bc35-0d363a0afd07"
+    },
+    {
+     "t": "Remplacement de la toiture",
+     "v": 1475681.0,
+     "d": "2023-09-27",
+     "b": "Centre de services scolaire de Rouyn-Noranda",
+     "u": "https://seao.gouv.qc.ca/avis-resultat-recherche/consulter?ItemId=3653c3cc-a244-4cf7-b250-9d5d8b3574f9"
+    },
+    {
+     "t": "Rénovation unité de toit, toiture, intercom et alarme incendie",
+     "v": 1435964.0,
+     "d": "2026-06-04",
+     "b": "Centre de services scolaire des Samares.",
+     "u": "https://seao.gouv.qc.ca/avis-resultat-recherche/consulter?ItemId=20fcc581-8ff5-47d8-b115-6d2eab3488a4"
+    },
+    {
+     "t": "Travaux de construction pour la réfection de la toiture de l’aréna",
+     "v": 1404274.82,
+     "d": "2026-08-31",
+     "b": "Ville de La Pocatière.",
+     "u": "https://seao.gouv.qc.ca/avis-resultat-recherche/consulter?ItemId=4f21b271-0619-4a81-bfc5-66956e1111ff"
+    },
+    {
+     "t": "069-169-45082-45083-Jacques-Ouellette-Remplacement de la couverture de toit plat",
+     "v": 1366500.0,
+     "d": "2026-06-15",
+     "b": "Centre de services scolaire Marie-Victorin",
+     "u": "https://seao.gouv.qc.ca/avis-resultat-recherche/consulter?ItemId=a802348d-5639-4bd8-b7e0-e7b96e2ff23f"
+    }
+   ]
+  },
+  {
+   "key": "ascenseur",
+   "label_fr": "Ascenseurs et monte-charges",
+   "label_en": "Elevators and lifts",
+   "n_awards": 89,
+   "n_valued": 67,
+   "published": true,
+   "min": 27460.9,
+   "p25": 52312.5,
+   "median": 157395.0,
+   "p75": 432895.62,
+   "max": 8753679.12,
+   "n_under_100k": 25,
+   "rows": [
+    {
+     "t": "Outaouais / CA Hull - Remplacement de cinq (5) ponts élévateurs et réhabilitation de la dalle de l’atelier mécanique",
+     "v": 8753679.12,
+     "d": "2026-09-08",
+     "b": "Hydro-Québec.",
+     "u": "https://seao.gouv.qc.ca/avis-resultat-recherche/consulter?ItemId=93e53e5f-ac66-49d5-9930-53884a73e28f"
+    },
+    {
+     "t": " HCL-24-053-Modernisation des ascenseurs A1 à A6 du bloc A",
+     "v": 4873111.0,
+     "d": "2026-11-12",
+     "b": "Santé Québec Montérégie-Centre  ",
+     "u": "https://seao.gouv.qc.ca/avis-resultat-recherche/consulter?ItemId=7992a4d4-3203-4dbd-b871-a1eb316f69ea"
+    },
+    {
+     "t": "MODERNISATION DES ASCENSEURS DU PAVILLON A&D - CHSM",
+     "v": 3880000.0,
+     "d": "2026-01-05",
+     "b": "Santé Québec Ouest de l'ile de Montréal-Universitaire",
+     "u": "https://seao.gouv.qc.ca/avis-resultat-recherche/consulter?ItemId=99524155-240b-4daf-a7d2-12e4159f79b3"
+    },
+    {
+     "t": "STF - Ajout d'ascenseur et réfection de divers secteurs",
+     "v": 3752000.0,
+     "d": "2026-06-24",
+     "b": "Commission Scolaire Eastern Townships",
+     "u": "https://seao.gouv.qc.ca/avis-resultat-recherche/consulter?ItemId=72b51a12-59da-47ed-87ee-9eb539dd89e2"
+    },
+    {
+     "t": "Construction et Entretien - Modernisation des ascenseurs et contrat d'entretien - 410, rue Bellechasse, Montréal (Québec) H2S 1X3",
+     "v": 2552353.0,
+     "d": "2020-07-07",
+     "b": "Société québécoise des infrastructures",
+     "u": "https://seao.gouv.qc.ca/avis-resultat-recherche/consulter?ItemId=7371af0e-e780-4a9d-b3f7-213a97585f07"
+    },
+    {
+     "t": "Réfection complète des ascenseurs du 600, rue Fullum, Montréal (Québec) H2K 3L6",
+     "v": 2475000.0,
+     "d": "2023-07-07",
+     "b": "SQI-Direction immobilière Sud de Montréal",
+     "u": "https://seao.gouv.qc.ca/avis-resultat-recherche/consulter?ItemId=ad87c71a-9941-4d16-a517-88516bdf5669"
+    },
+    {
+     "t": "Modernisation des ascenseurs 1, 2, 3, 5 et 7 (Construction) / Entretien des appareils de transport vertical (Entretien) - 875, Grande Allée Est, Québec (Québec) G1R 4Y8",
+     "v": 2389000.0,
+     "d": "2023-08-24",
+     "b": "SQI-Direction immobilière Centre-ville de Québec",
+     "u": "https://seao.gouv.qc.ca/avis-resultat-recherche/consulter?ItemId=a377ed7b-f3d1-40a2-8f56-bf44940dc24e"
+    },
+    {
+     "t": "Réfection des ascenseurs - 300, boulevard Jean-Lesage, Québec (Québec) G1K 8K6 ",
+     "v": 2281900.0,
+     "d": "2026-11-23",
+     "b": "Société québécoise des infrastructures",
+     "u": "https://seao.gouv.qc.ca/avis-resultat-recherche/consulter?ItemId=068c8150-b282-40eb-abb3-0a0db745ed7c"
+    },
+    {
+     "t": "Réfection des ascenseurs P5, P6, R5 et S3 au 300, boulevard Jean-Lesage, Québec (Québec) G1K 8K6",
+     "v": 1661651.0,
+     "d": "2023-02-25",
+     "b": "SQI-Direction immobilière Nord de Québec",
+     "u": "https://seao.gouv.qc.ca/avis-resultat-recherche/consulter?ItemId=a39161a5-358f-40ce-99cf-8ea86dc8bb34"
+    },
+    {
+     "t": "Bâtiment LB Modernisation des ascenseurs nos 1 à 4",
+     "v": 1423156.0,
+     "d": "2021-02-08",
+     "b": "Universite Concordia - Facilities management",
+     "u": "https://seao.gouv.qc.ca/avis-resultat-recherche/consulter?ItemId=7cea2c2a-b79b-4c30-ba61-6fc2b7ae84d1"
+    },
+    {
+     "t": "MODERNISATION DES ASCENSEURS  #1 et #2 Hôpital de Hull",
+     "v": 832000.0,
+     "d": "2026-10-05",
+     "b": "Santé Québec Outaouais",
+     "u": "https://seao.gouv.qc.ca/avis-resultat-recherche/consulter?ItemId=4843d2a9-d083-47a0-9243-315c9281ef06"
+    },
+    {
+     "t": "Modernisation des ascenseurs phase 1 et phase 2",
+     "v": 789450.0,
+     "d": "2022-01-24",
+     "b": "Universite Concordia - Facilities management",
+     "u": "https://seao.gouv.qc.ca/avis-resultat-recherche/consulter?ItemId=135413bb-e203-4d77-8a31-b04500f5c50c"
+    },
+    {
+     "t": "MODERNISATION DES ASCENSEURS DE L'HÔPITAL CATHERINE BOOTH ET DU CHSLD SAINT ANDREW",
+     "v": 762000.0,
+     "d": "2026-10-01",
+     "b": "Santé Québec Centre-Ouest-de-l’Île-de-Montréal Universitaire",
+     "u": "https://seao.gouv.qc.ca/avis-resultat-recherche/consulter?ItemId=f18248e1-2e3b-4c74-8d1e-82b0f291c4ca"
+    },
+    {
+     "t": "MODERNISATION DES ASCENSEURS  #2 et #3 CHSLD  Résidence La Pietà",
+     "v": 636000.0,
+     "d": "2026-10-05",
+     "b": "Santé Québec Outaouais",
+     "u": "https://seao.gouv.qc.ca/avis-resultat-recherche/consulter?ItemId=0cfc120f-70fc-40cb-b79d-ffd4c6e083ef"
+    },
+    {
+     "t": "Modernisation de 2 ascenseurs pour la Régie de l'assurance maladie du Québec",
+     "v": 593023.0,
+     "d": "2024-07-11",
+     "b": "Régie de l'assurance maladie du Québec",
+     "u": "https://seao.gouv.qc.ca/avis-resultat-recherche/consulter?ItemId=820d12f4-3972-44a3-9771-a209964a02a9"
+    },
+    {
+     "t": "Travaux de réparation et mise à niveau de 7 ascenseurs",
+     "v": 520840.0,
+     "d": "2025-12-11",
+     "b": "Cégep Marie-Victorin",
+     "u": "https://seao.gouv.qc.ca/avis-resultat-recherche/consulter?ItemId=cab64313-9698-4bfb-9d61-7148fa44b82e"
+    },
+    {
+     "t": "Mise à niveau de la piscine et des vestiaires du Centre sportif – Modernisation de l’ascenseur",
+     "v": 454151.25,
+     "d": "2026-08-31",
+     "b": "Université du Québec à Montréal",
+     "u": "https://seao.gouv.qc.ca/avis-resultat-recherche/consulter?ItemId=b5a70a78-1090-4700-bf41-f7765c1b70c1"
+    },
+    {
+     "t": "Lot 1401 - Ascenseurs - Ajout d'espace secondaire dans le secteur Mirabel",
+     "v": 411640.0,
+     "d": "2021-04-16",
+     "b": "SQI - Gestion de projets",
+     "u": "https://seao.gouv.qc.ca/avis-resultat-recherche/consulter?ItemId=3cdd0b1e-b60b-4009-a73b-d746f64cdb5f"
+    },
+    {
+     "t": "Acquisition et installation de plateformes d’entretien pour les ascenseurs du CT Anjou et CT St-Laurent",
+     "v": 395617.48,
+     "d": "2025-11-26",
+     "b": "Société de transport de Montréal",
+     "u": "https://seao.gouv.qc.ca/avis-resultat-recherche/consulter?ItemId=7be10f29-8b83-492f-a69a-9e0a18d8e695"
+    },
+    {
+     "t": "Modernisation de l’ascenseur et travaux connexes à l’école de la Magdeleine",
+     "v": 385152.0,
+     "d": "2025-12-16",
+     "b": "Centre de services scolaire des Grandes Seigneuries",
+     "u": "https://seao.gouv.qc.ca/avis-resultat-recherche/consulter?ItemId=0665b2cf-ed88-419b-9a03-6f6d22193344"
+    },
+    {
+     "t": "Ajout d'un monte-personne et réaménagement de locaux à l'Édifice La Croisée",
+     "v": 371254.28,
+     "d": "2026-09-21",
+     "b": "Ville de Vaudreuil-Dorion.",
+     "u": "https://seao.gouv.qc.ca/avis-resultat-recherche/consulter?ItemId=8d1dd779-5b93-43fc-8227-2f0acd82b772"
+    },
+    {
+     "t": "Rénovation de l'ascenseur no 2 - Monte-Charge",
+     "v": 370477.0,
+     "d": "2026-11-03",
+     "b": "Institut de tourisme et d'hôtellerie du Québec",
+     "u": "https://seao.gouv.qc.ca/avis-resultat-recherche/consulter?ItemId=20f619f0-ae3e-4692-b375-29e3ae92fa68"
+    },
+    {
+     "t": "Modernisation de l’ascenseur",
+     "v": 368500.0,
+     "d": "2025-11-25",
+     "b": "Centre de services scolaire du Val-des-Cerfs.",
+     "u": "https://seao.gouv.qc.ca/avis-resultat-recherche/consulter?ItemId=dca12ed9-825d-49ea-bece-a56cec1f42b4"
+    },
+    {
+     "t": "Travaux de modernisation d'un  ascenseur hydraulique à l'hôtel de ville de l'arrondissement de Lachine",
+     "v": 311582.25,
+     "d": "2026-02-02",
+     "b": "Ville de Montréal - Arrondissement de Lachine",
+     "u": "https://seao.gouv.qc.ca/avis-resultat-recherche/consulter?ItemId=1a9e63d4-6c34-4c97-bb85-7d443c38af63"
+    },
+    {
+     "t": "Remplacement et entretien de l’ascenseur passager au 911, rue Jean Talon Est, à Montréal.",
+     "v": 310283.11,
+     "d": "2026-07-30",
+     "b": "Société d'habitation et de développement de Montréal",
+     "u": "https://seao.gouv.qc.ca/avis-resultat-recherche/consulter?ItemId=8dd2d82d-55f3-4fea-b66b-502783454bb0"
+    },
+    {
+     "t": "Rénovation de l'ascenseur #3 du pavillon Alexandre-Vachon - VCH-10945",
+     "v": 299575.0,
+     "d": "2025-09-23",
+     "b": "Université Laval",
+     "u": "https://seao.gouv.qc.ca/avis-resultat-recherche/consulter?ItemId=a4940723-7b36-45f2-b22d-49ffd9bd0c5c"
+    },
+    {
+     "t": "Rénovation de l'ascenseur #1 / École Académie Sainte-Marie",
+     "v": 297000.0,
+     "d": "2026-10-27",
+     "b": "Centre de services scolaire des Premières Seigneuries",
+     "u": "https://seao.gouv.qc.ca/avis-resultat-recherche/consulter?ItemId=ef6a0cc8-1647-4bf0-a796-50b744ff209d"
+    },
+    {
+     "t": "Aile B - modernisation ascenseur B7",
+     "v": 269975.0,
+     "d": "2026-11-10",
+     "b": "CEGEP de Ste-Foy",
+     "u": "https://seao.gouv.qc.ca/avis-resultat-recherche/consulter?ItemId=3bb403d7-930f-45be-9e9c-47542fdcd814"
+    },
+    {
+     "t": "Travaux de réparation et de mise à niveau de l'ascenseur du pavillon De LaSalle",
+     "v": 263000.0,
+     "d": "2026-01-22",
+     "b": "Cégep Marie-Victorin",
+     "u": "https://seao.gouv.qc.ca/avis-resultat-recherche/consulter?ItemId=c8506f1e-cf54-4b21-bf7b-0c99303b8b02"
+    },
+    {
+     "t": "Lot 301S - Ascenseurs - Hôpital Pierre-Le Gardeur - Unités de soins-Terrebonne - Agrandissement et réaménagement au 911, montée des Pionniers, Terrebonne (Québec) J6V 2H2",
+     "v": 257800.0,
+     "d": "2023-03-20",
+     "b": "SQI - Gestion de projets",
+     "u": "https://seao.gouv.qc.ca/avis-resultat-recherche/consulter?ItemId=04d60153-363b-4618-b039-f931a51dd6b8"
+    },
+    {
+     "t": "Modernisation de l'ascenseur - École secondaire Chavigny (111)",
+     "v": 249492.14,
+     "d": "2025-10-31",
+     "b": "Centre de services scolaire du Chemin-du-Roy",
+     "u": "https://seao.gouv.qc.ca/avis-resultat-recherche/consulter?ItemId=b3a99241-8701-4154-9922-a8cbacdbcf8a"
+    },
+    {
+     "t": "Remplacement des contrôles de l'ascenseur / École secondaire Samuel-De Champlain",
+     "v": 204675.0,
+     "d": "2025-12-08",
+     "b": "Centre de services scolaire des Premières Seigneuries",
+     "u": "https://seao.gouv.qc.ca/avis-resultat-recherche/consulter?ItemId=05f2020a-99e8-439a-bd55-6a6a8512872a"
+    },
+    {
+     "t": "Réfection ascenseur monte-charge appareil de levage-Garage Côte-Vertu",
+     "v": 171312.75,
+     "d": "2026-10-09",
+     "b": "Société de transport de Montréal",
+     "u": "https://seao.gouv.qc.ca/avis-resultat-recherche/consulter?ItemId=8ad1c42c-2535-45e7-ac7a-12b2f3619bd8"
+    },
+    {
+     "t": "Rénovation et mise à niveau de l'ascenseur central - PTM",
+     "v": 157395.0,
+     "d": "2025-02-24",
+     "b": "Centre de services scolaire des Appalaches",
+     "u": "https://seao.gouv.qc.ca/avis-resultat-recherche/consulter?ItemId=86f6c3d9-7eb4-4489-9de1-f1db7ea1b710"
+    },
+    {
+     "t": "Travaux de remplacement du cylindre, de l'automate et divers équipements sur un ascenseur B-1",
+     "v": 155635.0,
+     "d": "2025-11-25",
+     "b": "Assemblée nationale-Direction des ressources financières, de l'approvisionnement et de la vérification",
+     "u": "https://seao.gouv.qc.ca/avis-resultat-recherche/consulter?ItemId=a0a72b70-d42d-422d-a4da-e7819b8bce05"
+    },
+    {
+     "t": "Réfection de l'ascenseur du CFP - Édifice St-Germain",
+     "v": 137625.0,
+     "d": "2025-11-11",
+     "b": "Centre de services scolaire De La Jonquière.",
+     "u": "https://seao.gouv.qc.ca/avis-resultat-recherche/consulter?ItemId=ed7c610d-648a-489f-850c-68d79976295b"
+    },
+    {
+     "t": "Réparation du monte-charge de la station de récupération des ressources en eau de Gatineau",
+     "v": 129168.66,
+     "d": "2026-11-02",
+     "b": "Ville de Gatineau.",
+     "u": "https://seao.gouv.qc.ca/avis-resultat-recherche/consulter?ItemId=20825562-48ba-4b32-9f51-e6d621aa7041"
+    },
+    {
+     "t": "Remplacement de l’ascenseur à l’école l’Orée-des-Bois",
+     "v": 117750.0,
+     "d": "2026-09-16",
+     "b": "Centre de services scolaire de la Rivière-du-Nord",
+     "u": "https://seao.gouv.qc.ca/avis-resultat-recherche/consulter?ItemId=a0f42f02-9d78-406d-b9c8-731fcffe0c9f"
+    },
+    {
+     "t": "Acquisition et installation d'appareil élévateur extérieur pour personnes à mobilité réduite",
+     "v": 110750.0,
+     "d": "2025-05-20",
+     "b": "Santé Québec Lanaudière",
+     "u": "https://seao.gouv.qc.ca/avis-resultat-recherche/consulter?ItemId=c8795881-1391-4561-b1d2-44c3aa3fd3be"
+    },
+    {
+     "t": "MISE À NIVEAU ASCENSEUR 1 CH JEANNE CREVIER",
+     "v": 109000.0,
+     "d": "2026-11-12",
+     "b": "Santé Québec Montérégie-Est",
+     "u": "https://seao.gouv.qc.ca/avis-resultat-recherche/consulter?ItemId=59891f24-b6c5-44ba-bfd3-58fa288e816d"
+    }
+   ]
+  },
+  {
+   "key": "incendie",
+   "label_fr": "Protection incendie (gicleurs, alarme)",
+   "label_en": "Fire protection (sprinklers, alarm)",
+   "n_awards": 55,
+   "n_valued": 43,
+   "published": true,
+   "min": 26178.81,
+   "p25": 90376.0,
+   "median": 273000.0,
+   "p75": 745464.5,
+   "max": 4367400.0,
+   "n_under_100k": 12,
+   "rows": [
+    {
+     "t": "Démantèlement de l’escalier de secours, installation de gicleurs et modernisation du système d’automatisation du bâtiment – 225, Grande Allée Est, Québec (Québec) G1R 5G5",
+     "v": 4367400.0,
+     "d": "2024-04-11",
+     "b": "SQI-Direction immobilière Centre-ville de Québec",
+     "u": "https://seao.gouv.qc.ca/avis-resultat-recherche/consulter?ItemId=678d85aa-6f16-4041-90c3-7bb89cbe68a0"
+    },
+    {
+     "t": "Lot 204.1 – Électricité, génératrice et alarme incendie - Agrandissement et rénovation au 750, rue Saint-Joseph, Roberval (Québec)  G1K 3C3 ",
+     "v": 4336000.0,
+     "d": "2020-08-17",
+     "b": "Société québécoise des infrastructures",
+     "u": "https://seao.gouv.qc.ca/avis-resultat-recherche/consulter?ItemId=49bb6d2d-cbc0-44b2-9caa-59661631387d"
+    },
+    {
+     "t": "Remplacement du système d’alarme incendie au Centre St-Joseph",
+     "v": 4293945.0,
+     "d": "2026-11-12",
+     "b": "Santé Québec Mauricie-et-Centre-du-Québec – Universitaire",
+     "u": "https://seao.gouv.qc.ca/avis-resultat-recherche/consulter?ItemId=2fab395f-152f-4990-8a5c-87cc091e9183"
+    },
+    {
+     "t": "Lot B-23 – Protection incendie – Agrandissement et modernisation de l’Hôpital de Verdun – 4000, boulevard Lasalle, Montréal (Québec)  H4G 2A3",
+     "v": 2650000.0,
+     "d": "2022-07-19",
+     "b": "SQI - Gestion de projets",
+     "u": "https://seao.gouv.qc.ca/avis-resultat-recherche/consulter?ItemId=e22157c6-f846-4a3c-a6a1-5f30f1f724df"
+    },
+    {
+     "t": "Réfection système alarme-incendie lot #2",
+     "v": 1913804.87,
+     "d": "2023-08-16",
+     "b": "Société de transport de Montréal",
+     "u": "https://seao.gouv.qc.ca/avis-resultat-recherche/consulter?ItemId=bd89e99a-b52b-4c27-83a9-1c4f6af44fbd"
+    },
+    {
+     "t": "CHC-23-059 - Remplacement du système de gicleurs et travaux de réaménagement de l’aile B ",
+     "v": 1588735.84,
+     "d": "2026-10-20",
+     "b": "Santé Québec Montérégie-Centre  ",
+     "u": "https://seao.gouv.qc.ca/avis-resultat-recherche/consulter?ItemId=69296dd7-8586-4e74-a921-e97d5226fdd9"
+    },
+    {
+     "t": "Réfection système alarme incendie - Lot #3",
+     "v": 1363821.95,
+     "d": "2025-11-20",
+     "b": "Société de transport de Montréal",
+     "u": "https://seao.gouv.qc.ca/avis-resultat-recherche/consulter?ItemId=03d3b144-ec87-4fbc-b9f0-1e868e76a816"
+    },
+    {
+     "t": "068114_REMPLACEMENT DU SYSTÈME D'ALARME INCENDIE_CH CHÂTEAUGUAY",
+     "v": 856500.0,
+     "d": "2024-07-22",
+     "b": "Santé Québec Montérégie-Ouest",
+     "u": "https://seao.gouv.qc.ca/avis-resultat-recherche/consulter?ItemId=a29f0039-2328-4d84-a283-7e00f2faa558"
+    },
+    {
+     "t": "Mise à niveau système alarme incendie et régulation automatique | École primaire De Montarville ",
+     "v": 811528.0,
+     "d": "2026-05-11",
+     "b": "Centre de services scolaire des Patriotes",
+     "u": "https://seao.gouv.qc.ca/avis-resultat-recherche/consulter?ItemId=58d089fd-25b7-4e18-8853-21d053767d9c"
+    },
+    {
+     "t": "Remplacement système d'alarme incendie (005) (008) (029) (067 (076) (085) (126)",
+     "v": 775625.0,
+     "d": "2025-01-22",
+     "b": "Centre de services scolaire du Chemin-du-Roy",
+     "u": "https://seao.gouv.qc.ca/avis-resultat-recherche/consulter?ItemId=a683c0e9-d632-4f35-b6e0-dafe1fb5ffc8"
+    },
+    {
+     "t": "Remplacement de l’entrée électrique et système alarme incendie et d’intercommunication",
+     "v": 749600.0,
+     "d": "2026-11-26",
+     "b": "Centre de services scolaire de Montréal / BDA",
+     "u": "https://seao.gouv.qc.ca/avis-resultat-recherche/consulter?ItemId=33a2fa58-4804-49b3-8ea0-bfab3514766f"
+    },
+    {
+     "t": "Mauricie / CA Trois-Rivières - Remplacement système alarme incendie",
+     "v": 741329.0,
+     "d": "2026-01-22",
+     "b": "Hydro-Québec.",
+     "u": "https://seao.gouv.qc.ca/avis-resultat-recherche/consulter?ItemId=4063c39a-9953-4739-8dea-ca6fcecbd854"
+    },
+    {
+     "t": "Remplacement du système d'alarme incendie - Garage Angrignon",
+     "v": 641560.5,
+     "d": "2020-11-19",
+     "b": "Société de transport de Montréal",
+     "u": "https://seao.gouv.qc.ca/avis-resultat-recherche/consulter?ItemId=d5d9a94e-0a6a-440d-b466-d02217559f3b"
+    },
+    {
+     "t": "Remplacement des systèmes d'alarme incendie pour 6 écoles",
+     "v": 552740.94,
+     "d": "2026-09-03",
+     "b": "Centre de services scolaire du Chemin-du-Roy",
+     "u": "https://seao.gouv.qc.ca/avis-resultat-recherche/consulter?ItemId=91f38436-78f6-4115-9de6-702de6bf2aa8"
+    },
+    {
+     "t": "Refection System d'éclairage, tuiles acoustiques et protection incendie - Phase II ",
+     "v": 525247.0,
+     "d": "2026-08-24",
+     "b": "Champlain Regional College",
+     "u": "https://seao.gouv.qc.ca/avis-resultat-recherche/consulter?ItemId=aac817ef-5405-4a0f-bba7-31e5b5b18b46"
+    },
+    {
+     "t": "Mise aux normes de l'aménagement intérieur et des systèmes de détection et d'alarme incendie à Bellecombe",
+     "v": 477085.0,
+     "d": "2024-06-27",
+     "b": "Centre de services scolaire de Rouyn-Noranda",
+     "u": "https://seao.gouv.qc.ca/avis-resultat-recherche/consulter?ItemId=a9ca4703-06ff-4477-be0a-a67c528f2e22"
+    },
+    {
+     "t": "Remplacement système d'alarme incendie - (015/022/027/033/078/155)",
+     "v": 440117.0,
+     "d": "2025-07-08",
+     "b": "Centre de services scolaire du Chemin-du-Roy",
+     "u": "https://seao.gouv.qc.ca/avis-resultat-recherche/consulter?ItemId=16ce5e31-76fe-4652-9001-30c05ee32d47"
+    },
+    {
+     "t": "Remplacement du système d'alarme incendie à l'école PACC",
+     "v": 416555.55,
+     "d": "2025-12-09",
+     "b": "La Commission scolaire Lester-B.-Pearson",
+     "u": "https://seao.gouv.qc.ca/avis-resultat-recherche/consulter?ItemId=d15b321f-dd9f-4d44-be8a-23227ce4e692"
+    },
+    {
+     "t": "Remplacement plafond, éclairage, ajout ventilation et gicleurs | École primaire Saint-Denis",
+     "v": 375000.0,
+     "d": "2026-03-30",
+     "b": "Centre de services scolaire des Patriotes",
+     "u": "https://seao.gouv.qc.ca/avis-resultat-recherche/consulter?ItemId=e85c56e3-1ec6-433e-a976-0956b699f445"
+    },
+    {
+     "t": "Remplacement du système de détection incendie et des appareils d’éclairage",
+     "v": 342815.0,
+     "d": "2026-11-13",
+     "b": "Centre de services scolaire du Val-des-Cerfs.",
+     "u": "https://seao.gouv.qc.ca/avis-resultat-recherche/consulter?ItemId=73b40863-3636-4eb9-9022-61e7f2c50d65"
+    },
+    {
+     "t": "Entrepreneur général – Travaux multidisciplinaires pour le remplacement du système de protection incendie et réaménagement au grenier du 1555, marché public",
+     "v": 338792.23,
+     "d": "2026-10-05",
+     "b": "Ville de Saint-Hyacinthe .",
+     "u": "https://seao.gouv.qc.ca/avis-resultat-recherche/consulter?ItemId=17011642-65c1-43ba-96c9-d21df1eb2bb0"
+    },
+    {
+     "t": "Lot SQI/Espace commun-M1 - Protection incendie - Édifice Hector-Fabre – Québec – Réaménagement au 525, boulevard René-Lévesque Est, Québec (Québec) G1R 5R9",
+     "v": 273000.0,
+     "d": "2023-12-18",
+     "b": "Société québécoise des infrastructures",
+     "u": "https://seao.gouv.qc.ca/avis-resultat-recherche/consulter?ItemId=693f2424-d24c-45f2-9a33-93b87430d9dd"
+    },
+    {
+     "t": "Mise aux normes du système de gicleurs et de l’entrée d’eau au 795, avenue du Palais, Saint-Joseph-de-Beauce (Québec) G0S 2V0",
+     "v": 259000.0,
+     "d": "2026-01-27",
+     "b": "SQI-Direction immobilière Sud de Québec",
+     "u": "https://seao.gouv.qc.ca/avis-resultat-recherche/consulter?ItemId=b8fa770e-4a65-423b-816b-08f18a6eb2f1"
+    },
+    {
+     "t": "Remplacement du système d’alarme incendie avec contrat d’entretien – 1500, rue Cyrille Duquet, Québec (Québec) G1N 4T5",
+     "v": 253240.0,
+     "d": "2022-05-09",
+     "b": "SQI-Direction immobilière Sud de Québec",
+     "u": "https://seao.gouv.qc.ca/avis-resultat-recherche/consulter?ItemId=5349ef79-94a5-4529-880f-b673f7937301"
+    },
+    {
+     "t": "Ajout DAR système protection incendie Pavillon palasis-Prince",
+     "v": 251390.0,
+     "d": "2025-10-23",
+     "b": "Université Laval",
+     "u": "https://seao.gouv.qc.ca/avis-resultat-recherche/consulter?ItemId=712c7d2e-238f-470a-bc0a-a06c5ee1532d"
+    },
+    {
+     "t": "Lot M1 – Protection incendie - Édifices Marie-Fitzbach et Hector-Fabre - Réaménagement TAT et Espaces communs - 1075, rue de l’Amérique-Française, Québec (Québec) G1R 5P8 et 525, boulevard René-Lévesque Est, Québec (Québec) G1R 5S9",
+     "v": 194000.0,
+     "d": "2024-11-01",
+     "b": "Société québécoise des infrastructures",
+     "u": "https://seao.gouv.qc.ca/avis-resultat-recherche/consulter?ItemId=f1b2cd10-ac38-48be-9c00-f9b33ea52d23"
+    },
+    {
+     "t": "Installation d'un système de gicleurs automatiques sous air",
+     "v": 130200.0,
+     "d": "2026-05-13",
+     "b": "Le Cégep Gérald-Godin",
+     "u": "https://seao.gouv.qc.ca/avis-resultat-recherche/consulter?ItemId=a61deb07-803d-4b83-b3c5-3de30d205ecd"
+    },
+    {
+     "t": "Remplacement du système d’intercommunication et mise aux normes du système d’alarme incendie à l'école Sainte-Anne",
+     "v": 127135.0,
+     "d": "2026-06-30",
+     "b": "Centre de services scolaire de la Rivière-du-Nord",
+     "u": "https://seao.gouv.qc.ca/avis-resultat-recherche/consulter?ItemId=1c6c1cf6-6709-4a25-828b-077360c379b2"
+    },
+    {
+     "t": "Réparations, inspections & corrections des systèmes d’alarme incendie des pavillons P-V-R-F-B-C-H",
+     "v": 126035.0,
+     "d": "2026-09-16",
+     "b": "SQI - Direction immobilière du site Royal Victoria",
+     "u": "https://seao.gouv.qc.ca/avis-resultat-recherche/consulter?ItemId=d0fb7939-ecf3-4bd6-9b73-d834920156a5"
+    },
+    {
+     "t": "Travaux de modernisation des panneaux d'alarmes incendie du pavillon Rosemont de l'HMR",
+     "v": 105815.0,
+     "d": "2025-10-27",
+     "b": "Santé Québec Est-de-l’Île-de-Montréal – Universitaire",
+     "u": "https://seao.gouv.qc.ca/avis-resultat-recherche/consulter?ItemId=09783d9a-a399-4f9d-b1dc-2280a1f9613b"
+    },
+    {
+     "t": "Remplacement des systèmes d’alarme-incendie / Entretien des systèmes de protection de personnes et des biens au 180, boul. Laurier, Laurier-Station (Québec) G0S 1N0 / 1400 et 1156, boul. Guillaume-Couture, Lévis (Québec) G6W 5M6",
+     "v": 100185.0,
+     "d": "2022-12-07",
+     "b": "SQI-Direction immobilière Sud de Québec",
+     "u": "https://seao.gouv.qc.ca/avis-resultat-recherche/consulter?ItemId=f0f7bd0b-77d2-4c8e-92e4-a15848d067ab"
+    },
+    {
+     "t": "Travaux de réparation de la conduite d'alimentation du réseau de gicleurs à l'Hôpital de Thetford Mines.",
+     "v": 93850.0,
+     "d": "2026-05-15",
+     "b": "Santé Québec Chaudière-Appalaches",
+     "u": "https://seao.gouv.qc.ca/avis-resultat-recherche/consulter?ItemId=c41e88cf-abf9-481f-8b61-a2d7580d841c"
+    },
+    {
+     "t": "Réparation du filage des systèmes alarme-incendie",
+     "v": 86902.0,
+     "d": "2026-04-23",
+     "b": "SQI-Direction immobilière Sud de Montréal",
+     "u": "https://seao.gouv.qc.ca/avis-resultat-recherche/consulter?ItemId=0540137f-30ae-461f-a5a9-fa2c55fb5eef"
+    },
+    {
+     "t": "Remplacement du panneaux du système d'alarme incendie et ses composantes",
+     "v": 76950.0,
+     "d": "2026-10-07",
+     "b": "SQI-Direction immobilière de l'Estrie et de la Montérégie",
+     "u": "https://seao.gouv.qc.ca/avis-resultat-recherche/consulter?ItemId=8e58a2cc-5147-4d36-9c3e-74a088d28ea3"
+    },
+    {
+     "t": "Remplacement du panneau d’alarme incendie ",
+     "v": 66725.0,
+     "d": "2025-09-24",
+     "b": "Assemblée nationale-Direction des ressources financières, de l'approvisionnement et de la vérification",
+     "u": "https://seao.gouv.qc.ca/avis-resultat-recherche/consulter?ItemId=964530f6-f836-439d-b30c-3db7885b1060"
+    },
+    {
+     "t": "Remplacement du panneau d'alarme incendie au CHSLD La Prairie",
+     "v": 55990.0,
+     "d": "2026-09-29",
+     "b": "Santé Québec Montérégie-Ouest",
+     "u": "https://seao.gouv.qc.ca/avis-resultat-recherche/consulter?ItemId=8c56e3e8-62a7-4e7e-b716-f0447fcbf696"
+    },
+    {
+     "t": "Travaux électriques-plomberie et mise aux normes gicleurs ( RAC Ménard )",
+     "v": 42523.16,
+     "d": "2026-04-01",
+     "b": "Santé Québec - Centre-Sud-de-l’Île-de-Montréal Universitaire",
+     "u": "https://seao.gouv.qc.ca/avis-resultat-recherche/consulter?ItemId=f8c11bc2-9780-4a0a-a58e-e1e101785f3d"
+    },
+    {
+     "t": "Réparation et programmation de système d'alarme incendie",
+     "v": 39963.22,
+     "d": "2025-11-08",
+     "b": "Santé Québec - Centre-Sud-de-l’Île-de-Montréal Universitaire",
+     "u": "https://seao.gouv.qc.ca/avis-resultat-recherche/consulter?ItemId=f736ed13-0977-4df5-b3d6-702ead365fcd"
+    },
+    {
+     "t": "Ajout de gicleurs sur la scène du Théâtre Centennial",
+     "v": 39670.0,
+     "d": "2026-05-08",
+     "b": "Université Bishop's.",
+     "u": "https://seao.gouv.qc.ca/avis-resultat-recherche/consulter?ItemId=3f1548f2-95f6-4994-80bb-fc4cffb6042f"
+    },
+    {
+     "t": "Remplacement et mise aux normes du systèmes incendie - Polyvalente de Normandin",
+     "v": 39287.08,
+     "d": "2025-11-19",
+     "b": "Centre de services scolaire du Pays-des-Bleuets",
+     "u": "https://seao.gouv.qc.ca/avis-resultat-recherche/consulter?ItemId=9c4537ee-044b-40f8-9fc6-23300bf8649e"
+    }
+   ]
+  },
+  {
+   "key": "chaudiere",
+   "label_fr": "Chaudières et chauffage",
+   "label_en": "Boilers and heating",
+   "n_awards": 150,
+   "n_valued": 124,
+   "published": true,
+   "min": 23770.0,
+   "p25": 54474.75,
+   "median": 278700.0,
+   "p75": 870788.25,
+   "max": 8220712.5,
+   "n_under_100k": 41,
+   "rows": [
+    {
+     "t": "PROJET RESTAURATION ET MISE AUX NORMES DE L'HÔTEL DE VILLE DE MONTRÉAL - LOT 2201 – PLOMBERIE ET CHAUFFAGE",
+     "v": 8220712.5,
+     "d": "2020-08-27",
+     "b": "Ville de Montréal - Service de la Gestion et de la Planification des Immeubles",
+     "u": "https://seao.gouv.qc.ca/avis-resultat-recherche/consulter?ItemId=86ce0858-b36b-409b-a7ae-b623799c89b5"
+    },
+    {
+     "t": "Lots 2201 et 2202 - Plomberie, Chauffage  et Géothermie - Ajout d'espace secondaire dans le secteur Mirabel",
+     "v": 7980000.0,
+     "d": "2021-05-31",
+     "b": "SQI - Gestion de projets",
+     "u": "https://seao.gouv.qc.ca/avis-resultat-recherche/consulter?ItemId=1af55db0-e9f4-49d9-a102-6191661490de"
+    },
+    {
+     "t": "Plomberie, chauffage et refroidissement - Réaménagement du Pavillon Camille-Roy au 3, rue de la Vieille-Université, Québec (Québec) ",
+     "v": 5991975.0,
+     "d": "2024-09-24",
+     "b": "Société québécoise des infrastructures",
+     "u": "https://seao.gouv.qc.ca/avis-resultat-recherche/consulter?ItemId=7bbeeeed-56fd-457f-898c-b4a39be1f539"
+    },
+    {
+     "t": "Installation d’une chaufferie biomasse au Centre d'hébergement Sainte-Anne",
+     "v": 4808000.0,
+     "d": "2026-10-07",
+     "b": "Santé Québec Laurentides",
+     "u": "https://seao.gouv.qc.ca/avis-resultat-recherche/consulter?ItemId=100e88ff-d3df-4e8f-ade8-b31a5802b720"
+    },
+    {
+     "t": "Lot 2201 - Plomberie et chauffage - Ajout d'espace secondaire dans le secteur de LaSalle",
+     "v": 4650000.0,
+     "d": "2021-05-14",
+     "b": "SQI - Gestion de projets",
+     "u": "https://seao.gouv.qc.ca/avis-resultat-recherche/consulter?ItemId=be0a58af-c418-4c4b-bb50-6bf81282d306"
+    },
+    {
+     "t": "Rénovation du chauffage, de l'hydraulique de la scène, des escaliers, des toilettes, des planchers et des portes vitrées.",
+     "v": 4569900.0,
+     "d": "2024-03-26",
+     "b": "Commission Scolaire English-Montreal",
+     "u": "https://seao.gouv.qc.ca/avis-resultat-recherche/consulter?ItemId=81cf7c75-6bca-471f-ab33-1aa1b5f3a3c3"
+    },
+    {
+     "t": "Lot 200.1 Plomberie, chauffage et refroidissement - Agrandissement et rénovation au Palais de justice de Roberval - 750, rue Saint-Joseph, Roberval (Québec)",
+     "v": 3498000.0,
+     "d": "2020-07-31",
+     "b": "Société québécoise des infrastructures",
+     "u": "https://seao.gouv.qc.ca/avis-resultat-recherche/consulter?ItemId=19798dca-08e8-4f77-a6ec-faf360101e8b"
+    },
+    {
+     "t": "Madeleine-De-Verchères - Mise à niveau de la chaufferie et remplacement drainage pluvial - sanitaire",
+     "v": 3349600.0,
+     "d": "2024-05-10",
+     "b": "Centre de services scolaire de Montréal / BDA",
+     "u": "https://seao.gouv.qc.ca/avis-resultat-recherche/consulter?ItemId=037cbc0f-efa4-41bd-9504-64c4fca9b888"
+    },
+    {
+     "t": "Chauffage, ventilation et conditionnement de l'air (CVCA) (L1-2301) [projet de Rénovation des édifices D et E – Phase 1]",
+     "v": 3113313.0,
+     "d": "2026-09-01",
+     "b": "Assemblée nationale-Direction des ressources financières, de l'approvisionnement et de la vérification",
+     "u": "https://seao.gouv.qc.ca/avis-resultat-recherche/consulter?ItemId=e6688c34-2510-4c2b-bc56-e9b0a57fe982"
+    },
+    {
+     "t": "098 014 590 - École Barthélemy-Vimont, annexe - Mise à niveau de la chaufferie et remplacement de la plomberie",
+     "v": 2877599.0,
+     "d": "2024-02-07",
+     "b": "Centre de services scolaire de Montréal / BDA",
+     "u": "https://seao.gouv.qc.ca/avis-resultat-recherche/consulter?ItemId=a704f353-f909-4ce5-8420-c83813db5845"
+    },
+    {
+     "t": "Remplacement du système de chauffage et mise à niveau de la ventilation - Aile A - École Polyvalente des Monts",
+     "v": 2688000.0,
+     "d": "2026-05-05",
+     "b": "Centre de services scolaire des Laurentides.",
+     "u": "https://seao.gouv.qc.ca/avis-resultat-recherche/consulter?ItemId=ab57c634-2780-4c0f-b21a-33432e156198"
+    },
+    {
+     "t": "RF - Remplacer les chaudières CMT",
+     "v": 2559828.0,
+     "d": "2025-08-06",
+     "b": "Universite Concordia - Facilities management",
+     "u": "https://seao.gouv.qc.ca/avis-resultat-recherche/consulter?ItemId=532d5a6a-a6df-4ba4-83d6-de3d3bbfe782"
+    },
+    {
+     "t": "Rénovation des salles de bain et remplacement des chaudières et de l'entrée électrique principale à LCCHS",
+     "v": 2177850.0,
+     "d": "2025-03-24",
+     "b": "La Commission scolaire Lester-B.-Pearson",
+     "u": "https://seao.gouv.qc.ca/avis-resultat-recherche/consulter?ItemId=7ea0ec83-1186-43a6-b581-a8cfb465b87d"
+    },
+    {
+     "t": "Remplacement de chaudières, réfection de façade et de bloc sanitaire - École Saint-Louis",
+     "v": 1883000.0,
+     "d": "2024-04-05",
+     "b": "Centre de services scolaire des Affluents",
+     "u": "https://seao.gouv.qc.ca/avis-resultat-recherche/consulter?ItemId=159c6ad6-ee0c-414b-96bc-342a13b73932"
+    },
+    {
+     "t": "Remplacement des chaudières dans les bâtiments B",
+     "v": 1839594.25,
+     "d": "2024-10-01",
+     "b": "Corporation d Habitation Jeanne-Mance",
+     "u": "https://seao.gouv.qc.ca/avis-resultat-recherche/consulter?ItemId=5dcbc46a-20ab-4a99-9b3f-bf3dc81c0806"
+    },
+    {
+     "t": "TRAVAUX D’INSTALLATION DE CHAUDIÈRE ÉLECTRIQUE, DE PANNEAU ÉLECTRIQUE ET D’ACCUMULATEURS THERMIQUES ET TRAVAUX CONNEXES",
+     "v": 1836209.58,
+     "d": "2025-03-31",
+     "b": "Santé Québec Laurentides",
+     "u": "https://seao.gouv.qc.ca/avis-resultat-recherche/consulter?ItemId=549e55aa-6435-4d7a-a270-b1165a8acc6f"
+    },
+    {
+     "t": "Réfection de la cour d'école - Remplacement des chaudières et mises aux normes à l'édifice Marguerite-Bourgeois",
+     "v": 1717717.0,
+     "d": "2024-05-24",
+     "b": "Centre de services scolaire des Affluents",
+     "u": "https://seao.gouv.qc.ca/avis-resultat-recherche/consulter?ItemId=2384881e-5413-41c1-8d41-ff3d98371bf5"
+    },
+    {
+     "t": "Remplacement des cabinets de chauffage et de finis intérieurs - École de l’Odyssée",
+     "v": 1708000.0,
+     "d": "2025-12-08",
+     "b": "Centre de services scolaire Marguerite-Bourgeoys",
+     "u": "https://seao.gouv.qc.ca/avis-resultat-recherche/consulter?ItemId=19b722af-e89f-4904-b341-69e5ab359aea"
+    },
+    {
+     "t": "Travaux d’entretien, de réparation de plomberie et de systèmes de chauffage pour les bâtiments municipaux",
+     "v": 1561130.55,
+     "d": "2025-11-18",
+     "b": "Ville de Laval",
+     "u": "https://seao.gouv.qc.ca/avis-resultat-recherche/consulter?ItemId=fe152806-e765-475a-a8da-b9a145756497"
+    },
+    {
+     "t": "Réfection des finis des vestiaires et du système de chauffage à l’école Ste-Geneviève",
+     "v": 1545688.0,
+     "d": "2026-02-02",
+     "b": "Centre de services scolaire des Découvreurs.",
+     "u": "https://seao.gouv.qc.ca/avis-resultat-recherche/consulter?ItemId=635e5ac4-6f91-4959-b338-1241b07a28f1"
+    },
+    {
+     "t": "Travaux de transformation du système de chauffage, ajout de ventilation et de climatisation et aménagements connexes au centre des loisirs Notre-Dame-des-Victoires",
+     "v": 1407179.03,
+     "d": "2026-10-26",
+     "b": "Ville de Montréal - Arrondissement de Mercier–Hochelaga-Maisonneuve",
+     "u": "https://seao.gouv.qc.ca/avis-resultat-recherche/consulter?ItemId=70526133-3a40-4780-8a08-e5c408d2e3a3"
+    },
+    {
+     "t": "Remplacement de la chaudière au mazout et mise à niveau du DDC – 7, boulevard Morin, Témiscouata-sur-le-Lac (Québec) G0L 1E0",
+     "v": 1328000.0,
+     "d": "2023-08-08",
+     "b": "SQI-Direction immobilière du Bas-Saint-Laurent et de la Gaspésie-Îles-de-la-Madeleine",
+     "u": "https://seao.gouv.qc.ca/avis-resultat-recherche/consulter?ItemId=c3f7f344-2c74-4380-86eb-604ed8595a90"
+    },
+    {
+     "t": "Installation des chaudières à condensation et modification ventilation tour 3",
+     "v": 1316463.75,
+     "d": "2022-05-16",
+     "b": "Corporation d Habitation Jeanne-Mance",
+     "u": "https://seao.gouv.qc.ca/avis-resultat-recherche/consulter?ItemId=cc0b67fe-0422-4e30-ab13-b18d2949f252"
+    },
+    {
+     "t": "Réfection des murs extérieurs de la chaufferie ainsi que le remplacement de la génératrice et de l’entrée principale",
+     "v": 1198784.0,
+     "d": "2026-11-25",
+     "b": "Cégep de Matane.",
+     "u": "https://seao.gouv.qc.ca/avis-resultat-recherche/consulter?ItemId=1fd2f550-6342-4f9d-9799-e69bc0078016"
+    },
+    {
+     "t": "Décarbonation - remplacement des équipements de chauffage au gaz naturel par des équipements sans émission de GES (caserne 8)",
+     "v": 1165731.53,
+     "d": "2026-01-29",
+     "b": "Ville de Montréal - Service de la Gestion et de la Planification des Immeubles",
+     "u": "https://seao.gouv.qc.ca/avis-resultat-recherche/consulter?ItemId=50d0e623-a3a6-42bf-ade8-eca1a2e71b09"
+    },
+    {
+     "t": "Réfection des plafonds, éclairage, ventilation, chauffage et drainage pluvial du sous-sol | École primaire Sainte-Marie ",
+     "v": 999900.0,
+     "d": "2026-02-02",
+     "b": "Centre de services scolaire des Patriotes",
+     "u": "https://seao.gouv.qc.ca/avis-resultat-recherche/consulter?ItemId=a13276a1-3533-4eca-8be5-849a4a6d3260"
+    },
+    {
+     "t": "Réfection de la chaufferie et de l'entrée électrique - École Lionel-Groulx",
+     "v": 926900.0,
+     "d": "2024-01-08",
+     "b": "Centre de services scolaire des Affluents",
+     "u": "https://seao.gouv.qc.ca/avis-resultat-recherche/consulter?ItemId=3bf89c6e-e868-41a6-bc2c-24560438792d"
+    },
+    {
+     "t": "Lot M3 - Plomberie-Chauffage - Édifice Hector-Fabre – Québec – Réaménagement au 525, boulevard René-Lévesque Est, Québec (Québec) G1R 5R9",
+     "v": 919900.0,
+     "d": "2024-01-08",
+     "b": "Société québécoise des infrastructures",
+     "u": "https://seao.gouv.qc.ca/avis-resultat-recherche/consulter?ItemId=0014eadf-fda0-4015-9e21-e4027d75095a"
+    },
+    {
+     "t": "Réfection intérieure du sous-sol et de la chaufferie au Centre Jacques-Roy",
+     "v": 915310.0,
+     "d": "2025-12-11",
+     "b": "Centre de services scolaire du Fleuve-et-des-Lacs",
+     "u": "https://seao.gouv.qc.ca/avis-resultat-recherche/consulter?ItemId=2343f82b-9121-42cd-b143-caf8d6ea75a6"
+    },
+    {
+     "t": "MG - Réfection du chauffage (phase 4) et réfection des plafonds (phase 3)",
+     "v": 884000.0,
+     "d": "2026-04-21",
+     "b": "Centre de services scolaire de Sorel-Tracy",
+     "u": "https://seao.gouv.qc.ca/avis-resultat-recherche/consulter?ItemId=283d75a0-97d3-47c0-8f3d-b1473b54e14d"
+    },
+    {
+     "t": "Modernisation de la chaufferie, retrait de la génératrice et transfert des charges du réseau d'urgence des ailes A et C vers l'agrandissement - Centre d'hébergement Domaine Saint-Dominique - CHDSD-1213-25",
+     "v": 876399.0,
+     "d": "2026-10-02",
+     "b": "Santé Québec Capitale-Nationale – Universitaire",
+     "u": "https://seao.gouv.qc.ca/avis-resultat-recherche/consulter?ItemId=bc7d850a-f195-4a57-8d50-09f536303919"
+    },
+    {
+     "t": "23-24 Remplacement des chaudières et des contrôles (066)",
+     "v": 868918.0,
+     "d": "2024-09-25",
+     "b": "Centre de services scolaire du Chemin-du-Roy",
+     "u": "https://seao.gouv.qc.ca/avis-resultat-recherche/consulter?ItemId=b52365dc-66c2-42c7-9651-c670b83fd590"
+    },
+    {
+     "t": "PB Remplacer Chaudières",
+     "v": 865011.0,
+     "d": "2021-04-28",
+     "b": "Universite Concordia - Facilities management",
+     "u": "https://seao.gouv.qc.ca/avis-resultat-recherche/consulter?ItemId=34679289-6fbc-4c19-a6f1-0a9aebf2c187"
+    },
+    {
+     "t": "Réfection de la chaufferie Phase 1, remplacement de 3 systèmes de ventilation et de douches oculaires à l'école secondaire Jean-de-Brébeuf",
+     "v": 840400.0,
+     "d": "2026-11-24",
+     "b": "Centre de services scolaires de la Capitale",
+     "u": "https://seao.gouv.qc.ca/avis-resultat-recherche/consulter?ItemId=dbc91dee-fac2-41dd-beeb-5bb88d0b9af9"
+    },
+    {
+     "t": "168 014 390 - École Notre-Dame-de-Grâce, Annexe - Remplacement des chaudières",
+     "v": 794400.0,
+     "d": "2026-05-11",
+     "b": "Centre de services scolaire de Montréal / BDA",
+     "u": "https://seao.gouv.qc.ca/avis-resultat-recherche/consulter?ItemId=39aaf699-da50-4de2-91c5-d102f20132f2"
+    },
+    {
+     "t": "École des Merisiers - Réfection de la chaufferie",
+     "v": 777777.0,
+     "d": "2025-04-04",
+     "b": "Centre de services Scolaire des Phares.",
+     "u": "https://seao.gouv.qc.ca/avis-resultat-recherche/consulter?ItemId=f25912af-2294-4e55-8a71-a9899086697b"
+    },
+    {
+     "t": "451ENVEXT - Réfection de l'enveloppe extérieure et de la chaufferie de l'école de Saint-Clément",
+     "v": 771415.0,
+     "d": "2026-03-27",
+     "b": "Centre de services scolaire du Fleuve-et-des-Lacs",
+     "u": "https://seao.gouv.qc.ca/avis-resultat-recherche/consulter?ItemId=d234532e-e3b8-4ba6-8051-4ccb3cecd034"
+    },
+    {
+     "t": "Remplacement et modernisation du système de chauffage et d’eau chaude aux habitations 5650, 5700 et 5710, rue de Salaberry",
+     "v": 760468.79,
+     "d": "2026-08-19",
+     "b": "Société d'habitation et de développement de Montréal",
+     "u": "https://seao.gouv.qc.ca/avis-resultat-recherche/consulter?ItemId=2c32ed1c-b664-45d7-9670-8993cc7e7c4b"
+    },
+    {
+     "t": "Décarbonation - remplacement des équipements de chauffage au gaz naturel par des équipements sans émission de GES (caserne 25)",
+     "v": 733540.5,
+     "d": "2026-01-14",
+     "b": "Ville de Montréal - Service de la Gestion et de la Planification des Immeubles",
+     "u": "https://seao.gouv.qc.ca/avis-resultat-recherche/consulter?ItemId=d5b99d0d-83bf-467f-b25b-564a33158461"
+    },
+    {
+     "t": "Rénovation des escaliers intérieurs, Remplacement des portes et ajout de chaudière - École primaire de la Riveraine",
+     "v": 698760.6,
+     "d": "2024-02-27",
+     "b": "Centre de services scolaire des Trois-Lacs",
+     "u": "https://seao.gouv.qc.ca/avis-resultat-recherche/consulter?ItemId=b4734bef-1c1f-4235-a63b-457aa46dd787"
+    }
+   ]
+  },
+  {
+   "key": "cvc",
+   "label_fr": "Ventilation et climatisation",
+   "label_en": "Ventilation and air conditioning",
+   "n_awards": 142,
+   "n_valued": 119,
+   "published": true,
+   "min": 16200.0,
+   "p25": 48471.38,
+   "median": 204575.02,
+   "p75": 1039741.0,
+   "max": 17910000.0,
+   "n_under_100k": 50,
+   "rows": [
+    {
+     "t": "Remplacement de l'entrée électrique, travaux de climatisation et de plomberie, remplacement des luminaires, du panneau incendie et divers travaux architecturaux",
+     "v": 17910000.0,
+     "d": "2023-10-30",
+     "b": "La Commission scolaire Lester-B.-Pearson",
+     "u": "https://seao.gouv.qc.ca/avis-resultat-recherche/consulter?ItemId=335ddff5-eaee-4823-b89e-9079f6264077"
+    },
+    {
+     "t": "Ajout de ventilation à l'école secondaire de l'Odyssée dans les pavillons 1 et 2",
+     "v": 6979585.0,
+     "d": "2024-04-19",
+     "b": "Centre de services scolaire des Sommets",
+     "u": "https://seao.gouv.qc.ca/avis-resultat-recherche/consulter?ItemId=a5825182-877d-4f47-b554-4437b4a90d0b"
+    },
+    {
+     "t": "033 470 890 École Marguerite-De Lajemmerais - Rénovation de la cuisine et mise aux normes systèmes de CVCA",
+     "v": 6637636.51,
+     "d": "2024-05-06",
+     "b": "Centre de services scolaire de Montréal / BDA",
+     "u": "https://seao.gouv.qc.ca/avis-resultat-recherche/consulter?ItemId=a5e97461-76c0-4a51-8297-259d4d2d519c"
+    },
+    {
+     "t": "499 031 330 - École Évangéline - Réhabilitation de la cafétéria et mise aux normes des systèmes CVCA",
+     "v": 4516000.0,
+     "d": "2024-05-28",
+     "b": "Centre de services scolaire de Montréal / BDA",
+     "u": "https://seao.gouv.qc.ca/avis-resultat-recherche/consulter?ItemId=a5942aea-fc7d-48c9-b446-b2b3b862740d"
+    },
+    {
+     "t": "Correction des plafonds, remplacement des boîtes de ventilation, éclairage et contrôle / Entretien planifié des composantes d'automatisation - 201, place Charles-Le Moyne, Longueuil (Québec) J4K 2T5",
+     "v": 4199200.0,
+     "d": "2024-11-13",
+     "b": "SQI-Direction immobilière Sud de Montréal",
+     "u": "https://seao.gouv.qc.ca/avis-resultat-recherche/consulter?ItemId=8b66c9c3-1b5b-47dd-9403-4db689750cb1"
+    },
+    {
+     "t": "Remplacement des plafonds et systèmes CVCA Phase 2 (021)",
+     "v": 3894186.19,
+     "d": "2024-05-07",
+     "b": "Centre de services scolaire du Chemin-du-Roy",
+     "u": "https://seao.gouv.qc.ca/avis-resultat-recherche/consulter?ItemId=14342213-f5ac-410d-aecb-bc1aa03f0ee8"
+    },
+    {
+     "t": "Travaux majeurs de réfection CVCA à l'école secondaire Le boisé de Victoriaville (067)_Phase 4.",
+     "v": 3625000.0,
+     "d": "2026-10-21",
+     "b": "Centre de services scolaire des Bois-Francs",
+     "u": "https://seao.gouv.qc.ca/avis-resultat-recherche/consulter?ItemId=85181f06-9710-4c6f-831b-481c2a8837d6"
+    },
+    {
+     "t": "Mise aux normes du système CVCA  Phase 2 - École Mont-de-La-Salle",
+     "v": 3325000.0,
+     "d": "2024-05-30",
+     "b": "Centre de services scolaire de Laval.",
+     "u": "https://seao.gouv.qc.ca/avis-resultat-recherche/consulter?ItemId=65b40313-a1cd-4cc1-b231-5091d275474f"
+    },
+    {
+     "t": "Remplacement de l'enveloppe extérieure et installation d'un système CVCA - 405, Chemin d'en Haut, Les Îles-de-la-Madeleine (Québec) G0B 1J0",
+     "v": 3171730.0,
+     "d": "2022-01-31",
+     "b": "SQI-Direction immobilière du Bas-Saint-Laurent et de la Gaspésie-Îles-de-la-Madeleine",
+     "u": "https://seao.gouv.qc.ca/avis-resultat-recherche/consulter?ItemId=7aaa9036-2dfe-459f-833f-6d91875006a3"
+    },
+    {
+     "t": "Pavillon Hall - Remplacement et réfection des systèmes CVCA nos 7, 8, 9, 10 et 83",
+     "v": 3110355.0,
+     "d": "2019-04-24",
+     "b": "Université Concordia",
+     "u": "https://seao.gouv.qc.ca/avis-resultat-recherche/consulter?ItemId=13fe9190-0a81-40f3-9b43-1e9e99b0c751"
+    },
+    {
+     "t": "343 044 010 - École Victor-Doré - Installation et mise en marche d'un système de climatisation - Phase 1",
+     "v": 2782847.0,
+     "d": "2023-12-20",
+     "b": "Centre de services scolaire de Montréal / BDA",
+     "u": "https://seao.gouv.qc.ca/avis-resultat-recherche/consulter?ItemId=1891a0a6-4285-48a4-b73a-a95da0a1f825"
+    },
+    {
+     "t": "Lot 10.231 - Ventilation - Réaménagement du Pavillon Camille-Roy au 3, rue de la Vieille-Université, Québec (Québec)",
+     "v": 2778000.0,
+     "d": "2024-10-16",
+     "b": "SQI - Direction des contrats de construction, soutien à l’exploitation, services professionnels et modes alternatifs",
+     "u": "https://seao.gouv.qc.ca/avis-resultat-recherche/consulter?ItemId=d31b045a-11a2-42be-aca1-59a2eb869d5e"
+    },
+    {
+     "t": "Travaux d'installation d'une génératrice et de systèmes de ventilation à la Caserne 43",
+     "v": 2120139.0,
+     "d": "2026-10-22",
+     "b": "Ville de Longueuil",
+     "u": "https://seao.gouv.qc.ca/avis-resultat-recherche/consulter?ItemId=021d6897-e5db-44a6-8166-1e43289acc58"
+    },
+    {
+     "t": "Remplacement des unités de ventilation et climatiseurs au 205, boulevard Rideau, Rouyn-Noranda (Québec) J9X 5R8",
+     "v": 2095000.0,
+     "d": "2024-11-27",
+     "b": "SQI-Direction immobilière Abitibi-Témiscamingue, Nord-du-Québec",
+     "u": "https://seao.gouv.qc.ca/avis-resultat-recherche/consulter?ItemId=2822ec66-c627-4eb0-9884-9a0725df0740"
+    },
+    {
+     "t": "Remplacement du système de ventilation (unité centrale) et travaux connexes - École Harold Napper - Brossard",
+     "v": 1997000.0,
+     "d": "2025-09-24",
+     "b": "Commission Scolaire Riverside.",
+     "u": "https://seao.gouv.qc.ca/avis-resultat-recherche/consulter?ItemId=416157c7-9269-4f93-9c33-159c9dcab5f5"
+    },
+    {
+     "t": "Remplacement des contrôles et ajout d’un système de ventilation au 1141-1145, route de l’Église, Québec (Québec) G1V 3W5",
+     "v": 1989490.0,
+     "d": "2025-07-18",
+     "b": "SQI-Direction immobilière Sud de Québec",
+     "u": "https://seao.gouv.qc.ca/avis-resultat-recherche/consulter?ItemId=ec3c0ce3-f734-40c7-9c75-3a032a9eff95"
+    },
+    {
+     "t": "Remplacement des unités de ventilation et refroidisseurs - pavillon 4",
+     "v": 1775000.0,
+     "d": "2025-10-10",
+     "b": "CÉGEP Sherbrooke",
+     "u": "https://seao.gouv.qc.ca/avis-resultat-recherche/consulter?ItemId=e0bfb8d4-7507-4f53-9ffc-f05d662c5a39"
+    },
+    {
+     "t": "Remplacement des unités de ventilation | CHSLD de Sept-Îles",
+     "v": 1769426.59,
+     "d": "2026-10-26",
+     "b": "Santé Québec Côte-Nord",
+     "u": "https://seao.gouv.qc.ca/avis-resultat-recherche/consulter?ItemId=7767ba63-9b8f-4365-8bd2-db3558ee0208"
+    },
+    {
+     "t": "Remise à niveau des CVCA et remplacement de la source d'énergie (phase 2) / Ecole de la Passerelle",
+     "v": 1768500.0,
+     "d": "2025-12-08",
+     "b": "Centre de services scolaire des Premières Seigneuries",
+     "u": "https://seao.gouv.qc.ca/avis-resultat-recherche/consulter?ItemId=de62017d-ccfe-402d-ad68-185a35a0afaf"
+    },
+    {
+     "t": "REMPLACEMENT DES SYSTÈMES DE VENTILATION - ADÉLARD-DESROSIERS",
+     "v": 1682700.0,
+     "d": "2025-02-24",
+     "b": "Centre de services scolaire de la Pointe-de-l'Île",
+     "u": "https://seao.gouv.qc.ca/avis-resultat-recherche/consulter?ItemId=f5526f5c-5e38-4b51-aab5-66fb31e94e74"
+    },
+    {
+     "t": "Remplacement des thermopompes et réfection du plancher du Gymnase à l'école Des Rives",
+     "v": 1678200.0,
+     "d": "2025-12-19",
+     "b": "Centre de services scolaire des Affluents",
+     "u": "https://seao.gouv.qc.ca/avis-resultat-recherche/consulter?ItemId=56871014-1726-4934-9864-f464cf905fc7"
+    },
+    {
+     "t": "Réfection de puits de ventilation naturelle",
+     "v": 1647103.11,
+     "d": "2014-05-07",
+     "b": "Société de transport de Montréal",
+     "u": "https://seao.gouv.qc.ca/avis-resultat-recherche/consulter?ItemId=7787f9f3-1f21-4919-8f8d-e0998c81536d"
+    },
+    {
+     "t": "Mise à niveau système de ventilation - Centre Cartier Phase A",
+     "v": 1638000.0,
+     "d": "2021-03-03",
+     "b": "Santé Québec Laval",
+     "u": "https://seao.gouv.qc.ca/avis-resultat-recherche/consulter?ItemId=fa7bb932-c6a4-4f2e-9c61-2ed3fe3ba99d"
+    },
+    {
+     "t": "Remplacement systèmes de ventilation EDT - Lot 2",
+     "v": 1424864.0,
+     "d": "2026-10-15",
+     "b": "Société de la Place des Arts de Montréal",
+     "u": "https://seao.gouv.qc.ca/avis-resultat-recherche/consulter?ItemId=7dc5b058-ac42-44d8-8aaf-7848143da460"
+    },
+    {
+     "t": "Remplacement système d’automatisation du bâtiment et des thermopompes - Remplacement système d’automatisation du bâtiment et des thermopompes",
+     "v": 1373200.0,
+     "d": "2021-10-07",
+     "b": "SQI-Direction immobilière Outaouais",
+     "u": "https://seao.gouv.qc.ca/avis-resultat-recherche/consulter?ItemId=66cd51d1-7bec-40c8-a5d2-c9b4c6951178"
+    },
+    {
+     "t": "Réfection des systèmes CVCA et modernisation des contrôles situé au 4260, boulevard Bourque, Sherbrooke (Québec) J1N 2A5",
+     "v": 1297000.0,
+     "d": "2026-09-21",
+     "b": "SQI-Direction immobilière de l'Estrie et de la Montérégie",
+     "u": "https://seao.gouv.qc.ca/avis-resultat-recherche/consulter?ItemId=cd2e55d8-06a9-481d-b3e7-ebda334199c5"
+    },
+    {
+     "t": "Lot SQI / Espace communs - M2 – Ventilation, climatisation de l'édifice Édifice Hector-Fabre – Québec – Réaménagement du 525, boulevard René-Lévesque Est, Québec (Québec) G1R 5R9 ",
+     "v": 1296000.0,
+     "d": "2024-02-16",
+     "b": "Société québécoise des infrastructures",
+     "u": "https://seao.gouv.qc.ca/avis-resultat-recherche/consulter?ItemId=b86d4300-b921-4d60-b78f-fc066c64ca42"
+    },
+    {
+     "t": "Centre Guy-Frigon - Mise à niveau du système CVCA",
+     "v": 1295768.25,
+     "d": "2026-01-20",
+     "b": "Ville de Blainville",
+     "u": "https://seao.gouv.qc.ca/avis-resultat-recherche/consulter?ItemId=265fe271-e7db-4664-bef2-d0cf62a61592"
+    },
+    {
+     "t": "Lot M2 – Ventilation et climatisation - Édifices Marie-Fitzbach et Hector-Fabre-Réaménagement TAT et Espaces communs-1075, rue de l’Amérique-Française, Québec (Québec) G1R 5P8 et 525, boulevard René-Lévesque Est, Québec (Québec) G1R 5S9 ",
+     "v": 1207900.0,
+     "d": "2024-11-12",
+     "b": "Société québécoise des infrastructures",
+     "u": "https://seao.gouv.qc.ca/avis-resultat-recherche/consulter?ItemId=555ee1c7-f694-4347-b723-86d0039cecfb"
+    },
+    {
+     "t": "Ajout de ventilation dans la cafétéria, remplacement des appareils d’éclairage du gymnase et corrections des murs",
+     "v": 1071255.0,
+     "d": "2025-04-08",
+     "b": "Centre de services scolaire du Val-des-Cerfs.",
+     "u": "https://seao.gouv.qc.ca/avis-resultat-recherche/consulter?ItemId=47d153d2-dd98-41a7-ae20-e1d59129ddf0"
+    },
+    {
+     "t": "Remplacement de la climatisation Phase 2 à l'académie les Estacades",
+     "v": 1008227.0,
+     "d": "2024-06-11",
+     "b": "Centre de services scolaire du Chemin-du-Roy",
+     "u": "https://seao.gouv.qc.ca/avis-resultat-recherche/consulter?ItemId=fcd69647-96b8-456b-b629-b9a53a8874bf"
+    },
+    {
+     "t": "Remplacement des thermopompes à l'école l'Odyssée",
+     "v": 956700.0,
+     "d": "2026-03-17",
+     "b": "Centre de services scolaire des Affluents",
+     "u": "https://seao.gouv.qc.ca/avis-resultat-recherche/consulter?ItemId=1bdb5d31-b0f4-4a13-87c2-72d660785b24"
+    },
+    {
+     "t": "Mise aux normes de la ventilation du bâtiment principal de la station d'épuration",
+     "v": 882177.31,
+     "d": "2026-10-19",
+     "b": "Ville de Sainte-Adèle.",
+     "u": "https://seao.gouv.qc.ca/avis-resultat-recherche/consulter?ItemId=ca40e8d3-0f22-4ff0-9754-ea2e9c1bd394"
+    },
+    {
+     "t": "Ajout de ventilation / École primaire de l'Assomption",
+     "v": 842491.0,
+     "d": "2025-12-01",
+     "b": "Centre de services scolaire des Premières Seigneuries",
+     "u": "https://seao.gouv.qc.ca/avis-resultat-recherche/consulter?ItemId=985a4bad-bfd3-40f6-b29e-8d1da60bd6e7"
+    },
+    {
+     "t": "Remplacement des thermopompes à l'école De l'Odyssée",
+     "v": 824000.0,
+     "d": "2025-05-20",
+     "b": "Centre de services scolaire des Affluents",
+     "u": "https://seao.gouv.qc.ca/avis-resultat-recherche/consulter?ItemId=3e18eab9-510a-4932-bb05-20798e164ef2"
+    },
+    {
+     "t": "Ajout des unités de climatisation et réaménagement de conciergerie en bureau - École Trésor-du-Boisé",
+     "v": 783783.0,
+     "d": "2025-11-28",
+     "b": "Centre de services scolaire Marguerite-Bourgeoys",
+     "u": "https://seao.gouv.qc.ca/avis-resultat-recherche/consulter?ItemId=52e2f143-d4cc-46aa-8ca9-94be6507515e"
+    },
+    {
+     "t": "Décarbonation et installation de thermopompes au centre communautaire Monseigneur-Marcoux et au complexe de soccer Chauveau",
+     "v": 774931.5,
+     "d": "2025-12-18",
+     "b": "Ville de Québec",
+     "u": "https://seao.gouv.qc.ca/avis-resultat-recherche/consulter?ItemId=8e7b15cb-ed93-4ea9-83a5-5e06caafb309"
+    },
+    {
+     "t": "Remplacement de l’unité de ventilation du secrétariat des Plafonds et l'éclairage à l'EMOICQ",
+     "v": 737000.0,
+     "d": "2026-11-10",
+     "b": "Centre de services scolaires de la Capitale",
+     "u": "https://seao.gouv.qc.ca/avis-resultat-recherche/consulter?ItemId=947fbae4-2e4a-48d2-b61b-a69d3ac0b518"
+    },
+    {
+     "t": "Travaux de remplacement des systèmes de CVAC de la bibliothèque et du système de climatisation de l'hôtel de ville",
+     "v": 709050.83,
+     "d": "2025-11-24",
+     "b": "Ville de Mascouche.",
+     "u": "https://seao.gouv.qc.ca/avis-resultat-recherche/consulter?ItemId=0f99bddb-f762-435f-b072-67c17b2d6a3d"
+    },
+    {
+     "t": "Remplacement de l'entrée électrique et du système de ventilation du gymnase (011)",
+     "v": 596700.0,
+     "d": "2024-12-09",
+     "b": "Centre de services scolaire du Chemin-du-Roy",
+     "u": "https://seao.gouv.qc.ca/avis-resultat-recherche/consulter?ItemId=96aac57f-0dcb-4dd8-8129-0863d86ea207"
+    }
+   ]
+  },
+  {
+   "key": "fenetres",
+   "label_fr": "Fenêtres et murs-rideaux",
+   "label_en": "Windows and curtain walls",
+   "n_awards": 68,
+   "n_valued": 47,
+   "published": true,
+   "min": 16000.0,
+   "p25": 51464.94,
+   "median": 287394.0,
+   "p75": 1183810.0,
+   "max": 5275500.0,
+   "n_under_100k": 14,
+   "rows": [
+    {
+     "t": "Réfection des contre-fenêtres et des vitraux au 1700, rue Saint-Denis, Montréal (Québec) H2X 3K6",
+     "v": 5275500.0,
+     "d": "2026-04-10",
+     "b": "Société québécoise des infrastructures",
+     "u": "https://seao.gouv.qc.ca/avis-resultat-recherche/consulter?ItemId=6a3efa5e-a875-493e-a979-c3c72db218ae"
+    },
+    {
+     "t": "Lot 1.83 – Restauration et remplacement des fenêtres en bois et en aluminium (L083504) Restauration, mise aux normes et réaménagement au 12, rue Saint-Louis, Québec (Québec) G1R 5L3",
+     "v": 4995000.0,
+     "d": "2023-07-20",
+     "b": "Société québécoise des infrastructures",
+     "u": "https://seao.gouv.qc.ca/avis-resultat-recherche/consulter?ItemId=6138a3b2-5fab-499e-a481-8da23efe06cf"
+    },
+    {
+     "t": "Remplacement de fenêtres et tuyauterie carcérales, mise à jour des systèmes de vidéo surveillance et détection de clôture - 200, rue des Négociants, Rimouski (Québec) G5M 1B6 ",
+     "v": 4788859.0,
+     "d": "2025-12-03",
+     "b": "SQI-Direction immobilière du Bas-Saint-Laurent et de la Gaspésie-Îles-de-la-Madeleine",
+     "u": "https://seao.gouv.qc.ca/avis-resultat-recherche/consulter?ItemId=bfdf8b25-39e5-457c-a07a-31c983a6ea2c"
+    },
+    {
+     "t": "Lot 0802 - Murs rideaux et fenestration - Ajout d'espace secondaire dans le secteur de Mirabel",
+     "v": 3015000.0,
+     "d": "2021-06-03",
+     "b": "SQI - Gestion de projets",
+     "u": "https://seao.gouv.qc.ca/avis-resultat-recherche/consulter?ItemId=93f8bf93-5373-4563-9e74-0f7b823cdc62"
+    },
+    {
+     "t": "Remplacement des portes, des portes-patio, des fenêtres et des portes ULC, réfection des balcons, des murs de soutènement ainsi que divers travaux d’aménagement – 3270, 3272, 3280 et 3282, avenue de la Pépinière, Montréal",
+     "v": 2809989.0,
+     "d": "2026-01-09",
+     "b": "Société d'habitation et de développement de Montréal",
+     "u": "https://seao.gouv.qc.ca/avis-resultat-recherche/consulter?ItemId=f33a6b3c-86ee-4f3b-98b6-9ac98542b70c"
+    },
+    {
+     "t": "Remplacement des fenêtres - 212, 6e rue de la Pointe, Shawinigan (Québec) G9N 8B6  ",
+     "v": 2499908.0,
+     "d": "2024-12-17",
+     "b": "SQI-Direction immobilière Mauricie, Centre-du-Québec",
+     "u": "https://seao.gouv.qc.ca/avis-resultat-recherche/consulter?ItemId=e8423b77-1e45-4a5a-8445-8c50c2e8c588"
+    },
+    {
+     "t": "École de l'Envol_Remplacement portes et fenêtres",
+     "v": 2136899.12,
+     "d": "2025-11-19",
+     "b": "Centre de services scolaire des Navigateurs",
+     "u": "https://seao.gouv.qc.ca/avis-resultat-recherche/consulter?ItemId=52919803-ff95-4071-bbdf-f117102cec0c"
+    },
+    {
+     "t": "Réfection des fenêtres et du débarcadère à l'école de L'Étincelle",
+     "v": 2049850.0,
+     "d": "2026-01-09",
+     "b": "Centre de services scolaire des Affluents",
+     "u": "https://seao.gouv.qc.ca/avis-resultat-recherche/consulter?ItemId=49d48376-1474-4b61-960d-a933ddf34ece"
+    },
+    {
+     "t": "École Marie-Guyart – Remplacement des fenêtres de l’aile A (phase 2), ajout d’une marquise et divers travaux intérieurs ",
+     "v": 1690000.0,
+     "d": "2025-03-14",
+     "b": "Centre de services scolaire des Monts et Marées",
+     "u": "https://seao.gouv.qc.ca/avis-resultat-recherche/consulter?ItemId=c84b8505-fa56-4ba4-b33e-e159bbb18391"
+    },
+    {
+     "t": "Lot 10.83 – Rénovation de fenêtres - Espace Bleu - Capitale-Nationale (Québec) - Pavillon Camille-Roy au 3, rue de la Vieille-Université, Québec (Québec)",
+     "v": 1486997.0,
+     "d": "2024-02-21",
+     "b": "Société québécoise des infrastructures",
+     "u": "https://seao.gouv.qc.ca/avis-resultat-recherche/consulter?ItemId=fd556c17-f996-42c2-a721-7aa13125b47e"
+    },
+    {
+     "t": "Remplacement fenêtres et travaux connexes - Pavillon Polytechnique, Campus de gaspé",
+     "v": 1485000.0,
+     "d": "2026-11-17",
+     "b": "CEGEP de La Gaspésie et des Iles",
+     "u": "https://seao.gouv.qc.ca/avis-resultat-recherche/consulter?ItemId=168c0678-5cca-4ad9-b5d3-e76163f93778"
+    },
+    {
+     "t": "Remplacement des fenêtres et des allèges",
+     "v": 1197900.0,
+     "d": "2025-11-20",
+     "b": "Centre de services scolaire du Val-des-Cerfs.",
+     "u": "https://seao.gouv.qc.ca/avis-resultat-recherche/consulter?ItemId=45f99bb5-94e7-4e67-ad5c-1f0b36e0fefc"
+    },
+    {
+     "t": "Lot 0803 – Vitrage intérieur - Ajout d’espace au secondaire dans le secteur de LaSalle",
+     "v": 1169720.0,
+     "d": "2021-12-15",
+     "b": "SQI - Gestion de projets",
+     "u": "https://seao.gouv.qc.ca/avis-resultat-recherche/consulter?ItemId=003adfa8-35e6-44ec-ba23-4a8c295c9859"
+    },
+    {
+     "t": "Remplacement des fenêtres au 85, rue Jean-Proulx, Gatineau (Québec) J8Z 1W2",
+     "v": 1095400.0,
+     "d": "2025-11-14",
+     "b": "SQI-Direction immobilière Outaouais",
+     "u": "https://seao.gouv.qc.ca/avis-resultat-recherche/consulter?ItemId=72da5aff-bc8b-4c6c-845a-d2756de08024"
+    },
+    {
+     "t": "388 004 080 - École Maisonneuve, annexe temporaire - Rénovation de l'enveloppe extérieure et remplacement des fenêtres",
+     "v": 947000.0,
+     "d": "2022-02-15",
+     "b": "Centre de services scolaire de Montréal / BDA",
+     "u": "https://seao.gouv.qc.ca/avis-resultat-recherche/consulter?ItemId=ef55d417-dccb-48cb-9b99-fcb1a82ba0bb"
+    },
+    {
+     "t": "École Notre-Dame de Lac-à-la-Tortue - Remplacement des fenêtres",
+     "v": 627962.6,
+     "d": "2025-04-07",
+     "b": "Centre de services scolaire de l'Énergie",
+     "u": "https://seao.gouv.qc.ca/avis-resultat-recherche/consulter?ItemId=a53c7e16-f66b-4ce5-a0f9-64b6a4e95a72"
+    },
+    {
+     "t": "Réfection des fenêtres et travaux connexes à l'école Marie-Assomption de Guigues",
+     "v": 598124.88,
+     "d": "2025-12-11",
+     "b": "Centre de services scolaire du Lac-Témiscamingue",
+     "u": "https://seao.gouv.qc.ca/avis-resultat-recherche/consulter?ItemId=80957eeb-d648-4c5b-a5e6-3f23218c49af"
+    },
+    {
+     "t": "École La Chrysalide de La Tuque - remplacement de fenêtres",
+     "v": 577426.0,
+     "d": "2026-11-20",
+     "b": "Centre de services scolaire de l'Énergie",
+     "u": "https://seao.gouv.qc.ca/avis-resultat-recherche/consulter?ItemId=6e7c3be2-33f7-45e3-b9a2-92327229ef3e"
+    },
+    {
+     "t": "Réfection des fenêtres Champlain-Saint-Lawrence",
+     "v": 555914.0,
+     "d": "2026-01-28",
+     "b": "Champlain Regional College",
+     "u": "https://seao.gouv.qc.ca/avis-resultat-recherche/consulter?ItemId=b1bde1c2-7693-483a-9989-0af40caeb925"
+    },
+    {
+     "t": "ESFL - Remplacement des fenêtres - Phase 3",
+     "v": 524200.0,
+     "d": "2026-04-01",
+     "b": "Centre de services scolaire de Sorel-Tracy",
+     "u": "https://seao.gouv.qc.ca/avis-resultat-recherche/consulter?ItemId=6d0859eb-e420-49af-a918-876d8105e8ba"
+    },
+    {
+     "t": "Réfection de la fenestration du 927 rue Comtois (résidence étudiante)",
+     "v": 435419.25,
+     "d": "2026-02-18",
+     "b": "Cégep de Baie-Comeau.",
+     "u": "https://seao.gouv.qc.ca/avis-resultat-recherche/consulter?ItemId=909d1a61-da85-4932-9d67-be6650430d1f"
+    },
+    {
+     "t": "Remplacement de la fenestration",
+     "v": 342562.41,
+     "d": "2026-11-06",
+     "b": "Centre de services scolaire du Val-des-Cerfs.",
+     "u": "https://seao.gouv.qc.ca/avis-resultat-recherche/consulter?ItemId=98038334-9ecf-407a-9ac4-fcc9a58bba6c"
+    },
+    {
+     "t": "Lot A8 – Vitrage intérieur - Édifice Hector-Fabre – Québec – Réaménagement SQI et Espaces communs Volet A - 525, boulevard René-Lévesque Est, Québec (Québec) G1R 5S9",
+     "v": 299945.67,
+     "d": "2024-06-05",
+     "b": "Société québécoise des infrastructures",
+     "u": "https://seao.gouv.qc.ca/avis-resultat-recherche/consulter?ItemId=7441ee40-d3f2-4986-a158-dc469fa57d8a"
+    },
+    {
+     "t": "École Dominique-Savio - Remplacement des fenêtres",
+     "v": 287394.0,
+     "d": "2026-09-28",
+     "b": "Centre de services scolaire de l'Énergie",
+     "u": "https://seao.gouv.qc.ca/avis-resultat-recherche/consulter?ItemId=809a1a49-3ef1-4602-8fe5-53190f8d58b9"
+    },
+    {
+     "t": "Lot A8 – Vitrerie et aluminium – Édifices Marie Fitzbach et Hector Fabre – Québec Réaménagement TAT, Espaces communs - 1075, rue de l'Amérique-Française, Québec (Québec) G1R 5P8 et 525, boulevard René-Lévesque Est, Québec (Québec) G1R 5S9 ",
+     "v": 262000.0,
+     "d": "2024-12-23",
+     "b": "Société québécoise des infrastructures",
+     "u": "https://seao.gouv.qc.ca/avis-resultat-recherche/consulter?ItemId=8a9cef9c-8042-4465-b0d0-d9b53e284176"
+    },
+    {
+     "t": "Remplacement de fenêtres et des murs rideaux des entrées secondaires –  École JF Kennedy, éd. Elm",
+     "v": 239000.0,
+     "d": "2025-12-17",
+     "b": "Centre de services scolaire Marguerite-Bourgeoys",
+     "u": "https://seao.gouv.qc.ca/avis-resultat-recherche/consulter?ItemId=72341067-73c2-4c39-aba9-a48de56e41c4"
+    },
+    {
+     "t": "Remplacement portes et fenêtres (319 mnt. de l'Église)",
+     "v": 207986.6,
+     "d": "2025-10-15",
+     "b": "Centre de Services des Offices d'Habitation de Lanaudière",
+     "u": "https://seao.gouv.qc.ca/avis-resultat-recherche/consulter?ItemId=9e484a49-ddc8-469d-b7ce-7cfb71762a6d"
+    },
+    {
+     "t": "Remplacement des portes et fenêtres du bâtiment administratif – Pépinière forestière de Trécesson",
+     "v": 169550.0,
+     "d": "2026-10-28",
+     "b": "Ministère des Ressources naturelles et des Forêts",
+     "u": "https://seao.gouv.qc.ca/avis-resultat-recherche/consulter?ItemId=ad01a690-bf6c-4b5e-bbd4-6da5a66d1e5d"
+    },
+    {
+     "t": "École Montcalm - Remplacement de fenêtres",
+     "v": 158775.0,
+     "d": "2025-12-09",
+     "b": "Centre de services scolaire de la région de Sherbrooke.",
+     "u": "https://seao.gouv.qc.ca/avis-resultat-recherche/consulter?ItemId=32872458-8068-467e-af0f-76858d033352"
+    },
+    {
+     "t": "Réhabilitation de fenêtres existantes – CHSLD Donald Berman",
+     "v": 143942.21,
+     "d": "2026-09-24",
+     "b": "Santé Québec Centre-Ouest-de-l’Île-de-Montréal Universitaire",
+     "u": "https://seao.gouv.qc.ca/avis-resultat-recherche/consulter?ItemId=bb9033b8-53a4-41b6-88de-8511c54eb426"
+    },
+    {
+     "t": "Réfection partielle du mur rideau et de la dalle de béton – Entrée 255A",
+     "v": 136520.0,
+     "d": "2026-10-13",
+     "b": "Cegep du Vieux-Montréal",
+     "u": "https://seao.gouv.qc.ca/avis-resultat-recherche/consulter?ItemId=b7d90474-3a30-4190-a133-54a41e8657a5"
+    },
+    {
+     "t": "Remplacement des bandeaux de fenêtre au 300, boulevard Jean-Lesage, Québec (Québec) G1K 8K6",
+     "v": 113265.0,
+     "d": "2024-12-16",
+     "b": "SQI-Direction immobilière Nord de Québec",
+     "u": "https://seao.gouv.qc.ca/avis-resultat-recherche/consulter?ItemId=7e5871da-35d8-4f6f-bde0-988e9545c4c8"
+    },
+    {
+     "t": "Installation, réparation et entretien de portes et de fenêtres industrielles",
+     "v": 111525.75,
+     "d": "2025-10-16",
+     "b": "Ville de Québec",
+     "u": "https://seao.gouv.qc.ca/avis-resultat-recherche/consulter?ItemId=9af27974-7011-4c86-a70b-7463f7880d01"
+    },
+    {
+     "t": "Travaux de remplacement des fenêtres existantes par des neuves au CHSLD Angélica",
+     "v": 86135.0,
+     "d": "2026-11-19",
+     "b": "Santé Québec Nord-de-l'Île-de-Montréal – Universitaire",
+     "u": "https://seao.gouv.qc.ca/avis-resultat-recherche/consulter?ItemId=037e622e-3710-479f-b040-a74c54b02e13"
+    },
+    {
+     "t": "Remplacement de la porte double et du mur rideau suite à un incendie- École Saint-Julien ",
+     "v": 52693.89,
+     "d": "2025-10-14",
+     "b": "Centre de services scolaire de Laval.",
+     "u": "https://seao.gouv.qc.ca/avis-resultat-recherche/consulter?ItemId=6a26c08a-92b4-451b-bfeb-839c466fe727"
+    },
+    {
+     "t": "Remplacement du mur rideau à l'entrée sud (Charest) du PJQ",
+     "v": 50236.0,
+     "d": "2026-10-27",
+     "b": "SQI-Direction immobilière Nord de Québec",
+     "u": "https://seao.gouv.qc.ca/avis-resultat-recherche/consulter?ItemId=113cbbf6-f395-4cb1-9f66-5de1736deca0"
+    },
+    {
+     "t": "Installation d'une membrane STPE sur un contreplaqué autour des fenêtres",
+     "v": 47400.0,
+     "d": "2025-09-11",
+     "b": "SQI-Direction immobilière Nord de Montréal",
+     "u": "https://seao.gouv.qc.ca/avis-resultat-recherche/consulter?ItemId=b4901193-bcf3-4cab-99e4-8d3941263806"
+    },
+    {
+     "t": "Installation vitrage, pose de plinthes, aménagement de comptoirs de salles de bain et installation d'un bureau ( 1595, ONTARIO)",
+     "v": 46815.0,
+     "d": "2026-06-16",
+     "b": "Santé Québec - Centre-Sud-de-l’Île-de-Montréal Universitaire",
+     "u": "https://seao.gouv.qc.ca/avis-resultat-recherche/consulter?ItemId=25b8df16-b776-4c84-841c-0740d8c94848"
+    },
+    {
+     "t": "Installation, réparation et remplacement de plexiglas, de fenêtre ou d'accessoires de fenêtres",
+     "v": 43849.41,
+     "d": "2024-01-01",
+     "b": "Ville de Salaberry-de-Valleyfield",
+     "u": "https://seao.gouv.qc.ca/avis-resultat-recherche/consulter?ItemId=538fc603-41d5-4d81-9ffb-630408e09d43"
+    },
+    {
+     "t": "Remplacement d'un mur rideau suite au sinistre –  École secondaire Saint-Laurent, éd. Émile-Legault ",
+     "v": 43333.0,
+     "d": "2025-10-30",
+     "b": "Centre de services scolaire Marguerite-Bourgeoys",
+     "u": "https://seao.gouv.qc.ca/avis-resultat-recherche/consulter?ItemId=1851ce67-a580-4bb4-aed8-7edc973377c1"
+    }
+   ]
+  },
+  {
+   "key": "electrique",
+   "label_fr": "Entrée et distribution électriques",
+   "label_en": "Electrical service and distribution",
+   "n_awards": 33,
+   "n_valued": 22,
+   "published": true,
+   "min": 18758.17,
+   "p25": 128619.62,
+   "median": 447305.72,
+   "p75": 1580031.05,
+   "max": 54291441.23,
+   "n_under_100k": 4,
+   "rows": [
+    {
+     "t": "Électrification et mise à niveau de la distribution électrique du Centre d'exploitation du Vieux-Longueuil",
+     "v": 54291441.23,
+     "d": "2026-11-06",
+     "b": "Réseau de transport de Longueuil",
+     "u": "https://seao.gouv.qc.ca/avis-resultat-recherche/consulter?ItemId=1612769f-d236-4219-ac7a-3f7118b61aab"
+    },
+    {
+     "t": "Remplacement de finitions intérieures, de l'enveloppe, du drainage périphérique et de l'entrée électrique – École Arc-en-ciel Pavillon 1",
+     "v": 6293818.34,
+     "d": "2025-10-29",
+     "b": "Centre de services scolaire de Laval.",
+     "u": "https://seao.gouv.qc.ca/avis-resultat-recherche/consulter?ItemId=3a7308bf-2c08-40f2-841d-e1287bf23864"
+    },
+    {
+     "t": "Aquarium du Québec/ Remplacement des refroidisseurs de l’usine #1 - Relocalisation des soufflantes de l’usine #1 - Réfection de la distribution électrique du PEDS ",
+     "v": 3208509.0,
+     "d": "2025-05-05",
+     "b": "Société des établissements de plein air du Québec (Sépaq).",
+     "u": "https://seao.gouv.qc.ca/avis-resultat-recherche/consulter?ItemId=cbebd9c1-a72f-4af4-bebc-0cd4a5e93744"
+    },
+    {
+     "t": "CLIM-2526_Remplacement entrée électrique – Phase 2",
+     "v": 2957000.0,
+     "d": "2025-11-18",
+     "b": "Cégep Limoilou",
+     "u": "https://seao.gouv.qc.ca/avis-resultat-recherche/consulter?ItemId=29fad36b-9d8d-4f4b-b1d6-8dac443ddfc3"
+    },
+    {
+     "t": "REMPLACEMENT DE LA FINITION INTÉRIEURE ET DE L'ENTRÉE ÉLECTRIQUE",
+     "v": 1897707.0,
+     "d": "2025-04-08",
+     "b": "Centre de services scolaire de la Pointe-de-l'Île",
+     "u": "https://seao.gouv.qc.ca/avis-resultat-recherche/consulter?ItemId=012dee2d-c80f-41aa-8d77-7f3193a6bde1"
+    },
+    {
+     "t": "Remplacement de  l'entrée électrique et des 3 sous-tensions",
+     "v": 1774774.74,
+     "d": "2026-09-01",
+     "b": "Centre de services scolaire du Lac-Saint-Jean",
+     "u": "https://seao.gouv.qc.ca/avis-resultat-recherche/consulter?ItemId=8d846073-4c6d-4c45-8805-72103fc0456e"
+    },
+    {
+     "t": "Remplacement de l'entrée électrique à l'école secondaire Jean-Nicolet à Nicolet",
+     "v": 995800.0,
+     "d": "2024-12-13",
+     "b": "Centre de services scolaire de la Riveraine",
+     "u": "https://seao.gouv.qc.ca/avis-resultat-recherche/consulter?ItemId=1cbaa724-3856-48d6-96aa-92dd981348e1"
+    },
+    {
+     "t": "Réfection du système CVAC, de l'entrée électrique et du système d'automatisation du bâtiment du 847, boulevard Albany-Paquette, Mont-Laurier (Québec) J9L 1L6",
+     "v": 789000.0,
+     "d": "2023-08-02",
+     "b": "SQI-Direction immobilière Outaouais",
+     "u": "https://seao.gouv.qc.ca/avis-resultat-recherche/consulter?ItemId=30ffc6c3-13e2-4a0c-a671-292bc05f5b39"
+    },
+    {
+     "t": "Remplacement de l’entrée électrique au 425, boulevard Laure, Sept-Îles (Québec) G4R 1X6",
+     "v": 775000.0,
+     "d": "2025-08-04",
+     "b": "SQI-Direction immobilière Saguenay-Lac-Saint-Jean, Côte-Nord",
+     "u": "https://seao.gouv.qc.ca/avis-resultat-recherche/consulter?ItemId=94d9e637-b496-433e-b98c-f525c355e467"
+    },
+    {
+     "t": "Remplacement de l'entrée électrique et de la génératrice - École des Pionniers (113)",
+     "v": 621990.0,
+     "d": "2025-09-11",
+     "b": "Centre de services scolaire du Chemin-du-Roy",
+     "u": "https://seao.gouv.qc.ca/avis-resultat-recherche/consulter?ItemId=186b8245-a45f-43b2-926f-902a28ea0d0f"
+    },
+    {
+     "t": "209017710 - École Bucher-de-la-Bruère - Remplacement de l'entrée électrique",
+     "v": 588210.0,
+     "d": "2026-11-19",
+     "b": "Centre de services scolaire de Montréal / BDA",
+     "u": "https://seao.gouv.qc.ca/avis-resultat-recherche/consulter?ItemId=bad9fa75-a596-4d9c-ab06-247b82283fe4"
+    },
+    {
+     "t": "Remplacement de l'entrée électrique - Centre sportif Alcoa - Travaux civils",
+     "v": 306401.44,
+     "d": "2026-10-05",
+     "b": "Ville de Baie-Comeau",
+     "u": "https://seao.gouv.qc.ca/avis-resultat-recherche/consulter?ItemId=6e2e559e-cb48-4f79-8b78-e5a3ffee7750"
+    },
+    {
+     "t": "Remplacement de l’entrée électrique et mise à niveau de la distribution électrique du 878, rue Tonnancour, Trois-Rivières (Québec) G9A 4P8",
+     "v": 288365.0,
+     "d": "2024-06-25",
+     "b": "SQI-Direction immobilière Mauricie, Centre-du-Québec",
+     "u": "https://seao.gouv.qc.ca/avis-resultat-recherche/consulter?ItemId=35448bd9-b5a3-4e7d-86bc-2d815e3ba1ba"
+    },
+    {
+     "t": "École Triolet Pavillon 2A - Remplacement des panneaux de distribution électrique",
+     "v": 227440.0,
+     "d": "2025-11-11",
+     "b": "Centre de services scolaire de la région de Sherbrooke.",
+     "u": "https://seao.gouv.qc.ca/avis-resultat-recherche/consulter?ItemId=65bfb59f-1490-4345-a1a3-c2848fbf3052"
+    },
+    {
+     "t": "TRAVAUX DE RÉFECTION DU MASSIF ET DE L’ENTRÉE ÉLECTRIQUES AU CHALET BASEBALL DU PARC LEROUX DE L’ARRONDISSEMENT DE LASALLE",
+     "v": 194307.75,
+     "d": "2023-04-05",
+     "b": "Ville de Montréal - Arrondissement Lasalle",
+     "u": "https://seao.gouv.qc.ca/avis-resultat-recherche/consulter?ItemId=eb510fbf-d971-4d70-8659-3c8e3967710d"
+    },
+    {
+     "t": "Travaux de retrait de réservoirs au mazout, remplacement de fournaises au mazout par des électrique, remplacement du branchement, ainsi que de la distribution électrique et divers travaux architecturaux",
+     "v": 149705.5,
+     "d": "2024-05-16",
+     "b": "Ville de Montréal - Service de la Gestion et de la Planification des Immeubles",
+     "u": "https://seao.gouv.qc.ca/avis-resultat-recherche/consulter?ItemId=aea55ad8-9aea-4279-a47e-a55544cdc4b9"
+    },
+    {
+     "t": "École Triolet Pavillon 3 - Remplacement de la distribution électrique",
+     "v": 121591.0,
+     "d": "2026-11-16",
+     "b": "Centre de services scolaire de la région de Sherbrooke.",
+     "u": "https://seao.gouv.qc.ca/avis-resultat-recherche/consulter?ItemId=88f324e6-1cc8-4e67-9722-1691c76eef9d"
+    },
+    {
+     "t": "École Montcalm - Remplacement des panneaux de distribution",
+     "v": 117671.72,
+     "d": "2025-10-28",
+     "b": "Centre de services scolaire de la région de Sherbrooke.",
+     "u": "https://seao.gouv.qc.ca/avis-resultat-recherche/consulter?ItemId=e6037363-2410-4f13-a59a-fd9a479dce17"
+    },
+    {
+     "t": "Travaux d'installation de prise et panneau électriques - projet DSN - Pavillon Albert-Prévost",
+     "v": 90000.0,
+     "d": "2025-03-21",
+     "b": "Santé Québec Nord-de-l'Île-de-Montréal – Universitaire",
+     "u": "https://seao.gouv.qc.ca/avis-resultat-recherche/consulter?ItemId=f1214863-8092-491d-aba4-6a7dfc22f5f2"
+    },
+    {
+     "t": "Projet 063182_CHSM RDMA MISE A NIVEAU DE LA DISTRIBUTION ÉLECTRIQUE BLOC OPÉRATOIRE PAV D.",
+     "v": 33500.0,
+     "d": "2026-11-17",
+     "b": "Santé Québec Ouest de l'ile de Montréal-Universitaire",
+     "u": "https://seao.gouv.qc.ca/avis-resultat-recherche/consulter?ItemId=0743cbcc-c6f6-460c-9d69-4d19d603074d"
+    },
+    {
+     "t": "Remplacement boîtier entrée électrique cabane blanche site d'enfouissement",
+     "v": 32882.85,
+     "d": "2025-08-05",
+     "b": "MRC de Bellechasse",
+     "u": "https://seao.gouv.qc.ca/avis-resultat-recherche/consulter?ItemId=8fe5dc7a-8a69-48c0-a7a5-8b5428861b41"
+    },
+    {
+     "t": "Remplacement de la distribution électricité, station de pompage",
+     "v": 18758.17,
+     "d": "2026-08-12",
+     "b": "Ville Lebel-sur-Quévillon",
+     "u": "https://seao.gouv.qc.ca/avis-resultat-recherche/consulter?ItemId=a32e1c05-da74-4251-b3ff-570178fe6060"
+    }
+   ]
+  },
+  {
+   "key": "plomberie",
+   "label_fr": "Plomberie et tuyauterie",
+   "label_en": "Plumbing and piping",
+   "n_awards": 34,
+   "n_valued": 30,
+   "published": true,
+   "min": 26500.0,
+   "p25": 47271.83,
+   "median": 79742.74,
+   "p75": 168467.75,
+   "max": 9970000.0,
+   "n_under_100k": 19,
+   "rows": [
+    {
+     "t": "Lot B-19 - Plomberie de bâtiment - Agrandissement et modernisation de l'Hôpital de Verdun - 4000, boulevard Lasalle, Montréal (Québec) H4G 0A2",
+     "v": 9970000.0,
+     "d": "2022-07-04",
+     "b": "SQI - Gestion de projets",
+     "u": "https://seao.gouv.qc.ca/avis-resultat-recherche/consulter?ItemId=6906aa96-749b-4221-a1cc-530a84d5b98c"
+    },
+    {
+     "t": "Plomberie (L1-2201) [projet de Rénovation des édifices D et E – Phase 1]",
+     "v": 7814000.0,
+     "d": "2026-10-30",
+     "b": "Assemblée nationale-Direction des ressources financières, de l'approvisionnement et de la vérification",
+     "u": "https://seao.gouv.qc.ca/avis-resultat-recherche/consulter?ItemId=a4cd720c-e537-4e48-8a54-da0ab784a4b4"
+    },
+    {
+     "t": "Remplacement de composantes des groupes électrogènes et travaux divers en plomberie au 96, montée de Sandy Beach, Gaspé QC, G4X2W4; 200, des Négociants, Rimouski QC, G5M1B6; 323, Pabos, Chandler QC, G0G2H0; 393, Vanier, Rimouski QC, G5L8X1",
+     "v": 1654800.0,
+     "d": "2022-12-09",
+     "b": "SQI-Direction immobilière du Bas-Saint-Laurent et de la Gaspésie-Îles-de-la-Madeleine",
+     "u": "https://seao.gouv.qc.ca/avis-resultat-recherche/consulter?ItemId=5e6972f2-c2f0-44f5-b8f4-e32e930c934b"
+    },
+    {
+     "t": "Mesure Maintien des bâtiments - Remplacement de la plomberie, de pneumatique par DDC et aménagement d'une salle de soins - École Polyvalente Le Carrefour",
+     "v": 1507000.0,
+     "d": "2024-06-27",
+     "b": "Centre de services scolaire des Draveurs",
+     "u": "https://seao.gouv.qc.ca/avis-resultat-recherche/consulter?ItemId=0f38544f-3dfd-44dc-be57-c49d52474c47"
+    },
+    {
+     "t": "Réparation de la tuyauterie de la conduite principale d’eau potable de la tour au 675, boulevard René-Lévesque Est, Québec (Québec) G1R 5X9",
+     "v": 1103200.0,
+     "d": "2023-05-16",
+     "b": "SQI-Direction immobilière Centre-ville de Québec",
+     "u": "https://seao.gouv.qc.ca/avis-resultat-recherche/consulter?ItemId=283eb35e-3347-4e16-80f2-0e4a82adcfa7"
+    },
+    {
+     "t": "Remplacement de la tuyauterie principale d'eau et du drainage pompé à la Station Square-Victoria OACI",
+     "v": 623087.47,
+     "d": "2020-07-20",
+     "b": "Société de transport de Montréal",
+     "u": "https://seao.gouv.qc.ca/avis-resultat-recherche/consulter?ItemId=76d74ae1-3db4-45eb-8b96-94aff35626fd"
+    },
+    {
+     "t": "Réfection de la plomberie du réseau sanitaire de la résidence des étudiantes, phase 3",
+     "v": 213727.05,
+     "d": "2025-06-03",
+     "b": "Cégep Abitibi-Témiscamingue",
+     "u": "https://seao.gouv.qc.ca/avis-resultat-recherche/consulter?ItemId=c6219d29-5b31-4f1c-86f4-cff44360cab0"
+    },
+    {
+     "t": "REMPLACEMENT DE LA TUYAUTERIE AU PAVILLON GÉRARD-ARGUIN",
+     "v": 181332.0,
+     "d": "2025-10-30",
+     "b": "CÉGEP de Jonquière.",
+     "u": "https://seao.gouv.qc.ca/avis-resultat-recherche/consulter?ItemId=077d2dfb-c919-46f3-acf4-20f12e9175e2"
+    },
+    {
+     "t": "Remplacement des cuisinettes et de la plomberie les desservant - Centre d'hébergement St-Maurice",
+     "v": 129875.0,
+     "d": "2026-08-25",
+     "b": "Santé Québec Mauricie-et-Centre-du-Québec – Universitaire",
+     "u": "https://seao.gouv.qc.ca/avis-resultat-recherche/consulter?ItemId=762fc8b0-10c0-41cb-8a48-e9d9cf60f32d"
+    },
+    {
+     "t": "Réfection des systèmes intérieurs et plomberie après sinistre",
+     "v": 121860.46,
+     "d": "2026-04-21",
+     "b": "SQI-Direction immobilière Centre-ville de Québec",
+     "u": "https://seao.gouv.qc.ca/avis-resultat-recherche/consulter?ItemId=122f0429-21cd-4a1a-883f-0bd3f9799ca1"
+    },
+    {
+     "t": "Remplacement de la tuyauterie à l'Hôpital Notre-dame-de-Fatima",
+     "v": 106800.0,
+     "d": "2026-07-06",
+     "b": "Santé Québec Bas-Saint-Laurent",
+     "u": "https://seao.gouv.qc.ca/avis-resultat-recherche/consulter?ItemId=4a749a22-84eb-46ad-b1e3-5cfeafff8a7a"
+    },
+    {
+     "t": "École secondaire Champagnat - Travaux de réparation plomberie et finition, secteur annexe",
+     "v": 86602.41,
+     "d": "2026-04-20",
+     "b": "Centre de services scolaire de l'Énergie",
+     "u": "https://seao.gouv.qc.ca/avis-resultat-recherche/consulter?ItemId=40c72b03-a192-48cf-bc19-e860c8d1461e"
+    },
+    {
+     "t": "Remplacement des réseaux de plomberie / École Samuel-De Champlain",
+     "v": 83750.0,
+     "d": "2026-10-23",
+     "b": "Centre de services scolaire des Premières Seigneuries",
+     "u": "https://seao.gouv.qc.ca/avis-resultat-recherche/consulter?ItemId=16645570-ad62-4d04-8e08-0bc26c4c72cd"
+    },
+    {
+     "t": "Travaux de gel de tuyauterie pour permettre le remplacement des robinets d’isolement défectueux de l'HMR.",
+     "v": 83242.74,
+     "d": "2025-09-19",
+     "b": "Santé Québec Est-de-l’Île-de-Montréal – Universitaire",
+     "u": "https://seao.gouv.qc.ca/avis-resultat-recherche/consulter?ItemId=d88a75bc-5160-493a-8c76-1a7829c64aff"
+    },
+    {
+     "t": "Réfection de l’isolation de la tuyauterie d’eau réfrigée",
+     "v": 80000.0,
+     "d": "2026-03-13",
+     "b": "Université Laval",
+     "u": "https://seao.gouv.qc.ca/avis-resultat-recherche/consulter?ItemId=59ac7730-da6b-4992-9ad0-96c0a35898bd"
+    },
+    {
+     "t": "26109_Travaux pour l'ajout de tuyauterie glycolé",
+     "v": 79485.49,
+     "d": "2025-09-12",
+     "b": "Collège de Maisonneuve",
+     "u": "https://seao.gouv.qc.ca/avis-resultat-recherche/consulter?ItemId=29541093-2ee4-44a6-9753-5224111366e2"
+    },
+    {
+     "t": "Remplacement de la tuyauterie de drainage - CT Anjou",
+     "v": 66637.21,
+     "d": "2016-04-13",
+     "b": "Société de transport de Montréal",
+     "u": "https://seao.gouv.qc.ca/avis-resultat-recherche/consulter?ItemId=169894cf-098e-4fd9-85f3-4b5244575662"
+    },
+    {
+     "t": "Projet : Remplacement de la tuyauterie vétuste au Douglas,Travaux d'asphaltage des allées touchées par les travaux.",
+     "v": 62581.0,
+     "d": "2026-11-26",
+     "b": "Santé Québec Ouest de l'ile de Montréal-Universitaire",
+     "u": "https://seao.gouv.qc.ca/avis-resultat-recherche/consulter?ItemId=abd8d5fd-c702-47a2-905d-b0612c91ff15"
+    },
+    {
+     "t": "Remplacement tuyau plomberie CHSLD St-Rémi",
+     "v": 61803.3,
+     "d": "2025-10-06",
+     "b": "Santé Québec Montérégie-Ouest",
+     "u": "https://seao.gouv.qc.ca/avis-resultat-recherche/consulter?ItemId=f0818b19-d33a-4a60-87c5-9a2a5871aa2a"
+    },
+    {
+     "t": "Réparations d'urgence de la tuyauterie de drainage - École Catherine-Soumillard",
+     "v": 55000.0,
+     "d": "2025-11-06",
+     "b": "Centre de services scolaire Marguerite-Bourgeoys",
+     "u": "https://seao.gouv.qc.ca/avis-resultat-recherche/consulter?ItemId=7201b5c7-ff07-4cd3-a7b7-15fe08f0af69"
+    },
+    {
+     "t": "Travaux de réparation en plomberie du stérilisateur de l'Hôpital de Montmagny.",
+     "v": 51053.88,
+     "d": "2025-10-27",
+     "b": "Santé Québec Chaudière-Appalaches",
+     "u": "https://seao.gouv.qc.ca/avis-resultat-recherche/consulter?ItemId=2d4ab6b9-b958-4856-9da4-233674c9dd43"
+    },
+    {
+     "t": "ACQUISITION DÉBITMÈTRE ET RÉFECTION DE LA TUYAUTERIE - USINE DES HÊTRE",
+     "v": 49647.31,
+     "d": "2024-08-09",
+     "b": "Ville de Shawinigan",
+     "u": "https://seao.gouv.qc.ca/avis-resultat-recherche/consulter?ItemId=07bd9603-442b-456f-9a4d-417a4f672191"
+    },
+    {
+     "t": "Réfection de la tuyauterie de remplissage - école Le Castelet",
+     "v": 46480.0,
+     "d": "2026-06-18",
+     "b": "Centre de services scolaire des Affluents",
+     "u": "https://seao.gouv.qc.ca/avis-resultat-recherche/consulter?ItemId=beb8d614-f34f-4479-a51f-c6a0547a09d9"
+    },
+    {
+     "t": "Offensive construction - phase 3 - ajout d'un groupe de plomberie au Centre de formation professionnelle André-Morissette de Plessisville (068).",
+     "v": 38135.07,
+     "d": "2026-09-01",
+     "b": "Centre de services scolaire des Bois-Francs",
+     "u": "https://seao.gouv.qc.ca/avis-resultat-recherche/consulter?ItemId=2dc6e9c6-733c-40bf-b420-203bf97a34f3"
+    },
+    {
+     "t": "Travaux de réparations de murs-plafonds-plomberie",
+     "v": 36800.0,
+     "d": "2026-05-14",
+     "b": "Santé Québec - Centre-Sud-de-l’Île-de-Montréal Universitaire",
+     "u": "https://seao.gouv.qc.ca/avis-resultat-recherche/consulter?ItemId=73ef666a-43ab-47d9-8efd-f0d09175a84e"
+    },
+    {
+     "t": "Remplacement de tuyauterie et des drains du stationnement Éthel. SGPI",
+     "v": 36792.0,
+     "d": "2026-10-24",
+     "b": "Ville de Montréal - Service de la Gestion et de la Planification des Immeubles",
+     "u": "https://seao.gouv.qc.ca/avis-resultat-recherche/consulter?ItemId=d61df585-f0f9-4cf6-b99c-fece4520e4e3"
+    },
+    {
+     "t": "Réfection du tuyauterie à l'Hôpital de Gaspé",
+     "v": 29520.0,
+     "d": "2025-10-19",
+     "b": "Santé Québec Gaspésie",
+     "u": "https://seao.gouv.qc.ca/avis-resultat-recherche/consulter?ItemId=7546ad89-958f-4084-af8e-165fd21630ef"
+    },
+    {
+     "t": "Travaux de plomberie pour la mise aux normes de la génératrice à l'Hôpital de Thetford.",
+     "v": 26940.0,
+     "d": "2025-11-21",
+     "b": "Santé Québec Chaudière-Appalaches",
+     "u": "https://seao.gouv.qc.ca/avis-resultat-recherche/consulter?ItemId=a1e37137-af16-4ef4-82a5-1e648425641f"
+    },
+    {
+     "t": "DP_3r40_511_26-74514_plomberie Jubinville_Main d'oeuvre pour travaux urgent réparation drains sanitaire",
+     "v": 26781.31,
+     "d": "2026-08-24",
+     "b": "Université de Montréal - Direction des immeubles",
+     "u": "https://seao.gouv.qc.ca/avis-resultat-recherche/consulter?ItemId=87882448-4405-465c-b454-74dcbec4c3dd"
+    },
+    {
+     "t": "26113_Fourniture et installation d'isolation pour la tuyauterie de la tour d'eau",
+     "v": 26500.0,
+     "d": "2025-09-18",
+     "b": "Collège de Maisonneuve",
+     "u": "https://seao.gouv.qc.ca/avis-resultat-recherche/consulter?ItemId=684d697b-722c-46bf-af2f-66ff6b491828"
+    }
+   ]
+  },
+  {
+   "key": "maconnerie",
+   "label_fr": "Maçonnerie et réparation de béton",
+   "label_en": "Masonry and concrete repair",
+   "n_awards": 34,
+   "n_valued": 28,
+   "published": true,
+   "min": 27525.0,
+   "p25": 79878.5,
+   "median": 534117.04,
+   "p75": 982325.0,
+   "max": 13825000.0,
+   "n_under_100k": 8,
+   "rows": [
+    {
+     "t": "Lot 1.40 - Maçonnerie Aile A et B - Parement et fondation (L040104) - Restauration, mise aux normes et réaménagement au 12, rue Saint-Louis, Québec (Québec) G1R 5L3",
+     "v": 13825000.0,
+     "d": "2023-02-21",
+     "b": "Société québécoise des infrastructures",
+     "u": "https://seao.gouv.qc.ca/avis-resultat-recherche/consulter?ItemId=aa7a40a8-8e7d-4c2d-a047-808a21948434"
+    },
+    {
+     "t": "55638_Réfection maçonnerie",
+     "v": 7998720.0,
+     "d": "2022-03-30",
+     "b": "Université de Montréal - Direction des immeubles",
+     "u": "https://seao.gouv.qc.ca/avis-resultat-recherche/consulter?ItemId=2f57f037-dcb5-4dc0-add3-0852449d04e9"
+    },
+    {
+     "t": "Lot B-5 - Maçonnerie - Agrandissement et modernisation de l'Hôpital de Verdun au 4000, boulevard Lasalle, Montréal (Québec) H4G 0A2",
+     "v": 4510000.0,
+     "d": "2022-08-20",
+     "b": "SQI - Gestion de projets",
+     "u": "https://seao.gouv.qc.ca/avis-resultat-recherche/consulter?ItemId=2b4c55ec-e350-433a-9f58-64e44b12b92e"
+    },
+    {
+     "t": "Lot 280 – Maçonnerie blocs et contre-parement - Agrandissement et réaménagement - Hôpital Fleurimont - Construction du Centre mère-enfant et de l’urgence au 3001, 12e Avenue Nord, Sherbrooke (Québec) J1H 5H3",
+     "v": 2710000.0,
+     "d": "2021-09-15",
+     "b": "Société québécoise des infrastructures",
+     "u": "https://seao.gouv.qc.ca/avis-resultat-recherche/consulter?ItemId=1da009b5-94cd-44d4-a588-97f70b43fa39"
+    },
+    {
+     "t": "Travaux de béton Réparation/Finition/Coffrage/Armature (L1-0302) [projet de Rénovation des édifices D et E – Phase 1]",
+     "v": 1894975.0,
+     "d": "2026-09-23",
+     "b": "Assemblée nationale-Direction des ressources financières, de l'approvisionnement et de la vérification",
+     "u": "https://seao.gouv.qc.ca/avis-resultat-recherche/consulter?ItemId=e58d10e5-6946-4152-b3d1-037fbb08f8e3"
+    },
+    {
+     "t": "Réfection de la maçonnerie de la Maison Marine",
+     "v": 1198000.0,
+     "d": "2026-05-15",
+     "b": "Musée de la civilisation",
+     "u": "https://seao.gouv.qc.ca/avis-resultat-recherche/consulter?ItemId=c5e09571-bd97-4c52-becd-0014a17ac332"
+    },
+    {
+     "t": "8803-25-0210 - Contrat conclu en situation d'urgence pour la mise en place de bancs de support et réparation de béton sur les poutres et colonnes de P-09744 sur l'A-15 nord à St-Jérôme",
+     "v": 989300.0,
+     "d": "2025-11-11",
+     "b": "Ministère des Transports et de la Mobilité durable (Direction générale de la gestion contractuelle)",
+     "u": "https://seao.gouv.qc.ca/avis-resultat-recherche/consulter?ItemId=d741fc3c-9f64-4133-80af-775fc8b8206a"
+    },
+    {
+     "t": "Travaux de structure et réfection des façades en maçonnerie - École Marie-Rose - Saint-Sauveur",
+     "v": 980000.0,
+     "d": "2026-05-06",
+     "b": "Centre de services scolaire des Laurentides.",
+     "u": "https://seao.gouv.qc.ca/avis-resultat-recherche/consulter?ItemId=99814098-94b6-4cf3-a6fd-8b49589d5417"
+    },
+    {
+     "t": "Réfection de la maçonnerie blocs A et B | École primaire Saint-Mathieu",
+     "v": 819971.0,
+     "d": "2026-09-24",
+     "b": "Centre de services scolaire des Patriotes",
+     "u": "https://seao.gouv.qc.ca/avis-resultat-recherche/consulter?ItemId=19131741-bf79-46d3-bfc2-ea1fb2adf78a"
+    },
+    {
+     "t": "RÉFECTION-MAÇONNERIE PAVILLON C",
+     "v": 686531.0,
+     "d": "2026-05-07",
+     "b": "Cégep de Saint-Laurent.",
+     "u": "https://seao.gouv.qc.ca/avis-resultat-recherche/consulter?ItemId=d1f50c8a-54f3-4697-bfe6-9e881d0d98e9"
+    },
+    {
+     "t": "Lot 4.40 - Maçonnerie intérieure (L040107) - Restauration, mise aux normes et réaménagement au 12, rue Saint-Louis, Québec (Québec) G1R 5L3",
+     "v": 684576.15,
+     "d": "2024-07-17",
+     "b": "SQI - Direction des contrats de construction, soutien à l’exploitation, services professionnels et modes alternatifs",
+     "u": "https://seao.gouv.qc.ca/avis-resultat-recherche/consulter?ItemId=21601fdf-e019-4bc6-8f81-23443f2968b7"
+    },
+    {
+     "t": "8803-25-0211 - Contrat conclu en situation d'urgence pour la mise en place de support et réparation de béton sur les poutres et les chevêtres du pilier # 5 sur la structure P-09755 à Ste-Adèle. (Laurentides)",
+     "v": 677600.0,
+     "d": "2025-11-11",
+     "b": "Ministère des Transports et de la Mobilité durable (Direction générale de la gestion contractuelle)",
+     "u": "https://seao.gouv.qc.ca/avis-resultat-recherche/consulter?ItemId=e2bbab0f-e7eb-4605-b645-8d397f7e2f8e"
+    },
+    {
+     "t": "KA - Réfection maçonnerie Phase 1",
+     "v": 606673.24,
+     "d": "2025-11-30",
+     "b": "Commission Scolaire Eastern Townships",
+     "u": "https://seao.gouv.qc.ca/avis-resultat-recherche/consulter?ItemId=0d80bdef-3531-41c3-93e7-2049b0f4069e"
+    },
+    {
+     "t": "Lot 503 – Maçonnerie – Parements extérieurs - Hôpital Pierre-Le Gardeur-Unités de soins-Terrebonne-Agrandissement et réaménagement - 911, montée des Pionniers, Terrebonne (Québec) J6V 2H2",
+     "v": 565000.0,
+     "d": "2023-08-21",
+     "b": "Société québécoise des infrastructures",
+     "u": "https://seao.gouv.qc.ca/avis-resultat-recherche/consulter?ItemId=0e91526e-b854-4d09-9db7-71d9b9c85d0e"
+    },
+    {
+     "t": "Réparation de béton - Station Longueil",
+     "v": 503234.08,
+     "d": "2023-06-06",
+     "b": "Société de transport de Montréal",
+     "u": "https://seao.gouv.qc.ca/avis-resultat-recherche/consulter?ItemId=bb1aaf15-0f82-453b-84b2-c752a35f7a72"
+    },
+    {
+     "t": "Lot 503-S – Blocs de maçonnerie - Hôpital Pierre Le Gardeur-Unités de soins-Terrebonne-Agrandissement et réaménagement - 911, montée des Pionniers, Terrebonne (Québec) J6V 2H2",
+     "v": 384000.0,
+     "d": "2023-05-23",
+     "b": "SQI - Gestion de projets",
+     "u": "https://seao.gouv.qc.ca/avis-resultat-recherche/consulter?ItemId=54615c4b-75d9-4a9d-92a3-c229582a78f2"
+    },
+    {
+     "t": "Centre St-Michel - Réfection de la maçonnerie",
+     "v": 180600.0,
+     "d": "2025-03-18",
+     "b": "Centre de services scolaire de la région de Sherbrooke.",
+     "u": "https://seao.gouv.qc.ca/avis-resultat-recherche/consulter?ItemId=8ba9a4d8-7453-4529-a8ba-8592a7042663"
+    },
+    {
+     "t": "Réfection des marquises et de la maçonnerie à l'école Saint-Pie-X à Magog",
+     "v": 171000.0,
+     "d": "2025-06-25",
+     "b": "Centre de services scolaire des Sommets",
+     "u": "https://seao.gouv.qc.ca/avis-resultat-recherche/consulter?ItemId=ea5ce58a-3adb-4ab1-a0ce-864b549f008e"
+    },
+    {
+     "t": "Travaux de de réparations des structures de béton -Bloc D-E-F",
+     "v": 143800.0,
+     "d": "2026-05-20",
+     "b": "Cégep Vanier College.",
+     "u": "https://seao.gouv.qc.ca/avis-resultat-recherche/consulter?ItemId=96f3c115-90c0-4d67-bdcf-b03f2a375e81"
+    },
+    {
+     "t": "Travaux de réparation de béton - Quai de Godbout",
+     "v": 113345.0,
+     "d": "2025-11-13",
+     "b": "Société des traversiers du Québec",
+     "u": "https://seao.gouv.qc.ca/avis-resultat-recherche/consulter?ItemId=e112a586-99a4-4be9-89a8-a5063d6e5152"
+    },
+    {
+     "t": "Réfection partielle de la maçonnerie à l’école primaire de la Source",
+     "v": 83538.0,
+     "d": "2026-04-17",
+     "b": "Centre de services scolaire de la Rivière-du-Nord",
+     "u": "https://seao.gouv.qc.ca/avis-resultat-recherche/consulter?ItemId=4b968c29-0912-47ca-80c1-dad85372d2c1"
+    },
+    {
+     "t": "Mesure Réfection et transformation des bâtiments - Réparation de maçonnerie intérieure - Divers établissements",
+     "v": 68900.0,
+     "d": "2026-11-17",
+     "b": "Centre de services scolaire des Draveurs",
+     "u": "https://seao.gouv.qc.ca/avis-resultat-recherche/consulter?ItemId=98dd5595-436e-41d2-848e-5a6e0f99a853"
+    },
+    {
+     "t": "Réfection de la maçonnerie  - CSL",
+     "v": 65000.0,
+     "d": "2025-10-16",
+     "b": "Université Laval",
+     "u": "https://seao.gouv.qc.ca/avis-resultat-recherche/consulter?ItemId=4e18e53b-b83c-4326-bc46-7baf55fded83"
+    },
+    {
+     "t": "26203-C Travaux de réfection du joint vertical et réparation localisée du béton au Barrage de Waterville",
+     "v": 61945.01,
+     "d": "2026-11-10",
+     "b": "Ministère de l'Environnement, de la Lutte contre les changements climatiques, de la Faune et des Parcs",
+     "u": "https://seao.gouv.qc.ca/avis-resultat-recherche/consulter?ItemId=859b828d-c1f6-4888-b5b2-22c80566255d"
+    },
+    {
+     "t": "Réparation de maçonnerie et assistance aux inspections",
+     "v": 51757.75,
+     "d": "2026-10-28",
+     "b": "SQI-Direction immobilière Centre-Ville de Montréal",
+     "u": "https://seao.gouv.qc.ca/avis-resultat-recherche/consulter?ItemId=607262e7-b6b7-4119-9531-4f58356e7843"
+    },
+    {
+     "t": "Travaux de réfection des joints de maçonnerie",
+     "v": 47586.88,
+     "d": "2026-01-05",
+     "b": "Université Bishop's.",
+     "u": "https://seao.gouv.qc.ca/avis-resultat-recherche/consulter?ItemId=081290ec-6fcd-445d-948c-76b98189201e"
+    },
+    {
+     "t": "Travaux de réfection de la maconnerie",
+     "v": 42000.0,
+     "d": "2025-09-22",
+     "b": "Santé Québec - Centre-Sud-de-l’Île-de-Montréal Universitaire",
+     "u": "https://seao.gouv.qc.ca/avis-resultat-recherche/consulter?ItemId=6d7fbe7e-085f-4fd1-bb5e-74d163c33443"
+    },
+    {
+     "t": "Réparation d'un plancher de béton de hôpital de La Baie",
+     "v": 27525.0,
+     "d": "2023-04-28",
+     "b": "Santé Québec Saguenay–Lac-Saint-Jean – Universitaire",
+     "u": "https://seao.gouv.qc.ca/avis-resultat-recherche/consulter?ItemId=ebee56c1-63ba-461c-acd5-a37698bfcf37"
+    }
+   ]
+  },
+  {
+   "key": "pavage",
+   "label_fr": "Pavage et asphalte",
+   "label_en": "Paving and asphalt",
+   "n_awards": 99,
+   "n_valued": 91,
+   "published": true,
+   "min": 26027.0,
+   "p25": 58953.31,
+   "median": 158802.67,
+   "p75": 719934.98,
+   "max": 4764542.75,
+   "n_under_100k": 40,
+   "rows": [
+    {
+     "t": "6812-22-1003 - Planage et pose d'enrobé sur les routes 167, 113 et 48270 (Saguenay-Lac-Saint-Jean-Chibougamau).",
+     "v": 4764542.75,
+     "d": "2022-06-22",
+     "b": "Ministère des Transports et de la Mobilité durable (Direction générale de la gestion contractuelle)",
+     "u": "https://seao.gouv.qc.ca/avis-resultat-recherche/consulter?ItemId=11586133-64d7-41f0-ab8d-b774eeed83ab"
+    },
+    {
+     "t": "Travaux de réhabilitation de conduites d’aqueduc et de réfection de pavage de certaines rues",
+     "v": 4422017.03,
+     "d": "2026-09-02",
+     "b": "Ville de Deux-Montagnes.",
+     "u": "https://seao.gouv.qc.ca/avis-resultat-recherche/consulter?ItemId=2d353867-5f58-4099-8a4c-3b0baf8e345c"
+    },
+    {
+     "t": "Travaux de planage et réfection de revêtement bitumineux (PCPR 2019) dans l'arrondissement de LaSalle - 12 rues",
+     "v": 2687713.67,
+     "d": "2019-04-01",
+     "b": "Ville de Montréal - Arrondissement Lasalle",
+     "u": "https://seao.gouv.qc.ca/avis-resultat-recherche/consulter?ItemId=a91bd872-00e1-472c-a81b-4eeb67a7460a"
+    },
+    {
+     "t": "9001-24-1003 - Revêtement de chaussée en enrobé, installation de boucles de détection, marquage, gestion de la circulation et signalisation des travaux sur la route Pierre-Laporte (Bromont)",
+     "v": 2599243.47,
+     "d": "2024-04-08",
+     "b": "Ministère des Transports et de la Mobilité durable (Direction générale de la gestion contractuelle)",
+     "u": "https://seao.gouv.qc.ca/avis-resultat-recherche/consulter?ItemId=5b7eefe4-14fb-4c82-9a1e-45f6ee159f28"
+    },
+    {
+     "t": "8807-26-0202 - Travaux de planage et pavage sur plusieurs structures sur le territoire du centre de services de Saint-Jérôme (Laurentides)",
+     "v": 2499574.35,
+     "d": "2026-10-06",
+     "b": "Ministère des Transports et de la Mobilité durable (Direction générale de la gestion contractuelle)",
+     "u": "https://seao.gouv.qc.ca/avis-resultat-recherche/consulter?ItemId=f8f5a6a8-ac7e-45a5-a4e3-5fbfe155987f"
+    },
+    {
+     "t": "Réfection de voirie et de pavage ainsi que l’exécution de travaux divers pour l’année 2020 - Lot 2",
+     "v": 2131749.07,
+     "d": "2020-08-31",
+     "b": "Ville de Saint-Augustin-de-Desmaures",
+     "u": "https://seao.gouv.qc.ca/avis-resultat-recherche/consulter?ItemId=e5554c4b-09a5-435f-ad85-db338bfd43c4"
+    },
+    {
+     "t": "8603-26-1002 - Planage, RFE, fabrication et pose d'enrobé, marquage, gestion de la circulation, signalisation et travaux connexes sur la route 00137-01-015/030 dans les municipalités de Saint-Denis et La Présentation (Montérégie)",
+     "v": 1692732.0,
+     "d": "2025-09-04",
+     "b": "Ministère des Transports et de la Mobilité durable (Direction générale de la gestion contractuelle)",
+     "u": "https://seao.gouv.qc.ca/avis-resultat-recherche/consulter?ItemId=a6f70e8d-cfaf-4745-b0e8-5db42eca71a3"
+    },
+    {
+     "t": "Planage et pavage avenue Marien (rue Sherbrooke à bou. Métropolitain Est), reconstruction de sections de trottoirs et bordures sur diverses rues",
+     "v": 1678382.63,
+     "d": "2024-03-20",
+     "b": "Ville de Montréal-Est",
+     "u": "https://seao.gouv.qc.ca/avis-resultat-recherche/consulter?ItemId=9bba2347-91d4-4b71-8962-0dc6ff4d7ff8"
+    },
+    {
+     "t": "Travaux de planage et de pavage sur la rue Perreault à Rouyn-Noranda",
+     "v": 1660729.46,
+     "d": "2024-04-08",
+     "b": "Ville de Rouyn-Noranda / Service des acquisitions",
+     "u": "https://seao.gouv.qc.ca/avis-resultat-recherche/consulter?ItemId=dc2b0a05-d260-4450-846e-57853e63d497"
+    },
+    {
+     "t": "Réfection de voirie et de pavage ainsi que l’exécution de travaux divers pour l’année 2020 - Lot 1",
+     "v": 1589310.89,
+     "d": "2020-09-03",
+     "b": "Ville de Saint-Augustin-de-Desmaures",
+     "u": "https://seao.gouv.qc.ca/avis-resultat-recherche/consulter?ItemId=ee6afdaf-645f-4f49-87a2-8841e458ec0b"
+    },
+    {
+     "t": "6812-25-1007 - Resurfaçage à l'enrobé de la chaussée des routes 46680 et 46690 (Saguenay-Lac-Saint-Jean).",
+     "v": 1418875.0,
+     "d": "2025-07-31",
+     "b": "Ministère des Transports et de la Mobilité durable (Direction générale de la gestion contractuelle)",
+     "u": "https://seao.gouv.qc.ca/avis-resultat-recherche/consulter?ItemId=d1931f26-3c5c-4d89-bcc2-4b6503b544b3"
+    },
+    {
+     "t": "Réparations locales de trottoirs, bordures, pavage et gazon",
+     "v": 1403959.73,
+     "d": "2026-10-08",
+     "b": "Ville de Deux-Montagnes.",
+     "u": "https://seao.gouv.qc.ca/avis-resultat-recherche/consulter?ItemId=47f88708-ca50-452b-80e1-603d9d0e3b48"
+    },
+    {
+     "t": "Planage et pavage de la rue Sherbrooke entre l’avenue Lelièvre et le boulevard Joseph-Versailles et sur diverses autres rues",
+     "v": 1299484.0,
+     "d": "2025-02-19",
+     "b": "Ville de Montréal-Est",
+     "u": "https://seao.gouv.qc.ca/avis-resultat-recherche/consulter?ItemId=9135eb1e-35ee-42ce-9206-f07e2678f909"
+    },
+    {
+     "t": "Travaux de réfection du pavage sur la rue Meadowbrook et reconstruction sur la rue de Provence",
+     "v": 1122354.9,
+     "d": "2025-09-10",
+     "b": "Municipalité de Morin-Heights .",
+     "u": "https://seao.gouv.qc.ca/avis-resultat-recherche/consulter?ItemId=b7de3ffe-288d-4d26-9371-eefcdcbd3f07"
+    },
+    {
+     "t": "Réfection de pavage et infrastructures souterraines rue Ladouceur",
+     "v": 1020159.82,
+     "d": "2026-09-14",
+     "b": "Ville de Mont-Tremblant.",
+     "u": "https://seao.gouv.qc.ca/avis-resultat-recherche/consulter?ItemId=101e2fa4-ab11-41ef-afbd-8e9e258ddfca"
+    },
+    {
+     "t": "Travaux de resurfaçage mécanisé en couches minces avec de l'enrobé bitumineux à chaud et tiède pour 2026 à Dunham",
+     "v": 966353.62,
+     "d": "2026-06-02",
+     "b": "Ville de Dunham.",
+     "u": "https://seao.gouv.qc.ca/avis-resultat-recherche/consulter?ItemId=c719263a-9fd6-4089-ad4c-0656ffe148e6"
+    },
+    {
+     "t": "Programme annuel de réfection de pavage pour l'année 2025",
+     "v": 942106.67,
+     "d": "2025-04-16",
+     "b": "Ville  de Sainte-Catherine",
+     "u": "https://seao.gouv.qc.ca/avis-resultat-recherche/consulter?ItemId=18162fdf-d730-4fe8-be47-bf8b581c22b3"
+    },
+    {
+     "t": "6312-26 1007 - Contrat de fabrication et de pose d'enrobé, de planage et marquage de la chaussée sur le chemin Bougainville (ville de Percé)",
+     "v": 927538.4,
+     "d": "2026-09-21",
+     "b": "Ministère des Transports et de la Mobilité durable (Direction générale de la gestion contractuelle)",
+     "u": "https://seao.gouv.qc.ca/avis-resultat-recherche/consulter?ItemId=25dccd89-12fa-4f3b-a9a8-8811567c59d2"
+    },
+    {
+     "t": "Travaux de réfection de pavage et de trottoirs - 2026",
+     "v": 910318.93,
+     "d": "2026-09-21",
+     "b": "Ville de Lachute",
+     "u": "https://seao.gouv.qc.ca/avis-resultat-recherche/consulter?ItemId=72039f15-850b-4037-bc7c-807af033f463"
+    },
+    {
+     "t": "Programme de réfection de pavage pour l'année 2023",
+     "v": 890603.51,
+     "d": "2023-05-15",
+     "b": "Ville  de Sainte-Catherine",
+     "u": "https://seao.gouv.qc.ca/avis-resultat-recherche/consulter?ItemId=87ea7c1a-399b-4e09-be0f-c6ac3325f30a"
+    },
+    {
+     "t": "6812-25-0901 - Planage et pavage du boulevard Panoramique et Vézina, routes 169 et 373, municipalité de Dolbeau-Mistassini.",
+     "v": 779871.75,
+     "d": "2025-07-22",
+     "b": "Ministère des Transports et de la Mobilité durable (Direction générale de la gestion contractuelle)",
+     "u": "https://seao.gouv.qc.ca/avis-resultat-recherche/consulter?ItemId=728c8aff-9c8f-42b1-88bb-10a6505978a3"
+    },
+    {
+     "t": "PLANAGE - RESURFAÇAGE DE DIVERSES RUES 2026",
+     "v": 774701.09,
+     "d": "2026-08-24",
+     "b": "Cité de Dorval",
+     "u": "https://seao.gouv.qc.ca/avis-resultat-recherche/consulter?ItemId=af50b38c-d0d3-415f-b90c-90f234d7838a"
+    },
+    {
+     "t": "Contrat pour la réalisation de travaux relatifs à la réfection des sentiers en pavage du parc Delphis-Marois",
+     "v": 767526.54,
+     "d": "2024-08-27",
+     "b": "Ville de Saint-Augustin-de-Desmaures",
+     "u": "https://seao.gouv.qc.ca/avis-resultat-recherche/consulter?ItemId=49f72a80-3a90-40e3-b46e-2feab5f5d186"
+    },
+    {
+     "t": "IFR-02838 Réfection du pavage - Station LaSalle",
+     "v": 672343.41,
+     "d": "2015-05-12",
+     "b": "Société de transport de Montréal",
+     "u": "https://seao.gouv.qc.ca/avis-resultat-recherche/consulter?ItemId=a01daaaa-fbc8-4429-855d-a4e2982b9fb5"
+    },
+    {
+     "t": "Planage et pose d'enrobé bitumineux sur la rue Saint-Cyrille",
+     "v": 634184.85,
+     "d": "2026-08-31",
+     "b": "Ville de Saint-Raymond",
+     "u": "https://seao.gouv.qc.ca/avis-resultat-recherche/consulter?ItemId=bdd70e89-a407-421f-b98a-5238540d47f3"
+    },
+    {
+     "t": "RÉFECTION DE L'ASPHALTE 2026",
+     "v": 603944.0,
+     "d": "2026-07-16",
+     "b": "Ville de Saint-Lin-Laurentides.",
+     "u": "https://seao.gouv.qc.ca/avis-resultat-recherche/consulter?ItemId=c4ea091b-8412-4c15-97e9-d86d6c19d5a6"
+    },
+    {
+     "t": "Travaux de réfection de pavage 2025",
+     "v": 590475.53,
+     "d": "2025-10-03",
+     "b": "Municipalité de Godmanchester.",
+     "u": "https://seao.gouv.qc.ca/avis-resultat-recherche/consulter?ItemId=5a8be9fe-4a00-4a1f-a1d5-59d34a23b855"
+    },
+    {
+     "t": "Travaux de réfection de pavage et d'un réseau pluvial sur divers chemins",
+     "v": 529352.76,
+     "d": "2025-10-08",
+     "b": "Municipalité de Saint-Ulric.",
+     "u": "https://seao.gouv.qc.ca/avis-resultat-recherche/consulter?ItemId=5f2b4377-741d-494b-a160-0d19945710bc"
+    },
+    {
+     "t": "Travaux de rapiéçage en enrobé bitumineux préparé et posé à chaud dans différentes rues",
+     "v": 529084.77,
+     "d": "2025-05-20",
+     "b": "Ville de Rimouski.",
+     "u": "https://seao.gouv.qc.ca/avis-resultat-recherche/consulter?ItemId=3ac77626-7bf7-4b4b-a386-8a3b1243e4e1"
+    },
+    {
+     "t": "Réfection du pavage des avenues Réal-Mousseau, Riel et Normande",
+     "v": 500181.47,
+     "d": "2026-09-21",
+     "b": "Ville de Notre-Dame-des-Prairies.",
+     "u": "https://seao.gouv.qc.ca/avis-resultat-recherche/consulter?ItemId=b4b4804f-a5d9-4977-a18e-e170dc4f7556"
+    },
+    {
+     "t": "6410-26-0005 - Planage et pose d'enrobé bitumineux sur différentes structures du Centre-du-Québec (Mauricie-Centre-du-Québec).",
+     "v": 494777.0,
+     "d": "2026-10-16",
+     "b": "Ministère des Transports et de la Mobilité durable (Direction générale de la gestion contractuelle)",
+     "u": "https://seao.gouv.qc.ca/avis-resultat-recherche/consulter?ItemId=dcccef72-38e1-497f-9abd-f0c5c42c2c06"
+    },
+    {
+     "t": "Travaux de pose de la 2e couche de pavage et de resurfaçage du pavage existant de la Montée Saint-Régis",
+     "v": 451451.51,
+     "d": "2025-09-16",
+     "b": "Ville de Saint-Constant.",
+     "u": "https://seao.gouv.qc.ca/avis-resultat-recherche/consulter?ItemId=341328ed-8ad7-48ec-9f85-351e382cbf7b"
+    },
+    {
+     "t": "Réfection du pavage du chemin du Tour-du-Lac Nord",
+     "v": 418190.52,
+     "d": "2025-06-02",
+     "b": "Municipalité de Lac-Beauport.",
+     "u": "https://seao.gouv.qc.ca/avis-resultat-recherche/consulter?ItemId=40c0b9f9-8bd2-4c65-8bde-d8af8101e9da"
+    },
+    {
+     "t": "RÉFECTION ET PAVAGE DE LA MONTÉE DU GOLF",
+     "v": 402099.19,
+     "d": "2025-09-08",
+     "b": "Municipalité de Lac-Beauport.",
+     "u": "https://seao.gouv.qc.ca/avis-resultat-recherche/consulter?ItemId=18ec696f-6096-4e83-ac3e-46abbef0320e"
+    },
+    {
+     "t": "Réfection des joints de pavage des pistes de l’aéroport de Trois-Rivières",
+     "v": 383520.16,
+     "d": "2026-10-06",
+     "b": "Ville de Trois-Rivières",
+     "u": "https://seao.gouv.qc.ca/avis-resultat-recherche/consulter?ItemId=dd0b1aec-bef4-4de0-9b71-15fd58f1c347"
+    },
+    {
+     "t": "Travaux de resurfaçage et pavage",
+     "v": 357313.56,
+     "d": "2026-08-11",
+     "b": "Municipalité de la Paroisse Saint-Rosaire",
+     "u": "https://seao.gouv.qc.ca/avis-resultat-recherche/consulter?ItemId=e2afd183-0752-4732-a487-573766c3f37e"
+    },
+    {
+     "t": "Travaux de réfection de pavage sur le boulevard le Bourg-Neuf en direction ouest",
+     "v": 328765.26,
+     "d": "2026-08-11",
+     "b": "Ville de Repentigny.",
+     "u": "https://seao.gouv.qc.ca/avis-resultat-recherche/consulter?ItemId=4111e27b-8de6-45da-9eb3-e17310de8c6b"
+    },
+    {
+     "t": "Réfection du pavage et marquage",
+     "v": 320465.0,
+     "d": "2026-07-02",
+     "b": "Centre de services scolaire des Samares.",
+     "u": "https://seao.gouv.qc.ca/avis-resultat-recherche/consulter?ItemId=b3029f20-b75f-4b33-9afc-38f42ec663ff"
+    },
+    {
+     "t": "Travaux de réfection ponctuelle de pavage et aménagement de mesures de modération de la vitesse à divers emplacements",
+     "v": 283517.82,
+     "d": "2025-03-03",
+     "b": "Ville de Sainte-Thérèse.",
+     "u": "https://seao.gouv.qc.ca/avis-resultat-recherche/consulter?ItemId=19493667-90f8-4b19-82aa-e90d8acd463f"
+    },
+    {
+     "t": "Pose d'enrobé bitumineux - Réparation de rues (surfaçage et rapiéçage)",
+     "v": 267385.86,
+     "d": "2026-07-14",
+     "b": "Ville de Matagami",
+     "u": "https://seao.gouv.qc.ca/avis-resultat-recherche/consulter?ItemId=7da38d10-b15d-45db-892a-21036b2c47c5"
+    }
+   ]
+  },
+  {
+   "key": "generatrice",
+   "label_fr": "Génératrices",
+   "label_en": "Generators",
+   "n_awards": 6,
+   "n_valued": 4,
+   "published": false,
+   "min": 377118.0,
+   "p25": 436617.56,
+   "median": 540384.7,
+   "p75": 749613.99,
+   "max": 1125500.0,
+   "n_under_100k": 0,
+   "rows": [
+    {
+     "t": "Remplacement du groupe électrogène du CHSLD NA-Labrie à Baie-Comeau",
+     "v": 1125500.0,
+     "d": "2026-10-26",
+     "b": "Santé Québec Côte-Nord",
+     "u": "https://seao.gouv.qc.ca/avis-resultat-recherche/consulter?ItemId=0fac321e-ca28-4f03-813c-0bcf5ee4cefc"
+    },
+    {
+     "t": "Travaux d’installation du groupe électrogène au Centre sportif Claude-Beaulieu",
+     "v": 624318.65,
+     "d": "2025-10-01",
+     "b": "Ville de Saint-Jérôme.",
+     "u": "https://seao.gouv.qc.ca/avis-resultat-recherche/consulter?ItemId=40f5cf43-2946-4813-9ae6-00da4b195106"
+    },
+    {
+     "t": "Remplacement du groupe électrogène au garage 2125 Jean-Adam",
+     "v": 456450.75,
+     "d": "2026-09-16",
+     "b": "Ville de Saint-Sauveur.",
+     "u": "https://seao.gouv.qc.ca/avis-resultat-recherche/consulter?ItemId=5f5bff0c-21f5-400e-8785-5b22a7cbd600"
+    },
+    {
+     "t": "Acquisition et installation d’un groupe électrogène pour alimenter des bornes de recharge",
+     "v": 377118.0,
+     "d": "2026-11-05",
+     "b": "Ville de Terrebonne",
+     "u": "https://seao.gouv.qc.ca/avis-resultat-recherche/consulter?ItemId=bb0fdaed-5659-4e9c-a4ed-67b78f43e245"
+    }
+   ]
+  }
+ ]
+}

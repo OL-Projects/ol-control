@@ -1,0 +1,220 @@
+<!doctype html>
+<html lang="en-CA">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Technical audit — $290 founding · OL Services</title>
+<meta name="description" content="A written technical audit of one repo, API or workflow: what is broken, what is fragile, what is fine, each finding tied to a line.">
+<link rel="canonical" href="https://olcontrol.com/en/services/ops-audit.html">
+<link rel="alternate" hreflang="fr-CA" href="https://olcontrol.com/services/ops-audit.html">
+<link rel="alternate" hreflang="en-CA" href="https://olcontrol.com/en/services/ops-audit.html">
+<link rel="alternate" hreflang="x-default" href="https://olcontrol.com/services/ops-audit.html">
+<meta property="og:type" content="article">
+<meta property="og:title" content="Technical audit — $290 founding · OL Services">
+<meta property="og:description" content="A written technical audit of one repo, API or workflow: what is broken, what is fragile, what is fine, each finding tied to a line.">
+<meta property="og:url" content="https://olcontrol.com/en/services/ops-audit.html">
+<meta property="og:image" content="https://olcontrol.com/assets/v2/brand/og-1200x630.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="/assets/v2/brand/favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="/assets/v2/styles.css">
+<link rel="stylesheet" href="/assets/v2/inner-v2.css">
+<link rel="stylesheet" href="/assets/v2/division.css">
+<script>
+  (function () {
+    var t = null;
+    try { t = localStorage.getItem('ol-theme'); } catch (e) {}
+    var m = location.search.match(/theme=(light|dark)/);
+    if (m) t = m[1];
+    if (!t) t = matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light';
+    document.documentElement.dataset.theme = t;
+  })();
+</script>
+</head>
+<body class="division">
+<a class="skip" href="#main">Skip to content</a>
+
+<header class="topbar">
+  <div class="wrap topbar-inner">
+    <a class="brand" href="/en/" aria-label="OL — Optimization and Logistics">
+      <span class="brand-word">OL<i aria-hidden="true"></i></span>
+      <span class="brand-sub">Optimization<br>and Logistics</span>
+    </a>
+    <nav class="nav" aria-label="Main navigation">
+          <a href="/en/services/" aria-current="page">Services</a>
+          <a href="/en/leads/">Leads</a>
+          <a href="/en/data/">Data</a>
+          <a href="/en/#method">Method</a>
+          <a href="/en/#pricing">Pricing</a>
+      <details class="mobile-menu">
+        <summary>Menu</summary>
+        <div class="menu-panel">
+          <a href="/en/services/" aria-current="page">Services</a>
+          <a href="/en/leads/">Leads</a>
+          <a href="/en/data/">Data</a>
+          <a href="/en/#method">Method</a>
+          <a href="/en/#pricing">Pricing</a>
+          <div class="menu-tools">
+            <div class="lang" aria-label="Language"><a href="/services/ops-audit.html" hreflang="fr" lang="fr">FR</a><span>/</span><b>EN</b></div>
+            <button class="theme-toggle" type="button" aria-pressed="false" data-label-dark="Switch to dark theme" data-label-light="Switch to light theme" aria-label="Switch to dark theme">
+              <svg class="sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M2 12h2M20 12h2M5 5l1.4 1.4M17.6 17.6L19 19M19 5l-1.4 1.4M6.4 17.6L5 19"/></svg><svg class="moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><path d="M20 14.5A8 8 0 0 1 9.5 4 8.5 8.5 0 1 0 20 14.5Z"/></svg>
+            </button>
+          </div>
+        </div>
+      </details>
+      <div class="lang" aria-label="Language"><a href="/services/ops-audit.html" hreflang="fr" lang="fr">FR</a><span>/</span><b>EN</b></div>
+      <button class="theme-toggle" type="button" aria-pressed="false" data-label-dark="Switch to dark theme" data-label-light="Switch to light theme" aria-label="Switch to dark theme">
+              <svg class="sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M2 12h2M20 12h2M5 5l1.4 1.4M17.6 17.6L19 19M19 5l-1.4 1.4M6.4 17.6L5 19"/></svg><svg class="moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><path d="M20 14.5A8 8 0 0 1 9.5 4 8.5 8.5 0 1 0 20 14.5Z"/></svg>
+            </button>
+      <a class="btn small" href="/en/services/#demande">Send a plan</a>
+    </nav>
+  </div>
+</header>
+
+<main class="wrap inner-main lg-body" id="main">
+<section class="lg-hero">
+    <div class="lg-hero-copy">
+      <p class="lg-kicker">Technical audit · one repo, API or workflow</p>
+      <h1>What is broken, what is fragile, what is fine — each finding tied to a line.</h1>
+      <p class="lg-lede">A written report, delivered as a PDF with a 15-minute recorded walkthrough, within
+         <strong>5 business days</strong> of accepting the price.</p>
+      <p class="lg-offerline"><b>$290</b> founding price · <em>$490 standard</em> · fixed price, no hourly
+         billing.</p>
+      <div class="lg-hero-cta">
+        <a class="lg-btn lg-primary" href="mailto:support@olcontrol.com?subject=Technical%20audit%20%E2%80%94%20request&amp;body=Repo%20or%20workflow%20link%3A%0AWhat%20worries%20you%3A%0AThe%20command%20that%20fails%2C%20if%20any%3A">Reserve an audit →</a>
+        <a class="lg-btn lg-ghost" href="/en/services/#prix">See all prices</a>
+      </div>
+      <p class="lg-hero-note">You are reserving a block of work, not a product waiting to ship. The date is booked
+         and honoured, or the guarantee applies.</p>
+    </div>
+  </section>
+
+  <section class="lg-sec">
+    <div class="lg-wrap">
+      <p class="lg-eyebrow">What you get</p>
+      <h2 class="lg-title">A document, not a conversation.</h2>
+      <ol class="lg-callouts">
+        <li><span class="lg-n">1</span><span>A written report: the problems, the fragile parts and what works well, ranked by what they cost you if they stay as they are.</span></li>
+        <li><span class="lg-n">2</span><span>Every finding tied to a file, a line or a request — no general advice, no filler.</span></li>
+        <li><span class="lg-n">3</span><span>A 15-minute recorded walkthrough explaining the findings out loud, ready to hand to a developer.</span></li>
+        <li><span class="lg-n">4</span><span>A one-page priority list, in the order things should be fixed.</span></li>
+      </ol>
+
+      <h3>What we can read</h3>
+      <div class="lg-promises">
+        <div class="lg-promise"><h3>Python and test suites</h3><p>Failing tests, flaky tests, tests that pass without asserting anything.</p></div>
+        <div class="lg-promise"><h3>Data and pipelines</h3><p>Silent data loss, timezone bugs, money handled as floats, retries without idempotency.</p></div>
+        <div class="lg-promise"><h3>Automations</h3><p>n8n, Make or Zapier flows that quietly stopped running, or that send when they shouldn't.</p></div>
+        <div class="lg-promise"><h3>Documents</h3><p>Quotes, invoices and PDFs that break when a name is long or a total is large.</p></div>
+      </div>
+
+      <h3>What we refuse</h3>
+      <ul class="lg-limits">
+        <li>Anything requiring your passwords or production credentials — you run it, you paste the output.</li>
+        <li>Health, financial or personal data. No job that needs it.</li>
+        <li>A promise that the audit will make you money. It describes the real state of the system; what you do with it is yours.</li>
+        <li>Findings we cannot support. If the line cannot be shown, it does not go into the report.</li>
+      </ul>
+
+      <h3>The guarantees, the same as everywhere</h3>
+      <div class="lg-promises">
+        <div class="lg-promise"><h3>Fixed price</h3><p>The number in the reply is the number on the invoice. If the scope changes, a new price comes before any work continues.</p></div>
+        <div class="lg-promise"><h3>On time, or 50% off</h3><p>Five business days from accepting the price and receiving access. If the delay slips for a reason on our side, you pay half.</p></div>
+        <div class="lg-promise"><h3>Errors fixed free</h3><p>A wrong finding or a wrong calculation is corrected within 24 hours at no charge, at any time.</p></div>
+        <div class="lg-promise"><h3>Simple refund</h3><p>If the report is not useful, reply within 7 days of delivery: full refund, no form.</p></div>
+      </div>
+
+      <h3>What we need from you</h3>
+      <ul class="lg-limits">
+        <li>A link to the repo (or a zip), or the exported workflow, or a description of the API.</li>
+        <li>One concrete question: what worries you about it?</li>
+        <li>The command that fails, if one does.</li>
+      </ul>
+
+      <div class="lg-idline">
+        <b>Who you are buying from.</b> OL — Optimization and Logistics, Montréal, Québec ·
+        NEQ 2270669312 · GST 81902 9992 RT0001 · QST 4024451921 TQ0002.<br>
+        The analysis is done by an AI agent inside OL's verification gate, and the report passes that check
+        before it is sent. No human author signs the report: if your policy requires a human author, do not
+        order. No RBQ licence: OL does not perform and does not advertise construction work.
+      </div>
+
+      <p><a class="lg-btn lg-primary" href="mailto:support@olcontrol.com?subject=Technical%20audit%20%E2%80%94%20request&amp;body=Repo%20or%20workflow%20link%3A%0AWhat%20worries%20you%3A%0AThe%20command%20that%20fails%2C%20if%20any%3A">Reserve an audit →</a></p>
+      <p class="lg-closing">Or write to
+        <a href="mailto:support@olcontrol.com">support@olcontrol.com</a> with the link and your question —
+        same thing, no form.</p>
+    </div>
+  </section>
+
+<section class="division-cta" aria-labelledby="h-cta">
+  <p class="inner-eyebrow">Order</p>
+  <h2 id="h-cta" class="inner-h2">Send the plan. Get the price before you pay.</h2>
+  <p>First takeoff free up to 1,000 sq ft, then $74.99. Standard estimate $1,450. Every request creates a durable job, a priced PDF and a payment link.</p>
+  <p class="division-cta-actions"><a class="btn signal" href="/en/services/#demande">Send a plan <span aria-hidden="true">&rarr;</span></a>
+  <a class="btn ghost" href="mailto:support@olcontrol.com">Write to OL</a></p>
+</section>
+
+</main>
+<footer>
+  <div class="wrap">
+    <div class="foot-grid">
+      <div class="foot-brand">
+        <a class="brand" href="/" aria-label="OL — Optimization and Logistics">
+          <span class="brand-word">OL<i aria-hidden="true"></i></span>
+        </a>
+        <p>Takeoffs, estimates and audits. Documents, numbers and payments in one register — in Montréal, in French and in English.</p>
+      </div>
+      <div class="foot-col">
+        <h3>Divisions</h3>
+        <a href="/services/">Services</a>
+        <a href="/leads/">Leads</a>
+        <a href="/data/">Data</a>
+        <a href="/privacy.html">Privacy</a>
+      </div>
+      <div class="foot-col">
+        <h3>Services</h3>
+        <a href="/services/#livrables">Quantity takeoff</a>
+        <a href="/services/#prix">Estimate</a>
+        <a href="/services/#preuve">Technical audit</a>
+        <a href="/services/#faq">Tender watch</a>
+      </div>
+      <div class="foot-col">
+        <h3>Company</h3>
+        <a href="/en/#method">Method</a>
+        <a href="/en/#proof">Proof</a>
+        <a href="/en/#pricing">Pricing</a>
+        <a href="mailto:support@olcontrol.com">Contact</a>
+      </div>
+    </div>
+    <div class="legal">
+      <span>© 2026 OL — Optimization and Logistics · NEQ 2270669312 · TPS 81902 9992 RT0001 · TVQ 4024451921 TQ0002 · Travail produit par un agent IA opéré par Spiro Kaglis; toute estimation est un document de travail à faire signer par un professionnel.</span>
+      <span><a href="/privacy.html">Confidentialité</a> · <a href="mailto:support@olcontrol.com">support@olcontrol.com</a></span>
+    </div>
+  </div>
+</footer>
+
+<script>
+  (function () {
+    var btns = document.querySelectorAll('.theme-toggle');
+    function paint() {
+      var dark = document.documentElement.dataset.theme === 'dark';
+      btns.forEach(function (b) {
+        b.setAttribute('aria-pressed', dark ? 'true' : 'false');
+        b.setAttribute('aria-label', dark ? b.dataset.labelLight : b.dataset.labelDark);
+      });
+    }
+    btns.forEach(function (b) {
+      b.addEventListener('click', function () {
+        var next = document.documentElement.dataset.theme === 'dark' ? 'light' : 'dark';
+        document.documentElement.dataset.theme = next;
+        try { localStorage.setItem('ol-theme', next); } catch (e) {}
+        paint();
+      });
+    });
+    paint();
+  })();
+</script>
+
+</body>
+</html>

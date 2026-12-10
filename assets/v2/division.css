@@ -1,0 +1,157 @@
+/* ============================================================
+   OL — division sub-pages (action a11, 2026-12-10)
+
+   The 28 services pages were ported from the legacy
+   services.olcontrol.com markup, whose class vocabulary collides
+   with v2 (.hero, .lede, .btn exist in both). The builder
+   (scripts/a11-build-division-pages.py) prefixes every class
+   inside <main> with `lg-`, and every rule below is scoped under
+   body.division and targets .lg-* only. styles.css is untouched.
+   ============================================================ */
+
+body.division { background: var(--paper); color: var(--ink); }
+
+.inner-h2 {
+  font-size: clamp(24px, 3vw, 32px); line-height: 1.15;
+  letter-spacing: -0.02em; margin: 0 0 12px; font-weight: 600;
+}
+
+/* ---- page hero (legacy: section.hero > .hero-copy) ---- */
+.lg-hero { padding: 8px 0 34px; border-bottom: 1px solid var(--rule); margin-bottom: 40px; }
+body.division .lg-hero h1 {
+  font-size: clamp(30px, 4.4vw, 48px); line-height: 1.06; letter-spacing: -0.025em;
+  font-weight: 600; margin: 0 0 18px; max-width: 26ch;
+}
+.lg-kicker {
+  font-family: var(--font-mono); font-size: 11px; letter-spacing: .07em;
+  text-transform: uppercase; color: var(--signal); margin: 0 0 14px;
+}
+.lg-lede { font-size: 17.5px; line-height: 1.55; color: var(--slate); max-width: 62ch; margin: 0 0 8px; }
+.lg-hero-note { font-size: 12.5px; line-height: 1.5; color: var(--slate); max-width: 62ch; margin-top: 14px; }
+.lg-hero-cta { margin-top: 22px; display: flex; flex-wrap: wrap; gap: 12px; }
+
+/* ---- section rhythm ---- */
+.lg-sec { padding: 0 0 36px; margin-bottom: 36px; border-bottom: 1px solid var(--rule); }
+.lg-sec:last-of-type { border-bottom: 0; }
+.lg-eyebrow {
+  font-family: var(--font-mono); font-size: 11px; letter-spacing: .06em;
+  text-transform: uppercase; color: var(--slate); margin: 0 0 10px;
+}
+body.division .lg-title,
+body.division .lg-sec h2 {
+  font-size: clamp(21px, 2.4vw, 27px); line-height: 1.18; letter-spacing: -0.015em;
+  font-weight: 600; margin: 0 0 16px; max-width: 34ch;
+}
+
+/* ---- prose ---- */
+.lg-body p, .lg-body li { font-size: 15px; line-height: 1.62; }
+.lg-body p { margin: 0 0 14px; max-width: 68ch; }
+.lg-body h3 { font-size: 17px; font-weight: 600; margin: 24px 0 8px; letter-spacing: -0.01em; }
+.lg-body h4 { font-size: 15px; font-weight: 600; margin: 18px 0 6px; }
+.lg-body ul, .lg-body ol { margin: 0 0 16px; padding-left: 0; max-width: 68ch; }
+.lg-limits, .lg-body ul.lg-limits { list-style: none; }
+.lg-limits li, .lg-body ul.lg-limits li {
+  position: relative; padding-left: 18px; margin-bottom: 10px;
+}
+.lg-limits li::before {
+  content: ""; position: absolute; left: 0; top: 10px;
+  width: 5px; height: 5px; background: var(--signal);
+}
+.lg-body ol { padding-left: 20px; }
+.lg-body ol li { margin-bottom: 9px; padding-left: 4px; }
+.lg-body a { color: var(--ink); text-decoration: none; border-bottom: 1px solid var(--signal); }
+.lg-body a:hover { color: var(--signal); }
+.lg-body strong, .lg-body b { font-weight: 600; }
+.lg-body code, .lg-idline {
+  font-family: var(--font-mono); font-size: 12.5px; background: var(--wash);
+  padding: 1px 5px; border-radius: 3px;
+}
+.lg-muted, .lg-fine, .lg-sub { font-size: 12.5px; line-height: 1.5; color: var(--slate); }
+.lg-sub { display: block; }
+.lg-note, .lg-caveat {
+  background: var(--wash); border: 1px solid var(--rule); border-left: 3px solid var(--signal);
+  border-radius: var(--radius); padding: 13px 15px; font-size: 13.5px; line-height: 1.55;
+  margin: 0 0 14px; max-width: 72ch;
+}
+.lg-caveat { border-left-color: var(--slate); }
+
+.lg-scroll { overflow-x: auto; max-width: 100%; -webkit-overflow-scrolling: touch; }
+
+/* ---- tables (carnet, prix-marche, pay, tender-watch, intel) ---- */
+.lg-body table {
+  width: 100%; border-collapse: collapse; margin: 0 0 22px;
+  font-size: 13px; line-height: 1.4;
+}
+.lg-body caption {
+  text-align: left; font-size: 12px; line-height: 1.5; color: var(--slate);
+  padding: 0 0 10px; max-width: 80ch;
+}
+.lg-body th, .lg-body td {
+  text-align: left; padding: 8px 10px; border-bottom: 1px solid var(--rule); vertical-align: top;
+}
+.lg-body thead th {
+  font-family: var(--font-mono); font-size: 10.5px; letter-spacing: .05em;
+  text-transform: uppercase; color: var(--slate); border-bottom: 1px solid var(--rule-strong);
+  white-space: nowrap;
+}
+.lg-body tbody th { font-weight: 600; }
+.lg-num, .lg-time, .lg-amt { text-align: right; font-family: var(--font-mono); font-size: 12px; white-space: nowrap; }
+.lg-tw-flag {
+  display: inline-block; font-family: var(--font-mono); font-size: 10px;
+  padding: 1px 5px; background: var(--signal); color: var(--signal-ink); border-radius: 3px;
+}
+.lg-tw-soon td { background: color-mix(in srgb, var(--signal) 6%, transparent); }
+
+/* ---- stat strip ---- */
+.lg-stats { display: grid; grid-template-columns: repeat(auto-fit, minmax(150px, 1fr)); gap: 18px; margin: 0 0 8px; }
+.lg-stats > div { border-top: 2px solid var(--signal); padding-top: 10px; min-width: 0; }
+.lg-stats b { display: block; font-family: var(--font-mono); font-size: 26px; line-height: 1.1; letter-spacing: -0.02em; }
+.lg-stats span { font-size: 12px; line-height: 1.4; color: var(--slate); display: block; margin-top: 4px; }
+
+/* ---- price rows / offers ---- */
+.lg-prow, .lg-offerline, .lg-idline {
+  display: grid; grid-template-columns: 1fr auto; gap: 10px 20px; align-items: baseline;
+  padding: 12px 0; border-bottom: 1px solid var(--rule);
+}
+.lg-nm { font-size: 14.5px; font-weight: 500; }
+.lg-price, .lg-amt { font-family: var(--font-mono); font-size: 14px; text-align: right; white-space: nowrap; }
+.lg-tier {
+  display: inline-block; font-family: var(--font-mono); font-size: 10px; letter-spacing: .05em;
+  text-transform: uppercase; color: var(--signal); border: 1px solid currentColor;
+  border-radius: 3px; padding: 1px 6px; margin-left: 8px; vertical-align: 1px;
+}
+.lg-promises, .lg-callouts { display: grid; grid-template-columns: repeat(auto-fit, minmax(230px, 1fr)); gap: 18px; margin: 0 0 18px; }
+.lg-promise { border: 1px solid var(--rule); border-radius: var(--radius); padding: 14px 16px; }
+.lg-promise h3, .lg-promise b { font-size: 14px; margin: 0 0 6px; display: block; }
+.lg-promise p { font-size: 13px; margin: 0; }
+.lg-closing {
+  border-top: 1px solid var(--rule-strong); margin-top: 8px; padding-top: 22px;
+}
+
+/* ---- inline actions ---- */
+.lg-btn, .lg-go {
+  display: inline-block; font-size: 14px; font-weight: 500; text-decoration: none;
+  border: 1px solid var(--ink); border-radius: 999px; padding: 9px 18px; color: var(--ink);
+  border-bottom-width: 1px;
+}
+.lg-btn.lg-primary, .lg-btn:hover, .lg-go:hover { background: var(--ink); color: var(--paper); }
+.lg-go { border-color: var(--signal); color: var(--signal); }
+.lg-form-note {
+  border: 1px solid var(--rule); border-left: 3px solid var(--signal); border-radius: var(--radius);
+  background: var(--wash); padding: 14px 16px; margin: 18px 0;
+}
+.lg-form-note p { margin: 0; font-size: 13.5px; }
+
+/* ---- closing CTA on every division page ---- */
+.division-cta {
+  margin-top: 48px; padding: 30px 0 0; border-top: 1px solid var(--rule-strong);
+}
+.division-cta p { font-size: 15px; line-height: 1.6; max-width: 68ch; color: var(--slate); }
+.division-cta-actions { display: flex; flex-wrap: wrap; gap: 12px; margin-top: 20px; }
+
+@media (max-width: 640px) {
+  .lg-prow, .lg-offerline, .lg-idline { grid-template-columns: 1fr; }
+  .lg-price, .lg-amt { text-align: left; }
+  .lg-body table { font-size: 12px; }
+  .lg-body th, .lg-body td { padding: 7px 6px; }
+}

@@ -1,0 +1,221 @@
+<!doctype html>
+<html lang="fr-CA">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Audit technique — 290 $ (lancement) · OL Services</title>
+<meta name="description" content="Un audit technique écrit d&#x27;un dépôt, d&#x27;une API ou d&#x27;un flux de travail : ce qui est brisé, ce qui est fragile, ce qui va bien, chaque constat lié à une ligne.">
+<link rel="canonical" href="https://olcontrol.com/services/ops-audit.html">
+<link rel="alternate" hreflang="fr-CA" href="https://olcontrol.com/services/ops-audit.html">
+<link rel="alternate" hreflang="en-CA" href="https://olcontrol.com/en/services/ops-audit.html">
+<link rel="alternate" hreflang="x-default" href="https://olcontrol.com/services/ops-audit.html">
+<meta property="og:type" content="article">
+<meta property="og:title" content="Audit technique — 290 $ (lancement) · OL Services">
+<meta property="og:description" content="Un audit technique écrit d&#x27;un dépôt, d&#x27;une API ou d&#x27;un flux de travail : ce qui est brisé, ce qui est fragile, ce qui va bien, chaque constat lié à une ligne.">
+<meta property="og:url" content="https://olcontrol.com/services/ops-audit.html">
+<meta property="og:image" content="https://olcontrol.com/assets/v2/brand/og-1200x630.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="/assets/v2/brand/favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="/assets/v2/styles.css">
+<link rel="stylesheet" href="/assets/v2/inner-v2.css">
+<link rel="stylesheet" href="/assets/v2/division.css">
+<script>
+  (function () {
+    var t = null;
+    try { t = localStorage.getItem('ol-theme'); } catch (e) {}
+    var m = location.search.match(/theme=(light|dark)/);
+    if (m) t = m[1];
+    if (!t) t = matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light';
+    document.documentElement.dataset.theme = t;
+  })();
+</script>
+</head>
+<body class="division">
+<a class="skip" href="#main">Aller au contenu</a>
+
+<header class="topbar">
+  <div class="wrap topbar-inner">
+    <a class="brand" href="/" aria-label="OL — Optimization and Logistics">
+      <span class="brand-word">OL<i aria-hidden="true"></i></span>
+      <span class="brand-sub">Optimization<br>and Logistics</span>
+    </a>
+    <nav class="nav" aria-label="Navigation principale">
+          <a href="/services/" aria-current="page">Services</a>
+          <a href="/leads/">Leads</a>
+          <a href="/data/">Données</a>
+          <a href="/#methode">Méthode</a>
+          <a href="/#prix">Prix</a>
+      <details class="mobile-menu">
+        <summary>Menu</summary>
+        <div class="menu-panel">
+          <a href="/services/" aria-current="page">Services</a>
+          <a href="/leads/">Leads</a>
+          <a href="/data/">Données</a>
+          <a href="/#methode">Méthode</a>
+          <a href="/#prix">Prix</a>
+          <div class="menu-tools">
+            <div class="lang" aria-label="Langue"><b>FR</b><span>/</span><a href="/en/services/ops-audit.html" hreflang="en" lang="en">EN</a></div>
+            <button class="theme-toggle" type="button" aria-pressed="false" data-label-dark="Passer au thème sombre" data-label-light="Passer au thème clair" aria-label="Passer au thème sombre">
+              <svg class="sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M2 12h2M20 12h2M5 5l1.4 1.4M17.6 17.6L19 19M19 5l-1.4 1.4M6.4 17.6L5 19"/></svg><svg class="moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><path d="M20 14.5A8 8 0 0 1 9.5 4 8.5 8.5 0 1 0 20 14.5Z"/></svg>
+            </button>
+          </div>
+        </div>
+      </details>
+      <div class="lang" aria-label="Langue"><b>FR</b><span>/</span><a href="/en/services/ops-audit.html" hreflang="en" lang="en">EN</a></div>
+      <button class="theme-toggle" type="button" aria-pressed="false" data-label-dark="Passer au thème sombre" data-label-light="Passer au thème clair" aria-label="Passer au thème sombre">
+              <svg class="sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M2 12h2M20 12h2M5 5l1.4 1.4M17.6 17.6L19 19M19 5l-1.4 1.4M6.4 17.6L5 19"/></svg><svg class="moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><path d="M20 14.5A8 8 0 0 1 9.5 4 8.5 8.5 0 1 0 20 14.5Z"/></svg>
+            </button>
+      <a class="btn small" href="/services/#demande">Envoyer un plan</a>
+    </nav>
+  </div>
+</header>
+
+<main class="wrap inner-main lg-body" id="main">
+<section class="lg-hero">
+    <div class="lg-hero-copy">
+      <p class="lg-kicker">Audit technique · un dépôt, une API ou un flux de travail</p>
+      <h1>Ce qui est brisé, ce qui est fragile, ce qui va bien — chaque constat lié à une ligne.</h1>
+      <p class="lg-lede">Un rapport écrit, remis en PDF avec une présentation enregistrée de 15 minutes,
+         dans les <strong>5 jours ouvrables</strong> suivant l'acceptation du prix.</p>
+      <p class="lg-offerline"><b>290&nbsp;$</b> tarif de lancement · <em>490&nbsp;$ au tarif régulier</em> ·
+         prix fixe, aucune facturation à l'heure.</p>
+      <div class="lg-hero-cta">
+        <a class="lg-btn lg-primary" href="mailto:support@olcontrol.com?subject=Audit%20technique%20%E2%80%94%20demande&amp;body=Lien%20du%20d%C3%A9p%C3%B4t%20ou%20du%20flux%20%3A%0ACe%20qui%20vous%20pr%C3%A9occupe%20%3A%0ALa%20commande%20qui%20%C3%A9choue%2C%20s%27il%20y%20en%20a%20une%20%3A">Réserver un audit →</a>
+        <a class="lg-btn lg-ghost" href="/services/#prix">Voir tous les prix</a>
+      </div>
+      <p class="lg-hero-note">Vous réservez une plage de travail, pas un produit prêt à livrer. La date est
+         réservée et respectée, sinon la garantie s'applique.</p>
+    </div>
+  </section>
+
+  <section class="lg-sec">
+    <div class="lg-wrap">
+      <p class="lg-eyebrow">Ce que vous recevez</p>
+      <h2 class="lg-title">Un document, pas une conversation.</h2>
+      <ol class="lg-callouts">
+        <li><span class="lg-n">1</span><span>Un rapport écrit : les problèmes, les points fragiles et ce qui fonctionne bien, classés selon ce qu'ils vous coûtent s'ils restent tels quels.</span></li>
+        <li><span class="lg-n">2</span><span>Chaque constat renvoie à un fichier, à une ligne ou à une requête — pas de conseils généraux ni de remplissage.</span></li>
+        <li><span class="lg-n">3</span><span>Une présentation enregistrée de 15 minutes qui explique les constats de vive voix, à remettre à un développeur.</span></li>
+        <li><span class="lg-n">4</span><span>Une liste de priorités d'une page, dans l'ordre où il faut corriger.</span></li>
+      </ol>
+
+      <h3>Ce que nous savons lire</h3>
+      <div class="lg-promises">
+        <div class="lg-promise"><h3>Python et suites de tests</h3><p>Tests qui échouent, tests instables, tests qui réussissent sans rien vérifier.</p></div>
+        <div class="lg-promise"><h3>Données et chaînes de traitement</h3><p>Perte de données silencieuse, erreurs de fuseau horaire, montants traités en virgule flottante, relances sans idempotence.</p></div>
+        <div class="lg-promise"><h3>Automatisations</h3><p>Flux n8n, Make ou Zapier qui ont cessé de fonctionner sans alerte, ou qui envoient quand ils ne devraient pas.</p></div>
+        <div class="lg-promise"><h3>Documents</h3><p>Soumissions, factures et PDF qui se brisent quand un nom est long ou qu'un total est élevé.</p></div>
+      </div>
+
+      <h3>Ce que nous refusons</h3>
+      <ul class="lg-limits">
+        <li>Tout travail qui exige vos mots de passe ou vos accès de production — vous l'exécutez et collez le résultat.</li>
+        <li>Les données de santé, financières ou personnelles. Aucun mandat qui en exige.</li>
+        <li>La promesse qu'un audit vous rapportera de l'argent. Il décrit l'état réel du système ; ce que vous en faites vous appartient.</li>
+        <li>Les constats que nous ne pouvons pas étayer. Si la ligne ne peut pas être montrée, elle n'entre pas dans le rapport.</li>
+      </ul>
+
+      <h3>Les garanties, les mêmes que partout</h3>
+      <div class="lg-promises">
+        <div class="lg-promise"><h3>Prix fixe</h3><p>Le chiffre dans la réponse est le chiffre sur la facture. Si la portée change, nouveau prix avant de continuer.</p></div>
+        <div class="lg-promise"><h3>À temps, ou 50&nbsp;% de rabais</h3><p>Cinq jours ouvrables à partir de l'acceptation du prix et de la réception des accès. Si le délai glisse de notre côté, vous payez la moitié.</p></div>
+        <div class="lg-promise"><h3>Erreurs corrigées gratuitement</h3><p>Une erreur de constat ou de calcul est corrigée en 24 heures, sans frais, à tout moment.</p></div>
+        <div class="lg-promise"><h3>Remboursement simple</h3><p>Si le rapport ne vous est pas utile, répondez dans les 7 jours suivant la livraison : remboursement complet, sans formulaire.</p></div>
+      </div>
+
+      <h3>Ce qu'il nous faut</h3>
+      <ul class="lg-limits">
+        <li>Un lien vers le dépôt (ou un fichier zip), ou l'exportation du flux de travail, ou une description de l'API.</li>
+        <li>Une question précise : qu'est-ce qui vous préoccupe dans ce système&nbsp;?</li>
+        <li>La commande qui échoue, s'il y en a une.</li>
+      </ul>
+
+      <div class="lg-idline">
+        <b>Avec qui vous faites affaire.</b> OL — Optimization and Logistics, Montréal, Québec ·
+        NEQ 2270669312 · TPS 81902 9992 RT0001 · TVQ 4024451921 TQ0002.<br>
+        L'analyse est faite par un agent d'IA à l'intérieur de la porte de vérification d'OL, et le rapport
+        passe par cette vérification avant l'envoi. Aucun auteur humain ne signe le rapport : si vos règles
+        exigent un auteur humain, ne commandez pas. Aucune licence RBQ : OL n'effectue pas de travaux de
+        construction et n'en annonce pas.
+      </div>
+
+      <p><a class="lg-btn lg-primary" href="mailto:support@olcontrol.com?subject=Audit%20technique%20%E2%80%94%20demande&amp;body=Lien%20du%20d%C3%A9p%C3%B4t%20ou%20du%20flux%20%3A%0ACe%20qui%20vous%20pr%C3%A9occupe%20%3A%0ALa%20commande%20qui%20%C3%A9choue%2C%20s%27il%20y%20en%20a%20une%20%3A">Réserver un audit →</a></p>
+      <p class="lg-closing">Ou écrivez à
+        <a href="mailto:support@olcontrol.com">support@olcontrol.com</a> avec le lien et votre question —
+        même chose, sans formulaire.</p>
+    </div>
+  </section>
+
+<section class="division-cta" aria-labelledby="h-cta">
+  <p class="inner-eyebrow">Commander</p>
+  <h2 id="h-cta" class="inner-h2">Envoyez le plan. Recevez le prix avant de payer.</h2>
+  <p>Première prise de quantités gratuite jusqu'à 1 000 pi², puis 74,99 $. Estimation standard 1 450 $. Chaque demande crée un dossier durable, un PDF chiffré et un lien de paiement.</p>
+  <p class="division-cta-actions"><a class="btn signal" href="/services/#demande">Envoyer un plan <span aria-hidden="true">&rarr;</span></a>
+  <a class="btn ghost" href="mailto:support@olcontrol.com">Écrire à OL</a></p>
+</section>
+
+</main>
+<footer>
+  <div class="wrap">
+    <div class="foot-grid">
+      <div class="foot-brand">
+        <a class="brand" href="/" aria-label="OL — Optimization and Logistics">
+          <span class="brand-word">OL<i aria-hidden="true"></i></span>
+        </a>
+        <p>Prises de quantités, estimations et audits. Documents, chiffres et paiements dans un seul registre — à Montréal, en français et en anglais.</p>
+      </div>
+      <div class="foot-col">
+        <h3>Divisions</h3>
+        <a href="/services/">Services</a>
+        <a href="/leads/">Leads</a>
+        <a href="/data/">Données</a>
+        <a href="/privacy.html">Confidentialité</a>
+      </div>
+      <div class="foot-col">
+        <h3>Services</h3>
+        <a href="/services/#livrables">Prise de quantités</a>
+        <a href="/services/#prix">Estimation</a>
+        <a href="/services/#preuve">Audit technique</a>
+        <a href="/services/#faq">Veille de projets</a>
+      </div>
+      <div class="foot-col">
+        <h3>L'entreprise</h3>
+        <a href="/#methode">Méthode</a>
+        <a href="/#preuve">Preuve</a>
+        <a href="/#prix">Prix</a>
+        <a href="mailto:support@olcontrol.com">Contact</a>
+      </div>
+    </div>
+    <div class="legal">
+      <span>© 2026 OL — Optimization and Logistics · NEQ 2270669312 · TPS 81902 9992 RT0001 · TVQ 4024451921 TQ0002 · Travail produit par un agent IA opéré par Spiro Kaglis; toute estimation est un document de travail à faire signer par un professionnel.</span>
+      <span><a href="/privacy.html">Confidentialité</a> · <a href="mailto:support@olcontrol.com">support@olcontrol.com</a></span>
+    </div>
+  </div>
+</footer>
+
+<script>
+  (function () {
+    var btns = document.querySelectorAll('.theme-toggle');
+    function paint() {
+      var dark = document.documentElement.dataset.theme === 'dark';
+      btns.forEach(function (b) {
+        b.setAttribute('aria-pressed', dark ? 'true' : 'false');
+        b.setAttribute('aria-label', dark ? b.dataset.labelLight : b.dataset.labelDark);
+      });
+    }
+    btns.forEach(function (b) {
+      b.addEventListener('click', function () {
+        var next = document.documentElement.dataset.theme === 'dark' ? 'light' : 'dark';
+        document.documentElement.dataset.theme = next;
+        try { localStorage.setItem('ol-theme', next); } catch (e) {}
+        paint();
+      });
+    });
+    paint();
+  })();
+</script>
+
+</body>
+</html>

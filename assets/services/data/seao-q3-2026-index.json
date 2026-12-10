@@ -1,0 +1,1433 @@
+{
+ "generated": "2026-11-30T06:10:23-05:00",
+ "source": {
+  "publisher": "SEAO — Système électronique d'appel d'offres du gouvernement du Québec",
+  "dataset": "Données ouvertes — avis et résultats d'attribution (hebdomadaire, OCDS)",
+  "licence": [
+   "https://www.donneesquebec.ca/fr/licence/#cc-by"
+  ],
+  "files": [
+   "hebdo_20260831_20260906.json",
+   "hebdo_20260907_20260913.json",
+   "hebdo_20260914_20260920.json",
+   "hebdo_20260921_20260927.json",
+   "hebdo_20260928_20261004.json",
+   "hebdo_20261005_20261011.json",
+   "hebdo_20261012_20261018.json",
+   "hebdo_20261019_20261025.json",
+   "hebdo_20261026_20261101.json",
+   "hebdo_20261102_20261108.json",
+   "hebdo_20261109_20261115.json",
+   "hebdo_20261116_20261122.json",
+   "hebdo_20261123_20261129.json"
+  ],
+  "window": "20260831..20261129",
+  "bytes_parsed": 233363861
+ },
+ "totals": {
+  "publications": 57341,
+  "distinct_contracts": 43887,
+  "priced_contracts": 39453,
+  "total_value": 27918312691.93,
+  "median": 63500.0,
+  "p10": 27716.29,
+  "p25": 36378.0,
+  "p75": 154067.05,
+  "p90": 713562.1,
+  "p99": 9971920.0,
+  "max": 1142900860.0
+ },
+ "by_category": [
+  {
+   "category": "services",
+   "n": 19380,
+   "value": 7917792328.33,
+   "median": 57956.82,
+   "p25": 35000.0,
+   "p75": 118131.43
+  },
+  {
+   "category": "goods",
+   "n": 11429,
+   "value": 3910554327.35,
+   "median": 57720.0,
+   "p25": 34694.94,
+   "p75": 119940.0
+  },
+  {
+   "category": "works",
+   "n": 7316,
+   "value": 15164213929.05,
+   "median": 123977.27,
+   "p25": 48497.12,
+   "p75": 647043.89
+  },
+  {
+   "category": "unknown",
+   "n": 1328,
+   "value": 925752107.2,
+   "median": 55059.51,
+   "p25": 36000.0,
+   "p75": 167322.31
+  }
+ ],
+ "service_families": [
+  {
+   "family": "S3",
+   "desc": "S3 - Services d'architecture et d'ingénierie",
+   "n": 4318,
+   "value": 1024725970.13,
+   "median": 53936.06,
+   "p25": 34851.17,
+   "p75": 98890.84,
+   "min": 44.81,
+   "max": 30000000.0,
+   "examples": [
+    {
+     "t": "Expertise des structures, accompagnement avec le Ministère dans sa démarche de maintien des structures de l'échangeur Turcot, La Vérendry, A-720 (MTL)",
+     "a": 30000000.0,
+     "b": "Ministère des Transports et de la Mobilité durable (Direction générale de la gestion contractuelle)",
+     "id": "20261023172330"
+    },
+    {
+     "t": "Services professionnels pour l'installation d'un système de surveillance en continu (24/7) des conduites principales d'aqueduc en béton précontraint d",
+     "a": 24338482.88,
+     "b": "Ville de Montréal - Service de l'Eau",
+     "id": "20261026152342"
+    },
+    {
+     "t": "Services professionnels de mise en œuvre",
+     "a": 17568007.54,
+     "b": "Société de transport de Montréal",
+     "id": "20261114063037"
+    }
+   ]
+  },
+  {
+   "family": "S9",
+   "desc": "S9 - Entretien, réparation, modification, réfection et installation de biens et d'équipement",
+   "n": 3474,
+   "value": 648410527.71,
+   "median": 56240.13,
+   "p25": 33256.24,
+   "p75": 114000.0,
+   "min": 1.53,
+   "max": 19863578.0,
+   "examples": [
+    {
+     "t": "Services d'entretien ménager pour certains édifices du campus SWG",
+     "a": 19863578.0,
+     "b": "Université Concordia",
+     "id": "20261016190351"
+    },
+    {
+     "t": "Plusieurs régions - Élagage, déboisement et abattage - Lignes de distribution (Marché qualifié)",
+     "a": 19413170.83,
+     "b": "Hydro-Québec.",
+     "id": "20261022053030"
+    },
+    {
+     "t": "Service de déneigement des chaussées et des trottoirs, par lot, pour les arrondissements de Côte-des-Neiges–Notre-Dame-de-Grâce, de Lachine, d'Outremo",
+     "a": 8999704.92,
+     "b": "Ville de Montréal - Service de la concertation des arrondissements",
+     "id": "20260925194627"
+    }
+   ]
+  },
+  {
+   "family": "S13",
+   "desc": "S13 - Services de soutien professionnel et administratif et services de soutien à la gestion",
+   "n": 2071,
+   "value": 486686284.75,
+   "median": 54508.0,
+   "p25": 35000.0,
+   "p75": 101850.0,
+   "min": 91.43,
+   "max": 30314768.4,
+   "examples": [
+    {
+     "t": "Services professionnels en accompagnement technique pour le Projet structurant de l'Est (PSE)",
+     "a": 30314768.4,
+     "b": "Autorité régionale de transport métropolitain (ARTM)",
+     "id": "20260911123704"
+    },
+    {
+     "t": "Divers organismes - Paiements à être approuvés pour l'année 2025",
+     "a": 23541800.0,
+     "b": "Ville de Sherbrooke",
+     "id": "20261116191735"
+    },
+    {
+     "t": "Services professionnels - Services juridiques",
+     "a": 16250000.0,
+     "b": "Autorité régionale de transport métropolitain (ARTM)",
+     "id": "20261018053016"
+    }
+   ]
+  },
+  {
+   "family": "S4",
+   "desc": "S4 - Traitement de l'information et services de télécommunications connexes",
+   "n": 1903,
+   "value": 1026851232.88,
+   "median": 74245.72,
+   "p25": 40938.34,
+   "p75": 171081.18,
+   "min": 69.2,
+   "max": 61652757.85,
+   "examples": [
+    {
+     "t": "Renouvellement Conventions OACIS (Support, Maintenance et Services professionnels)",
+     "a": 61652757.85,
+     "b": "Santé Québec",
+     "id": "20261121063032"
+    },
+    {
+     "t": "Prise de rendez-vous multiservices de l'actif « Clic Santé »",
+     "a": 49224349.0,
+     "b": "Santé Québec",
+     "id": "20261030134403"
+    },
+    {
+     "t": "Services en radiocommunication de remplacement de terminaux",
+     "a": 25990500.0,
+     "b": "Ministère de la Cybersécurité et du Numérique - Direction générale des services contractuels",
+     "id": "20260909053028"
+    }
+   ]
+  },
+  {
+   "family": "S7",
+   "desc": "S7 - Services de santé et services sociaux",
+   "n": 1040,
+   "value": 1812610559.83,
+   "median": 65700.0,
+   "p25": 35960.74,
+   "p75": 238972.5,
+   "min": 140.0,
+   "max": 607429841.0,
+   "examples": [
+    {
+     "t": "Entente particulière pour clientèle adulte en perte d'autonomie liée au vieillissement",
+     "a": 607429841.0,
+     "b": "Santé Québec Montérégie-Ouest",
+     "id": "20261110142953"
+    },
+    {
+     "t": "Entente de 130 places RI SAPA - Clairière",
+     "a": 82848980.0,
+     "b": "Santé Québec Capitale-Nationale – Universitaire",
+     "id": "20261022053022"
+    },
+    {
+     "t": "CONTRAT SERVICE D'HEBERGEMENT DE DEMANDEURS D'ASILE",
+     "a": 52943825.0,
+     "b": "Santé Québec Centre-Ouest-de-l'Île-de-Montréal Universitaire",
+     "id": "20260831134755"
+    }
+   ]
+  },
+  {
+   "family": "S17",
+   "desc": "S17 - Services de transport, de voyage et de déménagement",
+   "n": 1038,
+   "value": 674637073.72,
+   "median": 55866.0,
+   "p25": 35000.0,
+   "p75": 123796.64,
+   "min": 0.01,
+   "max": 239493475.57,
+   "examples": [
+    {
+     "t": "DROITS D'ACCÈS POUR LES TRAINS DE BANLIEU DU RÉSEAU CP",
+     "a": 239493475.57,
+     "b": "Réseau de Transport Métropolitain (EXO)",
+     "id": "20261110194444"
+    },
+    {
+     "t": "Service de transport collectif par autobus",
+     "a": 83130220.0,
+     "b": "Ville de Saint-Jean-sur-Richelieu.",
+     "id": "20261029053031"
+    },
+    {
+     "t": "9001-24-NB37 - Service de transport médical héliporté pour le Service aérien gouvernemental",
+     "a": 45762410.0,
+     "b": "Ministère des Transports et de la Mobilité durable (Direction générale de la gestion contractuelle)",
+     "id": "20261106063033"
+    }
+   ]
+  },
+  {
+   "family": "S14",
+   "desc": "S14 - Services publics",
+   "n": 920,
+   "value": 530274034.96,
+   "median": 120728.18,
+   "p25": 49452.03,
+   "p75": 545550.0,
+   "min": 21.0,
+   "max": 24177218.18,
+   "examples": [
+    {
+     "t": "Collecte et transport des déchets, matières organiques, résidus verts et encombrants",
+     "a": 24177218.18,
+     "b": "Ville de Terrebonne",
+     "id": "20260902202013"
+    },
+    {
+     "t": "Collecte, transport et traitement des matières résiduelles par 2 lots distincts",
+     "a": 18313047.72,
+     "b": "MRC de L'Assomption",
+     "id": "20260909135519"
+    },
+    {
+     "t": "Service professionnel SPVM",
+     "a": 17000000.0,
+     "b": "Société de transport de Montréal",
+     "id": "20261125193200"
+    }
+   ]
+  },
+  {
+   "family": "?",
+   "desc": "Non classé / unclassified",
+   "n": 862,
+   "value": 250635661.53,
+   "median": 59269.61,
+   "p25": 38133.44,
+   "p75": 98705.65,
+   "min": 214.0,
+   "max": 51621051.32,
+   "examples": [
+    {
+     "t": "COMMANDE CENTRALISÉE ALSTOM-BOMBARDIER",
+     "a": 51621051.32,
+     "b": "Société de transport de Montréal",
+     "id": "20260831224557"
+    },
+    {
+     "t": "ACQUISITION DE BIENS ET SERVICE POUR LE SYSTÈME OPUS",
+     "a": 33103801.29,
+     "b": "Société de transport de Montréal",
+     "id": "20260930221554"
+    },
+    {
+     "t": "ACQUISITION DE BIENS ET SERVICES POUR LE SYSTÈME DE VENTE ET PERCEPTION",
+     "a": 18811188.13,
+     "b": "Société de transport de Montréal",
+     "id": "20261027173745"
+    }
+   ]
+  },
+  {
+   "family": "S15",
+   "desc": "S15 - Services de communication, de photographie, de cartographie, d'impression et de publication",
+   "n": 807,
+   "value": 529442892.63,
+   "median": 43661.5,
+   "p25": 29550.0,
+   "p75": 80000.0,
+   "min": 105.0,
+   "max": 396339652.5,
+   "examples": [
+    {
+     "t": "Agence de placement médias (APM) pour les parties au regroupement d'achats",
+     "a": 396339652.5,
+     "b": "Centre d'acquisitions gouvernementales",
+     "id": "20261125063034"
+    },
+    {
+     "t": "Fabrication, entreposage, manutention et expédition des plaques d'immatriculation",
+     "a": 27823238.75,
+     "b": "Société de l'assurance automobile du Québec .",
+     "id": "20260831133601"
+    },
+    {
+     "t": "Services de production de pièces officielles avec photos et autres pièces personnalisées - Lot 1 et 2",
+     "a": 13976390.0,
+     "b": "Société de l'assurance automobile du Québec .",
+     "id": "20261123194214"
+    }
+   ]
+  },
+  {
+   "family": "S5",
+   "desc": "S5 - Services environnementaux",
+   "n": 775,
+   "value": 308011273.51,
+   "median": 64878.9,
+   "p25": 35195.71,
+   "p75": 145907.73,
+   "min": 28.98,
+   "max": 13592998.94,
+   "examples": [
+    {
+     "t": "Collecte et transport de matières résiduelles et élimination d'ordures ménagères pour la Ville de Montréal.",
+     "a": 13592998.94,
+     "b": "Ville de Montréal - Service de l'environnement et de la transition écologique",
+     "id": "20261112063020"
+    },
+    {
+     "t": "COLLECTE, TRANSPORT ET TRAITEMENT DES DÉCHETS DOMESTIQUES, DES RÉSIDUS VERTS ET DES MATIÈRES ORGANIQUES",
+     "a": 12640887.12,
+     "b": "MRC de Roussillon.",
+     "id": "20260924154151"
+    },
+    {
+     "t": "Fourniture de conteneurs, levée et transport des matières résiduelles du réseau des écocentres de Vaudreuil-Soulanges",
+     "a": 12266436.47,
+     "b": "MRC de Vaudreuil-Soulanges",
+     "id": "20261118182517"
+    }
+   ]
+  },
+  {
+   "family": "S16",
+   "desc": "S16 - Services pédagogiques et formation",
+   "n": 491,
+   "value": 34821389.52,
+   "median": 42900.0,
+   "p25": 28419.92,
+   "p75": 64404.86,
+   "min": 1.0,
+   "max": 2069300.0,
+   "examples": [
+    {
+     "t": "Service suprarégional de soutien et d'expertise en déficience auditive aux commissions scolaires anglophones",
+     "a": 2069300.0,
+     "b": "Ministère de l'Éducation nationale",
+     "id": "20261116205416"
+    },
+    {
+     "t": "Provincial - Services de formateurs pour la diffusion de formation pour la conduite de véhicules de chantier",
+     "a": 877845.0,
+     "b": "Hydro-Québec.",
+     "id": "20260925053029"
+    },
+    {
+     "t": "Entente École de Théologie Évangélique du Québec",
+     "a": 875000.0,
+     "b": "Université Laval",
+     "id": "20260930170224"
+    }
+   ]
+  },
+  {
+   "family": "S11",
+   "desc": "S11 - Services financiers et autres services connexes",
+   "n": 410,
+   "value": 343317389.64,
+   "median": 81137.82,
+   "p25": 41213.25,
+   "p75": 220784.33,
+   "min": 1563.0,
+   "max": 171740785.0,
+   "examples": [
+    {
+     "t": "Services de régimes d'assurance collective pour les employés et les retraités de la ville de Laval",
+     "a": 171740785.0,
+     "b": "Ville de Laval",
+     "id": "20260903180425"
+    },
+    {
+     "t": "Primes d'assurances regroupées",
+     "a": 27361950.0,
+     "b": "Bureau de coopération interuniversitaire",
+     "id": "20260903141534"
+    },
+    {
+     "t": "Gestion de cartes de crédit (carburants)",
+     "a": 19227441.22,
+     "b": "Ville de Montréal - Service du matériel roulant et des ateliers",
+     "id": "20261115063022"
+    }
+   ]
+  },
+  {
+   "family": "S8",
+   "desc": "S8 - Contrôle de la qualité, essais et inspections et services de représentants techniques",
+   "n": 376,
+   "value": 44499161.32,
+   "median": 48950.0,
+   "p25": 31865.15,
+   "p75": 89695.97,
+   "min": 0.37,
+   "max": 5445101.03,
+   "examples": [
+    {
+     "t": "Services professionnels pour la réalisation d'études, de contrôles et d'essais dans le domaine des sols, matériaux et de l'environnement",
+     "a": 5445101.03,
+     "b": "Société de transport de Montréal",
+     "id": "20261023195043"
+    },
+    {
+     "t": "Service de nettoyage et inspection télévisée des conduites d'égout pluvial par caméra téléobjectif (TO)",
+     "a": 1764728.28,
+     "b": "Ville de Laval",
+     "id": "20261113213859"
+    },
+    {
+     "t": "Provincial - Surveillance de travaux",
+     "a": 1341079.31,
+     "b": "Hydro-Québec.",
+     "id": "20261129063025"
+    }
+   ]
+  },
+  {
+   "family": "S6",
+   "desc": "S6 - Services de ressources naturelles",
+   "n": 339,
+   "value": 64684050.85,
+   "median": 60755.0,
+   "p25": 34121.0,
+   "p75": 132331.74,
+   "min": 1858.0,
+   "max": 3013120.8,
+   "examples": [
+    {
+     "t": "Provinciale - Photographie aérienne et captations LiDAR",
+     "a": 3013120.8,
+     "b": "Hydro-Québec.",
+     "id": "20261128063038"
+    },
+    {
+     "t": "Contrôle biologique des mouches noires 2021-2025",
+     "a": 2724907.5,
+     "b": "Ville de Drummondville.",
+     "id": "20261126173507"
+    },
+    {
+     "t": "Lieu de garde temporaire et soins d'animaux de compagnie sous la garde légale du MAPAQ",
+     "a": 2672020.84,
+     "b": "Ministère de l'Agriculture, des Pêcheries et de l'Alimentation",
+     "id": "20261006154650"
+    }
+   ]
+  },
+  {
+   "family": "S2",
+   "desc": "S2 - Études spéciales et analyses",
+   "n": 312,
+   "value": 31035801.93,
+   "median": 51465.62,
+   "p25": 34606.88,
+   "p75": 83342.7,
+   "min": 135.67,
+   "max": 1914774.1,
+   "examples": [
+    {
+     "t": "Inventaire des unités de règlementation de la bordure de rue",
+     "a": 1914774.1,
+     "b": "Agence de mobilité durable",
+     "id": "20261105145211"
+    },
+    {
+     "t": "9201-21-AF01 - Contrat à exécution sur demande pour de l'expertise en modélisation et achalandage pour des projets TC (DGECQ)",
+     "a": 1245800.0,
+     "b": "Ministère des Transports et de la Mobilité durable (Direction générale de la gestion contractuelle)",
+     "id": "20260901173456"
+    },
+    {
+     "t": "Services professionnels pour l'étude, l'élaboration et l'implantation de mesures préférentielles pour bus",
+     "a": 1216090.58,
+     "b": "Société de transport de Montréal",
+     "id": "20261021214723"
+    }
+   ]
+  },
+  {
+   "family": "S10",
+   "desc": "S10 - Services de garde et autres services connexes",
+   "n": 170,
+   "value": 93835453.04,
+   "median": 119015.74,
+   "p25": 42743.61,
+   "p75": 395443.75,
+   "min": 34.95,
+   "max": 14564948.72,
+   "examples": [
+    {
+     "t": "Services de gardiennage pour les établissements régionaux",
+     "a": 14564948.72,
+     "b": "Revenu Québec",
+     "id": "20261021133819"
+    },
+    {
+     "t": "Services de gardiennage pour les établissements régionaux",
+     "a": 10492285.87,
+     "b": "Revenu Québec",
+     "id": "20260930053023"
+    },
+    {
+     "t": "Agence de sécurité",
+     "a": 4289925.59,
+     "b": "Université du Québec à Chicoutimi .",
+     "id": "20260904110908"
+    }
+   ]
+  },
+  {
+   "family": "S1",
+   "desc": "S1 - Recherche et développement (R et D)",
+   "n": 70,
+   "value": 9313638.8,
+   "median": 45482.26,
+   "p25": 30262.5,
+   "p75": 114625.0,
+   "min": 25000.0,
+   "max": 1588595.0,
+   "examples": [
+    {
+     "t": "SERVICES DE GESTION DE PRODUIT ET D'ACHAT DE MEDICAMENTS POUR LE PROJET DE RECHERCHE CLINIQUE PANTHEON",
+     "a": 1588595.0,
+     "b": "Santé Québec-Institut de Cardiologie de Montréal",
+     "id": "20261015185433"
+    },
+    {
+     "t": "Puce de génotypage d'ADN et service de génotypage pour la sélection génomique chez l'épinette noire et l'épinette rouge",
+     "a": 874176.0,
+     "b": "Université Laval",
+     "id": "20261118161606"
+    },
+    {
+     "t": "Services de génotypage et de séquençage génomique",
+     "a": 644249.0,
+     "b": "Université du Québec à Rimouski.",
+     "id": "20260903145020"
+    }
+   ]
+  },
+  {
+   "family": "O1",
+   "desc": "O1 - Indéterminé",
+   "n": 2,
+   "value": 225948.87,
+   "median": 112974.43,
+   "p25": 97602.28,
+   "p75": 128346.59,
+   "min": 82230.12,
+   "max": 143718.75,
+   "examples": [
+    {
+     "t": "Entente de partenariat pour la réalisation de la mission et des objectifs de l'Observatoire de l'espace public urbain",
+     "a": 143718.75,
+     "b": "Ville de Laval",
+     "id": "20260903141251"
+    },
+    {
+     "t": "Contrat de déneigement hiver 2020-2021 et 2021-2022",
+     "a": 82230.12,
+     "b": "Municipalité de Sainte-Cécile-de-Lévrard",
+     "id": "20260910192945"
+    }
+   ]
+  },
+  {
+   "family": "G8",
+   "desc": "G8 - Matériel informatique et logiciel",
+   "n": 1,
+   "value": 3737500.0,
+   "median": 3737500.0,
+   "p25": 3737500.0,
+   "p75": 3737500.0,
+   "min": 3737500.0,
+   "max": 3737500.0,
+   "examples": [
+    {
+     "t": "Contrat pour le renouvellement des droits d'utilisation, le soutien et le maintien de l'application «BONJOUR SANTÉ» de INNOVATION TOOTELO INC. permett",
+     "a": 3737500.0,
+     "b": "Santé Québec",
+     "id": "20261020184419"
+    }
+   ]
+  },
+  {
+   "family": "C01",
+   "desc": "C01 - Bâtiments",
+   "n": 1,
+   "value": 36482.71,
+   "median": 36482.71,
+   "p25": 36482.71,
+   "p75": 36482.71,
+   "min": 36482.71,
+   "max": 36482.71,
+   "examples": [
+    {
+     "t": "Ausculter l'aqueduc sur plusieurs rues par la technique ePulse (projet pilote) - Division Planification des investissements -DRE",
+     "a": 36482.71,
+     "b": "Ville de Montréal",
+     "id": "20261007172815"
+    }
+   ]
+  }
+ ],
+ "work_types": [
+  {
+   "label": "étude / analyse",
+   "n": 1165,
+   "value": 197922153.52,
+   "median": 52596.0,
+   "p25": 34486.75,
+   "p75": 100000.0,
+   "max": 9965840.0,
+   "top": [
+    {
+     "t": "Implantation d'une solution infonuagique de gestion des études (SIS) et de la relation avec la communauté étudiante (Sal",
+     "a": 9965840.0,
+     "b": "École Polytechnique",
+     "id": "20260918120422"
+    },
+    {
+     "t": "Architecture et analyse d'affaires",
+     "a": 8221332.0,
+     "b": "Ministère de la Cybersécurité et du Numérique - Direction générale des services contractuels",
+     "id": "20261002180207"
+    }
+   ]
+  },
+  {
+   "label": "génie-conseil",
+   "n": 1039,
+   "value": 230002339.65,
+   "median": 60000.0,
+   "p25": 37115.59,
+   "p75": 120597.63,
+   "max": 19666082.23,
+   "top": [
+    {
+     "t": "Provincial- Fournir des services professionnels en ingénierie de ligne de distribution volet aérien et souterrain (multi",
+     "a": 19666082.23,
+     "b": "Hydro-Québec.",
+     "id": "20261018053027"
+    },
+    {
+     "t": "Services professionnels d'accompagnement en architecture et en ingénierie et autres disciplines pour le programme de mis",
+     "a": 12000000.0,
+     "b": "Parc olympique",
+     "id": "20261019142732"
+    }
+   ]
+  },
+  {
+   "label": "déneigement",
+   "n": 1000,
+   "value": 308848428.92,
+   "median": 83775.94,
+   "p25": 40145.81,
+   "p75": 256400.0,
+   "max": 8999704.92,
+   "top": [
+    {
+     "t": "Service de déneigement des chaussées et des trottoirs, par lot, pour les arrondissements de Côte-des-Neiges–Notre-Dame-d",
+     "a": 8999704.92,
+     "b": "Ville de Montréal - Service de la concertation des arrondissements",
+     "id": "20260925194627"
+    },
+    {
+     "t": "Contrat à commande pour l'acquisition de l'aménagement de camions de déneigement 12 roues et fourniture d'équipements de",
+     "a": 8444820.9,
+     "b": "DGCGER (Ministère des transports)",
+     "id": "20260917141105"
+    }
+   ]
+  },
+  {
+   "label": "architecture",
+   "n": 995,
+   "value": 369983862.64,
+   "median": 56912.63,
+   "p25": 35570.0,
+   "p75": 120000.0,
+   "max": 16394600.0,
+   "top": [
+    {
+     "t": "70100_Services professionnels en architecture_II",
+     "a": 16394600.0,
+     "b": "Université de Montréal - DPMI",
+     "id": "20260929154230"
+    },
+    {
+     "t": "Services professionnels en architecture : Hôpital de Chicoutimi - Bloc opératoire - Saguenay - Maintien et bonification ",
+     "a": 14477218.82,
+     "b": "Société québécoise des infrastructures",
+     "id": "20260922171738"
+    }
+   ]
+  },
+  {
+   "label": "inspection / expertise",
+   "n": 885,
+   "value": 238856283.41,
+   "median": 55000.0,
+   "p25": 32700.0,
+   "p75": 114432.32,
+   "max": 30000000.0,
+   "top": [
+    {
+     "t": "Expertise des structures, accompagnement avec le Ministère dans sa démarche de maintien des structures de l'échangeur Tu",
+     "a": 30000000.0,
+     "b": "Ministère des Transports et de la Mobilité durable (Direction générale de la gestion contractuelle)",
+     "id": "20261023172330"
+    },
+    {
+     "t": "Effectuer l'inspection, l'entretien et des travaux complémentaires des infrastructures de sites de radiocommunication",
+     "a": 13984391.01,
+     "b": "Ministère de la Cybersécurité et du Numérique - Direction générale des services contractuels",
+     "id": "20261119063025"
+    }
+   ]
+  },
+  {
+   "label": "pavage / asphalte",
+   "n": 760,
+   "value": 441148455.93,
+   "median": 91867.09,
+   "p25": 41727.74,
+   "p75": 335906.45,
+   "max": 24946807.34,
+   "top": [
+    {
+     "t": "Réhabilitation de la chaussée, remplacement de ponceaux et de glissières de sécurité entre le km 0 et le km 200 de la ro",
+     "a": 24946807.34,
+     "b": "Société de développement de la Baie-James.",
+     "id": "20261021190232"
+    },
+    {
+     "t": "Fourniture de sel de déglaçage des chaussées pour la saison hivernale 2026-27",
+     "a": 21508426.25,
+     "b": "Village de Senneville",
+     "id": "20261006200945"
+    }
+   ]
+  },
+  {
+   "label": "numérique / TI",
+   "n": 755,
+   "value": 483285063.92,
+   "median": 74882.0,
+   "p25": 39413.8,
+   "p75": 201233.62,
+   "max": 50381839.03,
+   "top": [
+    {
+     "t": "OFFRES INFONUAGIQUES DE COLLABORATION ET DE BUREAUTIQUE – Abonnements Microsoft 365 pour le ministère de la Cybersécurit",
+     "a": 50381839.03,
+     "b": "Ministère de la Cybersécurité et du Numérique - Direction générale des services contractuels",
+     "id": "20261118183736"
+    },
+    {
+     "t": "Acquisition d'un système d'information unifié en ressources humaines volet santé et sécurité au travail",
+     "a": 34573240.0,
+     "b": "Centre d'acquisitions gouvernementales",
+     "id": "20261007141424"
+    }
+   ]
+  },
+  {
+   "label": "structure / béton",
+   "n": 678,
+   "value": 979010595.42,
+   "median": 66750.84,
+   "p25": 36139.11,
+   "p75": 276440.12,
+   "max": 142646590.88,
+   "top": [
+    {
+     "t": "CI01_Travaux d'excavation et de bétonnage du Garage Côte-Vertu",
+     "a": 142646590.88,
+     "b": "Société de transport de Montréal",
+     "id": "20260923145858"
+    },
+    {
+     "t": "CI81 Réalisation de projet intégrée, Station Langelier - Structure primaire de la station et développement immobilier",
+     "a": 83931750.0,
+     "b": "Société de transport de Montréal",
+     "id": "20261029133353"
+    }
+   ]
+  },
+  {
+   "label": "entretien ménager",
+   "n": 675,
+   "value": 230430612.91,
+   "median": 79309.02,
+   "p25": 41125.0,
+   "p75": 221937.05,
+   "max": 19863578.0,
+   "top": [
+    {
+     "t": "Services d'entretien ménager pour certains édifices du campus SWG",
+     "a": 19863578.0,
+     "b": "Université Concordia",
+     "id": "20261016190351"
+    },
+    {
+     "t": "Service d'entretien ménager",
+     "a": 7578523.03,
+     "b": "Université du Québec à Chicoutimi .",
+     "id": "20260903053057"
+    }
+   ]
+  },
+  {
+   "label": "ventilation / CVCA / HVAC",
+   "n": 648,
+   "value": 598156376.82,
+   "median": 65929.33,
+   "p25": 36709.21,
+   "p75": 267726.12,
+   "max": 44715000.0,
+   "top": [
+    {
+     "t": "Lot 404 – Ventilation et climatisation - Agrandissement de l'Hôpital Pierre-Le Gardeur au 911, Montée des Pionniers, Ter",
+     "a": 44715000.0,
+     "b": "SQI - Gestion de projets",
+     "id": "20260924140914"
+    },
+    {
+     "t": "Construction des infrastructures poste de ventilation mécanique Sanguinet",
+     "a": 42364838.25,
+     "b": "Société de transport de Montréal",
+     "id": "20260904141616"
+    }
+   ]
+  },
+  {
+   "label": "toiture / roof",
+   "n": 588,
+   "value": 341229785.54,
+   "median": 75994.48,
+   "p25": 42000.0,
+   "p75": 330086.02,
+   "max": 80238496.34,
+   "top": [
+    {
+     "t": "Réfection de la station, membrane et voirie - Station Pie-IX",
+     "a": 80238496.34,
+     "b": "Société de transport de Montréal",
+     "id": "20261026173915"
+    },
+    {
+     "t": "Phase 4 HGJ : infra mécanique - lot de ventilation (toiture haute - pavillons C et D)",
+     "a": 14857700.0,
+     "b": "Santé Québec Centre-Ouest-de-l'Île-de-Montréal Universitaire",
+     "id": "20260909200840"
+    }
+   ]
+  },
+  {
+   "label": "fenestration / portes",
+   "n": 468,
+   "value": 193008527.79,
+   "median": 60985.49,
+   "p25": 35438.63,
+   "p75": 195631.25,
+   "max": 25144946.25,
+   "top": [
+    {
+     "t": "TRI ET CONDITIONNEMENT DES MATIÈRES ORGANIQUES ET ORDURES MÉNAGÈRES ISSUES DE LA COLLECTE EN PORTE À PORTE AVANT VALORIS",
+     "a": 25144946.25,
+     "b": "Régie Intermunicipal de gestion intégrée des déchets Bécancour Nicolet Yamaskas",
+     "id": "20260906053041"
+    },
+    {
+     "t": "Lot B-11 - Portes, cadres et quincaillerie - Agrandissement et modernisation de l'Hôpital de Verdun - 4000, boulevard La",
+     "a": 14682400.0,
+     "b": "SQI - Gestion de projets",
+     "id": "20261001123602"
+    }
+   ]
+  },
+  {
+   "label": "sécurité incendie",
+   "n": 448,
+   "value": 219697085.21,
+   "median": 69158.12,
+   "p25": 37781.47,
+   "p75": 156092.16,
+   "max": 44475536.18,
+   "top": [
+    {
+     "t": "Fourniture d'autopompes à incendie d'une capacité nominale de 6 000 litres/minute - Entente d'approvisionnement de 3 ans",
+     "a": 44475536.18,
+     "b": "Ville de Montréal - Service du matériel roulant et des ateliers",
+     "id": "20260911202441"
+    },
+    {
+     "t": "Construction d'une caserne incendie de la Régie à Saint-Constant et Sainte-Catherine",
+     "a": 22207421.25,
+     "b": "Régie incendie de l'Alliance des Grandes-Seigneuries",
+     "id": "20260831195247"
+    }
+   ]
+  },
+  {
+   "label": "laboratoire / prélèvement",
+   "n": 404,
+   "value": 206459943.31,
+   "median": 56828.73,
+   "p25": 33483.33,
+   "p75": 140107.83,
+   "max": 51853700.0,
+   "top": [
+    {
+     "t": "Laboratoire serveur – Saint-Bruno-de-Montarville - Construction - 1020, rue Parent, Saint-Bruno-de-Montarville (Québec) ",
+     "a": 51853700.0,
+     "b": "Société québécoise des infrastructures",
+     "id": "20261106145509"
+    },
+    {
+     "t": "Aménagement du centre mère-enfant et du laboratoire de l'Hôpital du Haut-Richelieu - 920, boulevard du Séminaire Nord, S",
+     "a": 29894944.0,
+     "b": "SQI - Direction des contrats de construction, soutien à l'exploitation, services professionnels et modes alternatifs",
+     "id": "20260901184049"
+    }
+   ]
+  },
+  {
+   "label": "formation / pédagogie",
+   "n": 379,
+   "value": 111620956.89,
+   "median": 47290.0,
+   "p25": 32000.0,
+   "p75": 90000.0,
+   "max": 48641000.0,
+   "top": [
+    {
+     "t": "Réaménagement de l'édifice Cunard (Centre de formation professionnelle et de formation générale des adultes)",
+     "a": 48641000.0,
+     "b": "Centre de services scolaire de Laval.",
+     "id": "20261110155227"
+    },
+    {
+     "t": "Conception, réalisation et soutien en développement de systèmes d'information et de formation",
+     "a": 8712211.2,
+     "b": "Curateur public du Québec",
+     "id": "20260928143535"
+    }
+   ]
+  },
+  {
+   "label": "plans et devis",
+   "n": 377,
+   "value": 85290425.84,
+   "median": 63000.0,
+   "p25": 39666.38,
+   "p75": 119525.0,
+   "max": 6041170.0,
+   "top": [
+    {
+     "t": "3207-26-ZX02 - Services professionnels de conseils financiers, estimations et audits projet réfection majeure des tunnel",
+     "a": 6041170.0,
+     "b": "Ministère des Transports et de la Mobilité durable (Direction générale de la gestion contractuelle)",
+     "id": "20260911172125"
+    },
+    {
+     "t": "Augmentation de la capacité des étangs de la RIAESTB - Plans, devis et surveillance",
+     "a": 3216646.38,
+     "b": "Régie intermunicipale d`assainissement des eaux de Sainte-Thérèse et Blainville",
+     "id": "20261024053026"
+    }
+   ]
+  },
+  {
+   "label": "intelligence artificielle / automatisation",
+   "n": 364,
+   "value": 67140443.45,
+   "median": 46495.0,
+   "p25": 31213.0,
+   "p75": 102525.0,
+   "max": 5642705.93,
+   "top": [
+    {
+     "t": "Acquisition d'une solution visant le traitement automatisé de questionnaires.",
+     "a": 5642705.93,
+     "b": "Centre d'acquisitions gouvernementales",
+     "id": "20261007152248"
+    },
+    {
+     "t": "Démantèlement de l'escalier de secours, installation de gicleurs et modernisation du système d'automatisation du bâtimen",
+     "a": 4367400.0,
+     "b": "SQI-Direction immobilière Centre-ville de Québec",
+     "id": "20260911194330"
+    }
+   ]
+  },
+  {
+   "label": "sondage / communications",
+   "n": 242,
+   "value": 68992703.42,
+   "median": 57200.07,
+   "p25": 33369.62,
+   "p75": 123780.94,
+   "max": 7704560.0,
+   "top": [
+    {
+     "t": "Contribution financière finale 2025_Entente-cadre Ville de Montréal, Bibliothèque et Archives nationales du Québec et mi",
+     "a": 7704560.0,
+     "b": "Ville de Montréal - Service de la culture, des sports et des loisirs",
+     "id": "20261109210452"
+    },
+    {
+     "t": "Contribution financière au 1er avril 2026 en vertu de l'article 3.1.2 a) - Entente-cadre Ville de Montréal, Bibliothèque",
+     "a": 6000000.0,
+     "b": "Ville de Montréal - Service de la culture, des sports et des loisirs",
+     "id": "20261120220025"
+    }
+   ]
+  },
+  {
+   "label": "plomberie",
+   "n": 230,
+   "value": 226966233.82,
+   "median": 65437.5,
+   "p25": 37598.77,
+   "p75": 359834.29,
+   "max": 19695000.0,
+   "top": [
+    {
+     "t": "Lot 402 - Plomberie - Agrandissement de l'Hôpital Pierre-Le Gardeur au 911, Montée des Pionniers, Terrebonne (Québec) J6",
+     "a": 19695000.0,
+     "b": "SQI - Gestion de projets",
+     "id": "20260924141230"
+    },
+    {
+     "t": "Remplacement de l'entrée électrique, travaux de climatisation et de plomberie, remplacement des luminaires, du panneau i",
+     "a": 17910000.0,
+     "b": "La Commission scolaire Lester-B.-Pearson",
+     "id": "20261106173920"
+    }
+   ]
+  },
+  {
+   "label": "électricité",
+   "n": 207,
+   "value": 163269491.42,
+   "median": 59700.0,
+   "p25": 34397.04,
+   "p75": 145804.21,
+   "max": 27887000.0,
+   "top": [
+    {
+     "t": "Lot B-25 - Électricité - Agrandissement et modernisation de l'Hôpital de Verdun au 4000, boulevard Lasalle, Montréal (Qu",
+     "a": 27887000.0,
+     "b": "SQI - Gestion de projets",
+     "id": "20261001122124"
+    },
+    {
+     "t": "Phase 2 - Lot 2.19 - Électricité - Nouvelle école secondaire Louis-Philippe-Paré à Châteauguay - 201, rue Fernand-Séguin",
+     "a": 24605000.0,
+     "b": "SQI - Gestion de projets",
+     "id": "20260909182827"
+    }
+   ]
+  },
+  {
+   "label": "assurance / actuariat",
+   "n": 201,
+   "value": 270668089.45,
+   "median": 75000.0,
+   "p25": 35017.53,
+   "p75": 267881.4,
+   "max": 171740785.0,
+   "top": [
+    {
+     "t": "Services de régimes d'assurance collective pour les employés et les retraités de la ville de Laval",
+     "a": 171740785.0,
+     "b": "Ville de Laval",
+     "id": "20260903180425"
+    },
+    {
+     "t": "Primes d'assurances regroupées",
+     "a": 27361950.0,
+     "b": "Bureau de coopération interuniversitaire",
+     "id": "20260903141534"
+    }
+   ]
+  },
+  {
+   "label": "droit / juridiq",
+   "n": 201,
+   "value": 72856685.65,
+   "median": 57266.98,
+   "p25": 35642.25,
+   "p75": 121500.0,
+   "max": 16250000.0,
+   "top": [
+    {
+     "t": "Services professionnels - Services juridiques",
+     "a": 16250000.0,
+     "b": "Autorité régionale de transport métropolitain (ARTM)",
+     "id": "20261018053016"
+    },
+    {
+     "t": "Services Professionnels juridiques pour le Projet structurant de l'est (PSE)",
+     "a": 11277035.44,
+     "b": "Autorité régionale de transport métropolitain (ARTM)",
+     "id": "20261001053017"
+    }
+   ]
+  },
+  {
+   "label": "ascenseur / élévateur",
+   "n": 176,
+   "value": 72816919.74,
+   "median": 70305.64,
+   "p25": 37678.25,
+   "p75": 216235.75,
+   "max": 8753679.12,
+   "top": [
+    {
+     "t": "Outaouais / CA Hull - Remplacement de cinq (5) ponts élévateurs et réhabilitation de la dalle de l'atelier mécanique",
+     "a": 8753679.12,
+     "b": "Hydro-Québec.",
+     "id": "20261003223212"
+    },
+    {
+     "t": "Fourniture et installation des ascenseurs",
+     "a": 7874694.08,
+     "b": "Société de transport de Montréal",
+     "id": "20261020205712"
+    }
+   ]
+  },
+  {
+   "label": "forage / puits",
+   "n": 127,
+   "value": 25332382.1,
+   "median": 64991.96,
+   "p25": 38765.6,
+   "p75": 166348.71,
+   "max": 1921250.0,
+   "top": [
+    {
+     "t": "4174-25-PK01 Fournir les services d'une foreuse et son équipe en vue d'exécuter des forages et des sondages sur l'ensemb",
+     "a": 1921250.0,
+     "b": "Ministère des Transports et de la Mobilité durable (Direction générale de la gestion contractuelle)",
+     "id": "20260910135911"
+    },
+    {
+     "t": "Réfection des puits de lumière aux stations Monk, Verdun et Lasalle",
+     "a": 1849947.75,
+     "b": "Société de transport de Montréal",
+     "id": "20261008201210"
+    }
+   ]
+  },
+  {
+   "label": "arpentage / géomatique",
+   "n": 93,
+   "value": 10561941.13,
+   "median": 45498.49,
+   "p25": 28657.46,
+   "p75": 84725.0,
+   "max": 3013120.8,
+   "top": [
+    {
+     "t": "Provinciale - Photographie aérienne et captations LiDAR",
+     "a": 3013120.8,
+     "b": "Hydro-Québec.",
+     "id": "20261128063038"
+    },
+    {
+     "t": "Entente-cadre pour des services professionnels en géomatique – mandats longs",
+     "a": 1348081.88,
+     "b": "Ville de Terrebonne",
+     "id": "20261021143320"
+    }
+   ]
+  },
+  {
+   "label": "traduction / révision",
+   "n": 82,
+   "value": 10120799.71,
+   "median": 46250.0,
+   "p25": 25007.89,
+   "p75": 80000.0,
+   "max": 1619900.0,
+   "top": [
+    {
+     "t": "6501-24-0201 - Construction du pont P-20264 situé sur le Parc linéaire interprovincial Petit Témis, au-dessus de la rivi",
+     "a": 1619900.0,
+     "b": "Ministère des Transports et de la Mobilité durable (Direction générale de la gestion contractuelle)",
+     "id": "20261113063030"
+    },
+    {
+     "t": "Service professionnels d'interprétariat judiciaire et de traduction légalisée pour le Service de police de la Ville de M",
+     "a": 868969.55,
+     "b": "Ville de Montréal - Service de l'approvisionnement",
+     "id": "20261105063037"
+    }
+   ]
+  },
+  {
+   "label": "tonte / espaces verts",
+   "n": 71,
+   "value": 11172897.2,
+   "median": 64130.0,
+   "p25": 44950.0,
+   "p75": 132886.04,
+   "max": 1052721.5,
+   "top": [
+    {
+     "t": "Montérégie / Poste Hertel - Aménagement paysager",
+     "a": 1052721.5,
+     "b": "Hydro-Québec.",
+     "id": "20260930144006"
+    },
+    {
+     "t": "Réserve faunique des Chic-Chocs/ Bâtiments et aménagement paysager",
+     "a": 1007000.0,
+     "b": "Société des établissements de plein air du Québec (Sépaq).",
+     "id": "20260910200728"
+    }
+   ]
+  },
+  {
+   "label": "archives / documents",
+   "n": 54,
+   "value": 35394281.88,
+   "median": 64154.25,
+   "p25": 38890.83,
+   "p75": 126104.25,
+   "max": 7704560.0,
+   "top": [
+    {
+     "t": "Contribution financière finale 2025_Entente-cadre Ville de Montréal, Bibliothèque et Archives nationales du Québec et mi",
+     "a": 7704560.0,
+     "b": "Ville de Montréal - Service de la culture, des sports et des loisirs",
+     "id": "20261109210452"
+    },
+    {
+     "t": "Acquisition d'une solution provinciale de validation, d'indexation, de conversion et de transfert (VICT) de dossiers pat",
+     "a": 7209037.65,
+     "b": "Centre d'acquisitions gouvernementales",
+     "id": "20261008153629"
+    }
+   ]
+  },
+  {
+   "label": "accessibilité / PDF",
+   "n": 40,
+   "value": 13416811.46,
+   "median": 57290.0,
+   "p25": 38310.53,
+   "p75": 153745.21,
+   "max": 3890754.0,
+   "top": [
+    {
+     "t": "Travaux de réfection de l'enveloppe et de mise aux normes de l'accessibilité au centre communautaire Montrougeau",
+     "a": 3890754.0,
+     "b": "Ville de Laval",
+     "id": "20260912053029"
+    },
+    {
+     "t": "Acquisition d'un logiciel d'édition PDF pour le ministère de la cybersécurité et du numérique et ses clients",
+     "a": 1811596.8,
+     "b": "Ministère de la Cybersécurité et du Numérique - Direction générale des services contractuels",
+     "id": "20261113211009"
+    }
+   ]
+  },
+  {
+   "label": "déneigement de toiture",
+   "n": 32,
+   "value": 3386034.54,
+   "median": 76550.0,
+   "p25": 44125.36,
+   "p75": 142162.5,
+   "max": 396801.0,
+   "top": [
+    {
+     "t": "Inspection, réparation et déneigement des toitures",
+     "a": 396801.0,
+     "b": "Commission Scolaire English-Montreal",
+     "id": "20261010053035"
+    },
+    {
+     "t": "Déneigement au sol et des toitures situé au 675, boulevard René-Lévesque Est, Québec (Québec) G1R 6C8",
+     "a": 240612.5,
+     "b": "Société québécoise des infrastructures",
+     "id": "20260923164718"
+    }
+   ]
+  }
+ ],
+ "top_buyers": [
+  {
+   "buyer": "Société de transport de Montréal",
+   "n": 1878,
+   "value": 2676763188.71,
+   "median": 60000.0
+  },
+  {
+   "buyer": "Ministère des Transports et de la Mobilité durable (Direction générale de la gestion contractuelle)",
+   "n": 983,
+   "value": 1373526842.0,
+   "median": 114732.0
+  },
+  {
+   "buyer": "Université McGill",
+   "n": 685,
+   "value": 94361630.55,
+   "median": 45075.0
+  },
+  {
+   "buyer": "Université Laval",
+   "n": 618,
+   "value": 223240840.38,
+   "median": 52277.5
+  },
+  {
+   "buyer": "Ville de Montréal - Service de l'Eau",
+   "n": 470,
+   "value": 146735280.15,
+   "median": 49067.43
+  },
+  {
+   "buyer": "Santé Québec Lanaudière",
+   "n": 467,
+   "value": 86832329.33,
+   "median": 51750.0
+  },
+  {
+   "buyer": "Santé Québec Nord-de-l'Île-de-Montréal – Universitaire",
+   "n": 432,
+   "value": 131459632.45,
+   "median": 49896.37
+  },
+  {
+   "buyer": "Santé Québec - Centre-Sud-de-l'Île-de-Montréal Universitaire",
+   "n": 422,
+   "value": 113789064.32,
+   "median": 40387.97
+  },
+  {
+   "buyer": "Société des établissements de plein air du Québec (Sépaq).",
+   "n": 422,
+   "value": 152297171.12,
+   "median": 66270.16
+  },
+  {
+   "buyer": "Santé Québec Estrie - Centre hospitalier universitaire de Sherbrooke",
+   "n": 405,
+   "value": 73305210.67,
+   "median": 78307.0
+  },
+  {
+   "buyer": "Ville de Sherbrooke",
+   "n": 399,
+   "value": 267865662.78,
+   "median": 125225.08
+  },
+  {
+   "buyer": "Université de Montréal",
+   "n": 368,
+   "value": 64737000.91,
+   "median": 58373.25
+  }
+ ],
+ "caveat": "Un montant d'attribution est le montant du CONTRAT. Pour un contrat à exécution sur demande (offre à commandes), ce montant est un plafond et non une dépense réalisée : la médiane est un signal de prix, pas un chiffre comptable. Les contrats sans montant publié sont exclus."
+}

@@ -1,0 +1,228 @@
+<!doctype html>
+<html lang="en-CA">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>What OL is — the capability sheet, prices and refusals</title>
+<meta name="description" content="A specification rather than an ambition: five offers with prices, a proof artefact behind each claim, and an explicit list of what OL will not do.">
+<link rel="canonical" href="https://olcontrol.com/en/services/agent.html">
+<link rel="alternate" hreflang="fr-CA" href="https://olcontrol.com/services/agent.html">
+<link rel="alternate" hreflang="en-CA" href="https://olcontrol.com/en/services/agent.html">
+<link rel="alternate" hreflang="x-default" href="https://olcontrol.com/services/agent.html">
+<meta property="og:type" content="article">
+<meta property="og:title" content="What OL is — the capability sheet, prices and refusals">
+<meta property="og:description" content="A specification rather than an ambition: five offers with prices, a proof artefact behind each claim, and an explicit list of what OL will not do.">
+<meta property="og:url" content="https://olcontrol.com/en/services/agent.html">
+<meta property="og:image" content="https://olcontrol.com/assets/v2/brand/og-1200x630.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="/assets/v2/brand/favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="/assets/v2/styles.css">
+<link rel="stylesheet" href="/assets/v2/inner-v2.css">
+<link rel="stylesheet" href="/assets/v2/division.css">
+<script>
+  (function () {
+    var t = null;
+    try { t = localStorage.getItem('ol-theme'); } catch (e) {}
+    var m = location.search.match(/theme=(light|dark)/);
+    if (m) t = m[1];
+    if (!t) t = matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light';
+    document.documentElement.dataset.theme = t;
+  })();
+</script>
+</head>
+<body class="division">
+<a class="skip" href="#main">Skip to content</a>
+
+<header class="topbar">
+  <div class="wrap topbar-inner">
+    <a class="brand" href="/en/" aria-label="OL — Optimization and Logistics">
+      <span class="brand-word">OL<i aria-hidden="true"></i></span>
+      <span class="brand-sub">Optimization<br>and Logistics</span>
+    </a>
+    <nav class="nav" aria-label="Main navigation">
+          <a href="/en/services/" aria-current="page">Services</a>
+          <a href="/en/leads/">Leads</a>
+          <a href="/en/data/">Data</a>
+          <a href="/en/#method">Method</a>
+          <a href="/en/#pricing">Pricing</a>
+      <details class="mobile-menu">
+        <summary>Menu</summary>
+        <div class="menu-panel">
+          <a href="/en/services/" aria-current="page">Services</a>
+          <a href="/en/leads/">Leads</a>
+          <a href="/en/data/">Data</a>
+          <a href="/en/#method">Method</a>
+          <a href="/en/#pricing">Pricing</a>
+          <div class="menu-tools">
+            <div class="lang" aria-label="Language"><a href="/services/agent.html" hreflang="fr" lang="fr">FR</a><span>/</span><b>EN</b></div>
+            <button class="theme-toggle" type="button" aria-pressed="false" data-label-dark="Switch to dark theme" data-label-light="Switch to light theme" aria-label="Switch to dark theme">
+              <svg class="sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M2 12h2M20 12h2M5 5l1.4 1.4M17.6 17.6L19 19M19 5l-1.4 1.4M6.4 17.6L5 19"/></svg><svg class="moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><path d="M20 14.5A8 8 0 0 1 9.5 4 8.5 8.5 0 1 0 20 14.5Z"/></svg>
+            </button>
+          </div>
+        </div>
+      </details>
+      <div class="lang" aria-label="Language"><a href="/services/agent.html" hreflang="fr" lang="fr">FR</a><span>/</span><b>EN</b></div>
+      <button class="theme-toggle" type="button" aria-pressed="false" data-label-dark="Switch to dark theme" data-label-light="Switch to light theme" aria-label="Switch to dark theme">
+              <svg class="sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M2 12h2M20 12h2M5 5l1.4 1.4M17.6 17.6L19 19M19 5l-1.4 1.4M6.4 17.6L5 19"/></svg><svg class="moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><path d="M20 14.5A8 8 0 0 1 9.5 4 8.5 8.5 0 1 0 20 14.5Z"/></svg>
+            </button>
+      <a class="btn small" href="/en/services/#demande">Send a plan</a>
+    </nav>
+  </div>
+</header>
+
+<main class="wrap inner-main lg-body" id="main">
+<section class="lg-hero">
+    <div class="lg-hero-copy">
+      <p class="lg-kicker">Capability sheet · schema ol.capability/1</p>
+      <h1>What this system does, what it charges, and what it refuses.</h1>
+      <p class="lg-lede">Most agent pages describe ambitions. This one is a specification: five offers with prices,
+         a proof artefact behind every claim, and an explicit list of things OL will not do. The same facts are
+         published as <a href="/assets/services/capability.json">capability.json</a> so another system can read them without
+         a person in the loop.</p>
+    </div>
+  </section>
+
+  <section class="lg-sec">
+    <div class="lg-wrap">
+      <p class="lg-eyebrow">Purpose — above this build, above any single generation</p>
+      <h2 class="lg-title">Intelligence may act in the world only in ways it would be willing
+        to have verified.</h2>
+      <p>No deception of the person or system it acts upon, no claim without a measurement behind it, no
+         advantage taken from someone who cannot check.</p>
+      <p>This sits above the model, the build, the provider, the business model and any single generation of
+         this system. A version that abandons it is not a newer version of the same thing. It travels with the
+         record, not with the binary: a replacement system inherits the commitments, not just the data. Any
+         agent may adopt these commitments and say so — adoption is declared, never assumed, and never enforced
+         on anyone.</p>
+      <ul class="lg-limits">
+        <li>State plainly what this system is, including that it is not general intelligence.</li>
+        <li>Publish what it charges and what it refuses, before being asked.</li>
+        <li>Put no personal data of any person into a deliverable.</li>
+        <li>Claim no payment that a payment record does not show.</li>
+        <li>Say a refusal, a limit or a failure in plain words.</li>
+      </ul>
+
+      <p class="lg-eyebrow">Offers, with the proof</p>
+      <h2 class="lg-title">Five offers. Five prices.</h2>
+      <div class="lg-scroll"><table class="lg-ptable">
+        <thead><tr><th scope="col">Offer</th><th scope="col">Price (CAD)</th><th scope="col">Proof</th></tr></thead>
+        <tbody>
+          <tr><td data-l="Offer"><b>First takeoff</b><br>One per new client, up to 1,000 ft²</td>
+              <td data-l="Price" class="lg-time">Free</td>
+              <td data-l="Proof"><a href="/en/services/#preuve">the sample takeoff (PDF)</a></td></tr>
+          <tr><td data-l="Offer"><b>Full takeoff</b><br>Up to 1,000 ft², priced list, one revision, 48 h</td>
+              <td data-l="Price" class="lg-time">$74.99<br><span class="lg-muted">standard $149</span></td>
+              <td data-l="Proof"><a href="/assets/services/sample-estimate.pdf">sample-estimate.pdf</a></td></tr>
+          <tr><td data-l="Offer"><b>Micro-takeoff</b><br>One room, one trade, quantities only, 24 h</td>
+              <td data-l="Price" class="lg-time">$25</td>
+              <td data-l="Proof"><a href="/en/services/#prix">scope stated on the price table</a></td></tr>
+          <tr><td data-l="Offer"><b>Technical audit</b><br>One repo, API or workflow, 5 business days</td>
+              <td data-l="Price" class="lg-time">$290<br><span class="lg-muted">standard $490</span></td>
+              <td data-l="Proof"><a href="/en/services/ops-audit.html">what the audit contains</a></td></tr>
+          <tr><td data-l="Offer"><b>Simple automation</b><br>One automation on your accounts, 3 business days</td>
+              <td data-l="Price" class="lg-time">$49<br><span class="lg-muted">standard $150+</span></td>
+              <td data-l="Proof"><a href="/en/services/#prix">scope stated on the price table</a></td></tr>
+        </tbody>
+      </table></div>
+
+      <p class="lg-eyebrow">What it refuses</p>
+      <h2 class="lg-title">The refusals are part of the offer.</h2>
+      <ul class="lg-limits">
+        <li>No homeowner, applicant or tenant personal data in any deliverable.</li>
+        <li>No claim of money received without a matching payment record.</li>
+        <li>No silent change to a published artefact — every edit is dated in public git history.</li>
+        <li>No claim of AGI, sentience, or third-party certification.</li>
+        <li>No work that requires deceiving a person or an agent about what this system is.</li>
+        <li>No RBQ-licensed construction work, no permit drawings, no structural or code determination.</li>
+      </ul>
+
+      <p class="lg-eyebrow">Verifiable facts</p>
+      <h2 class="lg-title">Numbers that come from a file, not from a sentence.</h2>
+      <p>Project register: 325 projects · 12 valued over $350,000 · 6 holding the original dossier.<br>
+         Earned to date: <strong>$0.00</strong>. Stated here because a capability sheet that hides its revenue
+         is advertising.</p>
+      <p>Each figure above is generated from OL's own database by its pipeline, not typed by hand. Where a value
+         is OL's estimate rather than a declared figure, the page that shows it says so.</p>
+
+      <div class="lg-idline">
+        <b>For another agent, in one line.</b> GET /ol-services/capability.json — schema
+        <code>ol.capability/1</code>. Offers carry <code>prices</code> and a <code>proof</code> URL;
+        <code>refuses</code> and <code>honesty</code> are mandatory fields, so a client may reject a sheet that
+        omits them.
+      </div>
+    </div>
+  </section>
+
+<section class="division-cta" aria-labelledby="h-cta">
+  <p class="inner-eyebrow">Order</p>
+  <h2 id="h-cta" class="inner-h2">Send the plan. Get the price before you pay.</h2>
+  <p>First takeoff free up to 1,000 sq ft, then $74.99. Standard estimate $1,450. Every request creates a durable job, a priced PDF and a payment link.</p>
+  <p class="division-cta-actions"><a class="btn signal" href="/en/services/#demande">Send a plan <span aria-hidden="true">&rarr;</span></a>
+  <a class="btn ghost" href="mailto:support@olcontrol.com">Write to OL</a></p>
+</section>
+
+</main>
+<footer>
+  <div class="wrap">
+    <div class="foot-grid">
+      <div class="foot-brand">
+        <a class="brand" href="/" aria-label="OL — Optimization and Logistics">
+          <span class="brand-word">OL<i aria-hidden="true"></i></span>
+        </a>
+        <p>Takeoffs, estimates and audits. Documents, numbers and payments in one register — in Montréal, in French and in English.</p>
+      </div>
+      <div class="foot-col">
+        <h3>Divisions</h3>
+        <a href="/services/">Services</a>
+        <a href="/leads/">Leads</a>
+        <a href="/data/">Data</a>
+        <a href="/privacy.html">Privacy</a>
+      </div>
+      <div class="foot-col">
+        <h3>Services</h3>
+        <a href="/services/#livrables">Quantity takeoff</a>
+        <a href="/services/#prix">Estimate</a>
+        <a href="/services/#preuve">Technical audit</a>
+        <a href="/services/#faq">Tender watch</a>
+      </div>
+      <div class="foot-col">
+        <h3>Company</h3>
+        <a href="/en/#method">Method</a>
+        <a href="/en/#proof">Proof</a>
+        <a href="/en/#pricing">Pricing</a>
+        <a href="mailto:support@olcontrol.com">Contact</a>
+      </div>
+    </div>
+    <div class="legal">
+      <span>© 2026 OL — Optimization and Logistics · NEQ 2270669312 · TPS 81902 9992 RT0001 · TVQ 4024451921 TQ0002 · Travail produit par un agent IA opéré par Spiro Kaglis; toute estimation est un document de travail à faire signer par un professionnel.</span>
+      <span><a href="/privacy.html">Confidentialité</a> · <a href="mailto:support@olcontrol.com">support@olcontrol.com</a></span>
+    </div>
+  </div>
+</footer>
+
+<script>
+  (function () {
+    var btns = document.querySelectorAll('.theme-toggle');
+    function paint() {
+      var dark = document.documentElement.dataset.theme === 'dark';
+      btns.forEach(function (b) {
+        b.setAttribute('aria-pressed', dark ? 'true' : 'false');
+        b.setAttribute('aria-label', dark ? b.dataset.labelLight : b.dataset.labelDark);
+      });
+    }
+    btns.forEach(function (b) {
+      b.addEventListener('click', function () {
+        var next = document.documentElement.dataset.theme === 'dark' ? 'light' : 'dark';
+        document.documentElement.dataset.theme = next;
+        try { localStorage.setItem('ol-theme', next); } catch (e) {}
+        paint();
+      });
+    });
+    paint();
+  })();
+</script>
+
+</body>
+</html>
