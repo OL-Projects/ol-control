@@ -1,7 +1,7 @@
 {
  "schema": "ol.control.proof/1",
- "build": "1393f3b37855",
- "generated": "2026-11-14T13:28:17Z",
+ "build": "d4917008df31",
+ "generated": "2026-12-10T05:41:29Z",
  "algorithm": "sha256",
  "note": "Recomputed in the visitor's browser and in CI. A mismatch is a refusal, not a warning.",
  "files": [
@@ -36,6 +36,36 @@
    "bytes": 11097
   },
   {
+   "path": "assets/v2/brand/favicon.svg",
+   "sha256": "5a7385bf8c172de8c38374a8c9e2beb533e61dac4d4aa7068921437f57ecf983",
+   "bytes": 366
+  },
+  {
+   "path": "assets/v2/brand/ol-mark.svg",
+   "sha256": "0983dfa6233639cf705ccb28a30773c7ef0a25adccfb0c0ee3c4545cef37f6b5",
+   "bytes": 375
+  },
+  {
+   "path": "assets/v2/fonts/instrument-sans-latin.woff2",
+   "sha256": "6219bc4bfdfc5d9b2201dcdf046218b122a758f932e25ed5f168f929b7ca2311",
+   "bytes": 29904
+  },
+  {
+   "path": "assets/v2/fonts/plex-mono-400.woff2",
+   "sha256": "52de70091213c9eab340e2a7ac59e7b6b2b94e089bf69ef38479b22cfde4274c",
+   "bytes": 10016
+  },
+  {
+   "path": "assets/v2/fonts/plex-mono-500.woff2",
+   "sha256": "f17f51948d10b67d907393ccbac551912f2c2bd2c5af19be3aabe2f456f8fe54",
+   "bytes": 10056
+  },
+  {
+   "path": "assets/v2/styles.css",
+   "sha256": "130321ee805c3f7817e2729d87a7cf80c1ffdade0bce0b253ae77196bdb2ad95",
+   "bytes": 25488
+  },
+  {
    "path": "avatar-1024.png",
    "sha256": "aece6e7301b5252d42af90b282053930a72bf1b25cd17b3cad012cc69a877dd6",
    "bytes": 9682
@@ -52,8 +82,8 @@
   },
   {
    "path": "en/index.html",
-   "sha256": "131925391917b897741bf3245064cb8847cc184aa5085a8dde775c39175dffad",
-   "bytes": 44124
+   "sha256": "55f479407c69628db24ada32f03a76016dad77420559a0f740670ea3034cbec7",
+   "bytes": 17876
   },
   {
    "path": "en/start.html",
@@ -62,8 +92,8 @@
   },
   {
    "path": "index.html",
-   "sha256": "ee02bf7eb33d197e67beeb54d654c3e0855c5a83c81149487ee8d4a6c4101123",
-   "bytes": 47735
+   "sha256": "850a8c28439ecabaac124dcce27a03921b5e3b6da187ff511f1e3adc7b2b9b92",
+   "bytes": 18723
   },
   {
    "path": "og.png",
