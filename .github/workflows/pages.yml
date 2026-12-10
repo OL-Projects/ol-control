@@ -29,6 +29,14 @@ jobs:
       - name: Verify the published receipt
         run: python3 proof.py --check
 
+      # A structured-data price that differs from the price printed on the page is
+      # a lie a crawler repeats faster than a human can correct it, and an
+      # Organization node that loses its identifiers on some URLs stops naming the
+      # corporation. Local mode only: the vendor validator is a third-party service
+      # whose 405/429 says nothing about these bytes (measured 2026-12-10).
+      - name: Structured data must agree with the page
+        run: python3 tools/structured-data-audit.py --local --no-validator
+
       # The proof page (/preuves.html, /en/proof.html) says every source it cites
       # was contacted. This is what makes that true of *this* deploy rather than of
       # whatever day the file was last edited: re-survey the sources now, so the page

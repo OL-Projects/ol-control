@@ -65,7 +65,49 @@ PRODUCTS: dict[str, dict] = {
         "unit": "MON",
         "offer_name": "Monthly subscription",
     },
+    # Measured 2026-12-10: both pages print three tier prices and carried no
+    # Service. Prices are read from the page's own "Three ways to buy it" /
+    # "Trois façons de l'acheter" block.
+    "https://olcontrol.com/services/intel.html": {
+        "name": "Veille de projets — Montréal et Laval",
+        "serviceType": "Veille de projets de construction",
+        "variants": [
+            {"offer_name": "Numéro unique — trimestre courant", "price": 149.0, "unit": None},
+            {"offer_name": "Abonnement hebdomadaire", "price": 99.0, "unit": "MON"},
+            {"offer_name": "Territoire — une ville ou un arrondissement", "price": 299.0, "unit": "MON"},
+        ],
+    },
+    "https://olcontrol.com/en/services/intel.html": {
+        "name": "Project watch — Montreal and Laval",
+        "serviceType": "Construction project watch",
+        "variants": [
+            {"offer_name": "Single issue — current quarter", "price": 149.0, "unit": None},
+            {"offer_name": "Weekly subscription", "price": 99.0, "unit": "MON"},
+            {"offer_name": "Territory — one city or borough", "price": 299.0, "unit": "MON"},
+        ],
+    },
+    "https://olcontrol.com/services/loi96-site-web.html": {
+        "name": "Contrôle de langue d'un site web (Loi 96)",
+        "serviceType": "Contrôle de conformité linguistique de site web",
+        "price": 299.0,
+        "unit": None,
+        "offer_name": "Contrôle complet, livré en PDF",
+    },
+    "https://olcontrol.com/en/services/loi96-website.html": {
+        "name": "Website language check (Bill 96)",
+        "serviceType": "Website language compliance check",
+        "price": 299.0,
+        "unit": None,
+        "offer_name": "Full check, delivered as a PDF",
+    },
 }
+
+
+def variants_of(spec: dict) -> list[dict]:
+    """A product is either one priced offer or a tiered list of them."""
+    return spec.get("variants") or [
+        {"offer_name": spec["offer_name"], "price": spec["price"], "unit": spec.get("unit")}
+    ]
 
 
 def visible_text(html: str) -> str:
@@ -99,30 +141,42 @@ def area_served(graph: list[dict]) -> list[dict] | None:
     return org.get("areaServed") if org else None
 
 
-def service_node(canon: str, spec: dict, area: list[dict] | None) -> dict:
+def offer_node(canon: str, v: dict, svc_id: str, idx: int, many: bool) -> dict:
     offer: dict = {
         "@type": "Offer",
-        "name": spec["offer_name"],
-        "price": spec["price"],
+        "name": v["offer_name"],
+        "price": v["price"],
         "priceCurrency": "CAD",
         "availability": "https://schema.org/InStock",
         "url": canon,
     }
-    if spec["unit"]:
+    if many:
+        offer["@id"] = f"{canon}#offer-{idx}"
+        offer["itemOffered"] = {"@id": svc_id}
+    if v.get("unit"):
         offer["priceSpecification"] = {
             "@type": "UnitPriceSpecification",
-            "price": spec["price"],
+            "price": v["price"],
             "priceCurrency": "CAD",
-            "unitCode": spec["unit"],
+            "unitCode": v["unit"],
             "billingIncrement": 1,
         }
+    return offer
+
+
+def service_node(canon: str, spec: dict, area: list[dict] | None) -> dict:
+    svc_id = f"{canon}#service"
+    vs = variants_of(spec)
+    many = len(vs) > 1
+    offers = ([offer_node(canon, v, svc_id, i + 1, True) for i, v in enumerate(vs)]
+              if many else offer_node(canon, vs[0], svc_id, 1, False))
     node: dict = {
         "@type": "Service",
-        "@id": f"{canon}#service",
+        "@id": svc_id,
         "name": spec["name"],
         "serviceType": spec["serviceType"],
         "provider": {"@id": ORG_ID},
-        "offers": offer,
+        "offers": offers,
     }
     if area:
         node["areaServed"] = area
@@ -151,8 +205,9 @@ def main(argv: list[str]) -> int:
             failed.append(f"{rel}: canonical is {real_canon}, PRODUCTS says {canon}")
             continue
 
-        if not price_is_printed(html, spec["price"]):
-            failed.append(f"{rel}: price {spec['price']} is NOT printed on the page — refusing")
+        if not all(price_is_printed(html, v["price"]) for v in variants_of(spec)):
+            missing = [v["price"] for v in variants_of(spec) if not price_is_printed(html, v["price"])]
+            failed.append(f"{rel}: price(s) {missing} NOT printed on the page — refusing")
             continue
 
         m = BLOCK_RE.search(html)
@@ -160,7 +215,8 @@ def main(argv: list[str]) -> int:
             failed.append(f"{rel}: no ol:seo-jsonld block to extend")
             continue
         if verify_only:
-            print(f"  ok     {rel}  price {spec['price']} printed, block present")
+            prices = [v["price"] for v in variants_of(spec)]
+            print(f"  ok     {rel}  price(s) {prices} printed, block present")
             continue
 
         graph = json.loads(m.group(2))["@graph"]

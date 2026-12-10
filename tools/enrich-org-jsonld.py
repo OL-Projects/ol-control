@@ -66,6 +66,20 @@ ORG_EXTRA = {
     ],
     # Verified 200 on 2026-12-10; see evidence identifier-verify.json.
     "sameAs": ["https://github.com/OL-Projects"],
+    # Present on the homepage node; absent from the guide pages until
+    # 2026-12-10, so the same @id carried two different shapes. Copied
+    # verbatim from the homepage graph, not invented.
+    "contactPoint": {
+        "@type": "ContactPoint",
+        "contactType": "customer support",
+        "email": "support@olcontrol.com",
+        "availableLanguage": ["fr", "en"],
+    },
+    "areaServed": [
+        {"@type": "AdministrativeArea", "name": "Québec"},
+        {"@type": "Country", "name": "Canada"},
+    ],
+    "knowsLanguage": ["fr-CA", "en-CA"],
 }
 
 # Insert after this key so the graph keeps a stable, readable order.

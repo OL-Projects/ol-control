@@ -13,9 +13,14 @@
 <meta property="og:title" content="Veille de projets — Montréal et Laval · OL">
 <meta property="og:description" content="Chaque semaine, une liste sourcée des démolitions, reconstructions et agrandissements déposés à Montréal et à Laval : valeurs, étapes et références de permis.">
 <meta property="og:url" content="https://olcontrol.com/services/intel.html">
-<meta property="og:image" content="https://olcontrol.com/assets/v2/brand/og-1200x630.png">
+<meta property="og:image" content="https://olcontrol.com/assets/v2/brand/og/services-fr.png">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
+<meta property="og:image:type" content="image/png">
+<meta property="og:image:alt" content="Veille de projets — les permis déposés à Montréal et à Laval, leurs valeurs et leurs références.">
+<meta property="og:locale" content="fr_CA">
+<meta property="og:locale:alternate" content="en_CA">
+<meta property="og:site_name" content="OL">
 <meta name="twitter:card" content="summary_large_image">
 <link rel="icon" href="/assets/v2/brand/favicon.svg" type="image/svg+xml">
 <link rel="stylesheet" href="/assets/v2/styles.css">
@@ -135,7 +140,10 @@
     "@type": "ImageObject",
     "url": "https://olcontrol.com/assets/v2/brand/og-1200x630.png"
    },
-   "headline": "Les projets sont publics. Les trouver en premier ne l'est pas."
+   "headline": "Les projets sont publics. Les trouver en premier ne l'est pas.",
+   "mainEntity": {
+    "@id": "https://olcontrol.com/services/intel.html#service"
+   }
   },
   {
    "@type": "BreadcrumbList",
@@ -158,6 +166,77 @@
      "position": 3,
      "name": "Les projets sont publics. Les trouver en premier ne l'est pas.",
      "item": "https://olcontrol.com/services/intel.html"
+    }
+   ]
+  },
+  {
+   "@type": "Service",
+   "@id": "https://olcontrol.com/services/intel.html#service",
+   "name": "Veille de projets — Montréal et Laval",
+   "serviceType": "Veille de projets de construction",
+   "provider": {
+    "@id": "https://olcontrol.com/#org"
+   },
+   "offers": [
+    {
+     "@type": "Offer",
+     "name": "Numéro unique — trimestre courant",
+     "price": 149.0,
+     "priceCurrency": "CAD",
+     "availability": "https://schema.org/InStock",
+     "url": "https://olcontrol.com/services/intel.html",
+     "@id": "https://olcontrol.com/services/intel.html#offer-1",
+     "itemOffered": {
+      "@id": "https://olcontrol.com/services/intel.html#service"
+     }
+    },
+    {
+     "@type": "Offer",
+     "name": "Abonnement hebdomadaire",
+     "price": 99.0,
+     "priceCurrency": "CAD",
+     "availability": "https://schema.org/InStock",
+     "url": "https://olcontrol.com/services/intel.html",
+     "@id": "https://olcontrol.com/services/intel.html#offer-2",
+     "itemOffered": {
+      "@id": "https://olcontrol.com/services/intel.html#service"
+     },
+     "priceSpecification": {
+      "@type": "UnitPriceSpecification",
+      "price": 99.0,
+      "priceCurrency": "CAD",
+      "unitCode": "MON",
+      "billingIncrement": 1
+     }
+    },
+    {
+     "@type": "Offer",
+     "name": "Territoire — une ville ou un arrondissement",
+     "price": 299.0,
+     "priceCurrency": "CAD",
+     "availability": "https://schema.org/InStock",
+     "url": "https://olcontrol.com/services/intel.html",
+     "@id": "https://olcontrol.com/services/intel.html#offer-3",
+     "itemOffered": {
+      "@id": "https://olcontrol.com/services/intel.html#service"
+     },
+     "priceSpecification": {
+      "@type": "UnitPriceSpecification",
+      "price": 299.0,
+      "priceCurrency": "CAD",
+      "unitCode": "MON",
+      "billingIncrement": 1
+     }
+    }
+   ],
+   "areaServed": [
+    {
+     "@type": "AdministrativeArea",
+     "name": "Québec"
+    },
+    {
+     "@type": "Country",
+     "name": "Canada"
     }
    ]
   }

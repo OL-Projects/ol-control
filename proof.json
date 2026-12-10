@@ -1,7 +1,7 @@
 {
  "schema": "ol.control.proof/1",
- "build": "11ce3673f200",
- "generated": "2026-12-10T20:49:17Z",
+ "build": "8aaea8a6b52b",
+ "generated": "2026-12-10T22:14:31Z",
  "algorithm": "sha256",
  "note": "Recomputed in the visitor's browser and in CI. A mismatch is a refusal, not a warning.",
  "files": [
@@ -272,23 +272,23 @@
   },
   {
    "path": "en/guides/estimating.html",
-   "sha256": "6523c124c66032bb570cdbeeec762f38fa6c4191a0864ff576dae7fb7cc2180d",
-   "bytes": 19523
+   "sha256": "431e5ecb348d13038b77c1edaadd033c6fc1e4f6b38f1f7407859cfa85f08b6e",
+   "bytes": 20372
   },
   {
    "path": "en/guides/index.html",
-   "sha256": "65b7622f76f933dda48773b3aa396bb1b71e421692023128047bc5d079444a94",
-   "bytes": 11936
+   "sha256": "eef91c49f128d6ee38071ff64699ed117ea08eaa747315de8ce5b529ed58fb0b",
+   "bytes": 12785
   },
   {
    "path": "en/guides/price-data.html",
-   "sha256": "a56e9dd831ec37ca2381d03fe9d79ceb697d1377bbee8ba3594ba39bed9748dd",
-   "bytes": 18192
+   "sha256": "dd3ab6c9a22607267cf0d4b7a9e9e165c6f80b4fa413636a71597c8f33ddb4a7",
+   "bytes": 19041
   },
   {
    "path": "en/guides/takeoff.html",
-   "sha256": "b576b3a6dc9cecafc4be841739b21b8ce866692fd3e8c190e3f34c66aa6323d5",
-   "bytes": 22534
+   "sha256": "008bb19461315ebedad1c1b82910c051b789f7d5c6be47517b0e53155bc8d34e",
+   "bytes": 23383
   },
   {
    "path": "en/index.html",
@@ -357,13 +357,13 @@
   },
   {
    "path": "en/services/intel.html",
-   "sha256": "72f9afc44bf38fe682885e6cbcc78270bd57b320453efb4b9f14f7cf6d2d7d58",
-   "bytes": 20750
+   "sha256": "9f4eb880a50aa4b88030f17c2b53d46b93be3ea5cb82fbd2e15a86e86ebc0012",
+   "bytes": 23190
   },
   {
    "path": "en/services/loi96-website.html",
-   "sha256": "f5175e964033a6d60b33434f10ae1d3e0c776d56802a0863eff2c328af8379ed",
-   "bytes": 18578
+   "sha256": "b09027b7e8b3c4410afacc8968a5d93a490442555a5e00a984c983ffa242fa91",
+   "bytes": 19664
   },
   {
    "path": "en/services/market-prices.html",
@@ -372,8 +372,8 @@
   },
   {
    "path": "en/services/ops-audit.html",
-   "sha256": "6b8e8ce4077c510181064431f5dfc81182ce4b4dccf152c3f173219d5d064eba",
-   "bytes": 17627
+   "sha256": "33e4d8528ab1f6128413341738ea117a683b36c40e6e61057f4f5dfd1e2b632f",
+   "bytes": 17949
   },
   {
    "path": "en/services/pay.html",
@@ -412,23 +412,23 @@
   },
   {
    "path": "guides/donnees-de-prix.html",
-   "sha256": "f4c2a92aba5d02ff8340d70cc3d60ab6724002556e5a588f2bed02f721149d69",
-   "bytes": 19066
+   "sha256": "e63feadec93dcdb35e694c039daf6cda7d5ebbdd1e0f94bcce364dd93f8c3f30",
+   "bytes": 19915
   },
   {
    "path": "guides/estimation.html",
-   "sha256": "33481bbfa1fabdcf676cdadad5bd8db7fd1e28ea7c288e0f172e6e272e4c6180",
-   "bytes": 20549
+   "sha256": "03f80e5f7ddb486d119b7aeffa7d39b75d7842cbd0ed5b04a0b4a1e25d6ac23a",
+   "bytes": 21398
   },
   {
    "path": "guides/index.html",
-   "sha256": "2723e823ffc2d83a0dbbfa1094b428db455ee0fc07f150330a3eeff613d6592e",
-   "bytes": 12212
+   "sha256": "09e5f3d70f5e58409d4a78ba7446314bce1c8073fdfe13c6182cef03a8e76a89",
+   "bytes": 13061
   },
   {
    "path": "guides/prise-de-quantites.html",
-   "sha256": "e058c59bd2745e52199498fc1fddf832becfba600e81e5218eb3ad8944ed4daf",
-   "bytes": 23921
+   "sha256": "0634daa02135a946ad043993ffc41f24b42bf9eb68fb0109c1b21cc3d9bbe84f",
+   "bytes": 24770
   },
   {
    "path": "index.html",
@@ -542,18 +542,18 @@
   },
   {
    "path": "services/intel.html",
-   "sha256": "5b2be6c9ca4ef71dfd53a6f6ea5e8f533ee620b331fda4809bd3ba3e7c7e1163",
-   "bytes": 19757
+   "sha256": "2f1b02be730526199a23a71ac7599e0521c11ee5100c5bf729d53f9025532c24",
+   "bytes": 22210
   },
   {
    "path": "services/loi96-site-web.html",
-   "sha256": "cea6928b89376712d380031763cf4593ee7f38947fd76c5f398a52fdb69ab730",
-   "bytes": 19595
+   "sha256": "287d55c50526dfdf662637418c1d9fc8d6599da1b782fee86cb448c7c9b3936a",
+   "bytes": 20718
   },
   {
    "path": "services/ops-audit.html",
-   "sha256": "853cdb204ff19c40301190b29d805f9bcfd5c52f2dd420dfd947c83e407982d7",
-   "bytes": 18605
+   "sha256": "76b51d2cf5cf5fe81b7472ac0a6aece9697264368399bd98e6ae33b9db061a48",
+   "bytes": 18964
   },
   {
    "path": "services/pay.html",
@@ -602,8 +602,8 @@
   },
   {
    "path": "tools/add-service-node.py",
-   "sha256": "dcf8f6c9b084c821b80cec3b1241cc64992b345c037370ddba2485b484afa7f3",
-   "bytes": 7819
+   "sha256": "f66a9b5c229920226f0d7f435c41c1c3d201b1d695ec936bfd2f0fd8de1abd10",
+   "bytes": 10440
   },
   {
    "path": "tools/build-guides.py",
@@ -617,8 +617,13 @@
   },
   {
    "path": "tools/enrich-org-jsonld.py",
-   "sha256": "071cb483e49e4c74e0a7c276a6942e646ea443533fc679349a60af4bec60f964",
-   "bytes": 6980
+   "sha256": "7a0b5e406e1bd89bd7f71b03d60ecdd0c5bd6ee90ebf4c1255d6594c7c82ee92",
+   "bytes": 7541
+  },
+  {
+   "path": "tools/fix-subpage-og.py",
+   "sha256": "14052a297c13fb5e0a479c45cd7029cf62c92bd0c0612365af0bbb8ae2cf7419",
+   "bytes": 4598
   },
   {
    "path": "tools/guides-content-en.py",
@@ -652,8 +657,8 @@
   },
   {
    "path": "tools/structured-data-audit.py",
-   "sha256": "80a40eaac7508a68aa5586e8f6e30600e0767f25d9dc366d4ef53899bb271494",
-   "bytes": 11447
+   "sha256": "62d4de1937beda3adc3fc8c6b29533019433bf63f113eeee7d83c1eda8b04d58",
+   "bytes": 12659
   },
   {
    "path": "tools/wire-jsonld.py",

@@ -34,6 +34,12 @@ ORG_ID = "https://olcontrol.com/#org"
 BASE = "https://olcontrol.com"
 VALIDATOR = "https://validator.schema.org/validate"
 
+# The entity that owns every page must be recognizable from any one page.
+# A page whose #org node drops contactPoint or the tax identifiers asks Google
+# to guess which Quebec corporation the page belongs to.
+ORG_REQUIRED = ("name", "url", "logo", "address", "identifier", "sameAs",
+                "contactPoint", "areaServed", "knowsLanguage", "legalName")
+
 # A price can be printed number-first ("250 $ CA", the French convention) or
 # currency-first ("CA$250", "$290", the English one). Both are checked.
 def printed_price_re(price: float) -> re.Pattern:
@@ -194,7 +200,7 @@ def check_page(p: str, html_getter, use_validator: bool, require_validator: bool
     if not org:
         bad(f"no Organization node with @id {ORG_ID}")
     else:
-        for k in ("name", "url", "logo"):
+        for k in ORG_REQUIRED:
             if not org.get(k):
                 bad(f"Organization lacks {k}")
         idents = {i.get("propertyID") for i in org.get("identifier") or [] if isinstance(i, dict)}
@@ -222,6 +228,27 @@ def check_page(p: str, html_getter, use_validator: bool, require_validator: bool
         if items and items[-1].get("item") != canonical:
             bad(f"breadcrumb ends at {items[-1].get('item')}, not {canonical}")
 
+    # every Service node must name the Organization that provides it, by @id
+    services: list = []
+
+    def find_services(x) -> None:
+        if isinstance(x, dict):
+            if x.get("@type") == "Service":
+                services.append(x)
+            for v in x.values():
+                find_services(v)
+        elif isinstance(x, list):
+            for v in x:
+                find_services(v)
+
+    for g in graphs:
+        find_services(g)
+    for s in services:
+        p = s.get("provider")
+        if not (isinstance(p, dict) and p.get("@id") == ORG_ID):
+            bad(f"Service {s.get('@id')} has no provider @id {ORG_ID}")
+    row["services"] = len(services)
+
     # structured-data prices must be printed on the page
     text = visible_text(html)
     prices = []
@@ -229,8 +256,10 @@ def check_page(p: str, html_getter, use_validator: bool, require_validator: bool
         if not isinstance(n, dict):
             continue
         offers = n.get("offers")
-        if isinstance(offers, dict) and "price" in offers:
-            price = float(offers["price"])
+        for o in (offers if isinstance(offers, list) else [offers]):
+            if not isinstance(o, dict) or "price" not in o:
+                continue
+            price = float(o["price"])
             prices.append(price)
             if price == 0:
                 if not re.search(r"\bgratuit|\bfree\b", text, re.I):
@@ -282,8 +311,9 @@ def main(argv: list[str]) -> int:
     unavailable = [r for r in rows if r.get("validator") == "unavailable"]
     total_blocks = sum(r.get("blocks") or 0 for r in rows)
     with_service = sum(1 for r in rows if r.get("service_prices"))
+    total_services = sum(r.get("services") or 0 for r in rows)
     print(f"mode={'live' if live else 'local'} urls={len(rows)} blocks={total_blocks} "
-          f"service_pages={with_service} failing={len(failing)} "
+          f"service_pages={with_service} service_nodes={total_services} failing={len(failing)} "
           f"validator_unavailable={len(unavailable)}")
     if unavailable:
         reason = unavailable[0].get("validator_reason")
