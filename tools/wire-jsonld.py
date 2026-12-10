@@ -1,0 +1,250 @@
+#!/usr/bin/env python3
+"""Give every indexable page the same Organization + WebSite + WebPage +
+BreadcrumbList graph the division pages already carry, and a Service node with
+its Offer where the page sells one product at a price it prints itself.
+
+Measured 2026-12-10: 50 URLs are listed in sitemap.xml; 30 of them (60%) carried
+no structured data at all -- no Organization, no WebPage, no BreadcrumbList.
+Those 30 are the long-tail pages (dental intake, PDF accessibility, market
+prices, tender watch, the free takeoff). A crawler was being told to index pages
+that described nothing about themselves.
+
+Nothing here is invented:
+  * the Organization and WebSite nodes are copied verbatim out of index.html, so
+    there is one source of truth and this file cannot drift from it;
+  * name/description/inLanguage/canonical/og:image come out of the page's own
+    head;
+  * a Service's price is written only where the page prints that price, and the
+    audit (tools/structured-data-audit.py) re-checks the number against the
+    visible text after deploy.
+
+  python3 tools/wire-jsonld.py            # write
+  python3 tools/wire-jsonld.py --check    # exit 1 if any page would change
+"""
+from __future__ import annotations
+
+import html as htmlmod
+import json
+import re
+import sys
+from pathlib import Path
+
+SITE = Path(__file__).resolve().parent.parent
+ORG_ID = "https://olcontrol.com/#org"
+SITE_ID = "https://olcontrol.com/#site"
+
+START = "<!-- ol:seo-jsonld:start -->"
+END = "<!-- ol:seo-jsonld:end -->"
+
+# canonical URL -> (price in CAD, serviceType FR, serviceType EN)
+# A price appears here only if the page states it in visible text.
+SERVICE_PRICES = {
+    "https://olcontrol.com/services/dentaire.html": (250, "Trousse d'admission bilingue", None),
+    "https://olcontrol.com/en/services/dental.html": (250, None, "Bilingual new-patient intake kit"),
+    "https://olcontrol.com/services/ops-audit.html": (290, "Audit technique", None),
+    "https://olcontrol.com/en/services/ops-audit.html": (290, None, "Technical audit"),
+    # "Première prise de quantités gratuite" / "Free first takeoff"
+    "https://olcontrol.com/services/estimate.html": (0, "Prise de quantités", None),
+    "https://olcontrol.com/en/services/estimate.html": (0, None, "Quantity takeoff"),
+}
+
+# Service name per page, taken from the page's own H1 subject. Keys are
+# canonical URLs; the value is the label the page itself sells under.
+SERVICE_NAME = {
+    "https://olcontrol.com/services/dentaire.html": "Trousse d'admission bilingue",
+    "https://olcontrol.com/en/services/dental.html": "Bilingual new-patient intake kit",
+    "https://olcontrol.com/services/ops-audit.html": "Audit technique",
+    "https://olcontrol.com/en/services/ops-audit.html": "Technical audit",
+    "https://olcontrol.com/services/estimate.html": "Prise de quantités",
+    "https://olcontrol.com/en/services/estimate.html": "Quantity takeoff",
+}
+
+CRUMB_LABEL = {"fr": "Services", "en": "Services"}
+
+BLOCK_RE = re.compile(
+    r"<!-- ol:seo-jsonld:start -->\s*<script[^>]*application/ld\+json[^>]*>.*?</script>\s*"
+    r"<!-- ol:seo-jsonld:end -->",
+    re.S | re.I,
+)
+
+
+def attrs(text: str, pattern: str) -> str | None:
+    m = re.search(pattern, text, re.S | re.I)
+    return htmlmod.unescape(m.group(1)).strip() if m else None
+
+
+def head_facts(text: str) -> dict:
+    return {
+        "title": attrs(text, r"<title>(.*?)</title>"),
+        "description": attrs(text, r'<meta\s+name="description"\s+content="(.*?)"'),
+        "lang": attrs(text, r'<html[^>]*\blang="([^"]+)"'),
+        "canonical": attrs(text, r'<link[^>]*rel="canonical"[^>]*href="([^"]+)"'),
+        "og_image": attrs(text, r'<meta[^>]*property="og:image"[^>]*content="([^"]+)"'),
+        "h1": attrs(text, r"<h1[^>]*>(.*?)</h1>"),
+    }
+
+
+def strip_tags(s: str | None) -> str | None:
+    if not s:
+        return None
+    return re.sub(r"\s+", " ", re.sub(r"<[^>]+>", "", s)).strip()
+
+
+def org_and_site_nodes() -> tuple[dict, dict]:
+    """Read the single source of truth: index.html's Organization + WebSite."""
+    text = (SITE / "index.html").read_text(encoding="utf-8")
+    body = re.search(r'<script type="application/ld\+json">(.*?)</script>', text, re.S)
+    assert body, "index.html has no JSON-LD block"
+    graph = json.loads(body.group(1))["@graph"]
+    org = next(n for n in graph if n.get("@id") == ORG_ID)
+    site = next(n for n in graph if n.get("@id") == SITE_ID)
+    return org, site
+
+
+def build_graph(facts: dict, org: dict, site: dict) -> dict:
+    canon = facts["canonical"]
+    lang = (facts["lang"] or "fr-CA").lower()
+    is_en = lang.startswith("en")
+    name = strip_tags(facts["title"]) or canon
+    desc = facts["description"]
+    h1 = strip_tags(facts["h1"])
+
+    page_id = f"{canon}#webpage"
+    nodes: list[dict] = [org, site]
+
+    service = None
+    if canon in SERVICE_PRICES:
+        price, type_fr, type_en = SERVICE_PRICES[canon]
+        label = SERVICE_NAME[canon]
+        service = {
+            "@type": "Service",
+            "@id": f"{canon}#service",
+            "name": label,
+            "description": desc,
+            "serviceType": type_en if is_en else type_fr,
+            "provider": {"@id": ORG_ID},
+            "areaServed": org.get("areaServed"),
+            "offers": {
+                "@type": "Offer",
+                "price": float(price),
+                "priceCurrency": "CAD",
+                "availability": "https://schema.org/InStock",
+                "url": canon,
+            },
+        }
+        nodes.append(service)
+
+    page = {
+        "@type": "WebPage",
+        "@id": page_id,
+        "url": canon,
+        "name": name,
+        "description": desc,
+        "inLanguage": facts["lang"],
+        "isPartOf": {"@id": SITE_ID},
+        "about": {"@id": ORG_ID},
+        "publisher": {"@id": ORG_ID},
+    }
+    if facts["og_image"]:
+        page["primaryImageOfPage"] = {"@type": "ImageObject", "url": facts["og_image"]}
+    if service:
+        page["mainEntity"] = {"@id": service["@id"]}
+    if h1:
+        page["headline"] = h1
+    nodes.append(page)
+
+    # Breadcrumb: only for pages that really sit under /services/.
+    m = re.match(r"https://olcontrol\.com(/(?:en/)?services/[^#]+)$", canon)
+    if m:
+        prefix = "/en" if is_en else ""
+        nodes.append({
+            "@type": "BreadcrumbList",
+            "@id": f"{canon}#breadcrumb",
+            "itemListElement": [
+                {"@type": "ListItem", "position": 1, "name": "OL",
+                 "item": f"https://olcontrol.com{prefix}/"},
+                {"@type": "ListItem", "position": 2, "name": CRUMB_LABEL["en" if is_en else "fr"],
+                 "item": f"https://olcontrol.com{prefix}/services/"},
+                {"@type": "ListItem", "position": 3, "name": h1 or name, "item": canon},
+            ],
+        })
+
+    return {"@context": "https://schema.org", "@graph": nodes}
+
+
+def render(graph: dict) -> str:
+    return (START + '\n<script type="application/ld+json">\n'
+            + json.dumps(graph, indent=1, ensure_ascii=False)
+            + "\n</script>\n" + END)
+
+
+def targets() -> list[Path]:
+    """Every page linked from sitemap.xml, when it is a real file without markup."""
+    sm = (SITE / "sitemap.xml").read_text(encoding="utf-8")
+    urls = re.findall(r"<loc>([^<]+)</loc>", sm)
+    out = []
+    for u in urls:
+        path = u.replace("https://olcontrol.com", "").lstrip("/")
+        if path == "" or path.endswith("/"):
+            path += "index.html"
+        f = SITE / path
+        if f.is_file() and f.suffix == ".html":
+            out.append(f)
+    return sorted(set(out))
+
+
+def main() -> int:
+    check = "--check" in sys.argv
+    org, site = org_and_site_nodes()
+    org_before = json.dumps(org, sort_keys=True)
+
+    wired = already = 0
+    changed: list[str] = []
+    skipped: list[str] = []
+
+    for f in targets():
+        rel = f.relative_to(SITE).as_posix()
+        text = f.read_text(encoding="utf-8")
+        if "application/ld+json" in text:
+            if BLOCK_RE.search(text):
+                already += 1
+            continue
+        facts = head_facts(text)
+        missing = [k for k in ("title", "description", "lang", "canonical") if not facts[k]]
+        if missing:
+            skipped.append(f"{rel}: missing {missing} in <head>")
+            continue
+        if "</head>" not in text:
+            skipped.append(f"{rel}: no </head>")
+            continue
+
+        block = render(build_graph(facts, org, site))
+        new_text = text.replace("</head>", block + "\n</head>", 1)
+        wired += 1
+        changed.append(rel)
+        if check:
+            continue
+        f.write_text(new_text, encoding="utf-8")
+        # read-back: the bytes on disk must parse and must carry the org node
+        disk = f.read_text(encoding="utf-8")
+        m = re.search(r'application/ld\+json">(.*?)</script>', disk, re.S)
+        assert m, f"{rel}: read-back found no JSON-LD block"
+        graph = json.loads(m.group(1))["@graph"]
+        ids = [n.get("@id") for n in graph]
+        assert ORG_ID in ids and f"{facts['canonical']}#webpage" in ids, \
+            f"{rel}: read-back lost the org or page node ({ids})"
+
+    # index.html must not have been mutated by building the block
+    assert json.dumps(org, sort_keys=True) == org_before, "Organization node was mutated"
+
+    print(f"sitemap pages: {len(targets())}  already-marked: {already}  "
+          f"to-wire: {wired}  skipped: {len(skipped)}")
+    for rel in changed:
+        print(("  DRIFT  " if check else "  edited ") + rel)
+    for s in skipped:
+        print("  skip   " + s)
+    return 1 if check and wired else 0
+
+
+if __name__ == "__main__":
+    raise SystemExit(main())
