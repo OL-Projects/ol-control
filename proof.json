@@ -1,7 +1,7 @@
 {
  "schema": "ol.control.proof/1",
- "build": "d4917008df31",
- "generated": "2026-12-10T06:13:18Z",
+ "build": "b863b9016de8",
+ "generated": "2026-12-10T06:26:57Z",
  "algorithm": "sha256",
  "note": "Recomputed in the visitor's browser and in CI. A mismatch is a refusal, not a warning.",
  "files": [
@@ -67,8 +67,8 @@
   },
   {
    "path": "assets/v2/styles.css",
-   "sha256": "9978f13d71ad9e050765ff689865ae48f3f39839d67acb071d1868c50915948c",
-   "bytes": 28386
+   "sha256": "08c4b9bce84c446df83718446cf6b1d0cc0098f289233350bc3c4687d451b932",
+   "bytes": 29072
   },
   {
    "path": "avatar-1024.png",
@@ -112,8 +112,8 @@
   },
   {
    "path": "en/services/index.html",
-   "sha256": "89da28b4c68fcd45ea1f8129a6b2f6366386a54d800e0ff8a5707471ae245cd6",
-   "bytes": 17563
+   "sha256": "3ee0effe55738928138db127789aeac5fb2e90f6941609c1d8ed3b5e0d53ef47",
+   "bytes": 18126
   },
   {
    "path": "en/start.html",
@@ -172,8 +172,8 @@
   },
   {
    "path": "services/index.html",
-   "sha256": "26cd55b77f8e0d1588cc934e528bed8fe4c6851379eec001e611cf9497835660",
-   "bytes": 18155
+   "sha256": "aa42826e17f7a171b1635db9916869aac047b1a29e3693fc78d372e6ede4cc17",
+   "bytes": 18734
   },
   {
    "path": "sitemap.xml",
