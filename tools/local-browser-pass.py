@@ -226,8 +226,8 @@ def main(argv: list[str]) -> int:
                 got = tuple(int(x) for x in got[:3])
                 if got != bg: bad(f"body background {got} != {bg} for {theme}")
                 if "Instrument Sans" not in (rep["h1Font"] or ""): bad(f"h1 font {rep['h1Font']}")
-                if not rep["og"]["image"] or not rep["og"]["image"].startswith("https://olcontrol.com/assets/v2/brand/og/"):
-                    bad(f"og:image {rep['og']['image']} not a per-division card")
+                if not rep["og"]["image"] or not rep["og"]["image"].startswith("https://olcontrol.com/assets/v2/brand/og"):
+                    bad(f"og:image {rep['og']['image']} is not a card on this site")
                 if rep["og"]["width"] != "1200" or rep["og"]["height"] != "630":
                     bad(f"og:image dims {rep['og']['width']}x{rep['og']['height']}")
                 if not rep["og"]["alt"]: bad("og:image:alt empty")

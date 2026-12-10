@@ -85,6 +85,14 @@ CARDS = [
          eyebrow="OL / PROOF", lang="en-CA", locale="en_CA",
          title=["Every source,", "measured."],
          foot="Status · bytes · SHA-256 · on every deploy"),
+    dict(slug="guides-fr", division="guides", url="olcontrol.com/guides",
+         eyebrow="OL / GUIDES", lang="fr-CA", locale="fr_CA",
+         title=["Trois guides.", "Chiffres datés."],
+         foot="Mesurer · estimer · lire les prix adjugés — source et date par ligne"),
+    dict(slug="guides-en", division="guides", url="olcontrol.com/en/guides",
+         eyebrow="OL / GUIDES", lang="en-CA", locale="en_CA",
+         title=["Three guides.", "Dated numbers."],
+         foot="Measure · estimate · read award prices — a source and a date per line"),
     dict(slug="guides-takeoff-fr", division="guides-takeoff", url="olcontrol.com/guides/prise-de-quantites",
          eyebrow="OL / GUIDE", lang="fr-CA", locale="fr_CA",
          title=["Mesurer dans", "l'unité où", "l'on achète."],
@@ -314,6 +322,18 @@ def open_png(data: bytes):
 
 def main(argv: list[str]) -> int:
     verify_only = "--verify" in argv
+    # --only slug[,slug] re-renders a subset. Re-rendering a card that is already
+    # live changes its bytes and therefore every page's receipt for no visual
+    # reason; the filter exists so adding one division cannot churn the rest.
+    only: set[str] = set()
+    if "--only" in argv:
+        only = {s.strip() for s in argv[argv.index("--only") + 1].split(",") if s.strip()}
+    cards = [c for c in CARDS if not only or c["slug"] in only]
+    if only:
+        unknown = only - {c["slug"] for c in CARDS}
+        if unknown:
+            print(f"FAIL: unknown card slug(s): {sorted(unknown)}", file=sys.stderr)
+            return 1
     OUT.mkdir(parents=True, exist_ok=True)
     tmp = Path(tempfile.mkdtemp(prefix="ol-og-cards-"))
     fails: list[str] = []
@@ -321,7 +341,7 @@ def main(argv: list[str]) -> int:
     rendered: dict[str, object] = {}
 
     if not verify_only:
-        for c in CARDS:
+        for c in cards:
             # A headless screenshot can capture a half-painted frame (measured:
             # one card came out with a stray 6px signal band at y=602 that a
             # fresh render does not reproduce). So: render, check the PNG, retry
@@ -354,7 +374,7 @@ def main(argv: list[str]) -> int:
                   f"title={report['blocks'][0]['fs']:.0f}px  "
                   f"lines={[round(b['fs']) for b in report['blocks'] if b['id'] != 'foot']}")
     else:
-        for c in CARDS:
+        for c in cards:
             p = OUT / f"{c['slug']}.png"
             if not p.exists():
                 fails.append(f"{c['slug']}: missing {p}")
@@ -362,13 +382,13 @@ def main(argv: list[str]) -> int:
             rendered[c["slug"]] = p.read_bytes()
 
     # PNG-level checks, both modes
-    for c in CARDS:
+    for c in cards:
         if c["slug"] in rendered:
             fails += check_png(c["slug"], rendered[c["slug"]])
 
     # every card must be distinct from the other language of the same division
     from PIL import ImageChops
-    for division in dict.fromkeys(c["division"] for c in CARDS):
+    for division in dict.fromkeys(c["division"] for c in cards):
         if division + "-fr" in rendered and division + "-en" in rendered:
             a = open_png(rendered[division + "-fr"])
             b = open_png(rendered[division + "-en"])

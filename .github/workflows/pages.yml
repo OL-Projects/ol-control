@@ -29,6 +29,16 @@ jobs:
       - name: Verify the published receipt
         run: python3 proof.py --check
 
+      # A share of a page is the only thing most people will ever read of it.
+      # Measured 2026-12-10, before this gate existed: 39 of 63 pages shipped an
+      # empty og:image:alt, 13 declared no dimensions, 30 service sub-pages
+      # advertised themselves with the generic brand card and /guides/ used the
+      # *services* card. Nothing caught it because only the eight division pages
+      # were ever inspected. Now every served page is: complete og block, the
+      # card of its own division, and declared dimensions equal to the real PNG.
+      - name: Social cards must be complete and match their division
+        run: python3 tools/og-audit.py
+
       # A structured-data price that differs from the price printed on the page is
       # a lie a crawler repeats faster than a human can correct it, and an
       # Organization node that loses its identifiers on some URLs stops naming the
