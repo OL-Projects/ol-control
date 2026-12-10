@@ -29,6 +29,19 @@ jobs:
       - name: Verify the published receipt
         run: python3 proof.py --check
 
+      # The check above compares file hashes but never reads `build`, so a receipt
+      # written just before its own commit names the PARENT commit and still passes
+      # (measured: 6/6 deploys named the parent; c0727e6bf0db was published while
+      # serving 2ca1c92's index.html). Regenerating here fixes attribution by
+      # construction: this checkout IS the tree being uploaded, so `build` becomes
+      # the commit that actually produced it. The strict check already ran, so a
+      # receipt whose hashes drift still refuses the deploy.
+      - name: Re-stamp the receipt with the build being uploaded
+        run: |
+          python3 proof.py
+          python3 proof.py --check
+          grep -E '"build"' proof.json
+
       - uses: actions/configure-pages@v5
       - uses: actions/upload-pages-artifact@v3
         with:
