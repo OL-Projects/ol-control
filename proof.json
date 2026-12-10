@@ -1,7 +1,7 @@
 {
  "schema": "ol.control.proof/1",
- "build": "b2814e7353b0",
- "generated": "2026-12-10T16:41:32Z",
+ "build": "0fe6eea2135f",
+ "generated": "2026-12-10T17:49:01Z",
  "algorithm": "sha256",
  "note": "Recomputed in the visitor's browser and in CI. A mismatch is a refusal, not a warning.",
  "files": [
@@ -111,6 +111,46 @@
    "bytes": 366
   },
   {
+   "path": "assets/v2/brand/og/data-en.png",
+   "sha256": "1f1f89025de6454beb790271aed04941d54f99f3c74eebf788b173d2e3783cda",
+   "bytes": 45337
+  },
+  {
+   "path": "assets/v2/brand/og/data-fr.png",
+   "sha256": "a9c011cfed96c4aadbf455a22baae9af095584293b77f7db29406bec400cb4c2",
+   "bytes": 43628
+  },
+  {
+   "path": "assets/v2/brand/og/leads-en.png",
+   "sha256": "8db3f9e9800a36c836dc000bb7912606c116d1d0615fa39db256570873f7075f",
+   "bytes": 51392
+  },
+  {
+   "path": "assets/v2/brand/og/leads-fr.png",
+   "sha256": "5c23e364d814cd591368678cd1bcac939fbd8d95fcb4843325be0bddd7349446",
+   "bytes": 52624
+  },
+  {
+   "path": "assets/v2/brand/og/partners-en.png",
+   "sha256": "a38050d391d7da664662bbe17c6359ecc0e0798a3e8f9dc6f1cebd0e3a988967",
+   "bytes": 52059
+  },
+  {
+   "path": "assets/v2/brand/og/partners-fr.png",
+   "sha256": "d03387b8912c31dcf55787b345f76fe40e9c86c8dfe4d535d98a0f216ea28116",
+   "bytes": 58044
+  },
+  {
+   "path": "assets/v2/brand/og/services-en.png",
+   "sha256": "81c7dfebb189a5cd21a5bdfc1cb1a73fb97fcae2fddf0ec5ddf0259fcc99ce6a",
+   "bytes": 37960
+  },
+  {
+   "path": "assets/v2/brand/og/services-fr.png",
+   "sha256": "80a6807b0778a7828fbf915e491a2e4b89e9e3732436ad6816419fd0a57a42a2",
+   "bytes": 38310
+  },
+  {
    "path": "assets/v2/brand/og-1200x630.png",
    "sha256": "d6b7ad83f2e3d0115ca26e0dc415fa5ff72da69e727f740299d3d87647964a0e",
    "bytes": 57107
@@ -167,8 +207,8 @@
   },
   {
    "path": "data/index.html",
-   "sha256": "a3680a971b6feb5235509c452baf9d084254ea2d5bffc14f290a885d30e32753",
-   "bytes": 16688
+   "sha256": "8160dd96bb834e715b0f9dbc5935e8798493c0672afb83d48fd13cf48094d5e1",
+   "bytes": 17120
   },
   {
    "path": "download.html",
@@ -182,8 +222,8 @@
   },
   {
    "path": "en/data/index.html",
-   "sha256": "a854a243b5aa6d3c587dcdb33343ed2417934359d25f112a25bf3ad9572816de",
-   "bytes": 16260
+   "sha256": "d7a7bc76d653fe75555db957b2b25d82efeaa1731a66b4cdf3b35bec95c9e661",
+   "bytes": 16684
   },
   {
    "path": "en/download.html",
@@ -197,13 +237,13 @@
   },
   {
    "path": "en/leads/index.html",
-   "sha256": "8129dad76eadeb1fd2cea0de773703ca2c121a41e3d6599754008d64d353c2e4",
-   "bytes": 17227
+   "sha256": "0b6945e95596e8b747a28515c1736bc720725c03dd1416e8fa91b29f3f4cc93a",
+   "bytes": 17647
   },
   {
    "path": "en/partners/index.html",
-   "sha256": "b8710d2ec55c3817cca0bbac5652b4a60d69fde59894a8b8d2561a3be90cb357",
-   "bytes": 21910
+   "sha256": "333f438df6f4598858ded0e16b6b135ec34824082f0c491aa710112d063dfbf9",
+   "bytes": 22327
   },
   {
    "path": "en/privacy.html",
@@ -247,8 +287,8 @@
   },
   {
    "path": "en/services/index.html",
-   "sha256": "145f84ef6fc2a1a76cc35e44cdd727aee9d17f50fec2f0a0313bea9734cbf518",
-   "bytes": 31651
+   "sha256": "a4284f74b1d1ffc326e09970d475dbead653a4062a941051e55afd18189fa4f4",
+   "bytes": 32097
   },
   {
    "path": "en/services/intel.html",
@@ -312,8 +352,8 @@
   },
   {
    "path": "leads/index.html",
-   "sha256": "3cf3231330b5d9ce1b9211e9f56a5970b4b90e61b031fc115763ca2074179756",
-   "bytes": 17677
+   "sha256": "0c136ce98b45a9814b9d40536706bfd511b05502880395e412a594c3e3cbe4f7",
+   "bytes": 18104
   },
   {
    "path": "og.png",
@@ -342,8 +382,8 @@
   },
   {
    "path": "partners/index.html",
-   "sha256": "cc39a18843a0a00bdc102ca42fa456f08b0c3252549f09daca55524f4783ef75",
-   "bytes": 22840
+   "sha256": "80b8aa570eafc5a9d0d3b849ecf709295827c4541726c0fbc384f6b2d53297a0",
+   "bytes": 23269
   },
   {
    "path": "privacy.html",
@@ -402,8 +442,8 @@
   },
   {
    "path": "services/index.html",
-   "sha256": "7a9ac4f639c6074f003411fddf3c9cbbef564004c55278946453f9c8e840721c",
-   "bytes": 32685
+   "sha256": "67f2ce42d71ed8797f130bdabc850e35a2cef67d35942a3d43128c1079dd4ef2",
+   "bytes": 33127
   },
   {
    "path": "services/intel.html",
@@ -469,6 +509,21 @@
    "path": "tools/enrich-org-jsonld.py",
    "sha256": "071cb483e49e4c74e0a7c276a6942e646ea443533fc679349a60af4bec60f964",
    "bytes": 6980
+  },
+  {
+   "path": "tools/local-browser-pass.py",
+   "sha256": "54ac69f7ef61df0dbac6e7f9606840f96ddd4f66db1d790452db520a85d1d9c0",
+   "bytes": 12098
+  },
+  {
+   "path": "tools/og-cards.py",
+   "sha256": "ee6d4b2f6b6c7e3a6fae9a9637e95af096dde71f0bdb867d65b411c35bc86ac4",
+   "bytes": 16908
+  },
+  {
+   "path": "tools/wire-og-cards.py",
+   "sha256": "e6ad97f4411986edffa39af3c5647d2160e4de46773957542adb481afff4b1c8",
+   "bytes": 4385
   }
  ]
 }
