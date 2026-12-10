@@ -229,7 +229,7 @@
     <div class="wrap">
       <p class="kicker">OL · Preuve</p>
       <h1 class="display">Chaque source citée,<br><em>vérifiée au déploiement.</em></h1>
-      <p class="div-lede">Ce site nomme ses sources : permis de la Ville de Montréal et de Laval, SEAO, CanadaBuys, registre des entreprises, caisse Stripe. Cette page les contacte à chaque mise en ligne et publie ce qu'elles ont répondu — le statut, le nombre d'octets, l'empreinte SHA-256 et l'heure. Un refus et une panne sont affichés comme tels. Rien de ce qui suit n'est tapé à la main.</p>
+      <p class="div-lede">Ce site nomme ses sources : permis de la Ville de Montréal et de Laval, SEAO, portail fédéral Ariba, CanadaBuys, registre des entreprises, versions GitHub et explorateur Solscan, caisse Stripe. Ce sont exactement les domaines que le site lie — aucun ne manque, aucun n'est mesuré en double. Cette page les contacte à chaque mise en ligne et publie ce qu'elles ont répondu — le statut, le nombre d'octets, l'empreinte SHA-256 et l'heure. Un refus et une panne sont affichés comme tels. Rien de ce qui suit n'est tapé à la main.</p>
     </div>
   </section>
 
@@ -457,6 +457,7 @@
       verified: 'vérifié', refused: 'refusé (robots)', unreachable: 'injoignable', mismatch: 'écart',
       http: 'HTTP', bytes: 'octets', sha: 'SHA-256 du relevé', rows: 'lignes au fichier', dataset: 'jeu de données',
       org: 'organisme', modified: 'mis à jour', etag: 'ETag du fichier brut', rawbytes: 'fichier brut', method: 'méthode',
+      asset: 'SHA-256 du fichier publié', assetbytes: 'taille du fichier publié',
       open: 'Ouvrir la source ↗', none: 'aucun'
     },
     en: {
@@ -467,6 +468,7 @@
       verified: 'verified', refused: 'refused (robots)', unreachable: 'unreachable', mismatch: 'mismatch',
       http: 'HTTP', bytes: 'bytes', sha: 'SHA-256 of the survey', rows: 'datastore rows', dataset: 'dataset',
       org: 'agency', modified: 'updated', etag: 'raw file ETag', rawbytes: 'raw file', method: 'method',
+      asset: 'SHA-256 of the published file', assetbytes: 'published file size',
       open: 'Open the source ↗', none: 'none'
     }
   }[LANG];
@@ -512,6 +514,8 @@
     if (c.detail && c.detail.metadata_modified) facts.appendChild(line(T.modified, String(c.detail.metadata_modified).slice(0, 19).replace('T', ' ')));
     if (c.detail && c.detail.raw_file && c.detail.raw_file.bytes) facts.appendChild(line(T.rawbytes, num(c.detail.raw_file.bytes) + ' ' + T.bytes));
     if (c.detail && c.detail.raw_file && c.detail.raw_file.etag) facts.appendChild(line(T.etag, c.detail.raw_file.etag.replace(/"/g, '').slice(0, 16) + '…'));
+    if (c.detail && c.detail.asset_sha256) facts.appendChild(line(T.asset, c.detail.asset_sha256.slice(0, 16) + '…'));
+    if (c.detail && c.detail.asset_bytes) facts.appendChild(line(T.assetbytes, num(c.detail.asset_bytes) + ' ' + T.bytes));
     if (c.error) { var e = line(T.http, c.error); e.style.gridColumn = '1 / -1'; facts.appendChild(e); }
 
     var m = d.createElement('p'); m.className = 'pf-meta';

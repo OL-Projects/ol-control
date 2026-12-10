@@ -1,15 +1,15 @@
 {
  "schema": "ol.control.receipts/1",
- "generated": "2026-12-10T19:10:26Z",
+ "generated": "2026-12-10T23:43:29Z",
  "generator": "tools/receipts.py",
  "how_to_verify": {
   "fr": "Ouvrez l'URL de la source, ou lancez la même commande que le script : chaque ligne porte le statut obtenu et l'empreinte SHA-256 des octets lus. Un 403 ou un nom de domaine qui ne résout pas est publié tel quel.",
   "en": "Open the source URL, or run the same request the script runs: every row carries the status it got and the SHA-256 of the bytes it read. A 403 or a domain that does not resolve is published as-is."
  },
  "summary": {
-  "checks": 6,
-  "verified": 4,
-  "refused": 1,
+  "checks": 10,
+  "verified": 6,
+  "refused": 3,
   "unreachable": 1,
   "mismatch": 0
  },
@@ -29,7 +29,7 @@
    "sha256": "1a118cff0bcddd6071689af55062f28e087f198aa5d8a787804822e2acbc4222",
    "etag": null,
    "last_modified": null,
-   "ms": 479,
+   "ms": 384,
    "error": null,
    "detail": {
     "dataset_title": "Permis de construction, transformation et démolition",
@@ -70,7 +70,7 @@
    "sha256": "5abb51b36ac695bb511e4c710004bbd4ea27174eaa26ebca5f3ac327781f3b60",
    "etag": null,
    "last_modified": null,
-   "ms": 311,
+   "ms": 290,
    "error": null,
    "detail": {
     "dataset_title": "Permis de construction",
@@ -110,7 +110,7 @@
    "sha256": null,
    "etag": null,
    "last_modified": null,
-   "ms": 18,
+   "ms": 46,
    "error": "gaierror: [Errno 8] nodename nor servname provided, or not known",
    "detail": {}
   },
@@ -129,7 +129,7 @@
    "sha256": null,
    "etag": null,
    "last_modified": null,
-   "ms": 125,
+   "ms": 145,
    "error": "HTTP 403 Forbidden",
    "detail": {}
   },
@@ -144,11 +144,11 @@
    "state": "verified",
    "http_status": 200,
    "final_url": "https://canadabuys.canada.ca/en",
-   "bytes": 11387,
-   "sha256": "06f83d95ee319b9794fabb821e6bb305e12f737497e44b5852032152e4e18a25",
-   "etag": "\"1796929658-gzip\"",
-   "last_modified": "Thu, 10 Dec 2026 19:07:38 GMT",
-   "ms": 400,
+   "bytes": 11389,
+   "sha256": "874b3d6e2f78900f60b6f4eb13c2c9f4754f793c68bc0dc59dca4df14957e20a",
+   "etag": "\"1796945631-gzip\"",
+   "last_modified": "Thu, 10 Dec 2026 23:33:51 GMT",
+   "ms": 401,
    "error": null,
    "detail": {
     "title": null
@@ -165,15 +165,105 @@
    "state": "verified",
    "http_status": 200,
    "final_url": "https://buy.stripe.com/bJeeVf3QJ24Vdws4Q00Fi00?prefilled_amount=7499",
-   "bytes": 667338,
-   "sha256": "5e0ec43b35d9ad20c25fa6b8aff595d4d73dcb8397ee7842258e26dc93207af3",
-   "etag": "\"28e98d09098c1dd7e6ddbde4d49f0212\"",
-   "last_modified": "Wed, 09 Dec 2026 22:16:03 GMT",
-   "ms": 271,
+   "bytes": 667953,
+   "sha256": "9408177fd781307066ae299347c6cb7bcdabdfef05fcb0a3dac701fd4c082fb1",
+   "etag": "\"24b0785c209bcfcf89e35e641b5f1ffa\"",
+   "last_modified": "Thu, 10 Dec 2026 22:43:12 GMT",
+   "ms": 273,
    "error": null,
    "detail": {
     "title": "Stripe Checkout"
    }
+  },
+  {
+   "id": "github-release",
+   "source": "GitHub — la version OL publiée pour téléchargement",
+   "url": "https://api.github.com/repos/OL-Projects/ol-control/releases/latest",
+   "claim_fr": "Le bouton de téléchargement de /download.html remet la version exacte que la page annonce, publiée sur GitHub avec son empreinte SHA-256.",
+   "claim_en": "The download button on /download.html serves the exact version the page advertises, published on GitHub with its SHA-256 digest.",
+   "method_fr": "GET de l'API des versions GitHub, puis comparaison du numéro imprimé sur /download.html avec l'étiquette et le nom du fichier publiés. Un écart entre la page et GitHub est un écart, pas un succès.",
+   "method_en": "GET the GitHub releases API, then compare the version printed on /download.html with the published tag and asset name. A difference between the page and GitHub is a mismatch, not a success.",
+   "state": "verified",
+   "http_status": 200,
+   "final_url": "https://api.github.com/repos/OL-Projects/ol-control/releases/latest",
+   "bytes": 3673,
+   "sha256": "7790e17797ef89bb56233a271048f9b98277abe309bee39c3f1eab6f0556c796",
+   "etag": "W/\"7b813b57804f4a6c292c3e68c3d5226e9b7d9827acbb853973894eee01a7e190\"",
+   "last_modified": "Mon, 09 Nov 2026 05:47:06 GMT",
+   "ms": 345,
+   "error": null,
+   "detail": {
+    "tag": "v0.17.1",
+    "published_at": "2026-11-09T05:45:18Z",
+    "prerelease": false,
+    "assets": 1,
+    "page": "download.html",
+    "page_version": [
+     "0.17.1"
+    ],
+    "asset_name": "OL-0.17.1-notarized.zip",
+    "asset_bytes": 346813678,
+    "asset_sha256": "961479034168cf09258271d7602982069a34892af0bbda36595c2fb23fbd9c30"
+   }
+  },
+  {
+   "id": "ariba-federal",
+   "source": "SAP Ariba — portail public des appels d'offres fédéraux",
+   "url": "https://portal.us.bn.cloud.ariba.com/dashboard/public/appext/comsapsbncdiscoveryui",
+   "claim_fr": "Les avis fédéraux cités sur /services/tender-watch.html s'ouvrent sur le portail public SAP Ariba, sans compte.",
+   "claim_en": "The federal notices cited on /services/tender-watch.html open on the public SAP Ariba portal, with no account.",
+   "method_fr": "GET du tableau de bord public. Les avis individuels sont des fragments (#/RfxEvent/…) servis par ce même chemin.",
+   "method_en": "GET the public dashboard. Individual notices are fragments (#/RfxEvent/…) served by this same path.",
+   "state": "verified",
+   "http_status": 200,
+   "final_url": "https://portal.us.bn.cloud.ariba.com/dashboard/public/appext/comsapsbncdiscoveryui",
+   "bytes": 23091,
+   "sha256": "8c1019640a4026599836db3a209393e53ede4d81a65cfee7fbdffb318de8e1f5",
+   "etag": null,
+   "last_modified": null,
+   "ms": 296,
+   "error": null,
+   "detail": {
+    "title": "SAP Business Network"
+   }
+  },
+  {
+   "id": "laval",
+   "source": "Ville de Laval — site municipal",
+   "url": "https://www.laval.ca/",
+   "claim_fr": "Les permis de Laval renvoient à la Ville de Laval elle-même, pas à un revendeur de données.",
+   "claim_en": "Laval permits point back to the City of Laval itself, not to a data reseller.",
+   "method_fr": "GET de la page d'accueil. La Ville refuse les robots : le statut est publié tel quel et le lien reste fourni pour un lecteur dans un navigateur.",
+   "method_en": "GET the home page. The City refuses robots: the status is published as-is and the link stays for a reader in a browser.",
+   "state": "refused",
+   "http_status": 403,
+   "final_url": "https://www.laval.ca/",
+   "bytes": 0,
+   "sha256": null,
+   "etag": null,
+   "last_modified": null,
+   "ms": 147,
+   "error": "HTTP 403 Forbidden",
+   "detail": {}
+  },
+  {
+   "id": "solscan",
+   "source": "Solscan — explorateur de la chaîne Solana",
+   "url": "https://solscan.io/account/BfXXnQW6RwaxZACZ4pQTTV4SrCkyKpQPoEgweZxCgCnQ",
+   "claim_fr": "L'adresse USDC affichée sur /services/pay.html se vérifie sur un explorateur public, pas sur notre parole.",
+   "claim_en": "The USDC address shown on /services/pay.html is checkable on a public explorer, not on our word.",
+   "method_fr": "GET de la page publique du compte. L'explorateur refuse les robots : le statut est publié tel quel, l'adresse reste dans le lien.",
+   "method_en": "GET the account's public page. The explorer refuses API robots: the status is published as-is, the address stays in the link.",
+   "state": "refused",
+   "http_status": 403,
+   "final_url": "https://solscan.io/account/BfXXnQW6RwaxZACZ4pQTTV4SrCkyKpQPoEgweZxCgCnQ",
+   "bytes": 0,
+   "sha256": null,
+   "etag": null,
+   "last_modified": null,
+   "ms": 242,
+   "error": "HTTP 403 Forbidden",
+   "detail": {}
   }
  ]
 }

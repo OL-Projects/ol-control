@@ -229,7 +229,7 @@
     <div class="wrap">
       <p class="kicker">OL · Proof</p>
       <h1 class="display">Every source we cite,<br><em>checked at deploy.</em></h1>
-      <p class="div-lede">This site names its sources: City of Montreal and Laval permits, SEAO, CanadaBuys, the Quebec enterprise registrar, the Stripe checkout. This page contacts them at every deploy and publishes what they answered — status, byte count, SHA-256 fingerprint and time. A refusal and a failure are shown as such. Nothing below is typed by hand.</p>
+      <p class="div-lede">This site names its sources: City of Montreal and Laval permits, SEAO, the federal Ariba portal, CanadaBuys, the Quebec enterprise registrar, GitHub releases and the Solscan explorer, the Stripe checkout. Those are exactly the domains this site links — none missing, none measured twice. This page contacts them at every deploy and publishes what they answered — status, byte count, SHA-256 fingerprint and time. A refusal and a failure are shown as such. Nothing below is typed by hand.</p>
     </div>
   </section>
 
@@ -457,6 +457,7 @@
       verified: 'vérifié', refused: 'refusé (robots)', unreachable: 'injoignable', mismatch: 'écart',
       http: 'HTTP', bytes: 'octets', sha: 'SHA-256 du relevé', rows: 'lignes au fichier', dataset: 'jeu de données',
       org: 'organisme', modified: 'mis à jour', etag: 'ETag du fichier brut', rawbytes: 'fichier brut', method: 'méthode',
+      asset: 'SHA-256 du fichier publié', assetbytes: 'taille du fichier publié',
       open: 'Ouvrir la source ↗', none: 'aucun'
     },
     en: {
@@ -467,6 +468,7 @@
       verified: 'verified', refused: 'refused (robots)', unreachable: 'unreachable', mismatch: 'mismatch',
       http: 'HTTP', bytes: 'bytes', sha: 'SHA-256 of the survey', rows: 'datastore rows', dataset: 'dataset',
       org: 'agency', modified: 'updated', etag: 'raw file ETag', rawbytes: 'raw file', method: 'method',
+      asset: 'SHA-256 of the published file', assetbytes: 'published file size',
       open: 'Open the source ↗', none: 'none'
     }
   }[LANG];
@@ -512,6 +514,8 @@
     if (c.detail && c.detail.metadata_modified) facts.appendChild(line(T.modified, String(c.detail.metadata_modified).slice(0, 19).replace('T', ' ')));
     if (c.detail && c.detail.raw_file && c.detail.raw_file.bytes) facts.appendChild(line(T.rawbytes, num(c.detail.raw_file.bytes) + ' ' + T.bytes));
     if (c.detail && c.detail.raw_file && c.detail.raw_file.etag) facts.appendChild(line(T.etag, c.detail.raw_file.etag.replace(/"/g, '').slice(0, 16) + '…'));
+    if (c.detail && c.detail.asset_sha256) facts.appendChild(line(T.asset, c.detail.asset_sha256.slice(0, 16) + '…'));
+    if (c.detail && c.detail.asset_bytes) facts.appendChild(line(T.assetbytes, num(c.detail.asset_bytes) + ' ' + T.bytes));
     if (c.error) { var e = line(T.http, c.error); e.style.gridColumn = '1 / -1'; facts.appendChild(e); }
 
     var m = d.createElement('p'); m.className = 'pf-meta';

@@ -54,6 +54,14 @@ jobs:
       # failure -- the script records refusals and DNS failures and exits 0 -- but a
       # broken script must not block an unrelated fix, so the step is non-fatal and
       # the page prints the survey timestamp so staleness is visible, never hidden.
+      # ...but "every source it cites" is only true if a page cannot add a source and
+      # quietly leave it unmeasured. Measured 2026-12-10: 10 external hosts linked from
+      # served pages, 6 with a receipt row -- so the headline was false for four of them
+      # (GitHub, Laval, Ariba, Solscan). This gate is fatal on purpose: an uncovered
+      # host is a page making a claim nobody measured.
+      - name: Every cited host must have a receipt row
+        run: python3 tools/receipts.py --coverage
+
       - name: Re-survey the cited sources for the proof page
         continue-on-error: true
         run: |

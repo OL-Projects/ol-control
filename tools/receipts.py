@@ -47,6 +47,7 @@ CHECKS = [
         "id": "permis-montreal",
         "kind": "ckan",
         "source": "Ville de Montréal — jeux de données ouverts",
+        "covers": ["donnees.montreal.ca"],
         "url": f"{CKAN_MTL}/package_show?id=permis-construction",
         "claim_fr": "Les permis de Montréal sont lus dans le fichier brut que la Ville publie, pas dans un agrégateur.",
         "claim_en": "Montreal permits are read from the raw file the City publishes, not from an aggregator.",
@@ -58,6 +59,7 @@ CHECKS = [
         "id": "permis-laval",
         "kind": "ckan",
         "source": "Ville de Laval — Données Québec",
+        "covers": ["donneesquebec.ca", "laval.ca"],
         "url": f"{CKAN_QC}/package_show?id=permis-de-construction",
         "claim_fr": "Les permis de Laval sont lus dans le fichier brut publié sur Données Québec.",
         "claim_en": "Laval permits are read from the raw file published on Données Québec.",
@@ -69,6 +71,7 @@ CHECKS = [
         "id": "seao",
         "kind": "http",
         "source": "SEAO — système électronique d'appel d'offres du Québec",
+        "covers": ["seao.ca"],
         "url": "https://www.seao.ca/",
         "claim_fr": "Les appels d'offres publics du Québec viennent du SEAO.",
         "claim_en": "Quebec public tenders come from SEAO.",
@@ -79,6 +82,7 @@ CHECKS = [
         "id": "registre-entreprises",
         "kind": "http",
         "source": "Registraire des entreprises du Québec",
+        "covers": ["registreentreprises.gouv.qc.ca"],
         "url": "https://www.registreentreprises.gouv.qc.ca/",
         "claim_fr": "Le NEQ 2270669312 imprimé sur chaque page est celui du registre des entreprises du Québec.",
         "claim_en": "The NEQ 2270669312 printed on every page is the one held by the Quebec enterprise registrar.",
@@ -89,6 +93,7 @@ CHECKS = [
         "id": "canadabuys",
         "kind": "http",
         "source": "CanadaBuys — Achats publics fédéraux",
+        "covers": ["canadabuys.canada.ca"],
         "url": "https://canadabuys.canada.ca/",
         "claim_fr": "Les appels d'offres fédéraux viennent de CanadaBuys.",
         "claim_en": "Federal tenders come from CanadaBuys.",
@@ -99,11 +104,62 @@ CHECKS = [
         "id": "stripe-checkout",
         "kind": "http",
         "source": "Stripe — lien de paiement du site",
+        "covers": ["buy.stripe.com"],
         "url": "https://buy.stripe.com/bJeeVf3QJ24Vdws4Q00Fi00?prefilled_amount=7499",
         "claim_fr": "Le bouton de paiement ouvre une caisse Stripe et le montant y est prérempli.",
         "claim_en": "The pay button opens a Stripe checkout with the amount prefilled.",
         "method_fr": "GET du lien de paiement. Le montant affiché est lu dans un navigateur par scripts/site-paylink-check.py (cron quotidien), parce que Stripe le pose en JavaScript.",
         "method_en": "GET the payment link. The displayed amount is read in a browser by scripts/site-paylink-check.py (daily cron), because Stripe sets it in JavaScript.",
+    },
+    # The four below were cited by served pages but had no receipt row (measured
+    # 2026-12-10: 10 external hosts linked, 6 checked). On a page whose headline is
+    # "every cited source, verified at deploy", a cited host without a row makes the
+    # headline false. `covers` names the host each row is answerable for, and
+    # --coverage fails the deploy if a page adds a host nobody measured.
+    {
+        "id": "github-release",
+        "kind": "release",
+        "source": "GitHub — la version OL publiée pour téléchargement",
+        "covers": ["github.com"],
+        "url": "https://api.github.com/repos/OL-Projects/ol-control/releases/latest",
+        "claim_fr": "Le bouton de téléchargement de /download.html remet la version exacte que la page annonce, publiée sur GitHub avec son empreinte SHA-256.",
+        "claim_en": "The download button on /download.html serves the exact version the page advertises, published on GitHub with its SHA-256 digest.",
+        "expect": {"page": "download.html"},
+        "method_fr": "GET de l'API des versions GitHub, puis comparaison du numéro imprimé sur /download.html avec l'étiquette et le nom du fichier publiés. Un écart entre la page et GitHub est un écart, pas un succès.",
+        "method_en": "GET the GitHub releases API, then compare the version printed on /download.html with the published tag and asset name. A difference between the page and GitHub is a mismatch, not a success.",
+    },
+    {
+        "id": "ariba-federal",
+        "kind": "http",
+        "source": "SAP Ariba — portail public des appels d'offres fédéraux",
+        "covers": ["portal.us.bn.cloud.ariba.com"],
+        "url": "https://portal.us.bn.cloud.ariba.com/dashboard/public/appext/comsapsbncdiscoveryui",
+        "claim_fr": "Les avis fédéraux cités sur /services/tender-watch.html s'ouvrent sur le portail public SAP Ariba, sans compte.",
+        "claim_en": "The federal notices cited on /services/tender-watch.html open on the public SAP Ariba portal, with no account.",
+        "method_fr": "GET du tableau de bord public. Les avis individuels sont des fragments (#/RfxEvent/…) servis par ce même chemin.",
+        "method_en": "GET the public dashboard. Individual notices are fragments (#/RfxEvent/…) served by this same path.",
+    },
+    {
+        "id": "laval",
+        "kind": "http",
+        "source": "Ville de Laval — site municipal",
+        "covers": ["laval.ca"],
+        "url": "https://www.laval.ca/",
+        "claim_fr": "Les permis de Laval renvoient à la Ville de Laval elle-même, pas à un revendeur de données.",
+        "claim_en": "Laval permits point back to the City of Laval itself, not to a data reseller.",
+        "method_fr": "GET de la page d'accueil. La Ville refuse les robots : le statut est publié tel quel et le lien reste fourni pour un lecteur dans un navigateur.",
+        "method_en": "GET the home page. The City refuses robots: the status is published as-is and the link stays for a reader in a browser.",
+    },
+    {
+        "id": "solscan",
+        "kind": "http",
+        "source": "Solscan — explorateur de la chaîne Solana",
+        "covers": ["solscan.io"],
+        "url": "https://solscan.io/account/BfXXnQW6RwaxZACZ4pQTTV4SrCkyKpQPoEgweZxCgCnQ",
+        "claim_fr": "L'adresse USDC affichée sur /services/pay.html se vérifie sur un explorateur public, pas sur notre parole.",
+        "claim_en": "The USDC address shown on /services/pay.html is checkable on a public explorer, not on our word.",
+        "method_fr": "GET de la page publique du compte. L'explorateur refuse les robots : le statut est publié tel quel, l'adresse reste dans le lien.",
+        "method_en": "GET the account's public page. The explorer refuses API robots: the status is published as-is, the address stays in the link.",
     },
 ]
 
@@ -244,6 +300,100 @@ def run_http(check: dict) -> dict:
     return {**m, "state": state_of(m, expect_ok=m["http_status"] == 200), "detail": detail}
 
 
+def run_release(check: dict) -> dict:
+    """The download page's version, checked against the release GitHub actually serves.
+
+    A download button that serves a build the page does not name -- or names a build
+    that is not published -- is the one defect a visitor discovers only after a 346 MB
+    download. So the API's tag and asset must equal the version printed on the page,
+    and the asset's own sha256 is published so the bytes can be checked offline.
+    """
+    m = fetch(check["url"])
+    detail: dict = {}
+    ok = m["http_status"] == 200 and bool(m["body"])
+    if ok:
+        try:
+            rel = json.loads(m["body"].decode("utf-8", "replace"))
+        except Exception as e:
+            return {**m, "state": "mismatch", "detail": {"parse_error": str(e)}}
+        if not isinstance(rel, dict) or "tag_name" not in rel:
+            return {**m, "state": "mismatch", "detail": {"error": "not a release object"}}
+        tag = rel.get("tag_name") or ""
+        assets = rel.get("assets") or []
+        page = SITE / (check.get("expect") or {}).get("page", "download.html")
+        printed: list[str] = []
+        if page.exists():
+            printed = sorted(set(re.findall(r"OL-(\d+\.\d+\.\d+)-notarized\.zip",
+                                            page.read_text(encoding="utf-8", errors="ignore"))))
+        asset = next((a for a in assets
+                      if re.fullmatch(r"OL-\d+\.\d+\.\d+-notarized\.zip", a.get("name") or "")), None)
+        detail = {
+            "tag": tag,
+            "published_at": rel.get("published_at"),
+            "prerelease": rel.get("prerelease"),
+            "assets": len(assets),
+            "page": str(page.relative_to(SITE)) if page.exists() else None,
+            "page_version": printed,
+            "asset_name": (asset or {}).get("name"),
+            "asset_bytes": (asset or {}).get("size"),
+            "asset_sha256": ((asset or {}).get("digest") or "").replace("sha256:", "") or None,
+        }
+        if not asset:
+            detail["why"] = "no OL-<version>-notarized.zip asset on the latest release"
+            ok = False
+        elif len(printed) != 1:
+            detail["why"] = f"page prints {len(printed)} distinct versions, expected exactly 1"
+            ok = False
+        elif tag != f"v{printed[0]}":
+            detail["why"] = f"page says {printed[0]}, GitHub's latest tag is {tag}"
+            ok = False
+        elif asset.get("name") != f"OL-{printed[0]}-notarized.zip":
+            detail["why"] = "asset name does not match the page version"
+            ok = False
+        elif rel.get("prerelease"):
+            detail["why"] = "latest release is a prerelease"
+            ok = False
+    return {**m, "state": state_of(m, expect_ok=ok), "detail": detail}
+
+
+def coverage() -> int:
+    """Every external host a served page links to must answer to a receipt row.
+
+    The proof page's headline is "every cited source, verified at deploy". That is only
+    true if a new page cannot add a source and quietly leave it unmeasured, so this
+    walks the served HTML and compares the hosts found with the hosts the CHECKS
+    declare in `covers`. Measured 2026-12-10 before it existed: 10 hosts cited, 6 covered.
+    """
+    cited: dict[str, set] = {}
+    for p in sorted(SITE.rglob("*.html")):
+        if ".git" in p.parts or "node_modules" in p.parts:
+            continue
+        try:
+            txt = p.read_text(encoding="utf-8", errors="ignore")
+        except OSError:
+            continue
+        for u in re.findall(r'href="(https?://[^"]+)"', txt):
+            host = re.sub(r"^https?://", "", u).split("/")[0].split(":")[0].lower()
+            if host.startswith("www."):
+                host = host[4:]
+            if host == "olcontrol.com" or host.endswith(".olcontrol.com"):
+                continue
+            cited.setdefault(host, set()).add(str(p.relative_to(SITE)))
+    covered = {h for c in CHECKS for h in (c.get("covers") or [])}
+    missing = {h: v for h, v in cited.items() if h not in covered}
+    print(f"cited_hosts={len(cited)} covered={len(cited) - len(missing)} uncovered={len(missing)} "
+          f"checks={len(CHECKS)}")
+    for h in sorted(cited):
+        mark = "  " if h in covered else "!!"
+        print(f"{mark} {h:38s} cited by {len(cited[h])} page(s)")
+    if missing:
+        for h, pages in sorted(missing.items()):
+            print(f"UNCOVERED {h} — cited by {', '.join(sorted(pages)[:4])}")
+        return 1
+    print("OK every cited host has a receipt row")
+    return 0
+
+
 def build() -> dict:
     out = []
     for c in CHECKS:
@@ -252,6 +402,8 @@ def build() -> dict:
                 r = run_ckan(c)
             elif c["kind"] == "head":
                 r = run_head_ok(c)
+            elif c["kind"] == "release":
+                r = run_release(c)
             else:
                 r = run_http(c)
         except Exception as e:                    # a check must never take the file down
@@ -332,7 +484,11 @@ def check_file() -> int:
 def main() -> int:
     ap = argparse.ArgumentParser()
     ap.add_argument("--check", action="store_true")
+    ap.add_argument("--coverage", action="store_true",
+                    help="fail if a served page cites an external host with no receipt row")
     args = ap.parse_args()
+    if args.coverage:
+        return coverage()
     if args.check:
         return check_file()
     doc = build()
