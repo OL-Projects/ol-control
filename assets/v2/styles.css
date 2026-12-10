@@ -681,3 +681,23 @@ footer { border-top: 1px solid var(--rule); padding: 56px 0 34px; background: va
 /* payable card links — the money path stays visible */
 .pay { display: inline-flex; align-items: center; gap: 6px; margin-top: 10px; font-family: var(--font-mono); font-size: 10px; letter-spacing: .06em; text-transform: uppercase; color: var(--signal); }
 .pay:hover { text-decoration: underline; text-underline-offset: 3px; }
+
+/* ---- a11 catalogue: one row per division page on /services/ ---- */
+.a11-catalogue-list {
+  list-style: none; margin: 22px 0 0; padding: 0;
+  display: grid; grid-template-columns: 1fr 1fr; gap: 0 44px;
+  max-width: none; border-top: 1px solid var(--rule);
+}
+.a11-catalogue-list li {
+  display: flex; flex-direction: column; gap: 3px;
+  padding: 13px 0; border-bottom: 1px solid var(--rule);
+  margin: 0; min-width: 0;
+}
+.a11-catalogue-list li a {
+  font-size: 15px; font-weight: 600; letter-spacing: -0.01em;
+  color: var(--ink); text-decoration: none; border-bottom: 0;
+}
+.a11-catalogue-list li a::after { content: " \2192"; color: var(--signal); font-weight: 500; }
+.a11-catalogue-list li a:hover { color: var(--signal); }
+.a11-catalogue-list li span { font-size: 12.5px; line-height: 1.45; color: var(--slate); }
+@media (max-width: 640px) { .a11-catalogue-list { grid-template-columns: 1fr; gap: 0; } }

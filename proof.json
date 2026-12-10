@@ -1,7 +1,7 @@
 {
  "schema": "ol.control.proof/1",
- "build": "1036879d0c46",
- "generated": "2026-12-10T10:57:01Z",
+ "build": "166089306836",
+ "generated": "2026-12-10T11:19:28Z",
  "algorithm": "sha256",
  "note": "Recomputed in the visitor's browser and in CI. A mismatch is a refusal, not a warning.",
  "files": [
@@ -29,6 +29,11 @@
    "path": "assets/inner.css",
    "sha256": "bd5b849d3c4f895b836f5ec4cfa99a16e24211f08b0e8b46d95d375e37b5d61e",
    "bytes": 8178
+  },
+  {
+   "path": "assets/services/OL-RFI-100032851-response.pdf",
+   "sha256": "68f9cb4145e2cbb7644f7cd4f469c816da9afe7c9b042cc823846c5217ff727e",
+   "bytes": 17669
   },
   {
    "path": "assets/services/SAMPLE-01-EN.pdf",
@@ -142,8 +147,8 @@
   },
   {
    "path": "assets/v2/styles.css",
-   "sha256": "54884a5209799a600a647ca00686f1fb98abcca477f4eaef17dc28eccf050d6c",
-   "bytes": 30186
+   "sha256": "4a817cefbfe345a0c2321be0d296dea1386602cb18abc810cc85256c14b0713a",
+   "bytes": 31096
   },
   {
    "path": "avatar-1024.png",
@@ -227,8 +232,8 @@
   },
   {
    "path": "en/services/index.html",
-   "sha256": "65dd77110639685f3fbdc95d492631f3c14bcbc6fbaeebd3871fc87f131b6471",
-   "bytes": 28109
+   "sha256": "c07b10d7fbddbe65833868bd5e7cbef34b428808f85060b40f6eb047dc331b5d",
+   "bytes": 30476
   },
   {
    "path": "en/services/intel.html",
@@ -259,6 +264,11 @@
    "path": "en/services/privacy.html",
    "sha256": "f174870d9ad9d4b2d8ed023b0c64725668d14f9932004aeb786d10aa8fa14880",
    "bytes": 10409
+  },
+  {
+   "path": "en/services/rfi-100032851.html",
+   "sha256": "9d2e482b54e050965633fd7b122168df88b0a2ecf980e36135f9474a44aaf095",
+   "bytes": 32993
   },
   {
    "path": "en/services/tender-watch.html",
@@ -362,8 +372,8 @@
   },
   {
    "path": "services/index.html",
-   "sha256": "5ca290c52fbe2091497a8fa3cba6cb96d882e74bd60e1d8045f739f8227b76b1",
-   "bytes": 29030
+   "sha256": "e641f868c2b2e4177c1b60c88ee22191d8b6d802ae7709b6acf67fc41ce0dbe9",
+   "bytes": 31537
   },
   {
    "path": "services/intel.html",
@@ -394,6 +404,11 @@
    "path": "services/prix-marche.html",
    "sha256": "0c281edf353ba6d19f3b63be86b8dcfe86c11a6eae02a716e95c8f210ec7c57d",
    "bytes": 17156
+  },
+  {
+   "path": "services/rfi-100032851.html",
+   "sha256": "e414e59764d2ad316b33ded139d62de2c3bf4cf8d16cc3ffb83e8a64e6d3ffab",
+   "bytes": 33103
   },
   {
    "path": "services/tender-watch.html",
