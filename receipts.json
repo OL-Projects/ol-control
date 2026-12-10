@@ -1,0 +1,179 @@
+{
+ "schema": "ol.control.receipts/1",
+ "generated": "2026-12-10T19:10:26Z",
+ "generator": "tools/receipts.py",
+ "how_to_verify": {
+  "fr": "Ouvrez l'URL de la source, ou lancez la même commande que le script : chaque ligne porte le statut obtenu et l'empreinte SHA-256 des octets lus. Un 403 ou un nom de domaine qui ne résout pas est publié tel quel.",
+  "en": "Open the source URL, or run the same request the script runs: every row carries the status it got and the SHA-256 of the bytes it read. A 403 or a domain that does not resolve is published as-is."
+ },
+ "summary": {
+  "checks": 6,
+  "verified": 4,
+  "refused": 1,
+  "unreachable": 1,
+  "mismatch": 0
+ },
+ "checks": [
+  {
+   "id": "permis-montreal",
+   "source": "Ville de Montréal — jeux de données ouverts",
+   "url": "https://donnees.montreal.ca/api/3/action/package_show?id=permis-construction",
+   "claim_fr": "Les permis de Montréal sont lus dans le fichier brut que la Ville publie, pas dans un agrégateur.",
+   "claim_en": "Montreal permits are read from the raw file the City publishes, not from an aggregator.",
+   "method_fr": "GET du catalogue CKAN de la Ville, puis HEAD sur le CSV brut qu'il déclare.",
+   "method_en": "GET the City's CKAN catalogue entry, then HEAD the raw CSV it declares.",
+   "state": "verified",
+   "http_status": 200,
+   "final_url": "https://donnees.montreal.ca/api/3/action/package_show?id=permis-construction",
+   "bytes": 17800,
+   "sha256": "1a118cff0bcddd6071689af55062f28e087f198aa5d8a787804822e2acbc4222",
+   "etag": null,
+   "last_modified": null,
+   "ms": 479,
+   "error": null,
+   "detail": {
+    "dataset_title": "Permis de construction, transformation et démolition",
+    "organization": "Ville de Montréal",
+    "metadata_modified": "2026-12-10T06:23:53.940661",
+    "resources": 5,
+    "formats": [
+     "CSV",
+     "GEOJSON",
+     "SHP",
+     "WEB"
+    ],
+    "raw_file": {
+     "name": "Permis de construction, transformation et démolition",
+     "url": "https://donnees.montreal.ca/dataset/d90eaf1b-2de8-43f0-923a-27a620ecdf41/resource/5232a72d-235a-48eb-ae20-bb9d501300ad/download/permis-construction.csv",
+     "http_status": 200,
+     "bytes": 187640007,
+     "etag": "\"b1609f05e5939bf98ec8154b4e7c426d\"",
+     "last_modified": "Thu, 10 Dec 2026 06:22:02 GMT",
+     "error": null
+    },
+    "datastore_rows": 565233,
+    "datastore_url": "https://donnees.montreal.ca/api/3/action/datastore_search?resource_id=5232a72d-235a-48eb-ae20-bb9d501300ad&limit=0"
+   }
+  },
+  {
+   "id": "permis-laval",
+   "source": "Ville de Laval — Données Québec",
+   "url": "https://www.donneesquebec.ca/recherche/api/3/action/package_show?id=permis-de-construction",
+   "claim_fr": "Les permis de Laval sont lus dans le fichier brut publié sur Données Québec.",
+   "claim_en": "Laval permits are read from the raw file published on Données Québec.",
+   "method_fr": "GET du catalogue CKAN de Données Québec, puis HEAD sur le CSV brut qu'il déclare.",
+   "method_en": "GET the Données Québec CKAN catalogue entry, then HEAD the raw CSV it declares.",
+   "state": "verified",
+   "http_status": 200,
+   "final_url": "https://www.donneesquebec.ca/recherche/api/3/action/package_show?id=permis-de-construction",
+   "bytes": 8005,
+   "sha256": "5abb51b36ac695bb511e4c710004bbd4ea27174eaa26ebca5f3ac327781f3b60",
+   "etag": null,
+   "last_modified": null,
+   "ms": 311,
+   "error": null,
+   "detail": {
+    "dataset_title": "Permis de construction",
+    "organization": "Ville de Laval",
+    "metadata_modified": "2026-03-31T21:07:33.986199",
+    "resources": 3,
+    "formats": [
+     "CSV",
+     "JSON",
+     "XML"
+    ],
+    "raw_file": {
+     "name": "permis-de-construction.csv",
+     "url": "https://www.donneesquebec.ca/recherche/dataset/c7808c42-e401-49f0-8049-df3c809d5982/resource/d4731ee2-b1e5-4a31-bc56-4e13115e74ef/download/permis-de-construction.csv",
+     "http_status": 200,
+     "bytes": 40799763,
+     "etag": "\"1774991171.5308173-40799763-1131156926\"",
+     "last_modified": "Tue, 31 Mar 2026 21:06:11 GMT",
+     "error": null
+    },
+    "datastore_rows": 172168,
+    "datastore_url": "https://www.donneesquebec.ca/recherche/api/3/action/datastore_search?resource_id=d4731ee2-b1e5-4a31-bc56-4e13115e74ef&limit=0"
+   }
+  },
+  {
+   "id": "seao",
+   "source": "SEAO — système électronique d'appel d'offres du Québec",
+   "url": "https://www.seao.ca/",
+   "claim_fr": "Les appels d'offres publics du Québec viennent du SEAO.",
+   "claim_en": "Quebec public tenders come from SEAO.",
+   "method_fr": "GET de la page d'accueil du SEAO depuis le réseau qui construit le site.",
+   "method_en": "GET the SEAO home page from the network that builds the site.",
+   "state": "unreachable",
+   "http_status": null,
+   "final_url": "https://www.seao.ca/",
+   "bytes": 0,
+   "sha256": null,
+   "etag": null,
+   "last_modified": null,
+   "ms": 18,
+   "error": "gaierror: [Errno 8] nodename nor servname provided, or not known",
+   "detail": {}
+  },
+  {
+   "id": "registre-entreprises",
+   "source": "Registraire des entreprises du Québec",
+   "url": "https://www.registreentreprises.gouv.qc.ca/",
+   "claim_fr": "Le NEQ 2270669312 imprimé sur chaque page est celui du registre des entreprises du Québec.",
+   "claim_en": "The NEQ 2270669312 printed on every page is the one held by the Quebec enterprise registrar.",
+   "method_fr": "GET de la page d'accueil du registre. Le registre refuse les robots : la fiche se consulte au navigateur avec le NEQ.",
+   "method_en": "GET the registrar's home page. The registrar refuses robots; the record is read in a browser using the NEQ.",
+   "state": "refused",
+   "http_status": 403,
+   "final_url": "https://www.registreentreprises.gouv.qc.ca/",
+   "bytes": 0,
+   "sha256": null,
+   "etag": null,
+   "last_modified": null,
+   "ms": 125,
+   "error": "HTTP 403 Forbidden",
+   "detail": {}
+  },
+  {
+   "id": "canadabuys",
+   "source": "CanadaBuys — Achats publics fédéraux",
+   "url": "https://canadabuys.canada.ca/",
+   "claim_fr": "Les appels d'offres fédéraux viennent de CanadaBuys.",
+   "claim_en": "Federal tenders come from CanadaBuys.",
+   "method_fr": "GET de la page d'accueil, redirections suivies, statut final enregistré.",
+   "method_en": "GET the home page, redirects followed, final status recorded.",
+   "state": "verified",
+   "http_status": 200,
+   "final_url": "https://canadabuys.canada.ca/en",
+   "bytes": 11387,
+   "sha256": "06f83d95ee319b9794fabb821e6bb305e12f737497e44b5852032152e4e18a25",
+   "etag": "\"1796929658-gzip\"",
+   "last_modified": "Thu, 10 Dec 2026 19:07:38 GMT",
+   "ms": 400,
+   "error": null,
+   "detail": {
+    "title": null
+   }
+  },
+  {
+   "id": "stripe-checkout",
+   "source": "Stripe — lien de paiement du site",
+   "url": "https://buy.stripe.com/bJeeVf3QJ24Vdws4Q00Fi00?prefilled_amount=7499",
+   "claim_fr": "Le bouton de paiement ouvre une caisse Stripe et le montant y est prérempli.",
+   "claim_en": "The pay button opens a Stripe checkout with the amount prefilled.",
+   "method_fr": "GET du lien de paiement. Le montant affiché est lu dans un navigateur par scripts/site-paylink-check.py (cron quotidien), parce que Stripe le pose en JavaScript.",
+   "method_en": "GET the payment link. The displayed amount is read in a browser by scripts/site-paylink-check.py (daily cron), because Stripe sets it in JavaScript.",
+   "state": "verified",
+   "http_status": 200,
+   "final_url": "https://buy.stripe.com/bJeeVf3QJ24Vdws4Q00Fi00?prefilled_amount=7499",
+   "bytes": 667338,
+   "sha256": "5e0ec43b35d9ad20c25fa6b8aff595d4d73dcb8397ee7842258e26dc93207af3",
+   "etag": "\"28e98d09098c1dd7e6ddbde4d49f0212\"",
+   "last_modified": "Wed, 09 Dec 2026 22:16:03 GMT",
+   "ms": 271,
+   "error": null,
+   "detail": {
+    "title": "Stripe Checkout"
+   }
+  }
+ ]
+}

@@ -77,6 +77,14 @@ CARDS = [
          eyebrow="OL / PARTNERS", lang="en-CA", locale="en_CA",
          title=["Resell quantity", "takeoffs. Keep", "the margin."],
          foot="25% below public price · contractors, architects, developers"),
+    dict(slug="proof-fr", division="proof", url="olcontrol.com/preuves",
+         eyebrow="OL / PREUVE", lang="fr-CA", locale="fr_CA",
+         title=["Chaque source,", "mesurée."],
+         foot="Statut · octets · SHA-256 · à chaque déploiement"),
+    dict(slug="proof-en", division="proof", url="olcontrol.com/en/proof",
+         eyebrow="OL / PROOF", lang="en-CA", locale="en_CA",
+         title=["Every source,", "measured."],
+         foot="Status · bytes · SHA-256 · on every deploy"),
 ]
 
 MARK = (

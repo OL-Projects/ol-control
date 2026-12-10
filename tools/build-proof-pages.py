@@ -1,0 +1,496 @@
+#!/usr/bin/env python3
+"""Compose /preuves.html (FR) and /en/proof.html (EN) out of the live shell.
+
+The proof pages must look and behave exactly like the rest of the site -- same
+header, same footer, same theme script, same stylesheet -- so they are built by
+lifting the shell from status.html rather than by hand-copying it. Only the head
+metadata and the <main> body are the proof page's own.
+
+  python3 tools/build-proof-pages.py           # write both pages
+  python3 tools/build-proof-pages.py --check   # exit 1 if either page would change
+
+The numbers on the page are never written here. The body fetches /receipts.json
+and renders what that file says, so a refused source or a dead host is shown as
+refused or dead, and an empty file is shown as an error rather than as "verified".
+"""
+from __future__ import annotations
+
+import re
+import sys
+from pathlib import Path
+
+SITE = Path(__file__).resolve().parent.parent
+
+PAGES = [
+    {
+        "template": SITE / "status.html",
+        "out": SITE / "preuves.html",
+        "lang": "fr-CA",
+        "title": "OL — Preuves : chaque source citée, vérifiée au déploiement",
+        "desc": ("Chaque source que ce site cite est contactée au moment du déploiement : statut HTTP, octets, "
+                 "empreinte SHA-256 et horodatage publiés dans /receipts.json — refus et pannes compris."),
+        "canonical": "https://olcontrol.com/preuves.html",
+        "alt_fr": "https://olcontrol.com/preuves.html",
+        "alt_en": "https://olcontrol.com/en/proof.html",
+        "og_title": "OL — Preuves : chaque source citée, vérifiée au déploiement",
+        "og_card": "proof-fr.png",
+        "og_locale": "fr_CA",
+        "og_locale_alt": "en_CA",
+    },
+    {
+        "template": SITE / "en" / "status.html",
+        "out": SITE / "en" / "proof.html",
+        "lang": "en-CA",
+        "title": "OL — Proof: every source we cite, checked at deploy",
+        "desc": ("Every source this site cites is contacted at deploy time: HTTP status, bytes, SHA-256 "
+                 "fingerprint and timestamp published in /receipts.json — refusals and failures included."),
+        "canonical": "https://olcontrol.com/en/proof.html",
+        "alt_fr": "https://olcontrol.com/preuves.html",
+        "alt_en": "https://olcontrol.com/en/proof.html",
+        "og_title": "OL — Proof: every source we cite, checked at deploy",
+        "og_card": "proof-en.png",
+        "og_locale": "en_CA",
+        "og_locale_alt": "fr_CA",
+    },
+]
+
+FR_BODY = r"""
+  <section class="div-hero">
+    <div class="wrap">
+      <p class="kicker">OL · Preuve</p>
+      <h1 class="display">Chaque source citée,<br><em>vérifiée au déploiement.</em></h1>
+      <p class="div-lede">Ce site nomme ses sources : permis de la Ville de Montréal et de Laval, SEAO, CanadaBuys, registre des entreprises, caisse Stripe. Cette page les contacte à chaque mise en ligne et publie ce qu'elles ont répondu — le statut, le nombre d'octets, l'empreinte SHA-256 et l'heure. Un refus et une panne sont affichés comme tels. Rien de ce qui suit n'est tapé à la main.</p>
+    </div>
+  </section>
+
+  <section class="section">
+    <div class="wrap">
+      <div class="section-head"><div class="index">01</div><h2 class="section-title">Le relevé, en une ligne.</h2></div>
+      <p class="lede" id="pf-lede">Lecture de <code>/receipts.json</code>…</p>
+      <div class="pf-grid" id="pf-summary" hidden>
+        <div class="pf-cell"><b id="pf-checks">—</b><span>sources contactées</span></div>
+        <div class="pf-cell"><b id="pf-verified">—</b><span>vérifiées</span></div>
+        <div class="pf-cell"><b id="pf-refused">—</b><span>refusent les robots</span></div>
+        <div class="pf-cell"><b id="pf-unreachable">—</b><span>injoignables</span></div>
+      </div>
+      <p class="pf-note" id="pf-stamp" hidden></p>
+      <p class="pf-note">Le relevé est refait à chaque déploiement par <a href="https://github.com/OL-Projects/ol-control/blob/main/tools/receipts.py">tools/receipts.py</a>, dans le même flux que la vérification des empreintes du site. Le fichier publié est <a href="/receipts.json">/receipts.json</a> ; il n'est jamais édité à la main.</p>
+    </div>
+  </section>
+
+  <div class="wrap"><div class="measure-rule"></div></div>
+
+  <section class="section">
+    <div class="wrap">
+      <div class="section-head"><div class="index">02</div><h2 class="section-title">Les sources, une par une.</h2></div>
+      <p class="lede">Chaque carte est une affirmation du site et l'adresse exacte où elle s'origine. La ligne du bas donne l'état mesuré, le code HTTP obtenu et l'empreinte des octets lus — de quoi refaire la mesure sans nous croire.</p>
+      <div class="pf-cards" id="pf-cards" aria-live="polite">
+        <p class="pf-note">Chargement du relevé…</p>
+      </div>
+    </div>
+  </section>
+
+  <div class="wrap"><div class="measure-rule"></div></div>
+
+  <section class="section">
+    <div class="wrap">
+      <div class="section-head"><div class="index">03</div><h2 class="section-title">Comment le vérifier vous-même.</h2></div>
+      <p class="lede">Trois commandes, aucune ne passe par nous comme intermédiaire. Elles font exactement ce que fait le relevé ci-dessus.</p>
+      <div class="pf-code">
+        <p class="pf-code-h">1 · Lire le relevé publié</p>
+        <pre><code>curl -s https://olcontrol.com/receipts.json | python3 -m json.tool | head -40</code></pre>
+        <p class="pf-code-h">2 · Interroger la source directement</p>
+        <pre><code>curl -s "https://donnees.montreal.ca/api/3/action/package_show?id=permis-construction" | head -c 400</code></pre>
+        <p class="pf-code-h">3 · Recalculer l'empreinte du fichier brut, sans le télécharger</p>
+        <pre><code>curl -sI "https://www.donneesquebec.ca/recherche/dataset/c7808c42-e401-49f0-8049-df3c809d5982/resource/d4731ee2-b1e5-4a31-bc56-4e13115e74ef/download/permis-de-construction.csv" | grep -i "content-length\|etag"</code></pre>
+      </div>
+      <p class="pf-note">Le site lui-même se vérifie de la même façon : chaque fichier servi a une empreinte publiée dans <a href="/proof.json">/proof.json</a>, recalculée dans votre navigateur sur <a href="/status.html">/status.html</a>.</p>
+    </div>
+  </section>
+
+  <div class="wrap"><div class="measure-rule"></div></div>
+
+  <section class="section">
+    <div class="wrap">
+      <div class="section-head"><div class="index">04</div><h2 class="section-title">Ce qui n'est pas encore prouvé.</h2></div>
+      <p class="lede">Une page de preuves qui ne nomme que ses succès est une page de marketing. Voici ce qui manque, en date du relevé.</p>
+      <ul class="pf-gaps">
+        <li><b>Aucune étude de cas.</b> Aucun mandat payé n'a encore été encaissé : il n'y a ni facture ni reçu à publier. Une étude de cas sans reçu serait une histoire, pas une preuve — cette page n'en publie pas et n'en publiera pas avant le premier paiement.</li>
+        <li><b>Le SEAO ne répond pas depuis le réseau de build.</b> Le nom de domaine ne résout pas au moment du relevé ; le statut est publié tel quel et le lien reste fourni pour un lecteur dans un navigateur.</li>
+        <li><b>Le registre des entreprises refuse les robots.</b> Le NEQ imprimé sur chaque page se vérifie au navigateur, à la main, dans le registre — pas par script. C'est un refus de leur côté, pas une omission du nôtre.</li>
+        <li><b>Les prix affichés sont des prix de travail.</b> Ils sont fixes et écrits, mais une estimation reste un document à faire signer par un professionnel ; le montant débité par Stripe, lui, est vérifié séparément chaque jour par un contrôle dédié.</li>
+      </ul>
+    </div>
+  </section>
+
+  <section class="section cta">
+    <div class="wrap cta-inner">
+      <div>
+        <p class="kicker">Suite</p>
+        <h2 class="display">Un plan entre.<br><em>Un prix vérifié sort.</em></h2>
+      </div>
+      <div class="cta-actions">
+        <a class="btn signal" href="/services/">Envoyer un plan <span aria-hidden="true">→</span></a>
+        <a class="btn ghost" href="/status.html">Voir le reçu du site</a>
+      </div>
+    </div>
+  </section>
+"""
+
+EN_BODY = r"""
+  <section class="div-hero">
+    <div class="wrap">
+      <p class="kicker">OL · Proof</p>
+      <h1 class="display">Every source we cite,<br><em>checked at deploy.</em></h1>
+      <p class="div-lede">This site names its sources: City of Montreal and Laval permits, SEAO, CanadaBuys, the Quebec enterprise registrar, the Stripe checkout. This page contacts them at every deploy and publishes what they answered — status, byte count, SHA-256 fingerprint and time. A refusal and a failure are shown as such. Nothing below is typed by hand.</p>
+    </div>
+  </section>
+
+  <section class="section">
+    <div class="wrap">
+      <div class="section-head"><div class="index">01</div><h2 class="section-title">The survey, in one line.</h2></div>
+      <p class="lede" id="pf-lede">Reading <code>/receipts.json</code>…</p>
+      <div class="pf-grid" id="pf-summary" hidden>
+        <div class="pf-cell"><b id="pf-checks">—</b><span>sources contacted</span></div>
+        <div class="pf-cell"><b id="pf-verified">—</b><span>verified</span></div>
+        <div class="pf-cell"><b id="pf-refused">—</b><span>refuse robots</span></div>
+        <div class="pf-cell"><b id="pf-unreachable">—</b><span>unreachable</span></div>
+      </div>
+      <p class="pf-note" id="pf-stamp" hidden></p>
+      <p class="pf-note">The survey is redone on every deploy by <a href="https://github.com/OL-Projects/ol-control/blob/main/tools/receipts.py">tools/receipts.py</a>, in the same run that checks the site's file fingerprints. The published file is <a href="/receipts.json">/receipts.json</a>; it is never edited by hand.</p>
+    </div>
+  </section>
+
+  <div class="wrap"><div class="measure-rule"></div></div>
+
+  <section class="section">
+    <div class="wrap">
+      <div class="section-head"><div class="index">02</div><h2 class="section-title">The sources, one by one.</h2></div>
+      <p class="lede">Each card is a claim the site makes and the exact address it comes from. The bottom line carries the measured state, the HTTP code that came back and the fingerprint of the bytes read — enough to re-measure without trusting us.</p>
+      <div class="pf-cards" id="pf-cards" aria-live="polite">
+        <p class="pf-note">Loading the survey…</p>
+      </div>
+    </div>
+  </section>
+
+  <div class="wrap"><div class="measure-rule"></div></div>
+
+  <section class="section">
+    <div class="wrap">
+      <div class="section-head"><div class="index">03</div><h2 class="section-title">How to check it yourself.</h2></div>
+      <p class="lede">Three commands; none of them routes through us. They do exactly what the survey above does.</p>
+      <div class="pf-code">
+        <p class="pf-code-h">1 · Read the published survey</p>
+        <pre><code>curl -s https://olcontrol.com/receipts.json | python3 -m json.tool | head -40</code></pre>
+        <p class="pf-code-h">2 · Ask the source directly</p>
+        <pre><code>curl -s "https://donnees.montreal.ca/api/3/action/package_show?id=permis-construction" | head -c 400</code></pre>
+        <p class="pf-code-h">3 · Re-measure the raw file without downloading it</p>
+        <pre><code>curl -sI "https://www.donneesquebec.ca/recherche/dataset/c7808c42-e401-49f0-8049-df3c809d5982/resource/d4731ee2-b1e5-4a31-bc56-4e13115e74ef/download/permis-de-construction.csv" | grep -i "content-length\|etag"</code></pre>
+      </div>
+      <p class="pf-note">The site checks itself the same way: every served file has a fingerprint published in <a href="/proof.json">/proof.json</a>, recomputed in your browser on <a href="/en/status.html">/en/status.html</a>.</p>
+    </div>
+  </section>
+
+  <div class="wrap"><div class="measure-rule"></div></div>
+
+  <section class="section">
+    <div class="wrap">
+      <div class="section-head"><div class="index">04</div><h2 class="section-title">What is not proved yet.</h2></div>
+      <p class="lede">A proof page that names only its successes is a marketing page. Here is what is missing, as of the survey.</p>
+      <ul class="pf-gaps">
+        <li><b>No case study.</b> No paid mandate has been collected yet: there is no invoice and no receipt to publish. A case study without a receipt is a story, not proof — this page publishes none and will publish none before the first payment.</li>
+        <li><b>SEAO does not answer from the build network.</b> The domain does not resolve at survey time; the status is published as-is and the link stays for a reader in a browser.</li>
+        <li><b>The enterprise registrar refuses robots.</b> The NEQ printed on every page is checked by hand, in a browser, in the registry — not by script. That is their refusal, not our omission.</li>
+        <li><b>The printed prices are working prices.</b> They are fixed and written, but an estimate remains a document for a professional to sign; the amount Stripe charges is checked separately every day by a dedicated control.</li>
+      </ul>
+    </div>
+  </section>
+
+  <section class="section cta">
+    <div class="wrap cta-inner">
+      <div>
+        <p class="kicker">Next</p>
+        <h2 class="display">A plan goes in.<br><em>A checked price comes out.</em></h2>
+      </div>
+      <div class="cta-actions">
+        <a class="btn signal" href="/en/services/">Send a plan <span aria-hidden="true">→</span></a>
+        <a class="btn ghost" href="/en/status.html">See the site's receipt</a>
+      </div>
+    </div>
+  </section>
+"""
+
+CSS = """
+  .pf-grid { display: grid; grid-template-columns: repeat(4, 1fr); border-top: 1px solid var(--rule); margin-top: 28px; }
+  .pf-cell { padding: 22px 20px 0 0; border-right: 1px solid var(--rule); }
+  .pf-cell:last-child { border-right: 0; }
+  .pf-cell + .pf-cell { padding-left: 20px; }
+  .pf-cell b { display: block; font-family: var(--font-mono); font-size: clamp(24px, 2.6vw, 34px); font-weight: 500; letter-spacing: -0.02em; font-variant-numeric: tabular-nums; }
+  .pf-cell span { display: block; margin-top: 8px; font-family: var(--font-mono); font-size: 10px; letter-spacing: .1em; text-transform: uppercase; color: var(--slate); }
+  .pf-note { margin-top: 12px; font-size: 13px; line-height: 1.6; color: var(--slate); }
+  .pf-cards { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 16px; margin-top: 28px; }
+  .pf-card { border: 1px solid var(--rule); border-radius: var(--radius); background: var(--paper-2); padding: 20px 20px 16px; display: flex; flex-direction: column; gap: 10px; }
+  .pf-card-h { display: flex; align-items: baseline; justify-content: space-between; gap: 12px; }
+  .pf-card-h h3 { font-size: 15px; font-weight: 600; margin: 0; }
+  .pf-claim { font-size: 14px; line-height: 1.55; margin: 0; }
+  .pf-meta { font: 400 11px/1.6 var(--font-mono); color: var(--slate); word-break: break-all; margin: 0; }
+  .pf-meta a { color: inherit; text-decoration: underline; text-underline-offset: 2px; }
+  .pf-state { font: 500 10px/1 var(--font-mono); letter-spacing: .08em; text-transform: uppercase; padding: 5px 8px; border: 1px solid currentColor; border-radius: 2px; white-space: nowrap; }
+  .pf-state[data-s="verified"] { color: #2f7d4f; }
+  .pf-state[data-s="refused"] { color: var(--signal); }
+  .pf-state[data-s="unreachable"] { color: var(--slate); }
+  .pf-state[data-s="mismatch"] { color: var(--signal); }
+  .pf-facts { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 4px 14px; margin: 4px 0 0; padding: 12px 0 0; border-top: 1px solid var(--rule); font: 400 11px/1.5 var(--font-mono); color: var(--slate); }
+  .pf-facts div { min-width: 0; overflow-wrap: anywhere; }
+  .pf-facts b { color: var(--ink); font-weight: 500; }
+  .pf-code { margin-top: 24px; border: 1px solid var(--rule); border-radius: var(--radius); background: var(--paper-2); padding: 6px 20px 16px; }
+  .pf-code-h { font: 500 11px/1 var(--font-mono); letter-spacing: .08em; text-transform: uppercase; color: var(--slate); margin: 16px 0 8px; }
+  .pf-code pre { margin: 0; overflow-x: auto; padding: 12px 14px; background: var(--wash); border-radius: 2px; }
+  .pf-code code { font: 400 12px/1.7 var(--font-mono); color: var(--ink); }
+  .pf-gaps { margin: 22px 0 0; padding: 0 0 0 20px; display: grid; gap: 14px; max-width: 68ch; }
+  .pf-gaps li { font-size: 14px; line-height: 1.6; }
+  .pf-gaps b { display: block; margin-bottom: 3px; }
+  @media (max-width: 860px) { .pf-cards { grid-template-columns: 1fr; } }
+  @media (max-width: 760px) {
+    .pf-grid { grid-template-columns: repeat(2, 1fr); }
+    .pf-cell { border-right: 0; padding: 16px 0; border-bottom: 1px solid var(--rule); }
+    .pf-cell + .pf-cell { padding-left: 0; }
+  }
+"""
+
+JS = r"""
+(function () {
+  var d = document;
+  var LANG = d.documentElement.lang.indexOf('en') === 0 ? 'en' : 'fr';
+  var T = {
+    fr: {
+      reading: 'Lecture de /receipts.json…',
+      failed: 'Le relevé n\u2019a pas pu être lu : ',
+      stale: 'Relevé généré le ',
+      at: ' à ',
+      verified: 'vérifié', refused: 'refusé (robots)', unreachable: 'injoignable', mismatch: 'écart',
+      http: 'HTTP', bytes: 'octets', sha: 'SHA-256 du relevé', rows: 'lignes au fichier', dataset: 'jeu de données',
+      org: 'organisme', modified: 'mis à jour', etag: 'ETag du fichier brut', rawbytes: 'fichier brut', method: 'méthode',
+      open: 'Ouvrir la source ↗', none: 'aucun'
+    },
+    en: {
+      reading: 'Reading /receipts.json…',
+      failed: 'The survey could not be read: ',
+      stale: 'Survey generated ',
+      at: ' at ',
+      verified: 'verified', refused: 'refused (robots)', unreachable: 'unreachable', mismatch: 'mismatch',
+      http: 'HTTP', bytes: 'bytes', sha: 'SHA-256 of the survey', rows: 'datastore rows', dataset: 'dataset',
+      org: 'agency', modified: 'updated', etag: 'raw file ETag', rawbytes: 'raw file', method: 'method',
+      open: 'Open the source ↗', none: 'none'
+    }
+  }[LANG];
+  var el = function (id) { return d.getElementById(id); };
+  var num = function (n) { return (n === null || n === undefined) ? '—' : Number(n).toLocaleString(LANG === 'en' ? 'en-CA' : 'fr-CA'); };
+
+  function line(label, value) {
+    var div = d.createElement('div');
+    var b = d.createElement('span');
+    b.textContent = label + ' ';
+    var v = d.createElement('b');
+    v.textContent = value;
+    div.appendChild(b); div.appendChild(v);
+    return div;
+  }
+
+  function card(c) {
+    var art = d.createElement('article');
+    art.className = 'pf-card';
+
+    var h = d.createElement('div'); h.className = 'pf-card-h';
+    var h3 = d.createElement('h3'); h3.textContent = c.source;
+    var st = d.createElement('span');
+    st.className = 'pf-state'; st.setAttribute('data-s', c.state);
+    st.textContent = T[c.state] || c.state;
+    h.appendChild(h3); h.appendChild(st);
+
+    var claim = d.createElement('p'); claim.className = 'pf-claim';
+    claim.textContent = LANG === 'en' ? c.claim_en : c.claim_fr;
+
+    var meta = d.createElement('p'); meta.className = 'pf-meta';
+    var a = d.createElement('a');
+    a.href = c.url; a.target = '_blank'; a.rel = 'noopener nofollow';
+    a.textContent = c.url;
+    meta.appendChild(a);
+
+    var facts = d.createElement('div'); facts.className = 'pf-facts';
+    facts.appendChild(line(T.http, c.http_status === null ? '—' : String(c.http_status)));
+    if (c.bytes) facts.appendChild(line(T.bytes, num(c.bytes)));
+    if (c.sha256) facts.appendChild(line(T.sha, c.sha256.slice(0, 16) + '…'));
+    if (c.detail && c.detail.datastore_rows) facts.appendChild(line(T.rows, num(c.detail.datastore_rows)));
+    if (c.detail && c.detail.organization) facts.appendChild(line(T.org, c.detail.organization));
+    if (c.detail && c.detail.metadata_modified) facts.appendChild(line(T.modified, String(c.detail.metadata_modified).slice(0, 19).replace('T', ' ')));
+    if (c.detail && c.detail.raw_file && c.detail.raw_file.bytes) facts.appendChild(line(T.rawbytes, num(c.detail.raw_file.bytes) + ' ' + T.bytes));
+    if (c.detail && c.detail.raw_file && c.detail.raw_file.etag) facts.appendChild(line(T.etag, c.detail.raw_file.etag.replace(/"/g, '').slice(0, 16) + '…'));
+    if (c.error) { var e = line(T.http, c.error); e.style.gridColumn = '1 / -1'; facts.appendChild(e); }
+
+    var m = d.createElement('p'); m.className = 'pf-meta';
+    m.textContent = (LANG === 'en' ? c.method_en : c.method_fr) || '';
+
+    var open = d.createElement('p'); open.className = 'pf-meta';
+    var oa = d.createElement('a'); oa.href = c.url; oa.target = '_blank'; oa.rel = 'noopener nofollow';
+    oa.textContent = T.open;
+    open.appendChild(oa);
+
+    art.appendChild(h); art.appendChild(claim); art.appendChild(meta); art.appendChild(facts); art.appendChild(m); art.appendChild(open);
+    return art;
+  }
+
+  function fail(msg) {
+    var lede = el('pf-lede');
+    if (lede) lede.textContent = T.failed + msg;
+    var cards = el('pf-cards');
+    if (cards) { cards.textContent = T.failed + msg; }
+  }
+
+  fetch('/receipts.json', { cache: 'no-store' }).then(function (r) {
+    if (!r.ok) throw new Error('/receipts.json a répondu ' + r.status);
+    return r.json();
+  }).then(function (doc) {
+    var s = doc.summary || {};
+    var checks = doc.checks || [];
+    el('pf-checks').textContent = num(s.checks);
+    el('pf-verified').textContent = num(s.verified);
+    el('pf-refused').textContent = num(s.refused);
+    el('pf-unreachable').textContent = num(s.unreachable);
+    var stamp = el('pf-stamp');
+    var when = new Date(doc.generated);
+    stamp.textContent = T.stale + (isNaN(when) ? doc.generated : when.toISOString().slice(0, 16).replace('T', ' ')) + ' UTC';
+    stamp.hidden = false;
+    var lede = el('pf-lede');
+    lede.textContent = (LANG === 'en'
+      ? s.verified + ' of ' + s.checks + ' sources answered as expected on the last deploy; ' + (s.refused + s.unreachable) + ' did not, and are listed as such.'
+      : s.verified + ' des ' + s.checks + ' sources ont répondu comme prévu au dernier déploiement ; ' + (s.refused + s.unreachable) + ' non, et elles sont listées comme telles.');
+    el('pf-summary').hidden = false;
+    var box = el('pf-cards');
+    box.textContent = '';
+    checks.forEach(function (c) { box.appendChild(card(c)); });
+    // a mismatch is a defect on our side: it must never look like a green page
+    if (s.mismatch) { lede.textContent += ' — ' + s.mismatch + ' ' + T.mismatch + '.'; }
+  }).catch(function (e) { fail(e.message || String(e)); });
+})();
+"""
+
+
+def rewrite_head(page: dict, html: str) -> str:
+    """Replace only the head facts that are this page's own."""
+    def sub(pattern: str, repl: str, text: str) -> str:
+        out, n = re.subn(pattern, repl, text, count=1, flags=re.S | re.I)
+        if n != 1:
+            raise SystemExit(f"head rewrite missed: {pattern!r} in {page['out'].name}")
+        return out
+
+    html = sub(r"<title>.*?</title>", f"<title>{page['title']}</title>", html)
+    html = sub(r'<meta name="description" content=".*?">',
+               f'<meta name="description" content="{page["desc"]}">', html)
+    html = sub(r'<link rel="canonical" href="[^"]*">',
+               f'<link rel="canonical" href="{page["canonical"]}">', html)
+    html = sub(r'<link rel="alternate" hreflang="fr-CA" href="[^"]*">',
+               f'<link rel="alternate" hreflang="fr-CA" href="{page["alt_fr"]}">', html)
+    html = sub(r'<link rel="alternate" hreflang="en-CA" href="[^"]*">',
+               f'<link rel="alternate" hreflang="en-CA" href="{page["alt_en"]}">', html)
+    html = sub(r'<link rel="alternate" hreflang="x-default" href="[^"]*">',
+               f'<link rel="alternate" hreflang="x-default" href="{page["alt_fr"]}">', html)
+    html = sub(r'<meta property="og:title" content="[^"]*">',
+               f'<meta property="og:title" content="{page["og_title"]}">', html)
+    html = sub(r'<meta property="og:description" content="[^"]*">',
+               f'<meta property="og:description" content="{page["desc"]}">', html)
+    html = sub(r'<meta property="og:url" content="[^"]*">',
+               f'<meta property="og:url" content="{page["canonical"]}">', html)
+    og_block = (
+        f'<meta property="og:image" content="https://olcontrol.com/assets/v2/brand/og/{page["og_card"]}">\n'
+        f'<meta property="og:image:type" content="image/png">\n'
+        f'<meta property="og:image:width" content="1200">\n'
+        f'<meta property="og:image:height" content="630">\n'
+        f'<meta property="og:image:alt" content="{page["og_title"]}">\n'
+        f'<meta property="og:locale" content="{page["og_locale"]}">\n'
+        f'<meta property="og:locale:alternate" content="{page["og_locale_alt"]}">\n'
+        f'<meta property="og:site_name" content="OL">'
+    )
+    html = sub(r'<meta property="og:image" content="[^"]*">', og_block, html)
+    if page["lang"] == "fr-CA":
+        html = sub(r'<meta name="twitter:title"[^>]*>', '', html) if '<meta name="twitter:title"' in html else html
+    return html
+
+
+def build(page: dict) -> str:
+    src = page["template"].read_text(encoding="utf-8")
+    head_end = src.index("</head>")
+    body_start = src.index("<main id=\"main\">")
+    footer_start = src.index("<footer>")
+
+    head = rewrite_head(page, src[:head_end])
+    # drop the status page's own scoped <style>: this page carries its own below,
+    # and copying another page's rules is how two shells drift apart
+    head = re.sub(r"<style>.*?</style>\s*", "", head, count=1, flags=re.S)
+    # and the inherited JSON-LD block: it still names /status.html as the WebPage.
+    # tools/wire-jsonld.py regenerates the graph from this page's own head, so the
+    # page must arrive without one or it will be skipped as "already marked".
+    head = re.sub(r"<!-- ol:seo-jsonld:start -->.*?<!-- ol:seo-jsonld:end -->\s*", "", head, flags=re.S)
+    # the proof pages carry their own scoped styles and no page-local script before </head>
+    head = head.rstrip() + "\n<style>" + CSS + "</style>\n"
+    body = FR_BODY if page["lang"] == "fr-CA" else EN_BODY
+    tail = src[footer_start:]
+    # the copied shell still points aria-current at status.html: on this page the
+    # current page is the proof page, so drop it and let the footer wiring set it
+    tail = tail.replace(' aria-current="page"', '')
+    # drop the receipt-widget script status.html carries: this page has its own
+    tail = re.sub(r"<script>\n\(function \(\) \{\n  var d = document;.*?</script>\s*$", "", tail, flags=re.S)
+    js = "<script>" + JS + "</script>\n"
+    doc = head + "</head>\n<body>\n" + src[src.index("<body>") + len("<body>"):body_start].strip("\n") \
+        + "\n" + "<main id=\"main\">" + body + "\n</main>\n" + tail.rstrip() + "\n" + js + "</body>\n</html>\n"
+    # the footer was lifted from status.html; this page's own footer link is the
+    # current one, so mark it -- otherwise the shell says another page is current
+    proof = "/preuves.html" if page["lang"] == "fr-CA" else "/en/proof.html"
+    label = "Preuve" if page["lang"] == "fr-CA" else "Proof"
+    doc = doc.replace(f'<a href="{proof}">{label}</a>',
+                      f'<a href="{proof}" aria-current="page">{label}</a>')
+    # structured data: reuse the site's own generator so the graph is built from
+    # this page's head, exactly as every other page's is -- no second source of truth
+    doc = add_jsonld(doc)
+    return doc
+
+
+def add_jsonld(doc: str) -> str:
+    """Insert the site's standard JSON-LD graph for whatever head the page has."""
+    import importlib.util
+    spec = importlib.util.spec_from_file_location("wire_jsonld", SITE / "tools" / "wire-jsonld.py")
+    if spec is None or spec.loader is None:
+        raise SystemExit("tools/wire-jsonld.py not found: structured data cannot be built")
+    mod = importlib.util.module_from_spec(spec)
+    spec.loader.exec_module(mod)                     # type: ignore[union-attr]
+    if "application/ld+json" in doc:
+        return doc
+    facts = mod.head_facts(doc)
+    missing = [k for k in ("title", "description", "lang", "canonical") if not facts[k]]
+    if missing:
+        raise SystemExit(f"cannot build JSON-LD, missing {missing}")
+    org, site = mod.org_and_site_nodes()
+    block = mod.render(mod.build_graph(facts, org, site))
+    return doc.replace("</head>", block + "\n</head>", 1)
+
+
+def main() -> int:
+    check = "--check" in sys.argv
+    bad = 0
+    for p in PAGES:
+        new = build(p)
+        old = p["out"].read_text(encoding="utf-8") if p["out"].exists() else None
+        if new == old:
+            print(f"unchanged {p['out'].relative_to(SITE)}")
+            continue
+        if check:
+            print(f"WOULD CHANGE {p['out'].relative_to(SITE)}")
+            bad += 1
+            continue
+        p["out"].write_text(new, encoding="utf-8")
+        print(f"wrote {p['out'].relative_to(SITE)} ({len(new)} bytes)")
+    return 1 if bad else 0
+
+
+if __name__ == "__main__":
+    sys.exit(main())

@@ -29,6 +29,19 @@ jobs:
       - name: Verify the published receipt
         run: python3 proof.py --check
 
+      # The proof page (/preuves.html, /en/proof.html) says every source it cites
+      # was contacted. This is what makes that true of *this* deploy rather than of
+      # whatever day the file was last edited: re-survey the sources now, so the page
+      # ships a measurement taken minutes ago. A dead source is a datum, not a build
+      # failure -- the script records refusals and DNS failures and exits 0 -- but a
+      # broken script must not block an unrelated fix, so the step is non-fatal and
+      # the page prints the survey timestamp so staleness is visible, never hidden.
+      - name: Re-survey the cited sources for the proof page
+        continue-on-error: true
+        run: |
+          python3 tools/receipts.py
+          python3 tools/receipts.py --check
+
       # The check above compares file hashes but never reads `build`, so a receipt
       # written just before its own commit names the PARENT commit and still passes
       # (measured: 6/6 deploys named the parent; c0727e6bf0db was published while

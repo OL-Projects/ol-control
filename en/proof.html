@@ -1,0 +1,564 @@
+<!doctype html>
+<html lang="en-CA">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>OL — Proof: every source we cite, checked at deploy</title>
+<meta name="description" content="Every source this site cites is contacted at deploy time: HTTP status, bytes, SHA-256 fingerprint and timestamp published in /receipts.json — refusals and failures included.">
+<link rel="canonical" href="https://olcontrol.com/en/proof.html">
+<link rel="alternate" hreflang="fr-CA" href="https://olcontrol.com/preuves.html">
+<link rel="alternate" hreflang="en-CA" href="https://olcontrol.com/en/proof.html">
+<link rel="alternate" hreflang="x-default" href="https://olcontrol.com/preuves.html">
+<meta property="og:type" content="website">
+<meta property="og:title" content="OL — Proof: every source we cite, checked at deploy">
+<meta property="og:description" content="Every source this site cites is contacted at deploy time: HTTP status, bytes, SHA-256 fingerprint and timestamp published in /receipts.json — refusals and failures included.">
+<meta property="og:url" content="https://olcontrol.com/en/proof.html">
+<meta property="og:image" content="https://olcontrol.com/assets/v2/brand/og/proof-en.png">
+<meta property="og:image:type" content="image/png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="OL — Proof: every source we cite, checked at deploy">
+<meta property="og:locale" content="en_CA">
+<meta property="og:locale:alternate" content="fr_CA">
+<meta property="og:site_name" content="OL">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="/assets/v2/brand/favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="/assets/v2/styles.css">
+<script>
+  (function () {
+    var t = null;
+    try { t = localStorage.getItem('ol-theme'); } catch (e) {}
+    var m = location.search.match(/theme=(light|dark)/);
+    if (m) t = m[1];
+    if (!t) t = matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light';
+    document.documentElement.dataset.theme = t;
+  })();
+</script>
+<!-- ol:analytics:start --><script defer src="/assets/v2/vendor/umami.js" data-website-id="abf15bb5-8ba9-4ad2-ba9d-3d8fd84a213e" data-host-url="https://gateway.umami.is" data-domains="olcontrol.com,www.olcontrol.com" data-exclude-search="true" data-exclude-hash="true" data-do-not-track="true" data-performance="true"></script><!-- ol:analytics:end -->
+<style>
+  .pf-grid { display: grid; grid-template-columns: repeat(4, 1fr); border-top: 1px solid var(--rule); margin-top: 28px; }
+  .pf-cell { padding: 22px 20px 0 0; border-right: 1px solid var(--rule); }
+  .pf-cell:last-child { border-right: 0; }
+  .pf-cell + .pf-cell { padding-left: 20px; }
+  .pf-cell b { display: block; font-family: var(--font-mono); font-size: clamp(24px, 2.6vw, 34px); font-weight: 500; letter-spacing: -0.02em; font-variant-numeric: tabular-nums; }
+  .pf-cell span { display: block; margin-top: 8px; font-family: var(--font-mono); font-size: 10px; letter-spacing: .1em; text-transform: uppercase; color: var(--slate); }
+  .pf-note { margin-top: 12px; font-size: 13px; line-height: 1.6; color: var(--slate); }
+  .pf-cards { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 16px; margin-top: 28px; }
+  .pf-card { border: 1px solid var(--rule); border-radius: var(--radius); background: var(--paper-2); padding: 20px 20px 16px; display: flex; flex-direction: column; gap: 10px; }
+  .pf-card-h { display: flex; align-items: baseline; justify-content: space-between; gap: 12px; }
+  .pf-card-h h3 { font-size: 15px; font-weight: 600; margin: 0; }
+  .pf-claim { font-size: 14px; line-height: 1.55; margin: 0; }
+  .pf-meta { font: 400 11px/1.6 var(--font-mono); color: var(--slate); word-break: break-all; margin: 0; }
+  .pf-meta a { color: inherit; text-decoration: underline; text-underline-offset: 2px; }
+  .pf-state { font: 500 10px/1 var(--font-mono); letter-spacing: .08em; text-transform: uppercase; padding: 5px 8px; border: 1px solid currentColor; border-radius: 2px; white-space: nowrap; }
+  .pf-state[data-s="verified"] { color: #2f7d4f; }
+  .pf-state[data-s="refused"] { color: var(--signal); }
+  .pf-state[data-s="unreachable"] { color: var(--slate); }
+  .pf-state[data-s="mismatch"] { color: var(--signal); }
+  .pf-facts { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 4px 14px; margin: 4px 0 0; padding: 12px 0 0; border-top: 1px solid var(--rule); font: 400 11px/1.5 var(--font-mono); color: var(--slate); }
+  .pf-facts div { min-width: 0; overflow-wrap: anywhere; }
+  .pf-facts b { color: var(--ink); font-weight: 500; }
+  .pf-code { margin-top: 24px; border: 1px solid var(--rule); border-radius: var(--radius); background: var(--paper-2); padding: 6px 20px 16px; }
+  .pf-code-h { font: 500 11px/1 var(--font-mono); letter-spacing: .08em; text-transform: uppercase; color: var(--slate); margin: 16px 0 8px; }
+  .pf-code pre { margin: 0; overflow-x: auto; padding: 12px 14px; background: var(--wash); border-radius: 2px; }
+  .pf-code code { font: 400 12px/1.7 var(--font-mono); color: var(--ink); }
+  .pf-gaps { margin: 22px 0 0; padding: 0 0 0 20px; display: grid; gap: 14px; max-width: 68ch; }
+  .pf-gaps li { font-size: 14px; line-height: 1.6; }
+  .pf-gaps b { display: block; margin-bottom: 3px; }
+  @media (max-width: 860px) { .pf-cards { grid-template-columns: 1fr; } }
+  @media (max-width: 760px) {
+    .pf-grid { grid-template-columns: repeat(2, 1fr); }
+    .pf-cell { border-right: 0; padding: 16px 0; border-bottom: 1px solid var(--rule); }
+    .pf-cell + .pf-cell { padding-left: 0; }
+  }
+</style>
+<!-- ol:seo-jsonld:start -->
+<script type="application/ld+json">
+{
+ "@context": "https://schema.org",
+ "@graph": [
+  {
+   "@type": "Organization",
+   "@id": "https://olcontrol.com/#org",
+   "name": "OL",
+   "alternateName": "Optimization and Logistics",
+   "url": "https://olcontrol.com/",
+   "sameAs": [
+    "https://github.com/OL-Projects"
+   ],
+   "identifier": [
+    {
+     "@type": "PropertyValue",
+     "propertyID": "NEQ",
+     "name": "Registraire des entreprises du Québec",
+     "value": "2270669312"
+    },
+    {
+     "@type": "PropertyValue",
+     "propertyID": "GST",
+     "name": "Canada Revenue Agency",
+     "value": "81902 9992 RT0001"
+    },
+    {
+     "@type": "PropertyValue",
+     "propertyID": "QST",
+     "name": "Revenu Québec",
+     "value": "4024451921 TQ0002"
+    }
+   ],
+   "address": {
+    "@type": "PostalAddress",
+    "addressLocality": "Montréal",
+    "addressRegion": "QC",
+    "addressCountry": "CA"
+   },
+   "legalName": "OL — Optimization and Logistics",
+   "logo": {
+    "@type": "ImageObject",
+    "url": "https://olcontrol.com/assets/v2/brand/ol-mark.svg"
+   },
+   "image": "https://olcontrol.com/assets/v2/brand/og-1200x630.png",
+   "email": "support@olcontrol.com",
+   "description": "Prises de quantités, estimations et audits pour la construction, à Montréal.",
+   "areaServed": [
+    {
+     "@type": "AdministrativeArea",
+     "name": "Québec"
+    },
+    {
+     "@type": "Country",
+     "name": "Canada"
+    }
+   ],
+   "knowsLanguage": [
+    "fr-CA",
+    "en-CA"
+   ],
+   "contactPoint": {
+    "@type": "ContactPoint",
+    "contactType": "customer support",
+    "email": "support@olcontrol.com",
+    "availableLanguage": [
+     "fr",
+     "en"
+    ]
+   }
+  },
+  {
+   "@type": "WebSite",
+   "@id": "https://olcontrol.com/#site",
+   "url": "https://olcontrol.com/",
+   "name": "OL",
+   "alternateName": "OL — La construction, mesurée.",
+   "inLanguage": "fr-CA",
+   "publisher": {
+    "@id": "https://olcontrol.com/#org"
+   }
+  },
+  {
+   "@type": "WebPage",
+   "@id": "https://olcontrol.com/en/proof.html#webpage",
+   "url": "https://olcontrol.com/en/proof.html",
+   "name": "OL — Proof: every source we cite, checked at deploy",
+   "description": "Every source this site cites is contacted at deploy time: HTTP status, bytes, SHA-256 fingerprint and timestamp published in /receipts.json — refusals and failures included.",
+   "inLanguage": "en-CA",
+   "isPartOf": {
+    "@id": "https://olcontrol.com/#site"
+   },
+   "about": {
+    "@id": "https://olcontrol.com/#org"
+   },
+   "publisher": {
+    "@id": "https://olcontrol.com/#org"
+   },
+   "primaryImageOfPage": {
+    "@type": "ImageObject",
+    "url": "https://olcontrol.com/assets/v2/brand/og/proof-en.png"
+   },
+   "headline": "Every source we cite,checked at deploy."
+  }
+ ]
+}
+</script>
+<!-- ol:seo-jsonld:end -->
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<header class="topbar">
+  <div class="wrap topbar-inner">
+    <a class="brand" href="/" aria-label="OL — Optimization and Logistics">
+      <span class="brand-word">OL<i aria-hidden="true"></i></span>
+      <span class="brand-sub">Optimization<br>and Logistics</span>
+    </a>
+    <nav class="nav" aria-label="Main navigation">
+                <a href="/en/services/">Services</a>
+          <a href="/en/partners/">Partners</a>
+          <a href="/en/leads/">Leads</a>
+          <a href="/en/data/">Data</a>
+          <a href="/en/#method">Method</a>
+          <a href="/en/#pricing">Pricing</a>
+      <details class="mobile-menu">
+        <summary>Menu</summary>
+        <div class="menu-panel">
+                    <a href="/en/services/">Services</a>
+          <a href="/en/partners/">Partners</a>
+          <a href="/en/leads/">Leads</a>
+          <a href="/en/data/">Data</a>
+          <a href="/en/#method">Method</a>
+          <a href="/en/#pricing">Pricing</a>
+          <div class="menu-tools">
+            <div class="lang" aria-label="Language"><a href="/status.html" hreflang="fr" lang="fr">FR</a><span>/</span><b>EN</b></div>
+            <button class="theme-toggle" type="button" aria-pressed="false" data-label-dark="Switch to dark theme" data-label-light="Switch to light theme" aria-label="Switch to dark theme">
+              <svg class="sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M2 12h2M20 12h2M5 5l1.4 1.4M17.6 17.6L19 19M19 5l-1.4 1.4M6.4 17.6L5 19"/></svg>
+              <svg class="moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><path d="M20 14.5A8 8 0 0 1 9.5 4 8.5 8.5 0 1 0 20 14.5Z"/></svg>
+            </button>
+          </div>
+        </div>
+      </details>
+      <div class="lang" aria-label="Language"><a href="/status.html" hreflang="fr" lang="fr">FR</a><span>/</span><b>EN</b></div>
+      <button class="theme-toggle" type="button" aria-pressed="false" data-label-dark="Switch to dark theme" data-label-light="Switch to light theme" aria-label="Switch to dark theme">
+              <svg class="sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M2 12h2M20 12h2M5 5l1.4 1.4M17.6 17.6L19 19M19 5l-1.4 1.4M6.4 17.6L5 19"/></svg>
+              <svg class="moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><path d="M20 14.5A8 8 0 0 1 9.5 4 8.5 8.5 0 1 0 20 14.5Z"/></svg>
+            </button>
+      <a class="btn small" href="/en/services/#request">Send a drawing</a>
+    </nav>
+  </div>
+</header>
+<main id="main">
+  <section class="div-hero">
+    <div class="wrap">
+      <p class="kicker">OL · Proof</p>
+      <h1 class="display">Every source we cite,<br><em>checked at deploy.</em></h1>
+      <p class="div-lede">This site names its sources: City of Montreal and Laval permits, SEAO, CanadaBuys, the Quebec enterprise registrar, the Stripe checkout. This page contacts them at every deploy and publishes what they answered — status, byte count, SHA-256 fingerprint and time. A refusal and a failure are shown as such. Nothing below is typed by hand.</p>
+    </div>
+  </section>
+
+  <section class="section">
+    <div class="wrap">
+      <div class="section-head"><div class="index">01</div><h2 class="section-title">The survey, in one line.</h2></div>
+      <p class="lede" id="pf-lede">Reading <code>/receipts.json</code>…</p>
+      <div class="pf-grid" id="pf-summary" hidden>
+        <div class="pf-cell"><b id="pf-checks">—</b><span>sources contacted</span></div>
+        <div class="pf-cell"><b id="pf-verified">—</b><span>verified</span></div>
+        <div class="pf-cell"><b id="pf-refused">—</b><span>refuse robots</span></div>
+        <div class="pf-cell"><b id="pf-unreachable">—</b><span>unreachable</span></div>
+      </div>
+      <p class="pf-note" id="pf-stamp" hidden></p>
+      <p class="pf-note">The survey is redone on every deploy by <a href="https://github.com/OL-Projects/ol-control/blob/main/tools/receipts.py">tools/receipts.py</a>, in the same run that checks the site's file fingerprints. The published file is <a href="/receipts.json">/receipts.json</a>; it is never edited by hand.</p>
+    </div>
+  </section>
+
+  <div class="wrap"><div class="measure-rule"></div></div>
+
+  <section class="section">
+    <div class="wrap">
+      <div class="section-head"><div class="index">02</div><h2 class="section-title">The sources, one by one.</h2></div>
+      <p class="lede">Each card is a claim the site makes and the exact address it comes from. The bottom line carries the measured state, the HTTP code that came back and the fingerprint of the bytes read — enough to re-measure without trusting us.</p>
+      <div class="pf-cards" id="pf-cards" aria-live="polite">
+        <p class="pf-note">Loading the survey…</p>
+      </div>
+    </div>
+  </section>
+
+  <div class="wrap"><div class="measure-rule"></div></div>
+
+  <section class="section">
+    <div class="wrap">
+      <div class="section-head"><div class="index">03</div><h2 class="section-title">How to check it yourself.</h2></div>
+      <p class="lede">Three commands; none of them routes through us. They do exactly what the survey above does.</p>
+      <div class="pf-code">
+        <p class="pf-code-h">1 · Read the published survey</p>
+        <pre><code>curl -s https://olcontrol.com/receipts.json | python3 -m json.tool | head -40</code></pre>
+        <p class="pf-code-h">2 · Ask the source directly</p>
+        <pre><code>curl -s "https://donnees.montreal.ca/api/3/action/package_show?id=permis-construction" | head -c 400</code></pre>
+        <p class="pf-code-h">3 · Re-measure the raw file without downloading it</p>
+        <pre><code>curl -sI "https://www.donneesquebec.ca/recherche/dataset/c7808c42-e401-49f0-8049-df3c809d5982/resource/d4731ee2-b1e5-4a31-bc56-4e13115e74ef/download/permis-de-construction.csv" | grep -i "content-length\|etag"</code></pre>
+      </div>
+      <p class="pf-note">The site checks itself the same way: every served file has a fingerprint published in <a href="/proof.json">/proof.json</a>, recomputed in your browser on <a href="/en/status.html">/en/status.html</a>.</p>
+    </div>
+  </section>
+
+  <div class="wrap"><div class="measure-rule"></div></div>
+
+  <section class="section">
+    <div class="wrap">
+      <div class="section-head"><div class="index">04</div><h2 class="section-title">What is not proved yet.</h2></div>
+      <p class="lede">A proof page that names only its successes is a marketing page. Here is what is missing, as of the survey.</p>
+      <ul class="pf-gaps">
+        <li><b>No case study.</b> No paid mandate has been collected yet: there is no invoice and no receipt to publish. A case study without a receipt is a story, not proof — this page publishes none and will publish none before the first payment.</li>
+        <li><b>SEAO does not answer from the build network.</b> The domain does not resolve at survey time; the status is published as-is and the link stays for a reader in a browser.</li>
+        <li><b>The enterprise registrar refuses robots.</b> The NEQ printed on every page is checked by hand, in a browser, in the registry — not by script. That is their refusal, not our omission.</li>
+        <li><b>The printed prices are working prices.</b> They are fixed and written, but an estimate remains a document for a professional to sign; the amount Stripe charges is checked separately every day by a dedicated control.</li>
+      </ul>
+    </div>
+  </section>
+
+  <section class="section cta">
+    <div class="wrap cta-inner">
+      <div>
+        <p class="kicker">Next</p>
+        <h2 class="display">A plan goes in.<br><em>A checked price comes out.</em></h2>
+      </div>
+      <div class="cta-actions">
+        <a class="btn signal" href="/en/services/">Send a plan <span aria-hidden="true">→</span></a>
+        <a class="btn ghost" href="/en/status.html">See the site's receipt</a>
+      </div>
+    </div>
+  </section>
+
+</main>
+<footer>
+  <div class="wrap">
+    <div class="foot-grid">
+      <div class="foot-brand">
+        <a class="brand" href="/" aria-label="OL — Optimization and Logistics">
+          <span class="brand-word">OL<i aria-hidden="true"></i></span>
+        </a>
+        <p>Quantity takeoffs, estimates and audits. Documents, numbers and payments in one ledger — in Montreal, in French and English.</p>
+      </div>
+      <div class="foot-col">
+        <h3>Divisions</h3>
+        <a href="/en/services/">Services</a>
+          <a href="/en/partners/">Partners</a>
+        <a href="/en/leads/">Leads</a>
+        <a href="/en/data/">Data</a>
+        <a href="/en/privacy.html">Privacy</a>
+      </div>
+      <div class="foot-col">
+        <h3>Services</h3>
+        <a href="/en/services/#deliverables">Quantity takeoff</a>
+        <a href="/en/services/#pricing">Estimate</a>
+        <a href="/en/services/#proof">Technical audit</a>
+        <a href="/en/services/#faq">Project watch</a>
+      </div>
+      <div class="foot-col">
+        <h3>Company</h3>
+        <a href="/en/#method">Method</a>
+        <a href="/en/status.html">Status</a>
+        <a href="/en/proof.html" aria-current="page">Proof</a>
+        <a href="/en/contact.html">Contact</a>
+        <a href="mailto:support@olcontrol.com">Email us</a>
+      </div>
+    </div>
+    <div class="legal">
+      <span>© 2026 OL — Optimization and Logistics · NEQ 2270669312 · GST 81902 9992 RT0001 · QST 4024451921 TQ0002 · Work produced by an AI agent operated by Spiro Kaglis; every estimate is a working document to be signed by a professional.</span>
+      <span><a href="/en/privacy.html">Privacy</a> · <a href="mailto:support@olcontrol.com">support@olcontrol.com</a></span>
+    </div>
+  </div>
+</footer>
+
+<script>
+(function () {
+  var d = document;
+  function hex(buf) { var b = new Uint8Array(buf), s = '', i; for (i = 0; i < b.length; i++) { s += ('0' + b[i].toString(16)).slice(-2); } return s; }
+  function row(path, hash) {
+    var el = d.createElement('div'); el.className = 'sv-row'; el.setAttribute('data-v', 'checking');
+    var b = d.createElement('b'); b.textContent = path;
+    var h = d.createElement('span'); h.className = 'hg'; h.textContent = hash.slice(0, 16) + '…';
+    var v = d.createElement('span'); v.className = 'v'; v.textContent = '…';
+    el.appendChild(b); el.appendChild(h); el.appendChild(v);
+    return { el: el, v: v, h: h };
+  }
+  var runBtn = d.getElementById('sv-run'), body = d.getElementById('sv-body'), sum = d.getElementById('sv-sum');
+  runBtn.addEventListener('click', function () {
+    if (!(window.crypto && window.crypto.subtle)) { sum.textContent = 'This browser will not hash without a secure context.'; return; }
+    runBtn.disabled = true; body.innerHTML = ''; sum.textContent = 'Reading the receipt…';
+    fetch('/proof.json', { cache: 'no-store' }).then(function (r) {
+      if (!r.ok) throw new Error('proof.json answered ' + r.status);
+      return r.json();
+    }).then(function (p) {
+      var files = p.files || [];
+      d.getElementById('sv-build').textContent = String(p.build || '—').slice(0, 12);
+      d.getElementById('sv-gen').textContent = p.generated || '—';
+      d.getElementById('sv-count').textContent = files.length + ' files';
+      if (!files.length) throw new Error('the receipt lists no files');
+      var done = 0, ok = 0, bad = 0;
+      sum.textContent = 'Hashing ' + files.length + ' files in this browser…';
+      files.forEach(function (f) {
+        var r2 = row(f.path, f.sha256);
+        body.appendChild(r2.el);
+        fetch('/' + f.path, { cache: 'no-store' }).then(function (res) {
+          if (!res.ok) throw new Error(res.status);
+          return res.arrayBuffer();
+        }).then(function (ab) {
+          return window.crypto.subtle.digest('SHA-256', ab);
+        }).then(function (dg) {
+          var got = hex(dg);
+          if (got === f.sha256) { ok++; r2.el.setAttribute('data-v', 'verified'); r2.v.textContent = 'verified'; }
+          else { bad++; r2.el.setAttribute('data-v', 'refused'); r2.v.textContent = 'mismatch'; r2.h.textContent = got.slice(0, 16) + '…'; }
+        }).catch(function () {
+          bad++; r2.el.setAttribute('data-v', 'refused'); r2.v.textContent = 'unreadable';
+        }).then(function () {
+          done++;
+          if (done === files.length) {
+            sum.innerHTML = '<b>' + ok + '</b> of ' + files.length + ' files verified · ' + (bad ? '<span class="bad">' + bad + ' mismatched</span>' : '0 mismatched') + ' — recomputed in your browser, not ours.';
+            runBtn.disabled = false;
+          }
+        });
+      });
+    }).catch(function (e) {
+      sum.textContent = 'The receipt could not be read: ' + (e && e.message ? e.message : 'unknown reason') + '. That is a refusal, not a success.';
+      runBtn.disabled = false;
+    });
+  });
+
+  fetch('/status.json', { cache: 'no-store' }).then(function (r) { return r.ok ? r.json() : null; }).then(function (s) {
+    var lede = d.getElementById('sv-status-lede'), grid = d.getElementById('sv-grid'), note = d.getElementById('sv-status-note');
+    if (!s) { lede.textContent = 'status.json is unavailable right now — what is above (the receipt) remains true regardless.'; return; }
+    lede.textContent = 'Last roadmap measurement: ' + (s.generated_date || s.generated || '—') + '.';
+    d.getElementById('sv-legs').textContent = s.legs_total != null ? s.legs_total : '—';
+    d.getElementById('sv-done').textContent = s.legs_done != null ? s.legs_done : '—';
+    d.getElementById('sv-pct').textContent = s.legs_done_pct != null ? s.legs_done_pct : '—';
+    d.getElementById('sv-checks').textContent = s.checks != null ? s.checks : '—';
+    d.getElementById('sv-pass').textContent = s.checks_passing != null ? s.checks_passing : '—';
+    grid.hidden = false;
+    var genDate = s.generated ? new Date(s.generated) : null;
+    var staleDays = genDate ? Math.floor((Date.now() - genDate.getTime()) / 86400000) : null;
+    var parts = [];
+    if (s.headline) parts.push(s.headline);
+    if (staleDays !== null) parts.push('Measured ' + staleDays + ' day' + (staleDays === 1 ? '' : 's') + ' ago.');
+    note.innerHTML = parts.join(' ') + (staleDays !== null && staleDays > 14 ? ' <span class="sv-stale">figure not recently refreshed</span>' : '');
+    note.hidden = false;
+  }).catch(function () {
+    d.getElementById('sv-status-lede').textContent = 'status.json could not be read — what is above (the receipt) remains true regardless.';
+  });
+
+  var btns = document.querySelectorAll('.theme-toggle');
+  function paint() {
+    var dark = document.documentElement.dataset.theme === 'dark';
+    btns.forEach(function (b) {
+      b.setAttribute('aria-pressed', dark ? 'true' : 'false');
+      b.setAttribute('aria-label', dark ? b.dataset.labelLight : b.dataset.labelDark);
+    });
+  }
+  btns.forEach(function (b) {
+    b.addEventListener('click', function () {
+      var next = document.documentElement.dataset.theme === 'dark' ? 'light' : 'dark';
+      document.documentElement.dataset.theme = next;
+      try { localStorage.setItem('ol-theme', next); } catch (e) {}
+      paint();
+    });
+  });
+  paint();
+})();
+</script>
+</body>
+</html>
+<script>
+(function () {
+  var d = document;
+  var LANG = d.documentElement.lang.indexOf('en') === 0 ? 'en' : 'fr';
+  var T = {
+    fr: {
+      reading: 'Lecture de /receipts.json…',
+      failed: 'Le relevé n\u2019a pas pu être lu : ',
+      stale: 'Relevé généré le ',
+      at: ' à ',
+      verified: 'vérifié', refused: 'refusé (robots)', unreachable: 'injoignable', mismatch: 'écart',
+      http: 'HTTP', bytes: 'octets', sha: 'SHA-256 du relevé', rows: 'lignes au fichier', dataset: 'jeu de données',
+      org: 'organisme', modified: 'mis à jour', etag: 'ETag du fichier brut', rawbytes: 'fichier brut', method: 'méthode',
+      open: 'Ouvrir la source ↗', none: 'aucun'
+    },
+    en: {
+      reading: 'Reading /receipts.json…',
+      failed: 'The survey could not be read: ',
+      stale: 'Survey generated ',
+      at: ' at ',
+      verified: 'verified', refused: 'refused (robots)', unreachable: 'unreachable', mismatch: 'mismatch',
+      http: 'HTTP', bytes: 'bytes', sha: 'SHA-256 of the survey', rows: 'datastore rows', dataset: 'dataset',
+      org: 'agency', modified: 'updated', etag: 'raw file ETag', rawbytes: 'raw file', method: 'method',
+      open: 'Open the source ↗', none: 'none'
+    }
+  }[LANG];
+  var el = function (id) { return d.getElementById(id); };
+  var num = function (n) { return (n === null || n === undefined) ? '—' : Number(n).toLocaleString(LANG === 'en' ? 'en-CA' : 'fr-CA'); };
+
+  function line(label, value) {
+    var div = d.createElement('div');
+    var b = d.createElement('span');
+    b.textContent = label + ' ';
+    var v = d.createElement('b');
+    v.textContent = value;
+    div.appendChild(b); div.appendChild(v);
+    return div;
+  }
+
+  function card(c) {
+    var art = d.createElement('article');
+    art.className = 'pf-card';
+
+    var h = d.createElement('div'); h.className = 'pf-card-h';
+    var h3 = d.createElement('h3'); h3.textContent = c.source;
+    var st = d.createElement('span');
+    st.className = 'pf-state'; st.setAttribute('data-s', c.state);
+    st.textContent = T[c.state] || c.state;
+    h.appendChild(h3); h.appendChild(st);
+
+    var claim = d.createElement('p'); claim.className = 'pf-claim';
+    claim.textContent = LANG === 'en' ? c.claim_en : c.claim_fr;
+
+    var meta = d.createElement('p'); meta.className = 'pf-meta';
+    var a = d.createElement('a');
+    a.href = c.url; a.target = '_blank'; a.rel = 'noopener nofollow';
+    a.textContent = c.url;
+    meta.appendChild(a);
+
+    var facts = d.createElement('div'); facts.className = 'pf-facts';
+    facts.appendChild(line(T.http, c.http_status === null ? '—' : String(c.http_status)));
+    if (c.bytes) facts.appendChild(line(T.bytes, num(c.bytes)));
+    if (c.sha256) facts.appendChild(line(T.sha, c.sha256.slice(0, 16) + '…'));
+    if (c.detail && c.detail.datastore_rows) facts.appendChild(line(T.rows, num(c.detail.datastore_rows)));
+    if (c.detail && c.detail.organization) facts.appendChild(line(T.org, c.detail.organization));
+    if (c.detail && c.detail.metadata_modified) facts.appendChild(line(T.modified, String(c.detail.metadata_modified).slice(0, 19).replace('T', ' ')));
+    if (c.detail && c.detail.raw_file && c.detail.raw_file.bytes) facts.appendChild(line(T.rawbytes, num(c.detail.raw_file.bytes) + ' ' + T.bytes));
+    if (c.detail && c.detail.raw_file && c.detail.raw_file.etag) facts.appendChild(line(T.etag, c.detail.raw_file.etag.replace(/"/g, '').slice(0, 16) + '…'));
+    if (c.error) { var e = line(T.http, c.error); e.style.gridColumn = '1 / -1'; facts.appendChild(e); }
+
+    var m = d.createElement('p'); m.className = 'pf-meta';
+    m.textContent = (LANG === 'en' ? c.method_en : c.method_fr) || '';
+
+    var open = d.createElement('p'); open.className = 'pf-meta';
+    var oa = d.createElement('a'); oa.href = c.url; oa.target = '_blank'; oa.rel = 'noopener nofollow';
+    oa.textContent = T.open;
+    open.appendChild(oa);
+
+    art.appendChild(h); art.appendChild(claim); art.appendChild(meta); art.appendChild(facts); art.appendChild(m); art.appendChild(open);
+    return art;
+  }
+
+  function fail(msg) {
+    var lede = el('pf-lede');
+    if (lede) lede.textContent = T.failed + msg;
+    var cards = el('pf-cards');
+    if (cards) { cards.textContent = T.failed + msg; }
+  }
+
+  fetch('/receipts.json', { cache: 'no-store' }).then(function (r) {
+    if (!r.ok) throw new Error('/receipts.json a répondu ' + r.status);
+    return r.json();
+  }).then(function (doc) {
+    var s = doc.summary || {};
+    var checks = doc.checks || [];
+    el('pf-checks').textContent = num(s.checks);
+    el('pf-verified').textContent = num(s.verified);
+    el('pf-refused').textContent = num(s.refused);
+    el('pf-unreachable').textContent = num(s.unreachable);
+    var stamp = el('pf-stamp');
+    var when = new Date(doc.generated);
+    stamp.textContent = T.stale + (isNaN(when) ? doc.generated : when.toISOString().slice(0, 16).replace('T', ' ')) + ' UTC';
+    stamp.hidden = false;
+    var lede = el('pf-lede');
+    lede.textContent = (LANG === 'en'
+      ? s.verified + ' of ' + s.checks + ' sources answered as expected on the last deploy; ' + (s.refused + s.unreachable) + ' did not, and are listed as such.'
+      : s.verified + ' des ' + s.checks + ' sources ont répondu comme prévu au dernier déploiement ; ' + (s.refused + s.unreachable) + ' non, et elles sont listées comme telles.');
+    el('pf-summary').hidden = false;
+    var box = el('pf-cards');
+    box.textContent = '';
+    checks.forEach(function (c) { box.appendChild(card(c)); });
+    // a mismatch is a defect on our side: it must never look like a green page
+    if (s.mismatch) { lede.textContent += ' — ' + s.mismatch + ' ' + T.mismatch + '.'; }
+  }).catch(function (e) { fail(e.message || String(e)); });
+})();
+</script>
+</body>
+</html>
