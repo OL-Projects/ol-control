@@ -1,7 +1,5 @@
 <!doctype html>
 <html lang="en-CA">
-<!doctype html>
-<html lang="en-CA">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
@@ -29,6 +27,229 @@
     document.documentElement.dataset.theme = t;
   })();
 </script>
+<!-- ol:seo-jsonld:start -->
+<script type="application/ld+json">
+{
+ "@context": "https://schema.org",
+ "@graph": [
+  {
+   "@type": "Organization",
+   "@id": "https://olcontrol.com/#org",
+   "name": "OL",
+   "alternateName": "Optimization and Logistics",
+   "url": "https://olcontrol.com/",
+   "logo": {
+    "@type": "ImageObject",
+    "url": "https://olcontrol.com/assets/v2/brand/ol-mark.svg"
+   },
+   "image": "https://olcontrol.com/assets/v2/brand/og-1200x630.png",
+   "email": "support@olcontrol.com",
+   "description": "Quantity takeoffs, estimates and audits for construction, in Montreal.",
+   "areaServed": [
+    {
+     "@type": "AdministrativeArea",
+     "name": "Québec"
+    },
+    {
+     "@type": "Country",
+     "name": "Canada"
+    }
+   ],
+   "knowsLanguage": [
+    "fr-CA",
+    "en-CA"
+   ],
+   "contactPoint": {
+    "@type": "ContactPoint",
+    "contactType": "customer support",
+    "email": "support@olcontrol.com",
+    "availableLanguage": [
+     "fr",
+     "en"
+    ]
+   }
+  },
+  {
+   "@type": "WebSite",
+   "@id": "https://olcontrol.com/#site",
+   "url": "https://olcontrol.com/",
+   "name": "OL",
+   "alternateName": "OL Services — Quantity takeoffs, estimates and audits",
+   "inLanguage": "en-CA",
+   "publisher": {
+    "@id": "https://olcontrol.com/#org"
+   }
+  },
+  {
+   "@type": "WebPage",
+   "@id": "https://olcontrol.com/en/services/#webpage",
+   "url": "https://olcontrol.com/en/services/",
+   "name": "OL Services — Quantity takeoffs, estimates and audits",
+   "description": "Send your drawings. Receive a priced quantity takeoff, an estimate and an invoice — fixed price, verified, delivered in 24 to 48 hours. Montreal, French and English.",
+   "inLanguage": "en-CA",
+   "isPartOf": {
+    "@id": "https://olcontrol.com/#site"
+   },
+   "about": {
+    "@id": "https://olcontrol.com/#org"
+   },
+   "publisher": {
+    "@id": "https://olcontrol.com/#org"
+   },
+   "primaryImageOfPage": {
+    "@type": "ImageObject",
+    "url": "https://olcontrol.com/assets/v2/brand/og-1200x630.png"
+   }
+  },
+  {
+   "@type": "BreadcrumbList",
+   "@id": "https://olcontrol.com/en/services/#breadcrumb",
+   "itemListElement": [
+    {
+     "@type": "ListItem",
+     "position": 1,
+     "name": "OL",
+     "item": "https://olcontrol.com/"
+    },
+    {
+     "@type": "ListItem",
+     "position": 2,
+     "name": "Services",
+     "item": "https://olcontrol.com/en/services/"
+    }
+   ]
+  },
+  {
+   "@type": "OfferCatalog",
+   "@id": "https://olcontrol.com/en/services/#offers",
+   "name": "OL services — fixed prices",
+   "itemListElement": [
+    {
+     "@type": "Offer",
+     "@id": "https://olcontrol.com/en/services/#offer-micro",
+     "name": "Micro takeoff",
+     "description": "Quantities without prices. To verify a drawing before going further.",
+     "price": 25.0,
+     "priceCurrency": "CAD",
+     "availability": "https://schema.org/InStock",
+     "url": "https://olcontrol.com/en/services/#pricing",
+     "itemOffered": {
+      "@type": "Service",
+      "@id": "https://olcontrol.com/en/services/#service-micro",
+      "name": "Micro takeoff",
+      "description": "Quantities without prices. To verify a drawing before going further.",
+      "serviceType": "Quantity takeoff",
+      "provider": {
+       "@id": "https://olcontrol.com/#org"
+      },
+      "areaServed": [
+       {
+        "@type": "AdministrativeArea",
+        "name": "Québec"
+       },
+       {
+        "@type": "Country",
+        "name": "Canada"
+       }
+      ]
+     }
+    },
+    {
+     "@type": "Offer",
+     "@id": "https://olcontrol.com/en/services/#offer-complete",
+     "name": "Complete takeoff",
+     "description": "Quantities, unit prices, taxes and margin — ready to present.",
+     "price": 74.99,
+     "priceCurrency": "CAD",
+     "availability": "https://schema.org/InStock",
+     "url": "https://olcontrol.com/en/services/#pricing",
+     "itemOffered": {
+      "@type": "Service",
+      "@id": "https://olcontrol.com/en/services/#service-complete",
+      "name": "Complete takeoff",
+      "description": "Quantities, unit prices, taxes and margin — ready to present.",
+      "serviceType": "Quantity takeoff",
+      "provider": {
+       "@id": "https://olcontrol.com/#org"
+      },
+      "areaServed": [
+       {
+        "@type": "AdministrativeArea",
+        "name": "Québec"
+       },
+       {
+        "@type": "Country",
+        "name": "Canada"
+       }
+      ]
+     }
+    },
+    {
+     "@type": "Offer",
+     "@id": "https://olcontrol.com/en/services/#offer-estimation",
+     "name": "Standard estimate",
+     "description": "1,501 to 5,000 m², multiple trades, revision included.",
+     "price": 1450.0,
+     "priceCurrency": "CAD",
+     "availability": "https://schema.org/InStock",
+     "url": "https://olcontrol.com/en/services/#pricing",
+     "itemOffered": {
+      "@type": "Service",
+      "@id": "https://olcontrol.com/en/services/#service-estimation",
+      "name": "Standard estimate",
+      "description": "1,501 to 5,000 m², multiple trades, revision included.",
+      "serviceType": "Quantity takeoff",
+      "provider": {
+       "@id": "https://olcontrol.com/#org"
+      },
+      "areaServed": [
+       {
+        "@type": "AdministrativeArea",
+        "name": "Québec"
+       },
+       {
+        "@type": "Country",
+        "name": "Canada"
+       }
+      ]
+     }
+    },
+    {
+     "@type": "Offer",
+     "@id": "https://olcontrol.com/en/services/#offer-audit",
+     "name": "Technical audit",
+     "description": "A technical audit of an estimate or a price before committing.",
+     "price": 290.0,
+     "priceCurrency": "CAD",
+     "availability": "https://schema.org/InStock",
+     "url": "https://olcontrol.com/en/services/#pricing",
+     "itemOffered": {
+      "@type": "Service",
+      "@id": "https://olcontrol.com/en/services/#service-audit",
+      "name": "Technical audit",
+      "description": "A technical audit of an estimate or a price before committing.",
+      "serviceType": "Quantity takeoff",
+      "provider": {
+       "@id": "https://olcontrol.com/#org"
+      },
+      "areaServed": [
+       {
+        "@type": "AdministrativeArea",
+        "name": "Québec"
+       },
+       {
+        "@type": "Country",
+        "name": "Canada"
+       }
+      ]
+     }
+    }
+   ]
+  }
+ ]
+}
+</script>
+<!-- ol:seo-jsonld:end -->
 </head>
 <body>
 <a class="skip" href="#main">Skip to content</a>
@@ -67,7 +288,7 @@
               <svg class="sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M2 12h2M20 12h2M5 5l1.4 1.4M17.6 17.6L19 19M19 5l-1.4 1.4M6.4 17.6L5 19"/></svg>
               <svg class="moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><path d="M20 14.5A8 8 0 0 1 9.5 4 8.5 8.5 0 1 0 20 14.5Z"/></svg>
             </button>
-      <a class="btn small" href="/en/services/#demande">Send a drawing</a>
+      <a class="btn small" href="/en/services/#request">Send a drawing</a>
     </nav>
   </div>
 </header>
@@ -309,9 +530,9 @@
       </div>
       <div class="foot-col">
         <h4>Services</h4>
-        <a href="/en/services/#livrables">Quantity takeoff</a>
-        <a href="/en/services/#prix">Estimate</a>
-        <a href="/en/services/#preuve">Technical audit</a>
+        <a href="/en/services/#deliverables">Quantity takeoff</a>
+        <a href="/en/services/#pricing">Estimate</a>
+        <a href="/en/services/#proof">Technical audit</a>
         <a href="/en/services/#faq">Project watch</a>
       </div>
       <div class="foot-col">

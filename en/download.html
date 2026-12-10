@@ -1,27 +1,35 @@
-<!DOCTYPE html>
+<!doctype html>
 <html lang="en-CA">
 <head>
 <meta charset="utf-8">
-<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Download OL 0.17.1 — notarised, macOS Apple Silicon</title>
 <meta name="description" content="Download OL 0.17.1 for macOS. Notarised by Apple, Gatekeeper accepted. Apple Silicon, bring your own model key. Checksum and first-launch steps included.">
 <link rel="canonical" href="https://olcontrol.com/en/download.html">
 <link rel="alternate" hreflang="fr-CA" href="https://olcontrol.com/download.html">
 <link rel="alternate" hreflang="en-CA" href="https://olcontrol.com/en/download.html">
 <link rel="alternate" hreflang="x-default" href="https://olcontrol.com/download.html">
-<meta name="ol-root" content="../">
 <meta property="og:type" content="website">
 <meta property="og:title" content="Download OL 0.17.1">
 <meta property="og:description" content="For macOS. Signed with a Developer ID and notarised by Apple. Checksum and first-launch steps included.">
-<meta property="og:image" content="https://olcontrol.com/og.png">
+<meta property="og:url" content="https://olcontrol.com/en/download.html">
+<meta property="og:image" content="https://olcontrol.com/assets/v2/brand/og-1200x630.png">
 <meta property="og:locale" content="en_CA">
 <meta property="og:locale:alternate" content="fr_CA">
 <meta name="twitter:card" content="summary_large_image">
-<link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 120 120'%3E%3Crect width='120' height='120' rx='26' fill='%23080A0E'/%3E%3Cg fill='%23ECEBE4'%3E%3Cpath fill-rule='evenodd' d='M41 29a31 31 0 1 0 0 62a31 31 0 1 0 0-62zM41 43a17 17 0 1 1 0 34a17 17 0 1 1 0-34z'/%3E%3Cpath d='M68 29h14v48h28v14H68z'/%3E%3C/g%3E%3C/svg%3E">
-<meta name="color-scheme" content="dark light">
-<meta name="theme-color" media="(prefers-color-scheme: dark)" content="#080A0E">
-<meta name="theme-color" media="(prefers-color-scheme: light)" content="#f7f5ef">
-<link rel="stylesheet" href="../assets/inner.css">
+<link rel="icon" href="/assets/v2/brand/favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="/assets/v2/styles.css">
+<link rel="stylesheet" href="/assets/v2/inner-v2.css">
+<script>
+  (function () {
+    var t = null;
+    try { t = localStorage.getItem('ol-theme'); } catch (e) {}
+    var m = location.search.match(/theme=(light|dark)/);
+    if (m) t = m[1];
+    if (!t) t = matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light';
+    document.documentElement.dataset.theme = t;
+  })();
+</script>
 <!-- ol:page-jsonld:start -->
 <script type="application/ld+json">
 {
@@ -30,20 +38,12 @@
   "@id": "https://olcontrol.com/en/download.html#webpage",
   "url": "https://olcontrol.com/en/download.html",
   "name": "Download OL 0.17.1 — notarised, macOS Apple Silicon",
-  "description": "Download OL 0.17.1 for macOS. Notarised by Apple, Gatekeeper accepted. Apple Silicon, bring your own model key. Checksum and first-launch steps included.",
+  "description": "Download OL 0.17.1 for macOS. Notarised by Apple, Gatekeeper accepted.",
   "inLanguage": "en-CA",
-  "about": {
-    "@id": "https://olcontrol.com/#org"
-  },
-  "publisher": {
-    "@id": "https://olcontrol.com/#org"
-  },
-  "breadcrumb": {
-    "@id": "https://olcontrol.com/en/download.html#breadcrumb"
-  },
-  "isPartOf": {
-    "@id": "https://olcontrol.com/#site"
-  }
+  "about": { "@id": "https://olcontrol.com/#org" },
+  "publisher": { "@id": "https://olcontrol.com/#org" },
+  "breadcrumb": { "@id": "https://olcontrol.com/en/download.html#breadcrumb" },
+  "isPartOf": { "@id": "https://olcontrol.com/#site" }
 }
 </script>
 <script type="application/ld+json">
@@ -52,18 +52,8 @@
   "@type": "BreadcrumbList",
   "@id": "https://olcontrol.com/en/download.html#breadcrumb",
   "itemListElement": [
-    {
-      "@type": "ListItem",
-      "position": 1,
-      "name": "OL",
-      "item": "https://olcontrol.com/en/"
-    },
-    {
-      "@type": "ListItem",
-      "position": 2,
-      "name": "Install OL.",
-      "item": "https://olcontrol.com/en/download.html"
-    }
+    { "@type": "ListItem", "position": 1, "name": "OL", "item": "https://olcontrol.com/en/" },
+    { "@type": "ListItem", "position": 2, "name": "Install OL.", "item": "https://olcontrol.com/en/download.html" }
   ]
 }
 </script>
@@ -72,35 +62,37 @@
 <body class="p-download">
 <a class="skip" href="#main">Skip to content</a>
 
-<header>
-  <div class="wrap">
-    <a class="brand" href="../">
-      <svg viewBox="0 0 120 120" aria-hidden="true"><path fill="currentColor" fill-rule="evenodd" d="M41 29a31 31 0 1 0 0 62a31 31 0 1 0 0-62zM41 43a17 17 0 1 1 0 34a17 17 0 1 1 0-34z"/><path fill="currentColor" d="M68 29h14v48h28v14H68z"/></svg>
+<header class="topbar inner-topbar">
+  <div class="wrap topbar-inner">
+    <a class="brand" href="/en/" aria-label="OL — Optimization and Logistics">
+      <span class="brand-word">OL<i aria-hidden="true"></i></span>
     </a>
-    <div class="nav">
-      <a class="back ml" href="../">← Back to the product</a>
-      <nav class="lang ml" aria-label="Language">
-        <a href="../download.html" hreflang="fr-CA" lang="fr-CA">FR</a><span aria-hidden="true" style="color:var(--dim)">/</span><a href="download.html" aria-current="true" hreflang="en-CA">EN</a>
-      </nav>
+    <div class="inner-nav">
+      <a class="back" href="/en/">← Back to the product</a>
+      <div class="lang" aria-label="Language"><a href="/download.html" hreflang="fr" lang="fr">FR</a><span>/</span><b>EN</b></div>
+      <button class="theme-toggle" type="button" aria-pressed="false" data-label-dark="Switch to dark theme" data-label-light="Switch to light theme" aria-label="Switch to dark theme">
+        <svg class="sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M2 12h2M20 12h2M5 5l1.4 1.4M17.6 17.6L19 19M19 5l-1.4 1.4M6.4 17.6L5 19"/></svg>
+        <svg class="moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><path d="M20 14.5A8 8 0 0 1 9.5 4 8.5 8.5 0 1 0 20 14.5Z"/></svg>
+      </button>
     </div>
   </div>
 </header>
 
-<main class="wrap" id="main">
-  <p class="eyebrow ml">Download · 0.17.1 · gen f225595fa9b9 · macOS 12+ · Apple silicon</p>
-  <h1>Install OL.</h1>
-  <p class="lede">One download, one model key of your own, nothing to configure before the first unit of work.</p>
+<main class="wrap inner-main" id="main">
+  <p class="inner-eyebrow">Download · 0.17.1 · gen f225595fa9b9 · macOS 12+ · Apple silicon</p>
+  <h1 class="inner-h1">Install OL.</h1>
+  <p class="inner-lede">One download, one model key of your own, nothing to configure before the first unit of work.</p>
 
-  <div class="grid">
+  <div class="dl-grid">
     <section>
-      <div class="dl">
-        <a class="btn btn-p" href="https://github.com/OL-Projects/ol-control/releases/latest/download/OL-0.17.1-notarized.zip" id="dl">Download for macOS <span aria-hidden="true">↓</span></a>
-        <a class="btn btn-g" href="#verify">Verify the file</a>
+      <div class="dl-actions">
+        <a class="btn signal" href="https://github.com/OL-Projects/ol-control/releases/latest/download/OL-0.17.1-notarized.zip" id="dl">Download for macOS <span aria-hidden="true">↓</span></a>
+        <a class="btn ghost" href="#verify">Verify the file</a>
       </div>
-      <p class="meta ml" id="meta">331 MB · notarised by Apple · Gatekeeper accepted · arm64 only · macOS 12+</p>
+      <p class="dl-meta" id="meta">331 MB · notarised by Apple · Gatekeeper accepted · arm64 only · macOS 12+</p>
 
       <div class="codewrap" id="verify">
-        <div class="cap ml"><span>sha-256</span><span>check this before you open it</span></div>
+        <div class="cap"><span>sha-256</span><span>check this before you open it</span></div>
         <pre><b>961479034168cf09258271d7602982069a34892af0bbda36595c2fb23fbd9c30</b>
 shasum -a 256 OL-0.17.1-notarized.zip</pre>
       </div>
@@ -115,20 +107,20 @@ shasum -a 256 OL-0.17.1-notarized.zip</pre>
 
     <section>
       <h2>Install</h2>
-      <ol class="steps">
+      <ol class="dl-steps">
         <li><b>Unzip</b> the download and drag <b>OL.app</b> into <code>/Applications</code>.</li>
         <li><b>Open it</b> — Gatekeeper accepts this build, so it launches like any other app.</li>
         <li><b>Add one model key</b> — Anthropic, OpenAI, DeepSeek or OpenRouter. OL routes the work and proves the result.</li>
       </ol>
-      <p class="ml" style="margin-top:6px">Requires macOS 12 Monterey or later · Apple Silicon</p>
-      <p style="margin-top:22px"><a href="start.html" style="color:var(--ink);text-decoration:none;border-bottom:1px solid var(--accent);padding-bottom:2px">New to OL? Five steps from download to your first proof →</a></p>
+      <p class="dl-meta" style="margin-top:6px">Requires macOS 12 Monterey or later · Apple Silicon</p>
+      <p style="margin-top:22px"><a href="/en/start.html" class="inner-link">New to OL? Five steps from download to your first proof →</a></p>
     </section>
   </div>
 
-  <div class="cols">
+  <div class="dl-cols">
     <section>
       <h2>In this build</h2>
-      <ul class="plain">
+      <ul class="dl-plain">
         <li>Generation f225595fa9b9 — notarised, timestamped, sealed</li>
         <li>The proof gate: render, measure, recompute, hash</li>
         <li>Local runtime, scheduler, memory, seven-tier ladder</li>
@@ -137,7 +129,7 @@ shasum -a 256 OL-0.17.1-notarized.zip</pre>
     </section>
     <section>
       <h2>Not in it yet</h2>
-      <ul class="plain">
+      <ul class="dl-plain">
         <li>No licence server, no payments, no auto-update</li>
         <li>No Windows or Intel build</li>
         <li>The bundle is 864 MB installed; the next pass prunes it</li>
@@ -147,11 +139,32 @@ shasum -a 256 OL-0.17.1-notarized.zip</pre>
 </main>
 
 <footer>
-  <div class="wrap">
-    <span class="ml">OL — Optimization and Logistics · Montréal · NEQ 2270669312</span>
-    <span class="ml"><a href="../" style="text-decoration:none">The product</a> · <a href="https://github.com/OL-Projects/ol-control/releases" style="text-decoration:none">All releases</a></span>
+  <div class="wrap legal" style="padding:28px 0;">
+    <span>OL — Optimization and Logistics · Montréal · NEQ 2270669312</span>
+    <span><a href="/en/">The product</a> · <a href="https://github.com/OL-Projects/ol-control/releases">All releases</a></span>
   </div>
 </footer>
 
+<script>
+  (function () {
+    var btns = document.querySelectorAll('.theme-toggle');
+    function paint() {
+      var dark = document.documentElement.dataset.theme === 'dark';
+      btns.forEach(function (b) {
+        b.setAttribute('aria-pressed', dark ? 'true' : 'false');
+        b.setAttribute('aria-label', dark ? b.dataset.labelLight : b.dataset.labelDark);
+      });
+    }
+    btns.forEach(function (b) {
+      b.addEventListener('click', function () {
+        var next = document.documentElement.dataset.theme === 'dark' ? 'light' : 'dark';
+        document.documentElement.dataset.theme = next;
+        try { localStorage.setItem('ol-theme', next); } catch (e) {}
+        paint();
+      });
+    });
+    paint();
+  })();
+</script>
 </body>
 </html>

@@ -27,6 +27,102 @@
     document.documentElement.dataset.theme = t;
   })();
 </script>
+<!-- ol:seo-jsonld:start -->
+<script type="application/ld+json">
+{
+ "@context": "https://schema.org",
+ "@graph": [
+  {
+   "@type": "Organization",
+   "@id": "https://olcontrol.com/#org",
+   "name": "OL",
+   "alternateName": "Optimization and Logistics",
+   "url": "https://olcontrol.com/",
+   "logo": {
+    "@type": "ImageObject",
+    "url": "https://olcontrol.com/assets/v2/brand/ol-mark.svg"
+   },
+   "image": "https://olcontrol.com/assets/v2/brand/og-1200x630.png",
+   "email": "support@olcontrol.com",
+   "description": "Quantity takeoffs, estimates and audits for construction, in Montreal.",
+   "areaServed": [
+    {
+     "@type": "AdministrativeArea",
+     "name": "Québec"
+    },
+    {
+     "@type": "Country",
+     "name": "Canada"
+    }
+   ],
+   "knowsLanguage": [
+    "fr-CA",
+    "en-CA"
+   ],
+   "contactPoint": {
+    "@type": "ContactPoint",
+    "contactType": "customer support",
+    "email": "support@olcontrol.com",
+    "availableLanguage": [
+     "fr",
+     "en"
+    ]
+   }
+  },
+  {
+   "@type": "WebSite",
+   "@id": "https://olcontrol.com/#site",
+   "url": "https://olcontrol.com/",
+   "name": "OL",
+   "alternateName": "OL Leads — Permit intelligence, Montreal and Laval",
+   "inLanguage": "en-CA",
+   "publisher": {
+    "@id": "https://olcontrol.com/#org"
+   }
+  },
+  {
+   "@type": "WebPage",
+   "@id": "https://olcontrol.com/en/leads/#webpage",
+   "url": "https://olcontrol.com/en/leads/",
+   "name": "OL Leads — Permit intelligence, Montreal and Laval",
+   "description": "6,913 Montreal permits, 7,948 Laval permits, 165 + 275 major projects. Ranked lists, project sheets and verified owner enrichment, source by source.",
+   "inLanguage": "en-CA",
+   "isPartOf": {
+    "@id": "https://olcontrol.com/#site"
+   },
+   "about": {
+    "@id": "https://olcontrol.com/#org"
+   },
+   "publisher": {
+    "@id": "https://olcontrol.com/#org"
+   },
+   "primaryImageOfPage": {
+    "@type": "ImageObject",
+    "url": "https://olcontrol.com/assets/v2/brand/og-1200x630.png"
+   }
+  },
+  {
+   "@type": "BreadcrumbList",
+   "@id": "https://olcontrol.com/en/leads/#breadcrumb",
+   "itemListElement": [
+    {
+     "@type": "ListItem",
+     "position": 1,
+     "name": "OL",
+     "item": "https://olcontrol.com/"
+    },
+    {
+     "@type": "ListItem",
+     "position": 2,
+     "name": "Leads",
+     "item": "https://olcontrol.com/en/leads/"
+    }
+   ]
+  }
+ ]
+}
+</script>
+<!-- ol:seo-jsonld:end -->
 </head>
 <body>
 <header class="topbar">
@@ -63,7 +159,7 @@
               <svg class="sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M2 12h2M20 12h2M5 5l1.4 1.4M17.6 17.6L19 19M19 5l-1.4 1.4M6.4 17.6L5 19"/></svg>
               <svg class="moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><path d="M20 14.5A8 8 0 0 1 9.5 4 8.5 8.5 0 1 0 20 14.5Z"/></svg>
             </button>
-      <a class="btn small" href="/en/services/#demande">Send a drawing</a>
+      <a class="btn small" href="/en/services/#request">Send a drawing</a>
     </nav>
   </div>
 </header>
@@ -211,9 +307,9 @@
       </div>
       <div class="foot-col">
         <h4>Services</h4>
-        <a href="/en/services/#livrables">Quantity takeoff</a>
-        <a href="/en/services/#prix">Estimate</a>
-        <a href="/en/services/#preuve">Technical audit</a>
+        <a href="/en/services/#deliverables">Quantity takeoff</a>
+        <a href="/en/services/#pricing">Estimate</a>
+        <a href="/en/services/#proof">Technical audit</a>
         <a href="/en/services/#faq">Project watch</a>
       </div>
       <div class="foot-col">

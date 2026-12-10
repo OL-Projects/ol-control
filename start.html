@@ -1,26 +1,35 @@
-<!DOCTYPE html>
+<!doctype html>
 <html lang="fr-CA">
 <head>
 <meta charset="utf-8">
-<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Commencer — du téléchargement à votre première preuve | OL</title>
 <meta name="description" content="Cinq étapes du téléchargement à votre première unité de travail vérifiée dans OL. Ajoutez une clé de modèle, donnez-lui une tâche, regardez la porte.">
 <link rel="canonical" href="https://olcontrol.com/start.html">
 <link rel="alternate" hreflang="fr-CA" href="https://olcontrol.com/start.html">
 <link rel="alternate" hreflang="en-CA" href="https://olcontrol.com/en/start.html">
 <link rel="alternate" hreflang="x-default" href="https://olcontrol.com/start.html">
-<meta name="ol-root" content="">
 <meta property="og:type" content="article">
 <meta property="og:title" content="Commencer — du téléchargement à votre première preuve">
-<meta property="og:image" content="https://olcontrol.com/og.png">
+<meta property="og:description" content="Cinq étapes du téléchargement à votre première unité de travail vérifiée dans OL.">
+<meta property="og:url" content="https://olcontrol.com/start.html">
+<meta property="og:image" content="https://olcontrol.com/assets/v2/brand/og-1200x630.png">
 <meta property="og:locale" content="fr_CA">
 <meta property="og:locale:alternate" content="en_CA">
 <meta name="twitter:card" content="summary_large_image">
-<link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 120 120'%3E%3Crect width='120' height='120' rx='26' fill='%23080A0E'/%3E%3Cg fill='%23ECEBE4'%3E%3Cpath fill-rule='evenodd' d='M41 29a31 31 0 1 0 0 62a31 31 0 1 0 0-62zM41 43a17 17 0 1 1 0 34a17 17 0 1 1 0-34z'/%3E%3Cpath d='M68 29h14v48h28v14H68z'/%3E%3C/g%3E%3C/svg%3E">
-<meta name="color-scheme" content="dark light">
-<meta name="theme-color" media="(prefers-color-scheme: dark)" content="#080A0E">
-<meta name="theme-color" media="(prefers-color-scheme: light)" content="#f7f5ef">
-<link rel="stylesheet" href="assets/inner.css">
+<link rel="icon" href="/assets/v2/brand/favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="/assets/v2/styles.css">
+<link rel="stylesheet" href="/assets/v2/inner-v2.css">
+<script>
+  (function () {
+    var t = null;
+    try { t = localStorage.getItem('ol-theme'); } catch (e) {}
+    var m = location.search.match(/theme=(light|dark)/);
+    if (m) t = m[1];
+    if (!t) t = matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light';
+    document.documentElement.dataset.theme = t;
+  })();
+</script>
 <!-- ol:page-jsonld:start -->
 <script type="application/ld+json">
 {
@@ -29,20 +38,12 @@
   "@id": "https://olcontrol.com/start.html#webpage",
   "url": "https://olcontrol.com/start.html",
   "name": "Commencer — du téléchargement à votre première preuve | OL",
-  "description": "Cinq étapes du téléchargement à votre première unité de travail vérifiée dans OL. Ajoutez une clé de modèle, donnez-lui une tâche, regardez la porte.",
+  "description": "Cinq étapes du téléchargement à votre première unité de travail vérifiée dans OL.",
   "inLanguage": "fr-CA",
-  "about": {
-    "@id": "https://olcontrol.com/#org"
-  },
-  "publisher": {
-    "@id": "https://olcontrol.com/#org"
-  },
-  "breadcrumb": {
-    "@id": "https://olcontrol.com/start.html#breadcrumb"
-  },
-  "isPartOf": {
-    "@id": "https://olcontrol.com/#site"
-  }
+  "about": { "@id": "https://olcontrol.com/#org" },
+  "publisher": { "@id": "https://olcontrol.com/#org" },
+  "breadcrumb": { "@id": "https://olcontrol.com/start.html#breadcrumb" },
+  "isPartOf": { "@id": "https://olcontrol.com/#site" }
 }
 </script>
 <script type="application/ld+json">
@@ -51,18 +52,8 @@
   "@type": "BreadcrumbList",
   "@id": "https://olcontrol.com/start.html#breadcrumb",
   "itemListElement": [
-    {
-      "@type": "ListItem",
-      "position": 1,
-      "name": "OL",
-      "item": "https://olcontrol.com/"
-    },
-    {
-      "@type": "ListItem",
-      "position": 2,
-      "name": "Du téléchargement à votre première preuve.",
-      "item": "https://olcontrol.com/start.html"
-    }
+    { "@type": "ListItem", "position": 1, "name": "OL", "item": "https://olcontrol.com/" },
+    { "@type": "ListItem", "position": 2, "name": "Du téléchargement à votre première preuve.", "item": "https://olcontrol.com/start.html" }
   ]
 }
 </script>
@@ -70,83 +61,116 @@
 </head>
 <body class="p-start">
 <a class="skip" href="#main">Aller au contenu</a>
-<header><div class="wrap">
-  <a class="brand" href="./" aria-label="OL — retour au produit"><svg viewBox="0 0 120 120" aria-hidden="true"><path fill="currentColor" fill-rule="evenodd" d="M41 29a31 31 0 1 0 0 62a31 31 0 1 0 0-62zM41 43a17 17 0 1 1 0 34a17 17 0 1 1 0-34z"/><path fill="currentColor" d="M68 29h14v48h28v14H68z"/></svg></a>
-  <div class="nav">
-    <a class="back ml" href="download.html">Télécharger ↓</a>
-    <nav class="lang ml" aria-label="Langue">
-      <a href="start.html" aria-current="true" hreflang="fr-CA">FR</a><span aria-hidden="true" style="color:var(--dim)">/</span><a href="en/start.html" hreflang="en-CA" lang="en-CA">EN</a>
-    </nav>
+
+<header class="topbar inner-topbar">
+  <div class="wrap topbar-inner">
+    <a class="brand" href="/" aria-label="OL — Optimization and Logistics">
+      <span class="brand-word">OL<i aria-hidden="true"></i></span>
+    </a>
+    <div class="inner-nav">
+      <a class="back" href="/download.html">Télécharger ↓</a>
+      <div class="lang" aria-label="Langue"><b>FR</b><span>/</span><a href="/en/start.html" hreflang="en" lang="en">EN</a></div>
+      <button class="theme-toggle" type="button" aria-pressed="false" data-label-dark="Passer au thème sombre" data-label-light="Passer au thème clair" aria-label="Passer au thème sombre">
+        <svg class="sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M2 12h2M20 12h2M5 5l1.4 1.4M17.6 17.6L19 19M19 5l-1.4 1.4M6.4 17.6L5 19"/></svg>
+        <svg class="moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><path d="M20 14.5A8 8 0 0 1 9.5 4 8.5 8.5 0 1 0 20 14.5Z"/></svg>
+      </button>
+    </div>
   </div>
-</div></header>
+</header>
 
-<main class="wrap" id="main">
-  <p class="ml">Commencer ici · cinq étapes · environ dix minutes</p>
-  <h1>Du téléchargement à votre première preuve.</h1>
-  <p class="lede">OL ne vous demande pas de le configurer. Il vous demande une clé, une tâche, puis il vous montre ce qu'il a fait.</p>
+<main class="wrap inner-main" id="main">
+  <p class="inner-eyebrow">Commencer ici · cinq étapes · environ dix minutes</p>
+  <h1 class="inner-h1">Du téléchargement à votre première preuve.</h1>
+  <p class="inner-lede">OL ne vous demande pas de le configurer. Il vous demande une clé, une tâche, puis il vous montre ce qu'il a fait.</p>
 
-  <section class="step">
-    <div class="n">01</div>
-    <div>
-      <h2>Installez-le</h2>
-      <p>Téléchargez le zip, glissez <b>OL.app</b> dans <code>/Applications</code>, et ouvrez-le une fois, sans rien de spécial. La version est signée avec un Developer ID et notariée par Apple, donc Gatekeeper l'ouvre du premier coup — c'est écrit sur la <a href="download.html" style="border-bottom:1px solid currentColor;text-decoration:none">page de téléchargement</a>, avec la somme de contrôle à vérifier avant.</p>
-    </div>
-  </section>
-
-  <section class="step">
-    <div class="n">02</div>
-    <div>
-      <h2>Donnez-lui une clé de modèle</h2>
-      <p>Ouvrez <b>Réglages</b> et ajoutez une clé pour un fournisseur : Anthropic, OpenAI, DeepSeek ou OpenRouter. OL route chaque tâche vers un modèle ; il ne vous vend pas de crédits et il ne cache jamais quel modèle a fait le travail.</p>
-      <p>Rien d'autre n'est requis. Les permissions pour l'écran, le microphone ou votre calendrier ne sont demandées que par les fonctions qui les utilisent, et tout le reste tourne sans elles.</p>
-    </div>
-  </section>
-
-  <section class="step">
-    <div class="n">03</div>
-    <div>
-      <h2>Donnez-lui quelque chose de vérifiable</h2>
-      <p>La première tâche doit avoir une bonne réponse. Un document, un total, un fichier, un déploiement. Demandez dans la conversation, en langage simple :</p>
-      <pre>Prends cette facture, vérifie-la, et refuse-la si le total est faux :
-~/Documents/facture-0417.pdf</pre>
-    </div>
-  </section>
-
-  <section class="step">
-    <div class="n">04</div>
-    <div>
-      <h2>Regardez la porte, pas la réponse</h2>
-      <p>Le travail apparaît à côté de votre message. Quand il se termine, vous obtenez un verdict et la preuve derrière : les pages mises en page, l'arithmétique recalculée, l'empreinte comparée. Si quelque chose ne concorde pas, l'unité est <b>refusée</b> et rien ne quitte votre machine.</p>
-      <div class="callout"><b>Essayez le test du cent.</b> Donnez-lui une facture dont le total imprimé est faux d'un cent. Le bon comportement est un refus qui nomme les deux nombres — pas un fichier corrigé, et jamais un «&nbsp;terminé&nbsp;» confiant.</div>
-    </div>
-  </section>
-
-  <section class="step">
-    <div class="n">05</div>
-    <div>
-      <h2>Lisez le palier atteint</h2>
-      <p>Chaque unité fermée consigne le palier le plus haut qu'elle a réellement atteint. Elle ne peut pas être décrite au-dessus.</p>
-      <div class="tiers">
-        <div><b>01</b><span>source — le code existe</span></div>
-        <div><b>02</b><span>wired — quelque chose l'appelle</span></div>
-        <div><b>03</b><span>tested — les vérifications automatiques passent</span></div>
-        <div><b>04</b><span>built — un artefact livrable existe</span></div>
-        <div><b>05</b><span>installed — il est sur la machine cible</span></div>
-        <div><b>06</b><span>runtime-proven — vu fonctionner dans le système en marche</span></div>
-        <div><b>07</b><span>device-proven — vu fonctionner sur l'appareil pour lequel il a été construit</span></div>
+  <div class="proof-steps">
+    <section class="proof-step">
+      <div class="n">01</div>
+      <div>
+        <h2>Installez-le</h2>
+        <p>Téléchargez le zip, glissez <b>OL.app</b> dans <code>/Applications</code>, et ouvrez-le une fois, sans rien de spécial. La version est signée avec un Developer ID et notariée par Apple, donc Gatekeeper l'ouvre du premier coup — c'est écrit sur la <a class="inner-link" href="/download.html">page de téléchargement</a>, avec la somme de contrôle à vérifier avant.</p>
       </div>
-    </div>
-  </section>
+    </section>
 
-  <div class="end">
-    <a class="btn btn-p" href="download.html">Télécharger OL 0.17.1</a>
-    <a class="btn btn-g" href="./">Ce que c'est, en une page</a>
+    <section class="proof-step">
+      <div class="n">02</div>
+      <div>
+        <h2>Donnez-lui une clé de modèle</h2>
+        <p>Ouvrez <b>Réglages</b> et ajoutez une clé pour un fournisseur : Anthropic, OpenAI, DeepSeek ou OpenRouter. OL route chaque tâche vers un modèle ; il ne vous vend pas de crédits et il ne cache jamais quel modèle a fait le travail.</p>
+        <p>Rien d'autre n'est requis. Les permissions pour l'écran, le microphone ou votre calendrier ne sont demandées que par les fonctions qui les utilisent, et tout le reste tourne sans elles.</p>
+      </div>
+    </section>
+
+    <section class="proof-step">
+      <div class="n">03</div>
+      <div>
+        <h2>Donnez-lui quelque chose de vérifiable</h2>
+        <p>La première tâche doit avoir une bonne réponse. Un document, un total, un fichier, un déploiement. Demandez dans la conversation, en langage simple :</p>
+        <pre>Prends cette facture, vérifie-la, et refuse-la si le total est faux :
+~/Documents/facture-0417.pdf</pre>
+      </div>
+    </section>
+
+    <section class="proof-step">
+      <div class="n">04</div>
+      <div>
+        <h2>Regardez la porte, pas la réponse</h2>
+        <p>Le travail apparaît à côté de votre message. Quand il se termine, vous obtenez un verdict et la preuve derrière : les pages mises en page, l'arithmétique recalculée, l'empreinte comparée. Si quelque chose ne concorde pas, l'unité est <b>refusée</b> et rien ne quitte votre machine.</p>
+        <div class="callout"><b>Essayez le test du cent.</b> Donnez-lui une facture dont le total imprimé est faux d'un cent. Le bon comportement est un refus qui nomme les deux nombres — pas un fichier corrigé, et jamais un « terminé » confiant.</div>
+      </div>
+    </section>
+
+    <section class="proof-step">
+      <div class="n">05</div>
+      <div>
+        <h2>Lisez le palier atteint</h2>
+        <p>Chaque unité fermée consigne le palier le plus haut qu'elle a réellement atteint. Elle ne peut pas être décrite au-dessus.</p>
+        <div class="tiers">
+          <div><b>01</b><span>source — le code existe</span></div>
+          <div><b>02</b><span>wired — quelque chose l'appelle</span></div>
+          <div><b>03</b><span>tested — les vérifications automatiques passent</span></div>
+          <div><b>04</b><span>built — un artefact livrable existe</span></div>
+          <div><b>05</b><span>installed — il est sur la machine cible</span></div>
+          <div><b>06</b><span>runtime-proven — vu fonctionner dans le système en marche</span></div>
+          <div><b>07</b><span>device-proven — vu fonctionner sur l'appareil pour lequel il a été construit</span></div>
+        </div>
+      </div>
+    </section>
+  </div>
+
+  <div class="inner-end">
+    <a class="btn signal" href="/download.html">Télécharger OL 0.17.1</a>
+    <a class="btn ghost" href="/">Ce que c'est, en une page</a>
   </div>
 </main>
 
-<footer><div class="wrap">
-  <span class="ml">OL — Optimization and Logistics · Montréal · NEQ 2270669312</span>
-  <span class="ml">macOS 12+ · Apple silicon</span>
-</div></footer>
+<footer>
+  <div class="wrap legal" style="padding:28px 0;">
+    <span>OL — Optimization and Logistics · Montréal · NEQ 2270669312</span>
+    <span>macOS 12+ · Apple silicon · <a href="/privacy.html">Confidentialité</a></span>
+  </div>
+</footer>
+
+<script>
+  (function () {
+    var btns = document.querySelectorAll('.theme-toggle');
+    function paint() {
+      var dark = document.documentElement.dataset.theme === 'dark';
+      btns.forEach(function (b) {
+        b.setAttribute('aria-pressed', dark ? 'true' : 'false');
+        b.setAttribute('aria-label', dark ? b.dataset.labelLight : b.dataset.labelDark);
+      });
+    }
+    btns.forEach(function (b) {
+      b.addEventListener('click', function () {
+        var next = document.documentElement.dataset.theme === 'dark' ? 'light' : 'dark';
+        document.documentElement.dataset.theme = next;
+        try { localStorage.setItem('ol-theme', next); } catch (e) {}
+        paint();
+      });
+    });
+    paint();
+  })();
+</script>
 </body>
 </html>

@@ -1,0 +1,84 @@
+/* ============================================================
+   OL — v2 inner-page additions (start.html / download.html)
+   Scoped under .p-start / .p-download; built on top of styles.css
+   tokens (--paper, --ink, --slate, --rule, --signal, --wrap, --pad).
+   Added 2026-12-10 for action a10 — does not modify styles.css.
+   ============================================================ */
+
+.inner-main { padding: 56px 0 84px; }
+.inner-eyebrow {
+  font-family: var(--font-mono); font-size: 11px; letter-spacing: .06em;
+  text-transform: uppercase; color: var(--slate); margin: 0 0 14px;
+}
+.inner-h1 {
+  font-size: clamp(30px, 4vw, 44px); line-height: 1.08; letter-spacing: -0.02em;
+  margin: 0 0 18px; font-weight: 600;
+}
+.inner-lede { font-size: 17px; line-height: 1.5; color: var(--slate); max-width: 62ch; margin: 0 0 40px; }
+
+/* numbered proof steps (start.html) */
+.proof-steps { display: flex; flex-direction: column; gap: 0; border-top: 1px solid var(--rule); }
+.proof-step { display: grid; grid-template-columns: 56px 1fr; gap: 20px; padding: 28px 0; border-bottom: 1px solid var(--rule); }
+.proof-step > div { min-width: 0; }
+.proof-step .n { font-family: var(--font-mono); font-size: 13px; color: var(--signal); padding-top: 2px; }
+.proof-step h2 { font-size: 18px; font-weight: 600; letter-spacing: -0.01em; margin: 0 0 8px; }
+.proof-step p { font-size: 14.5px; line-height: 1.55; color: var(--slate); margin: 0 0 10px; }
+.proof-step pre {
+  background: var(--wash); border: 1px solid var(--rule); border-radius: var(--radius);
+  padding: 14px 16px; font-family: var(--font-mono); font-size: 12.5px; color: var(--ink);
+  overflow-x: auto; margin: 10px 0 0;
+}
+.callout {
+  background: var(--wash); border: 1px solid var(--rule-strong); border-left: 3px solid var(--signal);
+  border-radius: var(--radius); padding: 14px 16px; font-size: 13.5px; line-height: 1.5;
+  color: var(--ink); margin-top: 12px;
+}
+.tiers { display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 10px; margin-top: 14px; }
+.tiers > div { border: 1px solid var(--rule); border-radius: var(--radius); padding: 10px 12px; font-size: 12.5px; }
+.tiers b { font-family: var(--font-mono); color: var(--signal); margin-right: 8px; }
+.tiers span { color: var(--slate); }
+
+.inner-end { display: flex; flex-wrap: wrap; gap: 14px; margin-top: 44px; }
+
+/* download.html */
+.dl-grid { display: grid; grid-template-columns: 1.2fr 1fr; gap: 48px; margin-bottom: 56px; }
+.dl-grid > section { min-width: 0; }
+.dl-actions { display: flex; flex-wrap: wrap; gap: 14px; margin-bottom: 12px; }
+.dl-meta { font-family: var(--font-mono); font-size: 12px; color: var(--slate); margin: 0 0 24px; }
+.codewrap {
+  background: var(--wash); border: 1px solid var(--rule); border-radius: var(--radius);
+  padding: 16px; margin-bottom: 20px;
+}
+.codewrap .cap { display: flex; justify-content: space-between; font-family: var(--font-mono); font-size: 11px; color: var(--slate); margin-bottom: 8px; }
+.codewrap pre { font-family: var(--font-mono); font-size: 11.5px; line-height: 1.6; color: var(--ink); overflow-x: auto; margin: 0; word-break: break-all; }
+.note {
+  border: 1px solid var(--rule); border-radius: var(--radius); padding: 14px 16px;
+  font-size: 13px; line-height: 1.55; color: var(--slate);
+}
+.note code { font-family: var(--font-mono); font-size: 12px; color: var(--ink); }
+.dl-steps { list-style: none; counter-reset: dl; margin: 0 0 16px; padding: 0; }
+.dl-steps li { counter-increment: dl; padding-left: 30px; position: relative; font-size: 14px; line-height: 1.55; margin-bottom: 10px; color: var(--ink); }
+.dl-steps li::before {
+  content: counter(dl); position: absolute; left: 0; top: 0; width: 20px; height: 20px;
+  background: var(--signal); color: var(--signal-ink); border-radius: 50%; font-family: var(--font-mono);
+  font-size: 11px; display: flex; align-items: center; justify-content: center;
+}
+.dl-cols { display: grid; grid-template-columns: 1fr 1fr; gap: 40px; }
+.dl-plain { list-style: none; margin: 0; padding: 0; font-size: 13.5px; color: var(--slate); line-height: 1.6; }
+.dl-plain li { margin-bottom: 8px; padding-left: 14px; position: relative; }
+.dl-plain li::before { content: ""; position: absolute; left: 0; top: 9px; width: 4px; height: 4px; background: var(--signal); }
+.dl-cols h2 { font-size: 16px; font-weight: 600; margin: 0 0 12px; }
+.inner-link { color: var(--ink); text-decoration: none; border-bottom: 1px solid var(--signal); padding-bottom: 2px; }
+.inner-link:hover { color: var(--signal); }
+
+/* simple header for inner pages: brand + lang/theme, no full nav */
+.inner-topbar .topbar-inner { justify-content: space-between; }
+.inner-topbar .inner-nav { display: flex; align-items: center; gap: 16px; }
+.inner-topbar .back { font-size: 13px; color: var(--slate); text-decoration: none; }
+.inner-topbar .back:hover { color: var(--signal); }
+
+@media (max-width: 640px) {
+  .dl-grid, .dl-cols { grid-template-columns: 1fr; gap: 28px; }
+  .proof-step { grid-template-columns: 40px 1fr; }
+  .inner-topbar .back { display: none; }
+}
