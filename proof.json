@@ -1,7 +1,7 @@
 {
  "schema": "ol.control.proof/1",
- "build": "079e3dcf4c59",
- "generated": "2026-12-10T09:28:32Z",
+ "build": "24d0260e13fc",
+ "generated": "2026-12-10T09:33:54Z",
  "algorithm": "sha256",
  "note": "Recomputed in the visitor's browser and in CI. A mismatch is a refusal, not a warning.",
  "files": [
@@ -24,6 +24,16 @@
    "path": "assets/inner.css",
    "sha256": "bd5b849d3c4f895b836f5ec4cfa99a16e24211f08b0e8b46d95d375e37b5d61e",
    "bytes": 8178
+  },
+  {
+   "path": "assets/services/SAMPLE-01-EN.pdf",
+   "sha256": "aaff80ce4068ea034c84d5dc83f373564d76d5ebb15a4d49252f70fc26a28fef",
+   "bytes": 489968
+  },
+  {
+   "path": "assets/services/SAMPLE-01-FR.pdf",
+   "sha256": "3e6ca1a5b60b1cc35e668039f68b31c9b591591bb3ac5f5c7d35bf1dd6015b1c",
+   "bytes": 506448
   },
   {
    "path": "assets/services/capability.json",
@@ -197,18 +207,18 @@
   },
   {
    "path": "en/services/estimate.html",
-   "sha256": "a4b45432cdf0aabb58586a452b7173ab96535cde5bc61e197e2cb7f4da9d0b90",
-   "bytes": 11008
+   "sha256": "58cf03ade4bdc488af73cc144b3033b71200d9eb257e2db280c9f5b611fc5cad",
+   "bytes": 11005
   },
   {
    "path": "en/services/fix-pdf.html",
-   "sha256": "1527a64515b7f41fb1864eead463187d2be5639cb4bed409f12dc417b37a4094",
-   "bytes": 11861
+   "sha256": "ee7cfd02b6b1c72034f4a37ed5ee661e35b23884cdf2dd9a6d4a23a6a83684a7",
+   "bytes": 11858
   },
   {
    "path": "en/services/index.html",
-   "sha256": "ca65d92ba502c6771c3fc35ee49c6ac1025635a25ed3b5e9bbbc32615c108ccd",
-   "bytes": 27996
+   "sha256": "b30b54868de6eb0fbdff756344648908ac0288f082726b64283318853a4f4ccb",
+   "bytes": 27968
   },
   {
    "path": "en/services/intel.html",
@@ -327,18 +337,18 @@
   },
   {
    "path": "services/estimate.html",
-   "sha256": "0b5a203d4269df310e704eeb8c78b43e18617d3a25b94289d03a7ede3844a143",
-   "bytes": 11640
+   "sha256": "783e4833f715c0aa45590fb3bd87b80a7176b577ebfa2b5cd6e8b61d2434a8ea",
+   "bytes": 11637
   },
   {
    "path": "services/fix-pdf.html",
-   "sha256": "077f09843eead4c0f2cb9c86a964acf4cb04433d2002ddbf627ee13031d31437",
-   "bytes": 12586
+   "sha256": "bfb0875c38fa9225f925df5efbef37fa2de00b46394a9b92487dbe12ea04eb13",
+   "bytes": 12583
   },
   {
    "path": "services/index.html",
-   "sha256": "7ba84c7fd23b5c4551e6df4d669db6f22095e6f2d771299b5b2f67287733690c",
-   "bytes": 28917
+   "sha256": "7dbab486d4c9863b708cd75fd552da6ab3a4ce8dd79c1ad95563761bb65b6b7d",
+   "bytes": 28889
   },
   {
    "path": "services/intel.html",
