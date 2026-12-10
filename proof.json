@@ -1,7 +1,7 @@
 {
  "schema": "ol.control.proof/1",
- "build": "05358e2cc874",
- "generated": "2026-12-10T16:07:05Z",
+ "build": "b2814e7353b0",
+ "generated": "2026-12-10T16:41:32Z",
  "algorithm": "sha256",
  "note": "Recomputed in the visitor's browser and in CI. A mismatch is a refusal, not a warning.",
  "files": [
@@ -162,53 +162,53 @@
   },
   {
    "path": "contact.html",
-   "sha256": "e8937ce4f065f9a6fe83a13468275627712b3ad947eeb6e5f5966f796d7f11e2",
-   "bytes": 13002
+   "sha256": "07fcd0f5e9d10c8724c0c73d2c9edca858ea08b668f1fe9abfdbf90c392d5515",
+   "bytes": 13863
   },
   {
    "path": "data/index.html",
-   "sha256": "23f987952638e670b9a04c53ebc4e208ea5b522e04e0a7bef1bfd77f7135ad18",
-   "bytes": 15982
+   "sha256": "a3680a971b6feb5235509c452baf9d084254ea2d5bffc14f290a885d30e32753",
+   "bytes": 16688
   },
   {
    "path": "download.html",
-   "sha256": "f2c211e0c9ff855fc535ad3a39fa907d308863ffc90bbccfd733fec11c1d249d",
-   "bytes": 10019
+   "sha256": "a5059282451eecbfa6bacabf60b459af2890e7d89bace0550173fc42c253b7bc",
+   "bytes": 10725
   },
   {
    "path": "en/contact.html",
-   "sha256": "4fbf87a63a8474334fef4fb3ab8f3b5335830177834d29d853f7a3680259f252",
-   "bytes": 12696
+   "sha256": "a2b4e0931ffe1380fe830a22137f2c234a167f130e928546c4b779413c6dc41c",
+   "bytes": 13557
   },
   {
    "path": "en/data/index.html",
-   "sha256": "7f21ebd1dce56a8d8a497e117c24977ee4cb63e159d14b445b901bc44675ead3",
-   "bytes": 15554
+   "sha256": "a854a243b5aa6d3c587dcdb33343ed2417934359d25f112a25bf3ad9572816de",
+   "bytes": 16260
   },
   {
    "path": "en/download.html",
-   "sha256": "e2405c59e5750b257d85130dd02c2bca944f59146ec06fb7aadd1d1057e14c3c",
-   "bytes": 9720
+   "sha256": "8c07974ee03d0a6f557f075f23eaa4c8e7a409a23ed099d9d62c2844e2786c22",
+   "bytes": 10426
   },
   {
    "path": "en/index.html",
-   "sha256": "20ac1f633198b0eb3813dce25d3bfeb5d9b2a9527172c8d7f82a3844f1992e96",
-   "bytes": 20941
+   "sha256": "6697ccf44d5ec31f2dd4aa1ac83f518b51f860229d9a6ba1917ec879641703de",
+   "bytes": 21647
   },
   {
    "path": "en/leads/index.html",
-   "sha256": "b183e854bbf908ad3b6ad93c297b94725dad69907e91f902c1a4d6892f88978d",
-   "bytes": 16521
+   "sha256": "8129dad76eadeb1fd2cea0de773703ca2c121a41e3d6599754008d64d353c2e4",
+   "bytes": 17227
   },
   {
    "path": "en/partners/index.html",
-   "sha256": "954061b5da518c73abdb33554fa00f3cb6fff412dee0ca06643c9db6f92a232d",
-   "bytes": 21194
+   "sha256": "b8710d2ec55c3817cca0bbac5652b4a60d69fde59894a8b8d2561a3be90cb357",
+   "bytes": 21910
   },
   {
    "path": "en/privacy.html",
-   "sha256": "b23c0316abb99e2fe3487cbf05fc3f80f6292a43a8adcb3e05b4efb3df206639",
-   "bytes": 12428
+   "sha256": "9072ee4040ca6679e4262a3fafa044214f7c4c9b331d256c18ea880fa992f2e8",
+   "bytes": 13134
   },
   {
    "path": "en/services/a11y-remediate.html",
@@ -247,8 +247,8 @@
   },
   {
    "path": "en/services/index.html",
-   "sha256": "aa215d9ea1c83d698deb208c746040121e24f0da6bca76c28c21b0582dc95fb6",
-   "bytes": 30935
+   "sha256": "145f84ef6fc2a1a76cc35e44cdd727aee9d17f50fec2f0a0313bea9734cbf518",
+   "bytes": 31651
   },
   {
    "path": "en/services/intel.html",
@@ -297,23 +297,23 @@
   },
   {
    "path": "en/start.html",
-   "sha256": "e5a37d367ab9154f7eba8509c2d287e468b3688943dddc1f88e5e717f4f1ffd4",
-   "bytes": 10284
+   "sha256": "5151c648a92522b180a5b1995edd62c83d819dbe6030e69b96fa38d595160a2b",
+   "bytes": 10990
   },
   {
    "path": "en/status.html",
-   "sha256": "16ca1e09ecb5ac7587d4d0656559f5c0e98ed30d41aedd27fce257532318afab",
-   "bytes": 20700
+   "sha256": "67906cfeede1455c82aa48bcf0a6520d07be1ca89eb2dec52cb5788b724ae5b9",
+   "bytes": 21561
   },
   {
    "path": "index.html",
-   "sha256": "ef3ee17c3a92bbf68514a79129f713ba7a62915b9b659a794746d5e573980dac",
-   "bytes": 21565
+   "sha256": "b3592a3dd08b01e3cb0fbd1c4eac714e9d6361d3f98b531875ad3485f7afcfd1",
+   "bytes": 22271
   },
   {
    "path": "leads/index.html",
-   "sha256": "a41b39268979aac93ded76781589425a74307a61e94b9ea3a6280adabfe9e237",
-   "bytes": 16971
+   "sha256": "3cf3231330b5d9ce1b9211e9f56a5970b4b90e61b031fc115763ca2074179756",
+   "bytes": 17677
   },
   {
    "path": "og.png",
@@ -342,13 +342,13 @@
   },
   {
    "path": "partners/index.html",
-   "sha256": "b3d31da673d55e28a0ecd65092b7968240234c06fe96ef7ec5fb8fe7abf3981d",
-   "bytes": 22108
+   "sha256": "cc39a18843a0a00bdc102ca42fa456f08b0c3252549f09daca55524f4783ef75",
+   "bytes": 22840
   },
   {
    "path": "privacy.html",
-   "sha256": "753300ae7617a995292ac6083169b27b8b63672a01c416267ee3029f67632dbd",
-   "bytes": 13068
+   "sha256": "fb6d022b9d95dc7b5016e1a2619364b9ff1262fd2c461d5d341037f56e360e78",
+   "bytes": 13774
   },
   {
    "path": "proof.py",
@@ -402,8 +402,8 @@
   },
   {
    "path": "services/index.html",
-   "sha256": "b0b9d79a5c68ed5d8b65462ce37bbb83f806bbaf230c15d44ebc014f33d3aa8a",
-   "bytes": 31953
+   "sha256": "7a9ac4f639c6074f003411fddf3c9cbbef564004c55278946453f9c8e840721c",
+   "bytes": 32685
   },
   {
    "path": "services/intel.html",
@@ -452,18 +452,23 @@
   },
   {
    "path": "start.html",
-   "sha256": "04c1c013b9febdbda070738dd6c07701880f901fe2f6ebde50c8f02d3cf2bdce",
-   "bytes": 10733
+   "sha256": "d04ee0fe0652a1c5b48c746e543bcffff1ba0f74d923a0c83903b1a48c341763",
+   "bytes": 11439
   },
   {
    "path": "status.html",
-   "sha256": "0f207df310f5f6779e028d73281199b78ba2747c1a9d77c6461160dd5e9583ef",
-   "bytes": 21014
+   "sha256": "3d6b914edc1a2d421eb39e79f99761832d05314fde86752ac8b402935f6176f0",
+   "bytes": 21864
   },
   {
    "path": "status.json",
    "sha256": "14e69df146d4a6a0166ca8d8ba7d437fa17a69a0c6126d0d1993b82d936d9896",
    "bytes": 696
+  },
+  {
+   "path": "tools/enrich-org-jsonld.py",
+   "sha256": "071cb483e49e4c74e0a7c276a6942e646ea443533fc679349a60af4bec60f964",
+   "bytes": 6980
   }
  ]
 }
