@@ -1,521 +1,384 @@
-<!DOCTYPE html>
+<!doctype html>
 <html lang="fr-CA">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>OL — l'application qui remplace la pile</title>
-<meta name="description" content="OL réunit code, agents, mémoire et vérification dans un seul organisme persistant — et construit ce qui manque.">
+<title>OL — La construction, mesurée.</title>
+<meta name="description" content="Des plans aux quantités, des quantités au prix. OL réunit la génération de prospects, la prise de quantités, l'estimation, la facture et le paiement dans une seule entité — à Montréal.">
+<meta property="og:type" content="website">
+<meta property="og:locale" content="fr_CA">
+<meta property="og:title" content="OL — La construction, mesurée.">
+<meta property="og:description" content="Des plans aux quantités. Des quantités au prix. Une seule entité, un seul registre.">
+<meta property="og:image" content="og.png">
+<meta property="og:url" content="https://olcontrol.com/">
 <link rel="canonical" href="https://olcontrol.com/">
 <link rel="alternate" hreflang="fr-CA" href="https://olcontrol.com/">
 <link rel="alternate" hreflang="en-CA" href="https://olcontrol.com/en/">
 <link rel="alternate" hreflang="x-default" href="https://olcontrol.com/">
-<meta name="ol-root" content="">
-<meta property="og:type" content="website">
-<meta property="og:url" content="https://olcontrol.com/">
-<meta property="og:title" content="L'application qui remplace la pile.">
-<meta property="og:description" content="Un seul organisme persistant : une mémoire, une identité, une colonne d'autorité et de vérification — et un noyau qui construit ce qui manque.">
-<meta property="og:image" content="https://olcontrol.com/og.png">
-<meta property="og:image:width" content="1200">
-<meta property="og:image:height" content="630">
-<meta property="og:locale" content="fr_CA">
-<meta property="og:locale:alternate" content="en_CA">
-<meta name="twitter:card" content="summary_large_image">
-<meta name="twitter:title" content="L'application qui remplace la pile.">
-<meta name="twitter:description" content="Une mémoire, une identité, une colonne d'autorité et de vérification — et un noyau qui construit ce qui manque.">
-<meta name="twitter:image" content="https://olcontrol.com/og.png">
-<link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 -12 56 56'%3E%3Crect x='0' y='-12' width='56' height='56' fill='%230b0b0a'/%3E%3Ccircle cx='15' cy='16' r='12.4' fill='none' stroke='%23ecebe6' stroke-width='3.6'/%3E%3Cpath d='M35.6 3.4V28.6H54' fill='none' stroke='%23ecebe6' stroke-width='3.6' stroke-linecap='square'/%3E%3C/svg%3E">
-<meta name="color-scheme" content="dark light">
-<meta name="theme-color" media="(prefers-color-scheme: dark)" content="#0b0b0a">
-<meta name="theme-color" media="(prefers-color-scheme: light)" content="#f7f5ef">
-<link rel="stylesheet" href="assets/site.css">
-<script>if(window.matchMedia&&!matchMedia('(prefers-reduced-motion: reduce)').matches){document.documentElement.classList.add('motion')}</script>
-<script type="application/ld+json">
-{"@context":"https://schema.org","@graph":[
- {"@type":"Organization","@id":"https://olcontrol.com/#org","name":"OL — Optimization and Logistics","url":"https://olcontrol.com/","email":"support@olcontrol.com","description":"OL — Optimization and Logistics, Montréal. Un organisme persistant : une mémoire, une identité, une colonne d'autorité et de vérification, et un noyau génératif.","identifier":"NEQ 2270669312","vatID":"819029992RT0001","taxID":"4024451921TQ0002","address":{"@type":"PostalAddress","addressLocality":"Montréal","addressRegion":"QC","addressCountry":"CA"}},
- {"@type":"WebSite","@id":"https://olcontrol.com/#site","url":"https://olcontrol.com/","name":"OL","inLanguage":"fr-CA","publisher":{"@id":"https://olcontrol.com/#org"}},
- {"@type":"Service","name":"OL Services","serviceType":"Prises de quantités, estimations, audits techniques et automatisation","provider":{"@id":"https://olcontrol.com/#org"},"areaServed":{"@type":"AdministrativeArea","name":"Québec"},"url":"https://services.olcontrol.com/","offers":[
-  {"@type":"Offer","name":"Micro-prise de quantités","price":"25","priceCurrency":"CAD"},
-  {"@type":"Offer","name":"Prise de quantités complète (lancement)","price":"74.99","priceCurrency":"CAD"},
-  {"@type":"Offer","name":"Audit technique (lancement)","price":"290","priceCurrency":"CAD"},
-  {"@type":"Offer","name":"Automatisation simple (lancement)","price":"49","priceCurrency":"CAD"}
- ]}
-]}
+<link rel="icon" type="image/svg+xml" href="assets/v2/brand/favicon.svg">
+<script>
+  (function () {
+    var t = null;
+    try { t = localStorage.getItem('ol-theme'); } catch (e) {}
+    var m = location.search.match(/theme=(light|dark)/);
+    if (m) t = m[1];
+    if (!t) t = matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light';
+    document.documentElement.dataset.theme = t;
+  })();
 </script>
+<link rel="stylesheet" href="assets/v2/styles.css">
 </head>
 <body>
 <a class="skip" href="#main">Aller au contenu</a>
-<svg width="0" height="0" style="position:absolute" aria-hidden="true" focusable="false">
- <symbol id="mark" viewBox="0 0 56 32"><circle cx="15" cy="16" r="13.2" fill="none" stroke="currentColor" stroke-width="3.2"/><path d="M35.6 3.4V28.6H54" fill="none" stroke="currentColor" stroke-width="3.2" stroke-linecap="square"/></symbol>
-</svg>
 
-<header class="top">
- <div class="box-w">
-  <div class="bar">
-   <a class="brand" href="#top" aria-label="OL — retour en haut"><svg aria-hidden="true"><use href="#mark"/></svg></a>
-   <nav class="strip" aria-label="Sections, forme compacte">
-    <a href="#top" data-s="top" aria-label="01 Aperçu">01</a><a href="#film" data-s="film" aria-label="02 Le film">02</a><a href="#pile" data-s="pile" aria-label="03 La pile">03</a><a href="#organisme" data-s="organisme" aria-label="04 L'organisme">04</a><a href="#noyau" data-s="noyau" aria-label="05 Le noyau">05</a><a href="#colonne" data-s="colonne" aria-label="06 La colonne">06</a><a href="#entonnoir" data-s="entonnoir" aria-label="07 L'entonnoir">07</a><a href="#divisions" data-s="divisions" aria-label="08 Divisions">08</a><a href="#commission" data-s="commission" aria-label="09 2,7 pour cent">09</a><a href="#limites" data-s="limites" aria-label="10 Limites">10</a><a href="#preuve" data-s="preuve" aria-label="11 Preuve">11</a><a href="#commencer" data-s="commencer" aria-label="12 Commencer">12</a><a href="#faq" data-s="faq" aria-label="13 Questions">13</a>
-   </nav>
-   <a class="svc" href="https://services.olcontrol.com/"><span>OL Services</span> <span aria-hidden="true">→</span></a>
-   <nav class="langsw lab" aria-label="Langue">
-    <a href="./" aria-current="true" hreflang="fr-CA">FR</a><span class="sep" aria-hidden="true">/</span><a href="en/" hreflang="en-CA" lang="en-CA">EN</a>
-   </nav>
+<header class="topbar">
+  <div class="wrap topbar-inner">
+    <a class="brand" href="/" aria-label="OL — Optimization and Logistics">
+      <span class="brand-word">OL<i aria-hidden="true"></i></span>
+      <span class="brand-sub">Optimization<br>and Logistics</span>
+    </a>
+    <nav class="nav" aria-label="Navigation principale">
+      <a href="https://services.olcontrol.com/">Services</a>
+      <a href="#methode">Méthode</a>
+      <a href="#prix">Prix</a>
+      <a href="#preuve">Preuve</a>
+      <details class="mobile-menu">
+        <summary>Menu</summary>
+        <div class="menu-panel">
+          <a href="https://services.olcontrol.com/">Services</a>
+          <a href="#methode">Méthode</a>
+          <a href="#prix">Prix</a>
+          <a href="#preuve">Preuve</a>
+          <div class="menu-tools">
+            <div class="lang" aria-label="Langue"><b>FR</b><span>/</span><a href="en/index.html" hreflang="en" lang="en">EN</a></div>
+            <button class="theme-toggle" type="button" aria-pressed="false" data-label-dark="Passer au thème sombre" data-label-light="Passer au thème clair" aria-label="Passer au thème sombre">
+              <svg class="sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M2 12h2M20 12h2M5 5l1.4 1.4M17.6 17.6L19 19M19 5l-1.4 1.4M6.4 17.6L5 19"/></svg>
+              <svg class="moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><path d="M20 14.5A8 8 0 0 1 9.5 4 8.5 8.5 0 1 0 20 14.5Z"/></svg>
+            </button>
+          </div>
+        </div>
+      </details>
+      <div class="lang" aria-label="Langue"><b>FR</b><span>/</span><a href="en/index.html" hreflang="en" lang="en">EN</a></div>
+      <button class="theme-toggle" type="button" aria-pressed="false" data-label-dark="Passer au thème sombre" data-label-light="Passer au thème clair" aria-label="Passer au thème sombre">
+        <svg class="sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M2 12h2M20 12h2M5 5l1.4 1.4M17.6 17.6L19 19M19 5l-1.4 1.4M6.4 17.6L5 19"/></svg>
+        <svg class="moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><path d="M20 14.5A8 8 0 0 1 9.5 4 8.5 8.5 0 1 0 20 14.5Z"/></svg>
+      </button>
+      <a class="btn small" href="https://services.olcontrol.com/">Envoyer un plan</a>
+    </nav>
   </div>
- </div>
 </header>
 
-<div class="frame">
-<nav class="rail" aria-label="Sections">
- <ol>
-  <li><a href="#top" data-s="top"><span class="n">01</span><span>Aperçu</span></a></li>
-  <li><a href="#film" data-s="film"><span class="n">02</span><span>Le film</span></a></li>
-  <li><a href="#pile" data-s="pile"><span class="n">03</span><span>La pile</span></a></li>
-  <li><a href="#organisme" data-s="organisme"><span class="n">04</span><span>L'organisme</span></a></li>
-  <li><a href="#noyau" data-s="noyau"><span class="n">05</span><span>Le noyau</span></a></li>
-  <li><a href="#colonne" data-s="colonne"><span class="n">06</span><span>La colonne</span></a></li>
-  <li><a href="#entonnoir" data-s="entonnoir"><span class="n">07</span><span>L'entonnoir</span></a></li>
-  <li><a href="#divisions" data-s="divisions"><span class="n">08</span><span>Divisions</span></a></li>
-  <li><a href="#commission" data-s="commission"><span class="n">09</span><span>2,7&nbsp;%</span></a></li>
-  <li><a href="#limites" data-s="limites"><span class="n">10</span><span>Limites</span></a></li>
-  <li><a href="#preuve" data-s="preuve"><span class="n">11</span><span>Preuve</span></a></li>
-  <li><a href="#commencer" data-s="commencer"><span class="n">12</span><span>Commencer</span></a></li>
-  <li><a href="#faq" data-s="faq"><span class="n">13</span><span>FAQ</span></a></li>
- </ol>
-</nav>
-
-<div class="col">
 <main id="main">
 
-<section class="band hero" id="top" aria-labelledby="h-hero">
- <div class="g">
-  <div class="bh"><span class="lab">01 · Montréal · OL — Optimization and Logistics</span><i></i></div>
-  <h1 class="d1" id="h-hero">
-   <span class="mask" style="--d:0"><span>Une seule application</span></span>
-   <span class="mask" style="--d:1"><span>à la place de neuf.</span></span>
-  </h1>
-  <p class="what" data-reveal style="--d:2">Pas en regroupant neuf produits. En possédant ce que chacun d'eux n'a qu'en partie.</p>
-  <div class="hero-copy" data-reveal style="--d:3">
-   <div>
-    <p class="lede"><span>Une mémoire, une identité, une colonne d'autorité et de vérification —</span> <span>et un noyau qui construit ce qui manque,</span> <span>puis améliore la méthode qui l'a construit.</span></p>
-    <div class="ctas">
-     <a class="btn p" href="https://services.olcontrol.com/">Demander une prise de quantités — la première est gratuite <span class="ar" aria-hidden="true">→</span></a>
-     <a class="btn s" href="#limites">Voir ce qu'il refuse</a>
-     <a class="btn s" href="#film">Regarder 30&nbsp;s <span class="ar" aria-hidden="true">▶</span></a>
+  <section class="hero">
+    <div class="wrap hero-grid">
+      <div class="hero-copy">
+        <p class="kicker reveal">Montréal · prises de quantités, estimations et audits</p>
+        <h1 class="display reveal d1">La construction,<br><em>mesurée.</em></h1>
+        <p class="lede reveal d2">Des plans aux quantités. Des quantités au prix.<br>Une seule entité — le client, l'entrepreneur et le registre dans la même pièce.</p>
+        <div class="hero-actions reveal d3">
+          <a class="btn signal" href="https://services.olcontrol.com/">Envoyer un plan <span aria-hidden="true">→</span></a>
+          <a class="arrow-link" href="https://services.olcontrol.com/SAMPLE-01-FR.pdf">Voir un exemple <span aria-hidden="true">↗</span></a>
+        </div>
+        <div class="trust reveal d3" aria-label="Engagements">
+          <span>Prix fixe</span>
+          <span>±5 % sur les lignes mesurables</span>
+          <span>48 h ouvrées</span>
+          <span>Français et anglais</span>
+        </div>
+      </div>
+
+      <div class="measure-card reveal d2" aria-label="Exemple de plan mesuré">
+        <div class="mc-top">
+          <span>PLAN · NIVEAU 02</span>
+          <span>ÉCHELLE 1:100</span>
+        </div>
+        <div class="sheet">
+          <svg viewBox="0 0 680 500" role="img" aria-label="Plan d'étage avec lignes de dimension et une prise de quantités">
+            <defs>
+              <pattern id="grid" width="40" height="40" patternUnits="userSpaceOnUse">
+                <path d="M40 0 H0 V40" fill="none" stroke="var(--rule)" stroke-width=".6" opacity=".55"/>
+              </pattern>
+            </defs>
+            <rect x="0" y="0" width="680" height="500" fill="var(--paper)"/>
+            <rect x="0" y="0" width="680" height="500" fill="url(#grid)"/>
+
+            <!-- exterior walls -->
+            <rect x="64" y="72" width="552" height="356" fill="none" stroke="var(--ink)" stroke-width="2.4"/>
+            <!-- interior walls -->
+            <path d="M300 72 V214 M300 250 V306 M300 342 V428" fill="none" stroke="var(--ink)" stroke-width="2"/>
+            <path d="M64 306 H262 M300 306 H616" fill="none" stroke="var(--ink)" stroke-width="2"/>
+            <path d="M470 306 V428" fill="none" stroke="var(--ink)" stroke-width="2"/>
+            <!-- highlighted measured wall -->
+            <path d="M300 72 V214" fill="none" stroke="var(--signal)" stroke-width="4"/>
+            <!-- door swings -->
+            <path d="M300 214 A36 36 0 0 1 336 250" fill="none" stroke="var(--ink)" stroke-width="1" opacity=".6"/>
+            <path d="M262 306 A34 34 0 0 0 228 272" fill="none" stroke="var(--ink)" stroke-width="1" opacity=".6"/>
+            <path d="M470 366 A30 30 0 0 1 500 396" fill="none" stroke="var(--ink)" stroke-width="1" opacity=".6"/>
+            <!-- column -->
+            <circle cx="300" cy="306" r="5.5" fill="var(--ink)"/>
+            <circle cx="470" cy="428" r="4" fill="var(--ink)"/>
+
+            <!-- dimension lines -->
+            <g stroke="var(--signal)" stroke-width="1" fill="none">
+              <path d="M64 44 H300 M64 38 V50 M300 38 V50"/>
+              <path d="M300 44 H616 M300 38 V50 M616 38 V50"/>
+              <path d="M40 72 V306 M34 72 H46 M34 306 H46"/>
+              <path d="M40 306 V428 M34 306 H46 M34 428 H46"/>
+            </g>
+            <g fill="var(--signal)" font-family="Plex Mono, monospace" font-size="13" letter-spacing=".04em">
+              <text x="176" y="38">4 200</text>
+              <text x="440" y="38">6 150</text>
+              <text x="12" y="194" transform="rotate(-90 12 194)">3 150</text>
+              <text x="12" y="372" transform="rotate(-90 12 372)">2 400</text>
+            </g>
+
+            <!-- room labels -->
+            <g fill="var(--slate)" font-family="Plex Mono, monospace" font-size="10.5" letter-spacing=".12em">
+              <text x="96" y="100">SÉJOUR</text>
+              <text x="330" y="100">CUISINE</text>
+              <text x="96" y="334">CHAMBRE 01</text>
+              <text x="330" y="334">CHAMBRE 02</text>
+              <text x="498" y="334">SDB</text>
+              <text x="96" y="410">CHAMBRE 03</text>
+            </g>
+
+            <!-- north arrow -->
+            <g transform="translate(588 96)" stroke="var(--ink)" fill="none" stroke-width="1">
+              <circle r="14"/>
+              <path d="M0 -9 V9 M-5 0 L0 -9 L5 0"/>
+            </g>
+            <text x="588" y="124" text-anchor="middle" fill="var(--slate)" font-family="Plex Mono, monospace" font-size="9" letter-spacing=".1em">N</text>
+          </svg>
+
+          <div class="mc-stamp" aria-hidden="true">± 5 %</div>
+
+          <div class="mc-data" aria-label="Extrait de la prise de quantités">
+            <div class="row"><span>Cloisons</span><span>128 m²</span></div>
+            <div class="row"><span>Portes</span><span>9</span></div>
+            <div class="row"><span>Gypse</span><span>42 pan.</span></div>
+            <div class="row total"><span>Estimation</span><span>42 180 $</span></div>
+          </div>
+        </div>
+        <div class="mc-note">
+          <span>23 lignes · 6 corps de métier</span>
+          <span>SHA-256 publié</span>
+        </div>
+      </div>
     </div>
-    <p class="meta lab">OL Services est en service. Prises de quantités à partir de 25&nbsp;$, la première gratuite. Audits et automatisations à prix fixe.</p>
-   </div>
-  </div>
+  </section>
 
-  <figure class="ledger" data-reveal style="--d:4" aria-labelledby="lg-cap">
-   <div class="lg-h"><span class="lab ttl">Registre</span><span class="lab" id="lg-clock">T+ 04:31.902</span></div>
-   <div class="lg-k" aria-hidden="true"><span class="lab">Temps</span><span></span><span class="lab">Affirmation / preuve</span><span class="lab">Verdict</span></div>
-   <div class="lg-b" id="lg">
-    <div class="row" data-v="verified"><span class="t">04:02.118</span><i class="dot"></i><span class="c"><b>facture-0412 · p.1 rendue</b><em>png · 0 px hors du cadre</em></span><span class="v">vérifié</span></div>
-    <div class="row" data-v="refused"><span class="t">04:04.603</span><i class="dot"></i><span class="c"><b>facture-0412 · encre p.2</b><em>couverture 0,0 % · page blanche</em></span><span class="v">refusé</span></div>
-    <div class="row" data-v="verified"><span class="t">04:07.091</span><i class="dot"></i><span class="c"><b>sous-total + TPS 5 % + TVQ 9,975 %</b><em>1 240,00 + 62,00 + 123,69 = 1 425,69</em></span><span class="v">vérifié</span></div>
-    <div class="row" data-v="refused"><span class="t">04:09.774</span><i class="dot"></i><span class="c"><b>total imprimé vs recalculé</b><em>1 425,96 ≠ 1 425,69 · Δ 0,27</em></span><span class="v">refusé</span></div>
-    <div class="row" data-v="held"><span class="t">04:12.330</span><i class="dot"></i><span class="c"><b>facture-0412 · régénérée</b><em>en attente de la porte</em></span><span class="v">en attente</span></div>
-    <div class="row" data-v="verified"><span class="t">04:15.046</span><i class="dot"></i><span class="c"><b>facture-0412 · p.2 réimprimée</b><em>encre 41,2 % · 0 px tronqué</em></span><span class="v">vérifié</span></div>
-    <div class="row" data-v="closed"><span class="t">04:17.158</span><i class="dot"></i><span class="c"><b>facture-0412 · toutes les vérifications</b><em>preuve : 2 png · 1 recalcul</em></span><span class="v">fermé</span></div>
-    <div class="row" data-v="held"><span class="t">04:20.442</span><i class="dot"></i><span class="c"><b>déploiement · le serveur a répondu 200</b><em>un code de statut n'est pas une preuve</em></span><span class="v">en attente</span></div>
-    <div class="row" data-v="verified"><span class="t">04:23.902</span><i class="dot"></i><span class="c"><b>déploiement · sha256 servi = construit</b><em>9f3c…41e0 = 9f3c…41e0</em></span><span class="v">vérifié</span></div>
-    <div class="row" data-v="closed"><span class="t">04:25.517</span><i class="dot"></i><span class="c"><b>déploiement · unité fermée</b><em>palier consigné : runtime-proven</em></span><span class="v">fermé</span></div>
-    <div class="row" data-v="refused"><span class="t">04:28.260</span><i class="dot"></i><span class="c"><b>rapport · « envoyé au client »</b><em>aucun accusé de livraison au dossier</em></span><span class="v">refusé</span></div>
-    <div class="row" data-v="verified"><span class="t">04:31.902</span><i class="dot"></i><span class="c"><b>étape 21 · palier atteint : installed</b><em>prétention abaissée depuis device-proven</em></span><span class="v">vérifié</span></div>
-   </div>
-   <div class="lg-f"><p class="lab cnt"><span class="k1">vérifié <b data-c="verified">5</b></span> · <span class="k2">refusé <b data-c="refused">3</b></span> · <span class="k3">en attente <b data-c="held">2</b></span> · <span class="k4">fermé <b data-c="closed">2</b></span></p></div>
-   <figcaption class="lab lg-n" id="lg-cap">Une reprise, pas un flux en direct. Les règles sont celles que la porte applique. Les lignes sont un échantillon.</figcaption>
-  </figure>
+  <div class="wrap"><div class="measure-rule"></div></div>
 
-  <div class="tools" data-reveal style="--d:3;margin-top:36px">
-   <span>Hermes</span><span class="d">·</span><span>Claude Code</span><span class="d">·</span><span>Codex</span><span class="d">·</span><span>MUSE</span><span class="d">·</span><span>OpenClaw</span><span class="d">·</span><span>Cline</span><span class="d">·</span><span>Cursor</span><span class="d">·</span><span>Dots</span><span class="d">·</span><span>Herdr</span><span class="ar" aria-hidden="true">→</span><span class="to">OL</span>
-  </div>
- </div>
-</section>
+  <section class="section" id="divisions">
+    <div class="wrap">
+      <div class="section-head">
+        <div class="index">01</div>
+        <h2 class="section-title">Trois divisions. Une entité.</h2>
+      </div>
+      <div class="divisions">
+        <article class="division">
+          <div class="num">01 · DEMANDE</div>
+          <h3>Génération de prospects</h3>
+          <p>Les permis de Montréal et de Laval, les avis SEAO, le registre RBQ — lus à la source, pas dans un agrégateur. La crème reste chez nous; le reste devient notre base.</p>
+          <div class="figure"><b>6 913 · 7 948</b><span>permis Montréal · Laval</span></div>
+        </article>
+        <article class="division">
+          <div class="num">02 · TRAVAIL</div>
+          <h3>Quantités · estimation · facture</h3>
+          <p>Un plan entre. Une prise de quantités, un prix, une facture, un paiement. La même ligne, du début à la fin — pas quatre outils et trois relances.</p>
+          <div class="figure"><b>±5 % · 48 h</b><span>lignes mesurables · livraison</span></div>
+        </article>
+        <article class="division">
+          <div class="num">03 · DONNÉES</div>
+          <h3>La colonne des prix</h3>
+          <p>Chaque projet écrit son prix, sa quantité, son fournisseur et son lieu. Le prochain devis part de là — par géographie, par corps de métier, par fournisseur.</p>
+          <div class="figure"><b>39 453</b><span>contrats dépouillés</span></div>
+        </article>
+      </div>
+    </div>
+  </section>
 
-<section class="band" id="film" aria-labelledby="h-film">
- <div class="g">
-  <div class="bh"><i></i><span class="lab">30 secondes · filmé en anglais, sous-titres incrustés</span></div>
-  <h2 class="d2 hl" id="h-film"><span class="mask"><span>Regardez-le refuser.</span></span></h2>
-  <p class="body hr" data-reveal>Un document, une vérification échouée, un verdict. Le film applique les règles que la porte applique — et ses lignes de registre sont une reprise d'échantillon, pas un flux client.</p>
-  <figure class="film" data-reveal>
-   <video controls preload="none" playsinline poster="data:image/svg+xml,%3Csvg%20xmlns%3D%27http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%27%20viewBox%3D%270%200%201080%201920%27%3E%3Crect%20width%3D%271080%27%20height%3D%271920%27%20fill%3D%27%230b0b0a%27%2F%3E%3Cg%20fill%3D%27none%27%20stroke%3D%27%23ecebe6%27%20stroke-width%3D%277%27%3E%3Ccircle%20cx%3D%27486%27%20cy%3D%27886%27%20r%3D%2786%27%2F%3E%3Cpath%20d%3D%27M598%20800V972H726%27%20stroke-linecap%3D%27square%27%2F%3E%3C%2Fg%3E%3Cg%20fill%3D%27%23a19e96%27%20font-family%3D%27ui-monospace%2CSFMono-Regular%2CMenlo%2Cmonospace%27%20font-size%3D%2726%27%20letter-spacing%3D%276%27%20text-anchor%3D%27middle%27%3E%3Ctext%20x%3D%27540%27%20y%3D%271102%27%3ELIRE%20%C2%B7%2030%20S%3C%2Ftext%3E%3C%2Fg%3E%3Cg%20fill%3D%27%23ecebe6%27%20font-family%3D%27ui-monospace%2CSFMono-Regular%2CMenlo%2Cmonospace%27%20font-size%3D%2722%27%20letter-spacing%3D%275%27%20text-anchor%3D%27middle%27%3E%3Ctext%20x%3D%27540%27%20y%3D%271152%27%3ESOUS-TITRES%20INCRUST%C3%89S%3C%2Ftext%3E%3C%2Fg%3E%3C%2Fsvg%3E" width="1080" height="1920" aria-describedby="film-cap">
-    <source src="ol-control-30s.mp4" type="video/mp4">
-    <track kind="captions" src="ol-control-30s.vtt" srclang="en" label="English" default>
-    <p class="body">Ce navigateur ne peut pas lire le fichier. <a class="tl" href="ol-control-30s.mp4">Téléchargez-le</a> — 910&nbsp;Ko.</p>
-   </video>
-   <figcaption class="lab lg-n" id="film-cap">Plan par plan : une page qui déborde, un total faux de vingt-sept cents, un refus avec sa raison, et une clôture qui porte sa preuve. Aucune musique de bibliothèque, aucune image de stock, aucun acteur.</figcaption>
-  </figure>
- </div>
-</section>
+  <div class="wrap"><div class="measure-rule"></div></div>
 
-<section class="band" id="pile" aria-labelledby="h-pile">
- <div class="g">
-  <div class="bh"><i></i><span class="lab">02 · La pile</span></div>
-  <h2 class="d2 hl" id="h-pile"><span class="mask"><span>Neuf outils.</span></span><span class="mask" style="--d:1"><span>Un seul organisme.</span></span></h2>
-  <p class="body hr" data-reveal>Chacun est excellent dans une chose. Chacun traîne sa propre mémoire, sa propre idée de ce qui est vrai, et son propre point d'arrêt. OL possède la couche qu'ils partagent — et celle qu'aucun d'eux n'a.</p>
+  <section class="section" id="methode">
+    <div class="wrap">
+      <div class="section-head">
+        <div class="index">02</div>
+        <h2 class="section-title">La méthode, sans boîte noire.</h2>
+      </div>
+      <div class="method">
+        <article class="step">
+          <div class="n">01</div>
+          <h3>Le plan</h3>
+          <p>PDF, DWG ou IFC. Vos plans restent privés; ils ne servent qu'à votre mandat.</p>
+        </article>
+        <article class="step">
+          <div class="n">02</div>
+          <h3>La mesure</h3>
+          <p>Chaque ligne est comptée, pas estimée. ±5 % sur les lignes mesurables, ±10 % sur les lignes déduites.</p>
+        </article>
+        <article class="step">
+          <div class="n">03</div>
+          <h3>Le prix</h3>
+          <p>Prix unitaires, taxes du Québec calculées séparément, fournisseurs et géographie.</p>
+        </article>
+        <article class="step">
+          <div class="n">04</div>
+          <h3>La livraison</h3>
+          <p>PDF, XLSX, plans annotés et feuille de questions. Facture et paiement Stripe, au même endroit.</p>
+        </article>
+      </div>
+    </div>
+  </section>
 
-  <div class="stk" role="table" aria-label="Neuf outils et ce qu'OL unifie">
-   <div class="stk-r stk-h" role="row"><span role="columnheader">Outil</span><span role="columnheader">Ce qu'on lui connaît</span><span role="columnheader">Ce qu'OL unifie</span></div>
-   <div class="stk-r" role="row"><b role="cell">Hermes</b><span role="cell">exécution d'agents, messagerie, orchestration</span><span role="cell">une exécution, une identité, des canaux, des missions, du travail durable</span></div>
-   <div class="stk-r" role="row"><b role="cell">Claude Code</b><span role="cell">agent de terminal et de code</span><span role="cell">code, shell, tests, dépôts, exécution vérifiée</span></div>
-   <div class="stk-r" role="row"><b role="cell">Codex</b><span role="cell">génération et exécution de code</span><span role="cell">code, outils, exécution, preuve</span></div>
-   <div class="stk-r" role="row"><b role="cell">MUSE</b><span role="cell">agent créatif et de connaissances</span><span role="cell">recherche, travail créatif, modèle du monde, artefacts</span></div>
-   <div class="stk-r" role="row"><b role="cell">OpenClaw</b><span role="cell">usage de l'ordinateur et automatisation</span><span role="cell">écran, navigateur, action sur l'appareil par une seule passerelle d'effets</span></div>
-   <div class="stk-r" role="row"><b role="cell">Cline</b><span role="cell">agent de code dans l'EDI</span><span role="cell">modifications de code, outils, contexte du dépôt</span></div>
-   <div class="stk-r" role="row"><b role="cell">Cursor</b><span role="cell">éditeur natif pour l'IA</span><span role="cell">éditeur, base de code, codage agentique</span></div>
-   <div class="stk-r" role="row"><b role="cell">Dots</b><span role="cell">orchestration d'agents et d'équipes</span><span role="cell">rôles, contrats, coordination multi-agents</span></div>
-   <div class="stk-r" role="row"><b role="cell">Herdr</b><span role="cell">orchestration de flottes d'agents</span><span role="cell">flotte, ordonnancement, supervision, reprise</span></div>
-   <div class="stk-r z" role="row"><b role="cell">OL</b><span role="cell"><strong>tout cela, et plus</strong></span><span role="cell">un organisme, une mémoire, une colonne d'autorité et de vérification, un noyau génératif</span></div>
-  </div>
+  <section class="band" id="preuve">
+    <div class="wrap">
+      <p class="kicker">03 · Preuve</p>
+      <h2 class="section-title" style="margin-top:22px;max-width:20ch;">Chaque chiffre a sa source.</h2>
+      <p class="lede" style="margin-top:18px;">Pas de « solution ». Des dossiers publics, des liens, des empreintes. Ce qui est mesuré est publié; ce qui ne l'est pas est dit.</p>
+      <div class="stats">
+        <div class="stat"><b>6 913</b><span>permis Montréal<br>120 jours</span></div>
+        <div class="stat"><b>7 948</b><span>permis Laval<br>2 ans</span></div>
+        <div class="stat"><b>39 453</b><span>contrats dépouillés<br>prix réels</span></div>
+        <div class="stat"><b>60</b><span>PDF fédéraux<br>testés</span></div>
+      </div>
+      <div class="band-foot">
+        <span>Échantillon public avec SHA-256 · données brutes liées</span>
+        <a href="https://services.olcontrol.com/SAMPLE-01-FR.pdf">Voir l'échantillon ↗</a>
+      </div>
+    </div>
+  </section>
 
-  <p class="body cap" data-reveal>Le <em>plus</em> n'est pas une dixième fonctionnalité. C'est le noyau : il construit la capacité qui n'existe pas encore, l'éprouve contre un échec réel, l'adopte, puis la retire quand quelque chose de meilleur arrive.</p>
- </div>
-</section>
+  <section class="section" id="prix">
+    <div class="wrap">
+      <div class="section-head">
+        <div class="index">04</div>
+        <h2 class="section-title">Un prix fixe, pas une soumission.</h2>
+      </div>
+      <div class="pricing">
+        <article class="price-card">
+          <div class="tag">Entrée</div>
+          <h3>Micro-prise</h3>
+          <p class="sub">Les quantités, sans les prix. Pour vérifier un plan avant d'aller plus loin.</p>
+          <div class="price">25 $ <small>CAD</small></div>
+          <ul>
+            <li>Quantités par corps de métier</li>
+            <li>24 heures</li>
+            <li>PDF et XLSX</li>
+          </ul>
+          <a class="btn ghost" href="https://services.olcontrol.com/">Demander</a>
+        </article>
+        <article class="price-card featured">
+          <div class="tag">Le plus demandé</div>
+          <h3>Prise complète</h3>
+          <p class="sub">Quantités, prix unitaires, taxes et marge — prête à présenter.</p>
+          <div class="price">74,99 $ <small>CAD · rég. 149 $</small></div>
+          <ul>
+            <li>Quantités + prix + taxes du Québec</li>
+            <li>48 heures</li>
+            <li>PDF, XLSX, plans annotés</li>
+            <li>Erreurs de quantité corrigées en 24 h</li>
+          </ul>
+          <a class="btn" href="https://services.olcontrol.com/">Envoyer un plan</a>
+        </article>
+        <article class="price-card">
+          <div class="tag">Multi-corps</div>
+          <h3>Estimation standard</h3>
+          <p class="sub">1 501 à 5 000 m², plusieurs corps de métier, révision incluse.</p>
+          <div class="price">1 450 $ <small>CAD</small></div>
+          <ul>
+            <li>±5 % sur les lignes mesurables</li>
+            <li>48 heures, révision incluse</li>
+            <li>Garantie de correction</li>
+          </ul>
+          <a class="btn ghost" href="https://services.olcontrol.com/">Demander</a>
+        </article>
+      </div>
+      <p class="pricing-note">
+        <span>Première prise de quantités gratuite (jusqu'à 1 000 pi²)</span>
+        <span>Prix fixe · aucune soumission · erreurs de quantité corrigées gratuitement</span>
+      </p>
+    </div>
+  </section>
 
-<section class="band" id="organisme" aria-labelledby="h-org">
- <div class="g">
-  <div class="bh"><i></i><span class="lab">03 · Une pile n'est pas un organisme</span></div>
-  <h2 class="d2 hl" id="h-org"><span class="mask"><span>Une pile n'est pas</span></span><span class="mask" style="--d:1"><span>un organisme.</span></span></h2>
-  <p class="body hr" data-reveal>La différence n'est pas dans la liste des fonctions. Elle est dans ce qui se passe quand le travail demandé sort de la catégorie prévue.</p>
-  <div class="cds">
-   <div data-reveal>
-    <h3><span class="n">01</span> Ce sont des outils à surface fixe.</h3>
-    <p>Vous les employez pour une catégorie de travail, et la catégorie est la limite. Demandez autre chose et la réponse honnête est «&nbsp;non pris en charge&nbsp;».</p>
-   </div>
-   <div data-reveal style="--d:1">
-    <h3><span class="n">02</span> OL est un organisme à noyau génératif.</h3>
-    <p>Il prend un but, trouve l'écart entre ce qu'il faut et ce qui existe, construit la pièce manquante, prouve le résultat et conserve la méthode qui a fonctionné.</p>
-   </div>
-   <div data-reveal style="--d:2">
-    <h3><span class="n">03</span> Les outils sont des organes.</h3>
-    <p>OL peut en faire pousser, en absorber ou en remplacer un. OL est l'intelligence qui les coordonne — et la mémoire qui survit au remplacement.</p>
-   </div>
-  </div>
+  <div class="wrap"><div class="measure-rule"></div></div>
 
-  <h3 class="subh">Ce que ça vous donne, concrètement</h3>
-  <div class="two" style="border-top:0;margin-top:0">
-   <div data-reveal><ul>
-    <li><b>Le contexte survit au modèle.</b>Changez le modèle, gardez la mémoire, les engagements et la trace de ce qui a été prouvé.</li>
-   </ul></div>
-   <div data-reveal style="--d:1"><ul>
-    <li><b>Une seule vérité.</b>Un modèle du monde, un registre, un seul endroit où une affirmation est vérifiée — pas neuf historiques de clavardage qui se contredisent.</li>
-   </ul></div>
-  </div>
-  <div style="grid-column:1/-1;border-bottom:1px solid var(--rule2)">
-   <div data-reveal style="padding:14px 0"><p class="body" style="max-width:70ch"><strong>Le dixième outil.</strong> Quand le mandat exige quelque chose qui n'existe pas, la réponse n'est pas «&nbsp;non pris en charge&nbsp;».</p></div>
-  </div>
- </div>
-</section>
-
-<section class="band" id="noyau" aria-labelledby="h-noyau">
- <div class="g">
-  <div class="bh"><i></i><span class="lab">04 · LA BOUCLE GÉNÉRATIVE</span></div>
-  <h2 class="d2 hl" id="h-noyau"><span class="mask"><span>Il construit</span></span><span class="mask" style="--d:1"><span>la pièce qui manque.</span></span></h2>
-  <p class="body hr" data-reveal>La boucle, et non la liste de fonctionnalités, est le produit. Tout le reste sur cette page — l'application, les modèles, les divisions — est un organe, une preuve ou une application de la boucle.</p>
-
-  <div class="loop" data-reveal aria-label="Les étapes de la boucle">
-   <span>Percevoir</span><span class="s" aria-hidden="true">→</span><span>Comprendre</span><span class="s" aria-hidden="true">→</span><span>Planifier</span><span class="s" aria-hidden="true">→</span><span class="s">Trouver l'écart</span><span class="s" aria-hidden="true">→</span><span>Construire ou acquérir</span><span class="s" aria-hidden="true">→</span><span>Agir</span><span class="s" aria-hidden="true">→</span><span>Observer</span><span class="s" aria-hidden="true">→</span><span>Vérifier</span><span class="s" aria-hidden="true">→</span><span>Apprendre</span><span class="s" aria-hidden="true">→</span><span>Améliorer la méthode</span><span class="s" aria-hidden="true">→</span><b>Recommencer</b>
-  </div>
-
-  <div class="cds">
-   <div data-reveal>
-    <h3>Il sait ce qu'il ne sait pas.</h3>
-    <p>Il tient un modèle de ses capacités, de ses limites, de son incertitude et de son rendement. Il peut dire «&nbsp;je ne sais pas&nbsp;» et «&nbsp;je ne l'ai pas prouvé&nbsp;» — et les deux sont consignés, pas lissés.</p>
-   </div>
-   <div data-reveal style="--d:1">
-    <h3>Il construit ce qui manque.</h3>
-    <p>L'écart est détecté à partir d'un échec réel, pas d'une réunion de planification. La capacité manquante est construite ou acquise, éprouvée contre l'échec qui l'a révélée, enregistrée sur preuve, utilisée, puis retirée quand elle ne mérite plus sa place.</p>
-   </div>
-   <div data-reveal style="--d:2">
-    <h3>Il ne perd pas le fil.</h3>
-    <p>Missions, points de reprise, effets et continuations survivent à un plantage, à un redémarrage ou à un portable refermé. Aucun travail fantôme, aucune reprise à l'aveugle, aucune action en double.</p>
-   </div>
-   <div data-reveal>
-    <h3>Il prouve le résultat.</h3>
-    <p>Portes, reçus, provenance, preuve indépendante. «&nbsp;La requête a retourné 200&nbsp;» n'est pas terminé. «&nbsp;Transmis&nbsp;» n'est pas terminé. Terminé, c'est quand la vérification passe et que la preuve est conservée.</p>
-   </div>
-   <div data-reveal style="--d:1">
-    <h3>Il apprend la méthode, pas seulement le fait.</h3>
-    <p>La mémoire est étagée : de travail, épisodique, sémantique, procédurale, institutionnelle. Il conserve les corrections et les contradictions au lieu de les écraser, et il améliore sa façon d'évaluer son travail — pas seulement le travail.</p>
-   </div>
-   <div data-reveal style="--d:2">
-    <h3>Il reste sous votre main.</h3>
-    <p>Le propriétaire est le principal. Les actions sont autorisées, délimitées et auditées. STOP est absolu et immédiat — le seul interrupteur qui ne se délègue jamais.</p>
-   </div>
-  </div>
- </div>
-</section>
-
-<section class="band" id="colonne" aria-labelledby="h-col">
- <div class="g">
-  <div class="bh"><i></i><span class="lab">05 · La colonne vertébrale</span></div>
-  <h2 class="d2 hl" id="h-col"><span class="mask"><span>Une mémoire. Une identité.</span></span><span class="mask" style="--d:1"><span>Une autorité.</span></span></h2>
-  <p class="body hr" data-reveal>Trois choses que neuf outils séparés ne peuvent pas vous donner, parce qu'aucun d'eux n'en est propriétaire.</p>
-  <div class="cds">
-   <div data-reveal>
-    <h3>Mémoire</h3>
-    <p>Un modèle du monde avec sa provenance. L'observation reste distincte de l'inférence, de la prédiction et de l'affirmation. Un fait porte la date à laquelle il était vrai. Les corrections remplacent, elles n'effacent pas. Rien n'est à réexpliquer chaque matin.</p>
-   </div>
-   <div data-reveal style="--d:1">
-    <h3>Identité</h3>
-    <p>Le même OL d'un modèle à l'autre, d'une machine à l'autre, d'un redémarrage à l'autre. Le but, l'autorité, la mémoire et la lignée voyagent ; le modèle n'a pas à le faire. Le modèle est un organe remplaçable — la trame est l'organisme.</p>
-   </div>
-   <div data-reveal style="--d:2">
-    <h3>Autorité et vérification</h3>
-    <p>Une seule frontière d'effets, une seule porte, un seul reçu. Ce qui agit passe par le même chemin autorisé, et ce qui affirme n'affirme que ce qu'une vérification a confirmé. Vos données et vos décisions restent les vôtres, et STOP est absolu.</p>
-   </div>
-  </div>
-  <p class="coda" data-reveal>Un assemblage vous donne neuf outils avec neuf mémoires et neuf idées de ce qui est vrai. Ceci vous donne <b>un seul modèle du monde.</b></p>
- </div>
-</section>
-
-<section class="band" id="entonnoir" aria-labelledby="h-ent">
- <div class="g">
-  <div class="bh"><i></i><span class="lab">06 · L'entonnoir</span></div>
-  <h2 class="d2 hl" id="h-ent"><span class="mask"><span>Si ça peut être livré</span></span><span class="mask" style="--d:1"><span>par logiciel, ça a sa place ici.</span></span></h2>
-  <p class="body hr" data-reveal>Un seul endroit pour tout besoin ou désir humain qui peut être livré en numérique. Pas seulement la construction. Pas seulement le travail.</p>
-
-  <p class="tools" style="margin-top:36px">travail<span class="d">·</span>clients<span class="d">·</span>opérations d'entreprise<span class="d">·</span>logiciel<span class="d">·</span>médias<span class="d">·</span>recherche<span class="d">·</span>éducation<span class="d">·</span>outils<span class="d">·</span>services<span class="d">·</span>travail créatif<span class="d">·</span>données</p>
-
-  <p class="body cap" data-reveal>La colonne numérique d'une entreprise au même endroit : CRM, secrétariat, courriel, SMS, appels, horaires, documents, estimations, factures, taxes, site Web, logiciel, automatisation, médias, archives. Et la partie plus difficile à acheter : comprendre un projet, un prix, un contrat ou la prochaine étape — et garder vos données, votre réputation et vos relations à portée de main.</p>
-
-  <p class="limit" data-reveal style="grid-column:1/span 7;max-width:64ch;margin-top:32px"><b>Statut honnête</b><strong>Un seul domaine est chiffré et en service aujourd'hui :</strong> les prises de quantités en construction, les audits techniques et l'automatisation, par OL Services. Le reste est la carte que nous construisons, pas un menu où commander. Cette page ne prétendra pas le contraire.</p>
- </div>
-</section>
-
-<section class="band" id="divisions" aria-labelledby="h-div">
- <div class="g">
-  <div class="bh"><i></i><span class="lab">07 · Divisions</span></div>
-  <h2 class="d2 hl" id="h-div"><span class="mask"><span>Cinq divisions.</span></span><span class="mask" style="--d:1"><span>Une seule colonne vertébrale.</span></span></h2>
-  <p class="body hr" data-reveal>Chaque division est un organe du même organisme : même mémoire, même autorité, même porte. Une division ouvre quand celle qui la précède est répétable.</p>
-
-  <div class="cds c5">
-   <div data-reveal>
-    <h3><span class="n">01 · OL Services</span> <span class="bdg live">En service</span></h3>
-    <p><em>La première division.</em> Prises de quantités, estimations, audits techniques et automatisation en construction. Prix fixes annoncés avant le début du travail, livrés en 24&nbsp;à&nbsp;48&nbsp;h.</p>
-    <a class="lnk" href="https://services.olcontrol.com/">→ Prix et échantillon</a>
-   </div>
-   <div data-reveal style="--d:1">
-    <h3><span class="n">02 · OL Numérique / Logiciel</span> <span class="bdg">Prochaine</span></h3>
-    <p>Tout produit numérique, logiciel, média, recherche, formation, donnée ou service créatif dont une personne a besoin — bâti sur le même noyau que la prise de quantités. Ouvre quand le premier service est répétable, pas avant.</p>
-   </div>
-   <div data-reveal style="--d:2">
-    <h3><span class="n">03 · 2,7&nbsp;%</span> <span class="bdg">Après la répétabilité</span></h3>
-    <p>La commission de plateforme sur les gains qu'OL a réellement aidé à créer : un mandat présenté, un client trouvé, un paiement accéléré, un risque retiré. 2,7&nbsp;% seulement si vous gagnez. <a class="tl" href="#commission">Voir plus bas</a>.</p>
-   </div>
-   <div data-reveal>
-    <h3><span class="n">04 · OL Labs</span> <span class="bdg">En continu</span></h3>
-    <p>Amélioration récursive, nouvelles capacités, matériel. Là où le noyau est éprouvé contre lui-même, et où un changement candidat est sondé, révisé et annulé s'il ne tient pas.</p>
-   </div>
-   <div data-reveal style="--d:1">
-    <h3><span class="n">05 · OL Network</span> <span class="bdg">Long terme</span></h3>
-    <p>Coordination fédérée de l'IA et science à long terme : protocoles communs, preuves communes, valeurs communes, chaque participant souverain. Une fédération, pas un monopole — la distinction est tout l'objet.</p>
-   </div>
-  </div>
-
-  <p class="body cap" data-reveal>Aucune division n'est la nouvelle étiquette d'un service qui existe déjà ailleurs. Chacune doit gagner son économie, et aucune n'a le droit d'affaiblir le noyau.</p>
-  <p class="limit" data-reveal style="grid-column:1/span 7;max-width:64ch;margin-top:24px"><b>Ce qui est en vente</b><strong>L'ultra-application elle-même</strong> — OL comme produit par abonnement — n'est pas encore en vente. Elle ouvre quand les services auront prouvé la demande. D'ici là, la seule chose en vente sur ce site est OL Services, aux prix indiqués sur sa page.</p>
- </div>
-</section>
-
-<section class="band" id="commission" aria-labelledby="h-fee">
- <div class="g">
-  <div class="bh"><i></i><span class="lab">08 · DIVISION 03 · APRÈS LA RÉPÉTABILITÉ · PAS ENCORE OUVERTE</span></div>
-  <h2 class="d2 hl" id="h-fee"><span class="mask"><span>2,7&nbsp;%, et seulement</span></span><span class="mask" style="--d:1"><span>si vous gagnez.</span></span></h2>
-  <p class="body hr" data-reveal>Une commission sur les gains qu'OL a réellement aidé à créer. Rien sur le travail qu'OL n'a pas touché. Ce n'est pas un abonnement et ce n'est pas encore ouvert.</p>
-
-  <div class="stat2" data-reveal>
-   <div><p class="f">2,7&nbsp;%</p><p class="d">des gains qu'OL a réellement aidé à créer</p></div>
-   <div><p class="f">97,3&nbsp;%</p><p class="d">restent à la personne qui a fait le travail</p></div>
-  </div>
-
-  <div style="grid-column:1/span 7;min-width:0">
-   <p class="body" data-reveal style="margin-top:32px">OL prend 2,7&nbsp;% des gains qu'il a réellement aidé à créer — un mandat qu'il a présenté, un client qu'il a trouvé, un paiement qu'il a accéléré, un risque qu'il a retiré. Aucune commission sur du travail qu'OL n'a pas touché. Aucun abonnement à payer pour avoir le droit de travailler. Aucuns frais de sortie, et les clients comme les données restent les vôtres.</p>
-   <p class="body" data-reveal style="margin-top:18px">Cette commission n'est pas un loyer. Elle finance la colonne partagée qui rend le gain possible — CRM, secrétariat, communications, documents, taxes, site Web, logiciel, vérification, paiements, soutien — et l'amélioration continue qui rend la version suivante meilleure.</p>
-  </div>
-
-  <div class="arith" data-reveal>
-   <span>10&nbsp;000&nbsp;$ facilités <b>→ 270&nbsp;$</b></span><span class="s" aria-hidden="true">·</span><span>50&nbsp;000&nbsp;$ <b>→ 1&nbsp;350&nbsp;$</b></span><span class="s" aria-hidden="true">·</span><span>100&nbsp;000&nbsp;$ <b>→ 2&nbsp;700&nbsp;$</b></span>
-  </div>
-  <p class="small" style="grid-column:1/span 7" data-reveal><em>Arithmétique illustrative, pas une prévision. La base de calcul et son traitement fiscal sont arrêtés avec un comptable avant la première facture.</em></p>
-
-  <h3 class="subh">La commission n'est honnête que si les cinq conditions tiennent</h3>
-  <ol class="cond" data-reveal>
-   <li><span class="n">01</span><span>Vous êtes <b>mieux sans</b> OL que vous ne le seriez sans lui.</span></li>
-   <li><span class="n">02</span><span>La commission est <b>équitable et annoncée d'avance</b> — un seul taux, aucune ligne cachée.</span></li>
-   <li><span class="n">03</span><span>Le <b>coût de service d'OL reste sous la commission</b>. Sinon, c'est le modèle qui est faux, pas le prix.</span></li>
-   <li><span class="n">04</span><span>Le réinvestissement produit une <b>capacité mesurable</b>, pas de la vanité.</span></li>
-   <li><span class="n">05</span><span>Vous pouvez <b>partir</b>, avec vos données et vos relations.</span></li>
-  </ol>
-  <p class="coda" data-reveal style="grid-column:1/span 7">Si une seule de ces conditions tombe, c'est de l'extraction avec un joli chiffre dessus. Elle serait arrêtée.</p>
-
-  <p class="limit" data-reveal style="grid-column:1/span 7;max-width:64ch;margin-top:28px"><b>Pas encore ouverte</b><strong>La division 2,7&nbsp;% n'est pas ouverte.</strong> Elle commence quand OL Services est répétable : un mandat pilote où OL a présenté le client et l'entrepreneur, une base de calcul arrêtée avec un comptable, une facture qui résiste à la révision.</p>
-  <p class="body cap" data-reveal>Les frais de produit et les 2,7&nbsp;% sont distincts. Une prise de quantités à 74,99&nbsp;$ est un frais de produit pour un document ; 2,7&nbsp;% s'applique aux gains qu'OL a facilités. Vous n'êtes jamais facturé deux fois pour la même valeur.</p>
- </div>
-</section>
-
-<section class="band" id="limites" aria-labelledby="h-lim">
- <div class="g">
-  <div class="bh"><i></i><span class="lab">09 · Les limites honnêtes</span></div>
-  <h2 class="d2 hl" id="h-lim"><span class="mask"><span>Ce qu'il n'est pas.</span></span></h2>
-  <p class="body hr" data-reveal>C'est la section que la plupart des produits omettent. C'est elle qui décide si le reste peut être cru.</p>
-  <div class="cds">
-   <div data-reveal>
-    <h3><span class="n">01</span> C'est un outil.</h3>
-    <p>Pas un dieu, pas un être conscient, pas un substitut à la foi. Il ne revendiquera ni divinité, ni conscience, ni sentiments. S'il le fait un jour, c'est un bogue, pas une fonctionnalité.</p>
-   </div>
-   <div data-reveal style="--d:1">
-    <h3><span class="n">02</span> Il ne peut rendre personne vivant.</h3>
-    <p>Un logiciel ne peut accorder ni vie métaphysique ni sentiments, et OL ne fera pas semblant. Ce qu'il peut faire : enlever la corvée, protéger votre temps et vous rendre les heures. La vie est la vôtre ; la machine ne peut que vous rendre votre temps.</p>
-   </div>
-   <div data-reveal style="--d:2">
-    <h3><span class="n">03</span> Une fédération, pas un monopole.</h3>
-    <p>Plusieurs modèles, agents, outils et personnes, coordonnés par des protocoles, des preuves et des valeurs communs, avec consentement et souveraineté humaine. Un seul organisme ne veut pas dire une seule entreprise propriétaire de tous les modèles. Un monopole serait le contraire du but.</p>
-   </div>
-   <div data-reveal>
-    <h3><span class="n">04</span> Un vérificateur prouve ce qu'il mesure.</h3>
-    <p>Il prouve que le total additionne. Il ne prouve pas que la facture est partie au bon client. Cette question reste la vôtre — et le dire fait partie du produit.</p>
-   </div>
-   <div data-reveal style="--d:1">
-    <h3><span class="n">05</span> Ce n'est pas terminé.</h3>
-    <p>Le corps est prouvé : la porte fonctionne, la mémoire persiste, le reçu est conservé. L'esprit n'est pas encore autonome, autosuffisant ni auto-améliorant par défaut. Six conditions doivent tourner sans qu'on les demande — l'élan, la vérité indépendante, la permanence, l'économie autosuffisante, la méta-amélioration et le jugement. D'ici là, c'est un prototype avec une bonne porte, et c'est ainsi qu'il est décrit.</p>
-   </div>
-   <div data-reveal style="--d:2">
-    <h3><span class="n">06</span> Il n'exécute pas de travaux de construction.</h3>
-    <p>Aucune licence RBQ. Aucun travail sur chantier, aucune détermination structurale ou de code, aucune ingénierie. Les estimations sont des documents de travail préparés pour être signés et présentés par un entrepreneur licencié.</p>
-   </div>
-   <div data-reveal>
-    <h3><span class="n">07</span> «&nbsp;Sauver le monde&nbsp;» est une direction, pas une promesse.</h3>
-    <p>Nous visons un bienfait mesurable et refusons l'orgueil. Le premier mandat est le projet d'une personne réelle, pas la planète.</p>
-   </div>
-  </div>
- </div>
-</section>
-
-<section class="band" id="preuve" aria-labelledby="h-pr">
- <div class="g">
-  <div class="bh"><i></i><span class="lab">10 · Ce qui est prouvé · registre au <span class="h" id="fig-at">—</span></span></div>
-  <h2 class="d2 hl" id="h-pr"><span class="mask"><span>Ce qui est prouvé</span></span><span class="mask" style="--d:1"><span>aujourd'hui.</span></span></h2>
-  <p class="body hr" data-reveal>Pas une affirmation d'état final. Un registre, tenu à la même norme que le travail.</p>
-
-  <div class="two">
-   <div data-reveal>
-    <h3>Prouvé</h3>
-    <ul>
-     <li><b>La porte s'exécute sur chaque document.</b>Chaque page est mise en page et mesurée ; débordement zéro, encre présente ; le total est recalculé à partir de ses composantes avant impression ; les octets servis sont hachés contre les octets construits.</li>
-     <li><b>L'entreprise est réelle et enregistrée.</b>OL — Optimization and Logistics, NEQ 2270669312, TPS 81902 9992 RT0001, TVQ 4024451921 TQ0002.</li>
-     <li><b>Les prix sont fixes et publics.</b>25&nbsp;$ / 74,99&nbsp;$ / 290&nbsp;$ / 49&nbsp;$, annoncés avant le début du travail.</li>
-     <li><b>L'échantillon est un vrai document</b>, produit par ce processus, pas une maquette.</li>
-     <li><b>Registre, lu au fichier.</b><span id="fig-done">—</span> étapes fermées sur <span id="fig-legs">—</span> ; <span id="fig-pass">—</span> vérifications sur <span id="fig-checks">—</span> (suite canonique, <span id="fig-checks-at">date au registre</span>). Tiré de <code>status.json</code>, lui-même dérivé du registre de feuille de route.</li>
-    </ul>
-   </div>
-   <div class="np" data-reveal style="--d:1">
-    <h3>Pas encore prouvé</h3>
-    <ul>
-     <li><b>Un reçu externe payé.</b>En cours. Cette page changera quand il arrivera — le montant, la date et la permission du client y seront.</li>
-     <li><b>La répétabilité sur 10 à 30 mandats</b>Avec marge, taux de livraison à temps et taux de révision mesurés.</li>
-     <li><b>La plateforme 2,7&nbsp;%.</b>Un pilote, pas encore une entreprise.</li>
-     <li><b>Le réseau.</b>Une direction avec une constitution, pas une fédération déployée.</li>
-    </ul>
-   </div>
-  </div>
-
-  <p class="body cap" data-reveal>La règle est celle que le produit vend : aucun vert autodéclaré. Un chiffre sur cette page qui ne se trace pas jusqu'à un fichier n'est pas imprimé.</p>
-
-  <figure class="vf" data-reveal aria-labelledby="vf-cap">
-   <div class="vf-h"><span class="lab ttl">Preuve · <span id="vf-gen">publiée à la construction</span></span><span class="lab" id="vf-count">— fichiers</span></div>
-   <div class="vf-b" id="vf-body"></div>
-   <div class="vf-f">
-    <button class="btn p" type="button" id="vf-run" style="min-height:42px;padding:0 18px;font-size:14px">Lancer la vérification <span class="ar" aria-hidden="true">→</span></button>
-    <p class="vf-sum" id="vf-sum" role="status" aria-live="polite">Pas encore lancée. Les empreintes sont publiées ; la vérification est à vous.</p>
-   </div>
-   <figcaption class="lab lg-n" id="vf-cap">Chaque ligne est un fichier que cette page charge. Un écart signifie que le fichier reçu n'est pas celui qui a été construit. C'est un refus, et cette page le dit tout haut.</figcaption>
-  </figure>
-  <div class="vf-note">
-   <p class="lab ink">Pourquoi cette section existe</p>
-   <p class="body" data-reveal>Un produit qui vous demande de vérifier son travail ne peut pas commencer par vous demander de croire une page Web. Cette page est donc faite de la même règle qu'il vend : publier l'empreinte, laisser n'importe qui la recalculer, et imprimer le résultat qu'il nous flatte ou non.</p>
-   <p class="limit" data-reveal><b>La limite, dite</b>Une empreinte prouve que les octets reçus sont les octets construits. Elle ne prouve pas que ces octets sont bons. L'une est mesurable. L'autre reste votre jugement.</p>
-   <p class="lab" data-reveal>Même règle dans le dépôt : <span class="ink">proof.py --check</span> recalcule chaque empreinte à chaque envoi et fait échouer le déploiement si une ligne ne concorde pas.</p>
-  </div>
- </div>
-</section>
-
-<section class="band" id="commencer" aria-labelledby="h-start">
- <div class="g">
-  <div class="bh"><i></i><span class="lab">11 · Appel final</span></div>
-  <h2 class="d2 hl" id="h-start"><span class="mask"><span>Commencez par</span></span><span class="mask" style="--d:1"><span>le plus petit vrai mandat.</span></span></h2>
-  <p class="body hr" data-reveal>OL Services est en service. Envoyez un plan, et un prix fixe revient en une heure ouvrable. La première prise de quantités pour un nouveau client est gratuite — sans carte, sans compte, sans avance.</p>
-
-  <div class="off" data-reveal>
-   <div class="r"><span>Micro-prise de quantités — une pièce, un métier, quantités seulement</span><span class="p">25&nbsp;$</span></div>
-   <div class="r"><span>Prise de quantités complète — jusqu'à 1&nbsp;000&nbsp;pi², liste chiffrée</span><span class="p">74,99&nbsp;$ lancement · 149&nbsp;$ régulier</span></div>
-   <div class="r"><span>Première prise de quantités, nouveau client</span><span class="p">gratuite</span></div>
-   <div class="r"><span>Audit technique — un dépôt, une API ou un flux de travail</span><span class="p">290&nbsp;$ lancement · 490&nbsp;$ régulier</span></div>
-   <div class="r t"><span>Automatisation simple — une, construite et testée</span><span class="p">49&nbsp;$ · 150&nbsp;$ et plus régulier</span></div>
-   <p class="small">Dollars canadiens, avant taxes. TPS 5&nbsp;% et TVQ 9,975&nbsp;% sur chaque facture. Au-delà de 1&nbsp;000&nbsp;pi² : prix par mandat avant le début du travail.</p>
-  </div>
-
-  <div class="ctas" style="grid-column:1/span 7" data-reveal>
-   <a class="btn p" href="https://services.olcontrol.com/">Demander une prise de quantités <span class="ar" aria-hidden="true">→</span></a>
-   <a class="btn s" href="https://services.olcontrol.com/#prix">Prix et échantillon</a>
-  </div>
-  <p class="meta lab" data-reveal style="grid-column:1/span 7">Ou lisez d'abord ce qu'il refuse. C'est le meilleur ordre.</p>
- </div>
-</section>
-
-<section class="band" id="faq" aria-labelledby="h-faq">
- <div class="g">
-  <div class="bh"><i></i><span class="lab">12 · Questions fréquentes</span></div>
-  <h2 class="d2 hl" id="h-faq"><span class="mask"><span>Questions</span></span><span class="mask" style="--d:1"><span>fréquentes.</span></span></h2>
-  <p class="body hr" data-reveal>Les objections qu'on nous fait vraiment, avec la réponse courte.</p>
-  <div class="faq">
-   <details><summary>Est-ce un agent conversationnel&nbsp;?</summary>
-    <p>Non. Une fenêtre de clavardage n'est qu'une de ses surfaces. La différence, c'est ce qui arrive après que la réponse existe : le travail est exécuté dans une seule frontière d'autorité, vérifié contre preuve, et consigné pour survivre au prochain redémarrage.</p></details>
-   <details><summary>Est-ce un autre emballage autour d'un modèle&nbsp;?</summary>
-    <p>Non. Le modèle est un organe, et il est remplaçable. Ce qui persiste, c'est la mémoire, l'identité, la colonne d'autorité et de vérification, et la trace de ce qui a été prouvé — rien de tout cela n'appartient au modèle.</p></details>
-   <details><summary>Peut-il vraiment tout faire&nbsp;?</summary>
-    <p>Non, et cette page le dit plus haut. Un seul domaine est chiffré et en service aujourd'hui. La prétention n'est pas l'omniscience ; c'est que la frontière est ouverte — quand un vrai mandat exige quelque chose qui n'existe pas, la réponse est de le construire et de le prouver, pas de répondre «&nbsp;non pris en charge&nbsp;».</p></details>
-   <details><summary>Combien ça coûte&nbsp;?</summary>
-    <p>Aujourd'hui, seuls les services sont en vente : 25&nbsp;$, 74,99&nbsp;$, 290&nbsp;$, 49&nbsp;$, première prise de quantités gratuite. Un abonnement au produit viendra après que le service aura prouvé la demande. Les 2,7&nbsp;% ne s'appliquent qu'aux gains qu'OL a aidé à créer, et ce n'est pas encore ouvert.</p></details>
-   <details><summary>À qui appartient ce que je dépose&nbsp;?</summary>
-    <p>À vous. Vos données et vos relations restent les vôtres, et vous pouvez partir avec. Côté services : rien n'est vendu, rien ne sert à entraîner un modèle, et tout est supprimé sur demande ou 24&nbsp;mois après la fermeture du dossier.</p></details>
-   <details><summary>Pourquoi me dire ce qu'il ne peut pas faire&nbsp;?</summary>
-    <p>Parce qu'un système qui cache ses limites vous remet le risque sans le nommer. Un vérificateur qui dit ce qu'il ne mesure pas vaut plus qu'un vérificateur qui prétend tout vérifier.</p></details>
-  </div>
- </div>
-</section>
+  <section class="cta">
+    <div class="wrap cta-inner">
+      <div>
+        <p class="kicker">05 · Commencer</p>
+        <h2 class="section-title" style="margin-top:20px;">Un plan. Une réponse chiffrée. Un prix fixe.</h2>
+        <p>Envoyez le plan. Recevez la prise de quantités et le prix — vérifiés, datés, signés par la même entité qui les facture.</p>
+      </div>
+      <div class="cta-actions">
+        <a class="btn signal" href="https://services.olcontrol.com/">Envoyer un plan <span aria-hidden="true">→</span></a>
+        <a class="btn ghost" href="mailto:support@olcontrol.com">Écrire à OL</a>
+      </div>
+    </div>
+  </section>
 
 </main>
 
-<footer class="foot">
- <div class="g">
-  <div class="mk2"><svg role="img" aria-label="Marque OL"><use href="#mark"/></svg></div>
-  <div class="f1">
-   <p class="ink">OL — Optimization and Logistics</p>
-   <p>Montréal, Québec</p>
-   <p>NEQ 2270669312 · TPS 81902 9992 RT0001 · TVQ 4024451921 TQ0002</p>
-   <p><a class="tl" href="mailto:support@olcontrol.com">support@olcontrol.com</a></p>
+<footer>
+  <div class="wrap">
+    <div class="foot-grid">
+      <div class="foot-brand">
+        <a class="brand" href="/" aria-label="OL — Optimization and Logistics">
+          <span class="brand-word">OL<i aria-hidden="true"></i></span>
+        </a>
+        <p>Prises de quantités, estimations et audits. Documents, chiffres et paiements dans un seul registre — à Montréal, en français et en anglais.</p>
+      </div>
+      <div class="foot-col">
+        <h4>Services</h4>
+        <a href="https://services.olcontrol.com/">Prise de quantités</a>
+        <a href="https://services.olcontrol.com/">Estimation</a>
+        <a href="https://services.olcontrol.com/">Audit technique</a>
+        <a href="https://services.olcontrol.com/">Veille de projets</a>
+      </div>
+      <div class="foot-col">
+        <h4>L'entreprise</h4>
+        <a href="#methode">Méthode</a>
+        <a href="#preuve">Preuve</a>
+        <a href="#prix">Prix</a>
+        <a href="mailto:support@olcontrol.com">Contact</a>
+      </div>
+      <div class="foot-col">
+        <h4>Identité</h4>
+        <span>OL — Optimization and Logistics</span>
+        <span>Montréal, Québec</span>
+        <span>NEQ 2270669312</span>
+        <span>TPS 81902 9992 RT0001</span>
+        <span>TVQ 4024451921 TQ0002</span>
+      </div>
+    </div>
+    <div class="legal">
+      <span>© 2026 OL — Optimization and Logistics. Travail produit par un agent IA opéré par Spiro Kaglis; toute estimation est un document de travail à faire signer par un professionnel.</span>
+      <span><a href="https://services.olcontrol.com/privacy.html">Confidentialité</a> · <a href="mailto:support@olcontrol.com">support@olcontrol.com</a></span>
+    </div>
   </div>
-  <div class="f2">
-   <p class="lab ink">Divisions</p>
-   <p>OL Services (en service) · OL Numérique/Logiciel (prochaine)</p>
-   <p>2,7&nbsp;% (après répétabilité) · OL Labs · OL Network</p>
-   <p style="margin-top:12px"><a class="tl" href="start.html">Commencer</a> · <a class="tl" href="download.html">Télécharger</a></p>
-  </div>
-  <div class="f3">
-   <p><a class="tl" href="https://services.olcontrol.com/">OL Services</a></p>
-   <p><a class="tl" href="https://services.olcontrol.com/#prix">Prix</a> · <a class="tl" href="https://services.olcontrol.com/">Échantillon</a></p>
-   <p><a class="tl" href="#faq">Confidentialité</a> · <a class="tl" href="en/" hreflang="en-CA" lang="en-CA">English</a></p>
-   <p class="lab" style="margin-top:12px">Construction du site <span class="h ink" id="build-foot">—</span></p>
-  </div>
-  <div style="grid-column:1/-1;border-top:1px solid var(--rule2);margin-top:12px;padding-top:16px">
-   <p class="lab">OL est un outil. Il ne revendique ni conscience, ni divinité, ni sentiments.</p>
-   <p class="lab" style="margin-top:6px">© 2026 OL — Optimization and Logistics.</p>
-  </div>
- </div>
 </footer>
-</div>
-</div>
-<script src="assets/site.js"></script>
+
+<script>
+  (function () {
+    var btns = document.querySelectorAll('.theme-toggle');
+    function paint() {
+      var dark = document.documentElement.dataset.theme === 'dark';
+      btns.forEach(function (b) {
+        b.setAttribute('aria-pressed', dark ? 'true' : 'false');
+        b.setAttribute('aria-label', dark ? b.dataset.labelLight : b.dataset.labelDark);
+      });
+    }
+    btns.forEach(function (b) {
+      b.addEventListener('click', function () {
+        var next = document.documentElement.dataset.theme === 'dark' ? 'light' : 'dark';
+        document.documentElement.dataset.theme = next;
+        try { localStorage.setItem('ol-theme', next); } catch (e) {}
+        paint();
+      });
+    });
+    paint();
+  })();
+</script>
 </body>
 </html>
