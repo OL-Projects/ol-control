@@ -1,7 +1,7 @@
 {
  "schema": "ol.control.proof/1",
- "build": "02e37320e793",
- "generated": "2026-12-10T20:09:59Z",
+ "build": "15f3495ce42c",
+ "generated": "2026-12-10T20:18:22Z",
  "algorithm": "sha256",
  "note": "Recomputed in the visitor's browser and in CI. A mismatch is a refusal, not a warning.",
  "files": [
@@ -252,8 +252,8 @@
   },
   {
    "path": "en/partners/index.html",
-   "sha256": "a6b4ba05252731e0cceebf6d307834c6db2dee47b5d209ab754be773ea4f106d",
-   "bytes": 22371
+   "sha256": "1510c64c70da7489badc030a0178811a002245292b44b3b042f24b01e2ec8f52",
+   "bytes": 22643
   },
   {
    "path": "en/privacy.html",
@@ -397,8 +397,8 @@
   },
   {
    "path": "partners/index.html",
-   "sha256": "50c8cb9a71dc191494d8644fd1278aec8306721e0f1b6fd5904ab391b6219ad3",
-   "bytes": 23313
+   "sha256": "895bc04add3d6bcc5b4685013f232ee078c14eda52a62e852c5345764c78fa7f",
+   "bytes": 23585
   },
   {
    "path": "preuves.html",
@@ -532,8 +532,8 @@
   },
   {
    "path": "tools/add-service-node.py",
-   "sha256": "7dca920e7ad35d9c03d2b953233907e2b3d1fa304a84f82a66812541860747eb",
-   "bytes": 7552
+   "sha256": "dcf8f6c9b084c821b80cec3b1241cc64992b345c037370ddba2485b484afa7f3",
+   "bytes": 7819
   },
   {
    "path": "tools/build-proof-pages.py",
@@ -562,8 +562,8 @@
   },
   {
    "path": "tools/structured-data-audit.py",
-   "sha256": "38330aead0948f42590f8b4033a0ada023666fb6b73bd2b2c5bbbaac9753906b",
-   "bytes": 11183
+   "sha256": "80a40eaac7508a68aa5586e8f6e30600e0767f25d9dc366d4ef53899bb271494",
+   "bytes": 11447
   },
   {
    "path": "tools/wire-jsonld.py",

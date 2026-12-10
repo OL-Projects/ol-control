@@ -77,11 +77,15 @@ def visible_text(html: str) -> str:
 
 
 def price_is_printed(html: str, price: float) -> bool:
-    """Number-first ('250 $ CA') or currency-first ('$49')."""
+    """Number-first ('250 $ CA') or currency-first ('$49'), honouring the French
+    space-grouped thousands separator ('1 450 $') the same way the audit does."""
     t = visible_text(html)
     whole = str(int(price)) if price == int(price) else f"{price:.2f}"
-    alt = re.escape(whole).replace(r"\ ", r"[ \u00a0\u202f]?")
-    pat = re.compile(r"(?:CA)?\$\s*" + alt + r"(?![\d,])|" + alt + r"\s*(?:CA)?\$", re.I)
+    variants = {whole}
+    if price == int(price) and int(price) >= 1000:
+        variants.add(f"{int(price):,}".replace(",", " "))
+    alts = "|".join(re.escape(v).replace(r"\ ", r"[ \u00a0\u202f]?") for v in variants)
+    pat = re.compile(r"(?:CA)?\$\s*(?:" + alts + r")(?![\d,])|(?:" + alts + r")\s*(?:CA)?\$", re.I)
     return bool(pat.search(t))
 
 

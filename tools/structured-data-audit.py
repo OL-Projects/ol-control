@@ -76,8 +76,11 @@ def ld_blocks(html: str) -> list[str]:
 
 
 def collect_ids(node, acc: set) -> None:
+    """Collect @ids of DEFINITIONS only. A one-key {"@id": ...} is a reference;
+    counting it as a definition would let every dangling reference define itself,
+    which is exactly how this check stayed inert until 2026-12-10."""
     if isinstance(node, dict):
-        if "@id" in node and isinstance(node["@id"], str):
+        if "@id" in node and isinstance(node["@id"], str) and set(node.keys()) != {"@id"}:
             acc.add(node["@id"])
         for v in node.values():
             collect_ids(v, acc)
