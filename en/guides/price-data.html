@@ -1,0 +1,394 @@
+<!doctype html>
+<html lang="en-CA">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Price data: a median, not an average · OL</title>
+<meta name="description" content="39,453 Québec public contracts: mean $707,635, median $63,500 — an 11.1x gap, and why the hundred largest carry 37.3% of the total.">
+<link rel="canonical" href="https://olcontrol.com/en/guides/price-data.html">
+<link rel="alternate" hreflang="fr-CA" href="https://olcontrol.com/guides/donnees-de-prix.html">
+<link rel="alternate" hreflang="en-CA" href="https://olcontrol.com/en/guides/price-data.html">
+<link rel="alternate" hreflang="x-default" href="https://olcontrol.com/guides/donnees-de-prix.html">
+<meta property="og:type" content="article">
+<meta property="og:title" content="Price data: a median, not an average · OL">
+<meta property="og:description" content="39,453 Québec public contracts: mean $707,635, median $63,500 — an 11.1x gap, and why the hundred largest carry 37.3% of the total.">
+<meta property="og:url" content="https://olcontrol.com/en/guides/price-data.html">
+<meta property="og:image" content="https://olcontrol.com/assets/v2/brand/og/guides-price-en.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="OL — guide: a median, not an average.">
+<meta property="og:locale" content="en_CA">
+<meta property="og:locale:alternate" content="fr_CA">
+<meta property="og:site_name" content="OL">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="/assets/v2/brand/favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="/assets/v2/styles.css">
+<link rel="stylesheet" href="/assets/v2/inner-v2.css">
+<link rel="stylesheet" href="/assets/v2/division.css">
+<script>
+  (function () {
+    var t = null;
+    try { t = localStorage.getItem('ol-theme'); } catch (e) {}
+    var m = location.search.match(/theme=(light|dark)/);
+    if (m) t = m[1];
+    if (!t) t = matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light';
+    document.documentElement.dataset.theme = t;
+  })();
+</script>
+<!-- ol:analytics:start --><script defer src="/assets/v2/vendor/umami.js" data-website-id="abf15bb5-8ba9-4ad2-ba9d-3d8fd84a213e" data-host-url="https://gateway.umami.is" data-domains="olcontrol.com,www.olcontrol.com" data-exclude-search="true" data-exclude-hash="true" data-do-not-track="true" data-performance="true"></script><!-- ol:analytics:end -->
+<!-- ol:seo-jsonld:start -->
+<script type="application/ld+json">
+{
+ "@context": "https://schema.org",
+ "@graph": [
+  {
+   "@type": "Organization",
+   "@id": "https://olcontrol.com/#org",
+   "name": "OL",
+   "alternateName": "Optimization and Logistics",
+   "url": "https://olcontrol.com/",
+   "sameAs": [
+    "https://github.com/OL-Projects"
+   ],
+   "legalName": "OL — Optimization and Logistics",
+   "address": {
+    "@type": "PostalAddress",
+    "addressLocality": "Montréal",
+    "addressRegion": "QC",
+    "addressCountry": "CA"
+   },
+   "logo": {
+    "@type": "ImageObject",
+    "url": "https://olcontrol.com/assets/v2/brand/ol-mark.svg"
+   },
+   "email": "support@olcontrol.com"
+  },
+  {
+   "@type": "WebSite",
+   "@id": "https://olcontrol.com/#site",
+   "url": "https://olcontrol.com/",
+   "name": "OL",
+   "inLanguage": [
+    "fr-CA",
+    "en-CA"
+   ],
+   "publisher": {
+    "@id": "https://olcontrol.com/#org"
+   }
+  },
+  {
+   "@type": "WebPage",
+   "@id": "https://olcontrol.com/en/guides/price-data.html#webpage",
+   "url": "https://olcontrol.com/en/guides/price-data.html",
+   "name": "Price data: a median, not an average · OL",
+   "description": "39,453 Québec public contracts: mean $707,635, median $63,500 — an 11.1x gap, and why the hundred largest carry 37.3% of the total.",
+   "inLanguage": "en-CA",
+   "isPartOf": {
+    "@id": "https://olcontrol.com/#site"
+   },
+   "about": {
+    "@id": "https://olcontrol.com/#org"
+   },
+   "publisher": {
+    "@id": "https://olcontrol.com/#org"
+   },
+   "primaryImageOfPage": {
+    "@type": "ImageObject",
+    "url": "https://olcontrol.com/assets/v2/brand/og/guides-price-en.png"
+   },
+   "breadcrumb": {
+    "@id": "https://olcontrol.com/en/guides/price-data.html#breadcrumb"
+   }
+  },
+  {
+   "@type": "Article",
+   "@id": "https://olcontrol.com/en/guides/price-data.html#article",
+   "headline": "A median, not an average.",
+   "description": "39,453 Québec public contracts: mean $707,635, median $63,500 — an 11.1x gap, and why the hundred largest carry 37.3% of the total.",
+   "inLanguage": "en-CA",
+   "datePublished": "2026-12-10",
+   "dateModified": "2026-12-10",
+   "author": {
+    "@id": "https://olcontrol.com/#org"
+   },
+   "publisher": {
+    "@id": "https://olcontrol.com/#org"
+   },
+   "image": [
+    "https://olcontrol.com/assets/v2/brand/og/guides-price-en.png"
+   ],
+   "mainEntityOfPage": {
+    "@id": "https://olcontrol.com/en/guides/price-data.html#webpage"
+   },
+   "isPartOf": {
+    "@id": "https://olcontrol.com/#site"
+   },
+   "articleSection": "Price data",
+   "wordCount": 932,
+   "license": "https://creativecommons.org/licenses/by/4.0/"
+  },
+  {
+   "@type": "BreadcrumbList",
+   "@id": "https://olcontrol.com/en/guides/price-data.html#breadcrumb",
+   "itemListElement": [
+    {
+     "@type": "ListItem",
+     "position": 1,
+     "name": "OL",
+     "item": "https://olcontrol.com/"
+    },
+    {
+     "@type": "ListItem",
+     "position": 2,
+     "name": "Guides",
+     "item": "https://olcontrol.com/en/guides/"
+    },
+    {
+     "@type": "ListItem",
+     "position": 3,
+     "name": "Price data",
+     "item": "https://olcontrol.com/en/guides/price-data.html"
+    }
+   ]
+  }
+ ]
+}
+</script>
+<!-- ol:seo-jsonld:end -->
+</head>
+<body class="division">
+<a class="skip" href="#main">Skip to content</a>
+
+<header class="topbar">
+  <div class="wrap topbar-inner">
+    <a class="brand" href="/en/" aria-label="OL — Optimization and Logistics">
+      <span class="brand-word">OL<i aria-hidden="true"></i></span>
+      <span class="brand-sub">Optimization<br>and Logistics</span>
+    </a>
+    <nav class="nav" aria-label="Main navigation">
+          <a href="/en/services/">Services</a>
+          <a href="/en/leads/">Leads</a>
+          <a href="/en/data/">Data</a>
+          <a href="/en/#method">Method</a>
+          <a href="/en/#pricing">Pricing</a>
+          <details class="mobile-menu">
+        <summary>Menu</summary>
+        <div class="menu-panel">
+          <a href="/en/services/">Services</a>
+          <a href="/en/leads/">Leads</a>
+          <a href="/en/data/">Data</a>
+          <a href="/en/#method">Method</a>
+          <a href="/en/#pricing">Pricing</a>
+          <div class="menu-tools">
+            <div class="lang" aria-label="Language"><a href="https://olcontrol.com/guides/donnees-de-prix.html" hreflang="fr" lang="fr">FR</a><span>/</span><b>EN</b></div>
+            <button class="theme-toggle" type="button" aria-pressed="false" data-label-dark="Switch to dark theme" data-label-light="Switch to light theme" aria-label="Switch to dark theme">
+              <svg class="sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M2 12h2M20 12h2M5 5l1.4 1.4M17.6 17.6L19 19M19 5l-1.4 1.4M6.4 17.6L5 19"/></svg><svg class="moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><path d="M20 14.5A8 8 0 0 1 9.5 4 8.5 8.5 0 1 0 20 14.5Z"/></svg>
+            </button>
+          </div>
+        </div>
+      </details>
+      <div class="lang" aria-label="Language"><a href="https://olcontrol.com/guides/donnees-de-prix.html" hreflang="fr" lang="fr">FR</a><span>/</span><b>EN</b></div>
+      <button class="theme-toggle" type="button" aria-pressed="false" data-label-dark="Switch to dark theme" data-label-light="Switch to light theme" aria-label="Switch to dark theme">
+              <svg class="sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M2 12h2M20 12h2M5 5l1.4 1.4M17.6 17.6L19 19M19 5l-1.4 1.4M6.4 17.6L5 19"/></svg><svg class="moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><path d="M20 14.5A8 8 0 0 1 9.5 4 8.5 8.5 0 1 0 20 14.5Z"/></svg>
+            </button>
+      <a class="btn small" href="/en/services/#demande">Send a plan</a>
+    </nav>
+  </div>
+</header>
+
+<main class="wrap inner-main lg-body" id="main">
+<section class="lg-hero">
+  <p class="lg-kicker">GUIDE · PRICE DATA</p>
+  <h1>A median, not an average.</h1>
+  <p class="lg-lede">39,453 priced Québec public contracts, 31 August to 29 November 2026.
+  The mean is $707,635; the median is $63,500. The
+  11.1× gap is not a statistical curiosity — it is the reason an
+  average price is the wrong instrument.</p>
+  <p class="lg-hero-note">Source: SEAO weekly files, CC BY 4.0, merged by contract id. The full file
+  is served by this site, and every figure on this page is recomputed by a script that ships with
+  it.</p>
+  <div class="lg-hero-cta">
+    <a class="btn signal" href="/en/services/market-prices.html">Price by mandate type <span aria-hidden="true">&rarr;</span></a>
+    <a class="btn ghost" href="/en/guides/">All guides</a>
+  </div>
+</section>
+
+<section class="lg-sec">
+<h2>What the file contains</h2>
+<p>Thirteen SEAO weekly files (31 August – 29 November 2026, 233 MB) hold 57,341 publications. SEAO
+republishes an active contract in every file: merged by contract id (ocid) they give 43,887 distinct
+contracts, of which 39,453 carry an amount. That is the file of 39,453 lines
+the price page publishes and <a href="/assets/services/data/seao-q3-2026-awards.csv">the CSV</a> gives
+in full.</p>
+<p>An awarded amount is a fact, not an opinion. What can be drawn from it is a distribution — and a
+distribution is not summarised by its centre.</p>
+</section>
+
+<section class="lg-sec">
+<h2>The arithmetic that kills the average</h2>
+<div class="lg-stats">
+  <div><b>$27.92B</b><span>Total value of the 39,453 priced contracts</span></div>
+  <div><b>$707,635</b><span>Mean — and that is the problem</span></div>
+  <div><b>$63,500</b><span>Median</span></div>
+  <div><b>$36,378</b><span>25th percentile</span></div>
+  <div><b>$713,562</b><span>90th percentile</span></div>
+</div>
+<p>The mean is 11.1 times the median, and that is not an arithmetic
+mistake: it follows from 389 contracts above $10M and
+23 above $100M, against 122 under $1,000. The
+hundred largest amounts carry 37.3% of the total; the ten largest,
+16.5%; the single largest contract alone,
+4.09%.</p>
+<p>So "the average Québec contract is worth $707,635" is true of a hundred contracts and
+false of thirty-nine thousand. "The median contract is $63,500" is true of all
+thirty-nine thousand. The second sentence is less impressive and more useful.</p>
+</section>
+
+<section class="lg-sec">
+<h2>What the tail contains — and why it stays</h2>
+<p>The tail is not noise to be thrown away: it is information about the source. One row measured in
+this file: $1,142,900,860 dated 18 November 2026, buyer "Ville de Montréal - Service de la
+Gestion et de la Planification des Immeubles", subject "Habitations modulaires - AC_Site Louvain -
+fabriquer et installer 1 rampe et 5 escaliers" (ocid <code>ocds-ec9k95-20184171</code>). One ramp and
+five staircases do not cost a billion dollars: the amount is wrong by a scale factor in the source.</p>
+<p>The Buildings family's maximum is 11,406 times its median. A mean
+computed without a plausibility pass would have absorbed that row as though it were a price. It is
+not one.</p>
+<p>Hence the rule: <strong>the first pass over a price file is a plausibility pass, not an averaging
+pass.</strong> Flag, do not delete — an absurd amount is a datum about the source, and deleting it
+erases the proof that the source errs. Deleting it also forfeits the right to say later: "we
+knew".</p>
+</section>
+
+<section class="lg-sec">
+<h2>Two controls before comparing two prices</h2>
+<p>Comparing two amounts without controlling for category and family produces conclusions that do not
+exist.</p>
+<ol>
+<li><strong>Category.</strong> Works: median $123,977 across
+7,316 contracts. Services: $57,957 across
+19,380. Goods: $57,720 across
+11,429. A works contract is paid
+2.14 times a services contract at the median: comparing a
+works estimate to a services median is off by that factor before the project is even discussed.</li>
+<li><strong>Family, then spread.</strong> Buildings (C01): median $100,200, 25th
+$44,075, 75th $521,783. Engineering services (S3): median
+$53,936. Between the two families, a ratio of
+1.86; inside C01, the 75th percentile is
+11.8 times the 25th. A family median is a starting point, not a
+contractual reference.</li>
+</ol>
+<p>The window matters too: thirteen weeks, one quarter. A price awarded in September is not a December
+price — it is a dated observation, which is already more than a price with no date.</p>
+</section>
+
+<section class="lg-sec">
+<h2>How to cite a price without lying</h2>
+<p>A price cited without five elements is a number without a basis. The five: the number of contracts
+(<em>n</em>), the date window, the category or family, the exact statistic (median, or 25th–75th),
+and the source with its licence. Our <a href="/en/services/market-prices.html">price-by-mandate
+page</a> shows all five and recomputes them on every deploy rather than copying them.</p>
+<p>The discipline costs one extra line per claim. It avoids the only fault that matters here: a figure
+that looks like a measurement and is not one.</p>
+</section>
+
+<section class="lg-sec">
+<h2>What SEAO does not say</h2>
+<p>An awarded amount is not a final cost. It omits options, extras, extensions and the share actually
+spent. Some contracts are standing offers whose published amount is a ceiling. An awarded amount is
+an entry price into a relationship, not an exit price.</p>
+<p>That is why the public page speaks of bands and percentiles, never of "the market price": the
+market does not have a price, it has a distribution, and a distribution is described with its
+tails.</p>
+</section>
+
+<section class="lg-sec">
+<h2>Sources</h2>
+<ul class="lg-limits">
+<li><a href="/assets/services/data/seao-q3-2026-awards.csv">Full extract — 39,453
+contracts, CSV</a> (~10 MB) and <a href="/assets/services/data/seao-q3-2026-index.json">JSON
+aggregates</a>. Source: SEAO, Government of Québec, CC BY 4.0.</li>
+<li>Merge: 13 weekly files (57,341 publications) reduced to 43,887 distinct contracts by ocid, of
+which 39,453 carry an amount. The 39,453 ids in the published
+file are distinct.</li>
+<li>Arithmetic: <code>tools/guides-stats.py</code> — mean, median, interpolated percentiles, shares of
+total, by family and by category.</li>
+</ul>
+<p class="lg-note">One accepted caveat: the family grouping is SEAO's own (UNSPSC), not a trade
+classification. Two contracts in one family can describe very different scopes. The bands are there to
+detect an order-of-magnitude gap, not to set a price.</p>
+</section>
+
+<section class="division-cta" aria-labelledby="h-cta">
+  <p class="inner-eyebrow">Go further</p>
+  <h2 id="h-cta" class="inner-h2">30 mandate categories, with median and quartiles.</h2>
+  <p>The price-by-mandate page sorts the 39,453 contracts into 30 keyword categories and
+  publishes the median, 25th and 75th percentile for each. Updated on every deploy.</p>
+  <p class="division-cta-actions"><a class="btn signal" href="/en/services/market-prices.html">See prices by mandate <span aria-hidden="true">&rarr;</span></a>
+  <a class="btn ghost" href="/en/services/#demande">Send a plan</a></p>
+</section>
+
+</main>
+<footer>
+  <div class="wrap">
+    <div class="foot-grid">
+      <div class="foot-brand">
+        <a class="brand" href="/" aria-label="OL — Optimization and Logistics">
+          <span class="brand-word">OL<i aria-hidden="true"></i></span>
+        </a>
+        <p>Takeoffs, estimates and audits. Documents, numbers and payments in one register — in Montréal, in French and in English.</p>
+      </div>
+      <div class="foot-col">
+        <h3>Divisions</h3>
+        <a href="/services/">Services</a>
+        <a href="/leads/">Leads</a>
+        <a href="/data/">Data</a>
+        <a href="/privacy.html">Privacy</a>
+      </div>
+      <div class="foot-col">
+        <h3>Guides</h3>
+        <a href="/en/guides/takeoff.html">Quantity takeoff</a>
+        <a href="/en/guides/estimating.html">Estimating</a>
+        <a href="/en/guides/price-data.html">Price data</a>
+        <a href="/en/guides/">All guides</a>
+      </div>
+      <div class="foot-col">
+        <h3>Company</h3>
+        <a href="/en/#method">Method</a>
+        <a href="/en/#pricing">Pricing</a>
+        <a href="/en/status.html">Status</a>
+        <a href="/en/proof.html">Proof</a>
+        <a href="/en/contact.html">Contact</a>
+      </div>
+    </div>
+    <div class="legal">
+      <span>© 2026 OL — Optimization and Logistics · NEQ 2270669312 · TPS 81902 9992 RT0001 · TVQ 4024451921 TQ0002 · Travail produit par un agent IA opéré par Spiro Kaglis; toute estimation est un document de travail à faire signer par un professionnel.</span>
+      <span><a href="/privacy.html">Confidentialité</a> · <a href="mailto:support@olcontrol.com">support@olcontrol.com</a></span>
+    </div>
+  </div>
+</footer>
+
+<script>
+  (function () {
+    var btns = document.querySelectorAll('.theme-toggle');
+    function paint() {
+      var dark = document.documentElement.dataset.theme === 'dark';
+      btns.forEach(function (b) {
+        b.setAttribute('aria-pressed', dark ? 'true' : 'false');
+        b.setAttribute('aria-label', dark ? b.dataset.labelLight : b.dataset.labelDark);
+      });
+    }
+    btns.forEach(function (b) {
+      b.addEventListener('click', function () {
+        var next = document.documentElement.dataset.theme === 'dark' ? 'light' : 'dark';
+        document.documentElement.dataset.theme = next;
+        try { localStorage.setItem('ol-theme', next); } catch (e) {}
+        paint();
+      });
+    });
+    paint();
+  })();
+</script>
+
+</body>
+</html>

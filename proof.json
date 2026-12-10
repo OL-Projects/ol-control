@@ -1,7 +1,7 @@
 {
  "schema": "ol.control.proof/1",
- "build": "15f3495ce42c",
- "generated": "2026-12-10T20:18:22Z",
+ "build": "11ce3673f200",
+ "generated": "2026-12-10T20:49:17Z",
  "algorithm": "sha256",
  "note": "Recomputed in the visitor's browser and in CI. A mismatch is a refusal, not a warning.",
  "files": [
@@ -121,6 +121,36 @@
    "bytes": 43628
   },
   {
+   "path": "assets/v2/brand/og/guides-estimating-en.png",
+   "sha256": "18be2e5d99570cbc09481484cb271ef83daa4d7f6c7b6634dd086ec02c2e594d",
+   "bytes": 44756
+  },
+  {
+   "path": "assets/v2/brand/og/guides-estimating-fr.png",
+   "sha256": "8af58e8f0d17c38da07fff3849214ec0623e30d5fefea00eb47336e046f52ba5",
+   "bytes": 45767
+  },
+  {
+   "path": "assets/v2/brand/og/guides-price-en.png",
+   "sha256": "cba5601c8f2993fa2576d0ec90734ad400d00c9835a4d6fb34e5ae56f2bb45ae",
+   "bytes": 39753
+  },
+  {
+   "path": "assets/v2/brand/og/guides-price-fr.png",
+   "sha256": "b4c0fdf9643b6a46c6af4ffdf4b0c07b05b27e9265fd666935f4c1ffbee3f984",
+   "bytes": 43955
+  },
+  {
+   "path": "assets/v2/brand/og/guides-takeoff-en.png",
+   "sha256": "44fb15253de92f64fb6f83000375eef8e5215080c97e9ecd8184cae61f949d91",
+   "bytes": 39329
+  },
+  {
+   "path": "assets/v2/brand/og/guides-takeoff-fr.png",
+   "sha256": "846bde18bccc8003699396b00f10202b1ac994d3230b8d95017a215a47edd092",
+   "bytes": 49137
+  },
+  {
    "path": "assets/v2/brand/og/leads-en.png",
    "sha256": "8db3f9e9800a36c836dc000bb7912606c116d1d0615fa39db256570873f7075f",
    "bytes": 51392
@@ -197,8 +227,8 @@
   },
   {
    "path": "assets/v2/styles.css",
-   "sha256": "4a817cefbfe345a0c2321be0d296dea1386602cb18abc810cc85256c14b0713a",
-   "bytes": 31096
+   "sha256": "9f3c37cdf33f332ccfc3b445715f01eb6214f54407384ecd6fbd40b80dacc4af",
+   "bytes": 31375
   },
   {
    "path": "assets/v2/vendor/umami.js",
@@ -239,6 +269,26 @@
    "path": "en/download.html",
    "sha256": "8c07974ee03d0a6f557f075f23eaa4c8e7a409a23ed099d9d62c2844e2786c22",
    "bytes": 10426
+  },
+  {
+   "path": "en/guides/estimating.html",
+   "sha256": "6523c124c66032bb570cdbeeec762f38fa6c4191a0864ff576dae7fb7cc2180d",
+   "bytes": 19523
+  },
+  {
+   "path": "en/guides/index.html",
+   "sha256": "65b7622f76f933dda48773b3aa396bb1b71e421692023128047bc5d079444a94",
+   "bytes": 11936
+  },
+  {
+   "path": "en/guides/price-data.html",
+   "sha256": "a56e9dd831ec37ca2381d03fe9d79ceb697d1377bbee8ba3594ba39bed9748dd",
+   "bytes": 18192
+  },
+  {
+   "path": "en/guides/takeoff.html",
+   "sha256": "b576b3a6dc9cecafc4be841739b21b8ce866692fd3e8c190e3f34c66aa6323d5",
+   "bytes": 22534
   },
   {
    "path": "en/index.html",
@@ -302,8 +352,8 @@
   },
   {
    "path": "en/services/index.html",
-   "sha256": "9e73c217fda7feb7d54bd4fc007a4bfd36232baac15db236b81a3011c2d25726",
-   "bytes": 32141
+   "sha256": "58e92904d150bdf01fa368abcfd941b1bd36509b680d06a1ecf3f096d8137b5e",
+   "bytes": 34038
   },
   {
    "path": "en/services/intel.html",
@@ -359,6 +409,26 @@
    "path": "en/status.html",
    "sha256": "fb335c46ef81fc4e2b47eccf48e6cca4cb457edd6a70038ef933f71598a5b902",
    "bytes": 21749
+  },
+  {
+   "path": "guides/donnees-de-prix.html",
+   "sha256": "f4c2a92aba5d02ff8340d70cc3d60ab6724002556e5a588f2bed02f721149d69",
+   "bytes": 19066
+  },
+  {
+   "path": "guides/estimation.html",
+   "sha256": "33481bbfa1fabdcf676cdadad5bd8db7fd1e28ea7c288e0f172e6e272e4c6180",
+   "bytes": 20549
+  },
+  {
+   "path": "guides/index.html",
+   "sha256": "2723e823ffc2d83a0dbbfa1094b428db455ee0fc07f150330a3eeff613d6592e",
+   "bytes": 12212
+  },
+  {
+   "path": "guides/prise-de-quantites.html",
+   "sha256": "e058c59bd2745e52199498fc1fddf832becfba600e81e5218eb3ad8944ed4daf",
+   "bytes": 23921
   },
   {
    "path": "index.html",
@@ -467,8 +537,8 @@
   },
   {
    "path": "services/index.html",
-   "sha256": "55dc6b1fdd6d3caf05507215e758289c4732cfc4dc801e793ad8eb4a17f07f43",
-   "bytes": 33171
+   "sha256": "37a23de62245065fbd7a658f3161e0abad3e83f277b7760e5131176f8030d4d4",
+   "bytes": 35183
   },
   {
    "path": "services/intel.html",
@@ -512,8 +582,8 @@
   },
   {
    "path": "sitemap.xml",
-   "sha256": "adf5b618ba76ff2002ca5193fed97e1dc4938c97488383e3ab6ab34cbf276cbd",
-   "bytes": 7900
+   "sha256": "c8d55ffd4c16440d34a80921a3337329794566c09d9e34ee05c999bc2c6f75c5",
+   "bytes": 9124
   },
   {
    "path": "start.html",
@@ -536,6 +606,11 @@
    "bytes": 7819
   },
   {
+   "path": "tools/build-guides.py",
+   "sha256": "0193b0a44884b2ffbb902dc800500f924353935de3d95244508662f7b8e235f4",
+   "bytes": 29526
+  },
+  {
    "path": "tools/build-proof-pages.py",
    "sha256": "0f2b7792acfacdce579dae3f2539dc442d95c7b6063f5c059cb879e254f65cf5",
    "bytes": 29013
@@ -546,14 +621,29 @@
    "bytes": 6980
   },
   {
+   "path": "tools/guides-content-en.py",
+   "sha256": "da5cff9905021ae5968a928d2072ee3de0832f6fcee1f7c5ddb0c57e8f0c1594",
+   "bytes": 28105
+  },
+  {
+   "path": "tools/guides-content-fr.py",
+   "sha256": "9f89daaad65383874e65db6e0c8227a4fd9018fdbe644c84fa968acc194dec9e",
+   "bytes": 30711
+  },
+  {
+   "path": "tools/guides-stats.py",
+   "sha256": "5f82bfed0ab05410ba292bff0ad8fa8526957dba41298172ef22ae87cce57081",
+   "bytes": 11176
+  },
+  {
    "path": "tools/local-browser-pass.py",
    "sha256": "54ac69f7ef61df0dbac6e7f9606840f96ddd4f66db1d790452db520a85d1d9c0",
    "bytes": 12098
   },
   {
    "path": "tools/og-cards.py",
-   "sha256": "60aa8136b84ef20beb268fb635c972c9ef1cbedb03b4b1066b081d51547892a6",
-   "bytes": 17409
+   "sha256": "1e32cc0e6f60fd9600943b3e17f36a6b16b31f9c98ec84073c66981fc12c5ae4",
+   "bytes": 19245
   },
   {
    "path": "tools/receipts.py",
