@@ -1,15 +1,10 @@
 {
  "schema": "ol.control.proof/1",
- "build": "b6e554fa6b30",
- "generated": "2026-12-10T09:55:39Z",
+ "build": "7892b53a736a",
+ "generated": "2026-12-10T09:57:42Z",
  "algorithm": "sha256",
  "note": "Recomputed in the visitor's browser and in CI. A mismatch is a refusal, not a warning.",
  "files": [
-  {
-   "path": ".build_partner_pages.py",
-   "sha256": "ca1c503d445c7fdae404a4517f06c71322db16624576a2982db9d55a064f6f55",
-   "bytes": 23314
-  },
   {
    "path": "CNAME",
    "sha256": "6f592e3eaf35be9f1c2ed01aae57cac389291f8496c7fac6496f9ee942689b94",
