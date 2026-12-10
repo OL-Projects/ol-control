@@ -1,0 +1,366 @@
+<!doctype html>
+<html lang="en-CA">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>OL — Site status and delivery proof</title>
+<meta name="description" content="What is actually live on olcontrol.com: the SHA-256 receipt for the last deploy, recomputed in your browser, and the state of the build.">
+<link rel="canonical" href="https://olcontrol.com/en/status.html">
+<link rel="alternate" hreflang="fr-CA" href="https://olcontrol.com/status.html">
+<link rel="alternate" hreflang="en-CA" href="https://olcontrol.com/en/status.html">
+<link rel="alternate" hreflang="x-default" href="https://olcontrol.com/status.html">
+<meta property="og:type" content="website">
+<meta property="og:title" content="OL — Site status and delivery proof">
+<meta property="og:description" content="The SHA-256 receipt for the last deploy, recomputed in your browser, and the state of the build.">
+<meta property="og:url" content="https://olcontrol.com/en/status.html">
+<meta property="og:image" content="https://olcontrol.com/assets/v2/brand/og-1200x630.png">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="/assets/v2/brand/favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="/assets/v2/styles.css">
+<script>
+  (function () {
+    var t = null;
+    try { t = localStorage.getItem('ol-theme'); } catch (e) {}
+    var m = location.search.match(/theme=(light|dark)/);
+    if (m) t = m[1];
+    if (!t) t = matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light';
+    document.documentElement.dataset.theme = t;
+  })();
+</script>
+<!-- ol:seo-jsonld:start -->
+<script type="application/ld+json">
+{
+ "@context": "https://schema.org",
+ "@graph": [
+  {
+   "@type": "Organization",
+   "@id": "https://olcontrol.com/#org",
+   "name": "OL",
+   "alternateName": "Optimization and Logistics",
+   "url": "https://olcontrol.com/",
+   "logo": { "@type": "ImageObject", "url": "https://olcontrol.com/assets/v2/brand/ol-mark.svg" },
+   "image": "https://olcontrol.com/assets/v2/brand/og-1200x630.png",
+   "email": "support@olcontrol.com",
+   "description": "Quantity takeoffs, estimates and audits for construction, in Montreal.",
+   "areaServed": [
+    { "@type": "AdministrativeArea", "name": "Québec" },
+    { "@type": "Country", "name": "Canada" }
+   ],
+   "knowsLanguage": ["fr-CA", "en-CA"],
+   "contactPoint": {
+    "@type": "ContactPoint",
+    "contactType": "customer support",
+    "email": "support@olcontrol.com",
+    "availableLanguage": ["fr", "en"]
+   }
+  },
+  {
+   "@type": "WebSite",
+   "@id": "https://olcontrol.com/#site",
+   "url": "https://olcontrol.com/",
+   "name": "OL",
+   "alternateName": "OL — Status",
+   "inLanguage": "en-CA",
+   "publisher": { "@id": "https://olcontrol.com/#org" }
+  },
+  {
+   "@type": "WebPage",
+   "@id": "https://olcontrol.com/en/status.html#webpage",
+   "url": "https://olcontrol.com/en/status.html",
+   "name": "OL — Site status and delivery proof",
+   "description": "The SHA-256 receipt for the last deploy, recomputed in your browser, and the state of the build.",
+   "inLanguage": "en-CA",
+   "isPartOf": { "@id": "https://olcontrol.com/#site" },
+   "about": { "@id": "https://olcontrol.com/#org" },
+   "publisher": { "@id": "https://olcontrol.com/#org" },
+   "primaryImageOfPage": { "@type": "ImageObject", "url": "https://olcontrol.com/assets/v2/brand/og-1200x630.png" }
+  },
+  {
+   "@type": "BreadcrumbList",
+   "@id": "https://olcontrol.com/en/status.html#breadcrumb",
+   "itemListElement": [
+    { "@type": "ListItem", "position": 1, "name": "OL", "item": "https://olcontrol.com/" },
+    { "@type": "ListItem", "position": 2, "name": "Status", "item": "https://olcontrol.com/en/status.html" }
+   ]
+  }
+ ]
+}
+</script>
+<!-- ol:seo-jsonld:end -->
+<!-- ol:analytics:start --><script defer src="/assets/v2/vendor/umami.js" data-website-id="abf15bb5-8ba9-4ad2-ba9d-3d8fd84a213e" data-host-url="https://gateway.umami.is" data-domains="olcontrol.com,www.olcontrol.com" data-exclude-search="true" data-exclude-hash="true" data-do-not-track="true" data-performance="true"></script><!-- ol:analytics:end -->
+<style>
+  .sv-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 0; border-top: 1px solid var(--rule); margin-top: 28px; }
+  .sv-cell { padding: 22px 20px 0 0; border-right: 1px solid var(--rule); }
+  .sv-cell:last-child { border-right: 0; }
+  .sv-cell + .sv-cell { padding-left: 20px; }
+  .sv-cell b { display: block; font-family: var(--font-mono); font-size: clamp(24px, 2.6vw, 34px); font-weight: 500; letter-spacing: -0.02em; }
+  .sv-cell span { display: block; margin-top: 8px; font-family: var(--font-mono); font-size: 10px; letter-spacing: .1em; text-transform: uppercase; color: var(--slate); }
+  .sv-panel { border: 1px solid var(--rule); border-radius: var(--radius); background: var(--paper-2); margin-top: 28px; }
+  .sv-panel-h { display: flex; justify-content: space-between; align-items: center; gap: 12px; padding: 14px 18px; border-bottom: 1px solid var(--rule); font-family: var(--font-mono); font-size: 12px; letter-spacing: .06em; text-transform: uppercase; color: var(--slate); flex-wrap: wrap; }
+  .sv-panel-h b { color: var(--ink); font-weight: 500; }
+  .sv-list { padding: 4px 18px; max-height: 360px; overflow-y: auto; }
+  .sv-row { display: grid; grid-template-columns: minmax(0,1fr) 110px 86px; align-items: center; gap: 10px; height: 32px; border-bottom: 1px solid var(--rule); font: 400 12px/1 var(--font-mono); }
+  .sv-row:last-child { border-bottom: 0; }
+  .sv-row b { font-weight: 500; color: var(--ink); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+  .sv-row .hg { color: var(--slate); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+  .sv-row .v { justify-self: end; font-size: 10px; letter-spacing: .06em; text-transform: uppercase; }
+  .sv-row[data-v="verified"] .v { color: #2f7d4f; }
+  .sv-row[data-v="refused"] .v { color: var(--signal); }
+  .sv-row[data-v="checking"] .v { color: var(--slate); }
+  .sv-foot { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 14px; padding: 14px 18px; border-top: 1px solid var(--rule); }
+  .sv-sum { font: 500 12px/1.5 var(--font-mono); letter-spacing: .04em; color: var(--slate); }
+  .sv-sum b { color: #2f7d4f; font-variant-numeric: tabular-nums; }
+  .sv-sum .bad { color: var(--signal); }
+  .sv-note { margin-top: 10px; font-size: 13px; color: var(--slate); }
+  .sv-stale { display: inline-block; margin-left: 10px; padding: 2px 8px; font-family: var(--font-mono); font-size: 10px; letter-spacing: .08em; text-transform: uppercase; border: 1px solid var(--signal); color: var(--signal); border-radius: 2px; }
+  @media (max-width: 760px) {
+    .sv-grid { grid-template-columns: 1fr; }
+    .sv-cell { border-right: 0; border-bottom: 1px solid var(--rule); padding: 16px 0; }
+    .sv-cell + .sv-cell { padding-left: 0; }
+    .sv-row { grid-template-columns: minmax(0,1fr) 72px; height: auto; min-height: 36px; padding: 6px 0; }
+    .sv-row .hg { display: none; }
+  }
+</style>
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<header class="topbar">
+  <div class="wrap topbar-inner">
+    <a class="brand" href="/" aria-label="OL — Optimization and Logistics">
+      <span class="brand-word">OL<i aria-hidden="true"></i></span>
+      <span class="brand-sub">Optimization<br>and Logistics</span>
+    </a>
+    <nav class="nav" aria-label="Main navigation">
+                <a href="/en/services/">Services</a>
+          <a href="/en/partners/">Partners</a>
+          <a href="/en/leads/">Leads</a>
+          <a href="/en/data/">Data</a>
+          <a href="/en/#method">Method</a>
+          <a href="/en/#pricing">Pricing</a>
+      <details class="mobile-menu">
+        <summary>Menu</summary>
+        <div class="menu-panel">
+                    <a href="/en/services/">Services</a>
+          <a href="/en/partners/">Partners</a>
+          <a href="/en/leads/">Leads</a>
+          <a href="/en/data/">Data</a>
+          <a href="/en/#method">Method</a>
+          <a href="/en/#pricing">Pricing</a>
+          <div class="menu-tools">
+            <div class="lang" aria-label="Language"><a href="/status.html" hreflang="fr" lang="fr">FR</a><span>/</span><b>EN</b></div>
+            <button class="theme-toggle" type="button" aria-pressed="false" data-label-dark="Switch to dark theme" data-label-light="Switch to light theme" aria-label="Switch to dark theme">
+              <svg class="sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M2 12h2M20 12h2M5 5l1.4 1.4M17.6 17.6L19 19M19 5l-1.4 1.4M6.4 17.6L5 19"/></svg>
+              <svg class="moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><path d="M20 14.5A8 8 0 0 1 9.5 4 8.5 8.5 0 1 0 20 14.5Z"/></svg>
+            </button>
+          </div>
+        </div>
+      </details>
+      <div class="lang" aria-label="Language"><a href="/status.html" hreflang="fr" lang="fr">FR</a><span>/</span><b>EN</b></div>
+      <button class="theme-toggle" type="button" aria-pressed="false" data-label-dark="Switch to dark theme" data-label-light="Switch to light theme" aria-label="Switch to dark theme">
+              <svg class="sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M2 12h2M20 12h2M5 5l1.4 1.4M17.6 17.6L19 19M19 5l-1.4 1.4M6.4 17.6L5 19"/></svg>
+              <svg class="moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><path d="M20 14.5A8 8 0 0 1 9.5 4 8.5 8.5 0 1 0 20 14.5Z"/></svg>
+            </button>
+      <a class="btn small" href="/en/services/#request">Send a drawing</a>
+    </nav>
+  </div>
+</header>
+<main id="main">
+
+  <section class="div-hero">
+    <div class="wrap">
+      <p class="kicker">OL · Status</p>
+      <h1 class="display">What is actually live.</h1>
+      <p class="div-lede">Not a dashboard someone fills in by hand — the numbers below are read live from <code>proof.json</code> and <code>status.json</code> at the moment you load this page. If a file is missing or disagrees, this page says so; it does not hide it.</p>
+    </div>
+  </section>
+
+  <section class="section">
+    <div class="wrap">
+      <div class="section-head"><div class="index">01</div><h2 class="section-title">The last deploy's receipt.</h2></div>
+      <p class="lede">Every file olcontrol.com serves has a SHA-256 fingerprint published in <a href="/proof.json">/proof.json</a>. The button below re-downloads each file and recomputes its fingerprint <em>in this browser</em> — verification does not go back through our server a second time.</p>
+      <div class="sv-panel">
+        <div class="sv-panel-h">
+          <span>Build <b id="sv-build">—</b></span>
+          <span>Generated <b id="sv-gen">—</b></span>
+          <span><b id="sv-count">—</b></span>
+        </div>
+        <div class="sv-list" id="sv-body"></div>
+        <div class="sv-foot">
+          <span class="sv-sum" id="sv-sum">Ready to verify.</span>
+          <button class="btn small" id="sv-run" type="button">Verify fingerprints →</button>
+        </div>
+      </div>
+      <p class="sv-note">The script doing this math is public: <a href="https://github.com/OL-Projects/ol-control/blob/main/proof.py">proof.py</a> on GitHub. The same check runs in CI before every deploy — a mismatch blocks the deploy, it is never shipped silently.</p>
+    </div>
+  </section>
+
+  <div class="wrap"><div class="measure-rule"></div></div>
+
+  <section class="section">
+    <div class="wrap">
+      <div class="section-head"><div class="index">02</div><h2 class="section-title">The state of the build.</h2></div>
+      <p class="lede" id="sv-status-lede">Reading /status.json…</p>
+      <div class="sv-grid" id="sv-grid" hidden>
+        <div class="sv-cell"><b id="sv-legs">—</b><span>roadmap legs</span></div>
+        <div class="sv-cell"><b id="sv-done">—</b><span>closed (<span id="sv-pct">—</span>%)</span></div>
+        <div class="sv-cell"><b id="sv-checks">—</b><span><span id="sv-pass">—</span> checks passing</span></div>
+      </div>
+      <p class="sv-note" id="sv-status-note" hidden></p>
+    </div>
+  </section>
+
+  <div class="wrap"><div class="measure-rule"></div></div>
+
+  <section class="section">
+    <div class="wrap">
+      <div class="section-head"><div class="index">03</div><h2 class="section-title">The pages actually served.</h2></div>
+      <p class="lede">None of these addresses are a promise — each one already responds. Check them yourself, or ask a crawler to: <a href="/sitemap.xml">/sitemap.xml</a> lists all of them.</p>
+      <div class="source-list">
+        <a href="/en/"><span>Home</span>/en/</a>
+        <a href="/en/services/"><span>Services — takeoff, estimate, audit</span>/en/services/</a>
+        <a href="/en/partners/"><span>Partners — resale and referral</span>/en/partners/</a>
+        <a href="/en/leads/"><span>Leads — Montreal + Laval permits</span>/en/leads/</a>
+        <a href="/en/data/"><span>Data — prices, quantities, geography</span>/en/data/</a>
+        <a href="/en/privacy.html"><span>Privacy</span>/en/privacy.html</a>
+        <a href="/en/contact.html"><span>Contact</span>/en/contact.html</a>
+      </div>
+    </div>
+  </section>
+
+</main>
+<footer>
+  <div class="wrap">
+    <div class="foot-grid">
+      <div class="foot-brand">
+        <a class="brand" href="/" aria-label="OL — Optimization and Logistics">
+          <span class="brand-word">OL<i aria-hidden="true"></i></span>
+        </a>
+        <p>Quantity takeoffs, estimates and audits. Documents, numbers and payments in one ledger — in Montreal, in French and English.</p>
+      </div>
+      <div class="foot-col">
+        <h3>Divisions</h3>
+        <a href="/en/services/">Services</a>
+          <a href="/en/partners/">Partners</a>
+        <a href="/en/leads/">Leads</a>
+        <a href="/en/data/">Data</a>
+        <a href="/en/privacy.html">Privacy</a>
+      </div>
+      <div class="foot-col">
+        <h3>Services</h3>
+        <a href="/en/services/#deliverables">Quantity takeoff</a>
+        <a href="/en/services/#pricing">Estimate</a>
+        <a href="/en/services/#proof">Technical audit</a>
+        <a href="/en/services/#faq">Project watch</a>
+      </div>
+      <div class="foot-col">
+        <h3>Company</h3>
+        <a href="/en/#method">Method</a>
+        <a href="/en/status.html" aria-current="page">Status</a>
+        <a href="/en/contact.html">Contact</a>
+        <a href="mailto:support@olcontrol.com">Email us</a>
+      </div>
+    </div>
+    <div class="legal">
+      <span>© 2026 OL — Optimization and Logistics · NEQ 2270669312 · GST 81902 9992 RT0001 · QST 4024451921 TQ0002 · Work produced by an AI agent operated by Spiro Kaglis; every estimate is a working document to be signed by a professional.</span>
+      <span><a href="/en/privacy.html">Privacy</a> · <a href="mailto:support@olcontrol.com">support@olcontrol.com</a></span>
+    </div>
+  </div>
+</footer>
+
+<script>
+(function () {
+  var d = document;
+  function hex(buf) { var b = new Uint8Array(buf), s = '', i; for (i = 0; i < b.length; i++) { s += ('0' + b[i].toString(16)).slice(-2); } return s; }
+  function row(path, hash) {
+    var el = d.createElement('div'); el.className = 'sv-row'; el.setAttribute('data-v', 'checking');
+    var b = d.createElement('b'); b.textContent = path;
+    var h = d.createElement('span'); h.className = 'hg'; h.textContent = hash.slice(0, 16) + '…';
+    var v = d.createElement('span'); v.className = 'v'; v.textContent = '…';
+    el.appendChild(b); el.appendChild(h); el.appendChild(v);
+    return { el: el, v: v, h: h };
+  }
+  var runBtn = d.getElementById('sv-run'), body = d.getElementById('sv-body'), sum = d.getElementById('sv-sum');
+  runBtn.addEventListener('click', function () {
+    if (!(window.crypto && window.crypto.subtle)) { sum.textContent = 'This browser will not hash without a secure context.'; return; }
+    runBtn.disabled = true; body.innerHTML = ''; sum.textContent = 'Reading the receipt…';
+    fetch('/proof.json', { cache: 'no-store' }).then(function (r) {
+      if (!r.ok) throw new Error('proof.json answered ' + r.status);
+      return r.json();
+    }).then(function (p) {
+      var files = p.files || [];
+      d.getElementById('sv-build').textContent = String(p.build || '—').slice(0, 12);
+      d.getElementById('sv-gen').textContent = p.generated || '—';
+      d.getElementById('sv-count').textContent = files.length + ' files';
+      if (!files.length) throw new Error('the receipt lists no files');
+      var done = 0, ok = 0, bad = 0;
+      sum.textContent = 'Hashing ' + files.length + ' files in this browser…';
+      files.forEach(function (f) {
+        var r2 = row(f.path, f.sha256);
+        body.appendChild(r2.el);
+        fetch('/' + f.path, { cache: 'no-store' }).then(function (res) {
+          if (!res.ok) throw new Error(res.status);
+          return res.arrayBuffer();
+        }).then(function (ab) {
+          return window.crypto.subtle.digest('SHA-256', ab);
+        }).then(function (dg) {
+          var got = hex(dg);
+          if (got === f.sha256) { ok++; r2.el.setAttribute('data-v', 'verified'); r2.v.textContent = 'verified'; }
+          else { bad++; r2.el.setAttribute('data-v', 'refused'); r2.v.textContent = 'mismatch'; r2.h.textContent = got.slice(0, 16) + '…'; }
+        }).catch(function () {
+          bad++; r2.el.setAttribute('data-v', 'refused'); r2.v.textContent = 'unreadable';
+        }).then(function () {
+          done++;
+          if (done === files.length) {
+            sum.innerHTML = '<b>' + ok + '</b> of ' + files.length + ' files verified · ' + (bad ? '<span class="bad">' + bad + ' mismatched</span>' : '0 mismatched') + ' — recomputed in your browser, not ours.';
+            runBtn.disabled = false;
+          }
+        });
+      });
+    }).catch(function (e) {
+      sum.textContent = 'The receipt could not be read: ' + (e && e.message ? e.message : 'unknown reason') + '. That is a refusal, not a success.';
+      runBtn.disabled = false;
+    });
+  });
+
+  fetch('/status.json', { cache: 'no-store' }).then(function (r) { return r.ok ? r.json() : null; }).then(function (s) {
+    var lede = d.getElementById('sv-status-lede'), grid = d.getElementById('sv-grid'), note = d.getElementById('sv-status-note');
+    if (!s) { lede.textContent = 'status.json is unavailable right now — what is above (the receipt) remains true regardless.'; return; }
+    lede.textContent = 'Last roadmap measurement: ' + (s.generated_date || s.generated || '—') + '.';
+    d.getElementById('sv-legs').textContent = s.legs_total != null ? s.legs_total : '—';
+    d.getElementById('sv-done').textContent = s.legs_done != null ? s.legs_done : '—';
+    d.getElementById('sv-pct').textContent = s.legs_done_pct != null ? s.legs_done_pct : '—';
+    d.getElementById('sv-checks').textContent = s.checks != null ? s.checks : '—';
+    d.getElementById('sv-pass').textContent = s.checks_passing != null ? s.checks_passing : '—';
+    grid.hidden = false;
+    var genDate = s.generated ? new Date(s.generated) : null;
+    var staleDays = genDate ? Math.floor((Date.now() - genDate.getTime()) / 86400000) : null;
+    var parts = [];
+    if (s.headline) parts.push(s.headline);
+    if (staleDays !== null) parts.push('Measured ' + staleDays + ' day' + (staleDays === 1 ? '' : 's') + ' ago.');
+    note.innerHTML = parts.join(' ') + (staleDays !== null && staleDays > 14 ? ' <span class="sv-stale">figure not recently refreshed</span>' : '');
+    note.hidden = false;
+  }).catch(function () {
+    d.getElementById('sv-status-lede').textContent = 'status.json could not be read — what is above (the receipt) remains true regardless.';
+  });
+
+  var btns = document.querySelectorAll('.theme-toggle');
+  function paint() {
+    var dark = document.documentElement.dataset.theme === 'dark';
+    btns.forEach(function (b) {
+      b.setAttribute('aria-pressed', dark ? 'true' : 'false');
+      b.setAttribute('aria-label', dark ? b.dataset.labelLight : b.dataset.labelDark);
+    });
+  }
+  btns.forEach(function (b) {
+    b.addEventListener('click', function () {
+      var next = document.documentElement.dataset.theme === 'dark' ? 'light' : 'dark';
+      document.documentElement.dataset.theme = next;
+      try { localStorage.setItem('ol-theme', next); } catch (e) {}
+      paint();
+    });
+  });
+  paint();
+})();
+</script>
+</body>
+</html>
