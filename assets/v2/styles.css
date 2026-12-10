@@ -477,6 +477,16 @@ section { position: relative; }
 .price-card .btn { margin-top: auto; width: 100%; }
 .price-card.featured .btn { background: var(--paper); color: var(--ink); border-color: var(--paper); }
 .price-card.featured .btn:hover { background: var(--signal); color: var(--signal-ink); border-color: var(--signal); }
+/* Priced card checkout: the published price, prefilled into the live Stripe link.
+   Measured 2026-12-10: the link's session total equals the prefilled cents exactly. */
+.price-card .pay {
+  display: block; margin-top: 10px; text-align: center;
+  font-family: var(--font-mono); font-size: 10.5px; letter-spacing: .08em; text-transform: uppercase;
+  color: var(--ink); text-decoration: underline; text-underline-offset: 4px;
+}
+.price-card.featured .pay { color: var(--paper); }
+.price-card .pay:hover { color: var(--signal-ink); background: var(--signal); text-decoration: none; }
+.pricing-note .pay-inline { color: var(--ink); text-decoration: underline; text-underline-offset: 3px; }
 .pricing-note {
   margin-top: 18px; font-family: var(--font-mono); font-size: 10px; letter-spacing: .08em;
   text-transform: uppercase; color: var(--slate); display: flex; justify-content: space-between; gap: 16px; flex-wrap: wrap;
