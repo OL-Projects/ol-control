@@ -33,14 +33,14 @@
   --ink-2: #1b242b;
   --slate: #586470;
   --rule: #d8d1c1;
-  --rule-strong: #b9b09c;
+  --rule-strong: #8a8578;
   --signal: #b34422;
   --signal-ink: #ffffff;
   --steel: #2f5c78;
   --wash: #eae4d6;
   --band-bg: #10161a;
   --band-fg: #f4f1e9;
-  --band-rule: #2a343b;
+  --band-rule: #636d73;
   --band-muted: #a9b2b8;
   --focus: #c4512e;
 
@@ -60,14 +60,14 @@
     --ink-2: #e2dccd;
     --slate: #9aa5ac;
     --rule: #26333b;
-    --rule-strong: #3b4b55;
+    --rule-strong: #5f6b70;
     --signal: #e0784f;
     --signal-ink: #10161a;
     --steel: #79a8c4;
     --wash: #161f25;
     --band-bg: #1a252d;
     --band-fg: #f4f1e9;
-    --band-rule: #33434d;
+    --band-rule: #68757d;
     --band-muted: #a9b2b8;
     --focus: #e0784f;
   }
@@ -76,16 +76,18 @@
 /* explicit theme switch (also used for verification renders) */
 :root[data-theme="light"] {
   --paper: #f4f1e9; --paper-2: #fbf9f3; --ink: #10161a; --ink-2: #1b242b;
-  --slate: #586470; --rule: #d8d1c1; --rule-strong: #b9b09c;
+  --slate: #586470; --rule: #d8d1c1; --rule-strong: #8a8578;
+  /* rule-strong darkened 2026-12-10 for WCAG 1.4.11 (measured 1.91:1 -> 3.26:1 vs --paper) */
   --signal: #b34422; --signal-ink: #ffffff; --steel: #2f5c78; --wash: #eae4d6;
-  --band-bg: #10161a; --band-fg: #f4f1e9; --band-rule: #2a343b; --band-muted: #a9b2b8;
+  --band-bg: #10161a; --band-fg: #f4f1e9; --band-rule: #636d73; --band-muted: #a9b2b8;
   --focus: #c4512e;
 }
 :root[data-theme="dark"] {
   --paper: #0c1115; --paper-2: #11181d; --ink: #f0ebdd; --ink-2: #e2dccd;
-  --slate: #9aa5ac; --rule: #26333b; --rule-strong: #3b4b55;
+  --slate: #9aa5ac; --rule: #26333b; --rule-strong: #5f6b70;
+  /* rule-strong lightened 2026-12-10 for WCAG 1.4.11 (measured 2.10:1 -> 3.46:1 vs --paper) */
   --signal: #e0784f; --signal-ink: #10161a; --steel: #79a8c4; --wash: #161f25;
-  --band-bg: #1a252d; --band-fg: #f4f1e9; --band-rule: #33434d; --band-muted: #a9b2b8;
+  --band-bg: #1a252d; --band-fg: #f4f1e9; --band-rule: #68757d; --band-muted: #a9b2b8;
   --focus: #e0784f;
 }
 
@@ -411,7 +413,7 @@ section { position: relative; }
 .step + .step { padding-left: 24px; }
 .step .n {
   font-family: var(--font-mono); font-size: 44px; font-weight: 400; line-height: 1;
-  color: var(--rule-strong); letter-spacing: -0.04em; margin-bottom: 20px;
+  color: var(--ink); letter-spacing: -0.04em; margin-bottom: 20px;
 }
 .step h3 { margin: 0 0 10px; font-size: 18px; font-weight: 600; letter-spacing: -0.02em; }
 .step p { margin: 0; font-size: 14.5px; color: var(--slate); line-height: 1.5; }
@@ -452,6 +454,9 @@ section { position: relative; }
   display: flex; flex-direction: column; position: relative;
 }
 .price-card.featured { background: var(--ink); color: var(--paper); border-color: var(--ink); }
+/* secondary text inside the featured card must be relative to the card's own
+   bg (var(--ink)) so it stays legible in BOTH themes. Fixed grays broke in dark
+   mode (measured 1.32:1); these mix the theme paper over ink instead. 2026-12-10 */
 .price-card .tag {
   font-family: var(--font-mono); font-size: 9.5px; letter-spacing: .14em;
   text-transform: uppercase; color: var(--signal); margin-bottom: 18px;
@@ -459,18 +464,18 @@ section { position: relative; }
 .price-card.featured .tag { color: var(--signal); }
 .price-card h3 { margin: 0 0 6px; font-size: 20px; font-weight: 600; letter-spacing: -0.02em; }
 .price-card .sub { margin: 0 0 22px; font-size: 13.5px; color: var(--slate); line-height: 1.45; }
-.price-card.featured .sub { color: #c8cfd4; }
+.price-card.featured .sub { color: color-mix(in srgb, var(--paper) 78%, var(--ink)); }
 .price {
   font-family: var(--font-mono); font-size: 40px; font-weight: 500; letter-spacing: -0.04em;
   line-height: 1; margin-bottom: 6px;
 }
 .price small { display: block; margin-top: 7px; font-size: 11.5px; letter-spacing: .02em; color: var(--slate); font-weight: 400; }
-.price-card.featured .price small { color: #a9b2b8; }
+.price-card.featured .price small { color: color-mix(in srgb, var(--paper) 70%, var(--ink)); }
 .price-card ul { list-style: none; margin: 20px 0 26px; padding: 0; }
 .price-card li {
   position: relative; padding-left: 18px; margin: 8px 0; font-size: 13.5px; line-height: 1.45; color: var(--slate);
 }
-.price-card.featured li { color: #c8cfd4; }
+.price-card.featured li { color: color-mix(in srgb, var(--paper) 80%, var(--ink)); }
 .price-card li::before {
   content: ""; position: absolute; left: 0; top: .58em; width: 7px; height: 1px; background: var(--signal);
 }
@@ -507,7 +512,7 @@ footer { border-top: 1px solid var(--rule); padding: 56px 0 34px; background: va
 .foot-brand .brand { margin-bottom: 16px; }
 .foot-brand .brand-word { font-size: 24px; }
 .foot-brand p { margin: 0; font-size: 13.5px; color: var(--slate); max-width: 34ch; line-height: 1.55; }
-.foot-col h4 {
+.foot-col h3 {
   margin: 0 0 14px; font-family: var(--font-mono); font-size: 9.5px; font-weight: 500;
   letter-spacing: .14em; text-transform: uppercase; color: var(--slate);
 }
@@ -525,15 +530,15 @@ footer { border-top: 1px solid var(--rule); padding: 56px 0 34px; background: va
   background: var(--paper-2); border: 1px solid var(--rule); border-radius: var(--radius);
   padding: 24px 24px 22px;
 }
-.form-card h3 { margin: 0 0 4px; font-size: 20px; font-weight: 600; letter-spacing: -0.02em; }
+.form-card h2 { margin: 0 0 4px; font-size: 20px; font-weight: 600; letter-spacing: -0.02em; }
 .form-card .hint { margin: 0 0 20px; font-size: 12.5px; color: var(--slate); }
 .field { margin-bottom: 13px; }
-.field label {
+.field label, .field .field-note {
   display: block; margin-bottom: 6px; font-family: var(--font-mono); font-size: 9.5px;
   letter-spacing: .12em; text-transform: uppercase; color: var(--slate);
 }
 .field input, .field select, .field textarea {
-  width: 100%; background: var(--paper); border: 1px solid var(--rule);
+  width: 100%; background: var(--paper); border: 1px solid var(--rule-strong);
   border-radius: var(--radius); padding: 11px 12px; font-size: 14.5px; color: var(--ink);
   transition: border-color .15s ease;
 }
