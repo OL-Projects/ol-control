@@ -1,0 +1,730 @@
+{
+ "source": {
+  "file": "assets/services/data/patrickmorin-plomberie-cat1261.csv",
+  "rows": 1791,
+  "priced": 1776,
+  "captured_at_utc": "2026-12-10T19:35:42Z",
+  "captured_at_consensus": true,
+  "categories": [
+   "Plomberie > Chauffe-eau > Accessoires pour chauffe-eau",
+   "Plomberie > Chauffe-eau > Accessoires pour chauffe-eau > Liquidation",
+   "Plomberie > Chauffe-eau > Accessoires pour chauffe-eau > Produits d'ici",
+   "Plomberie > Chauffe-eau > Accessoires pour chauffe-eau > Produits d'ici > Plomberie",
+   "Plomberie > Chauffe-eau > Chauffe-eau électriques",
+   "Plomberie > Chauffe-eau > Chauffe-eau électriques > Liquidation"
+  ],
+  "source_api": [
+   "core.dxpapi.com/api/v1/core/ search_type=category q=1261"
+  ]
+ },
+ "collisions": {
+  "priced_rows": 1776,
+  "distinct_names": 1571,
+  "collision_groups": 113,
+  "rows_in_collisions": 318,
+  "rows_in_collisions_pct": 17.9,
+  "groups_with_spread": 99,
+  "both_stocked": 95,
+  "ratio_median": 1.58,
+  "ratio_p90": 17.05,
+  "ratio_max": 63.28,
+  "wrong_id": {
+   "qty": 10,
+   "name": "bouchon en plastique pex 1 2 po",
+   "brand": "AQUADYNAMIC",
+   "cheap_pid": "2940557",
+   "dear_pid": "2940575",
+   "cheap_unit": 0.79,
+   "dear_unit": 49.99,
+   "cheap_total": 7.9,
+   "dear_total": 499.9,
+   "delta": 492.0,
+   "ratio": 63.28,
+   "display": "Bouchon en plastique pex, 1/2 po"
+  },
+  "by_brand": [
+   {
+    "brand": "PLUMBEEZE",
+    "groups": 27
+   },
+   {
+    "brand": "MOEN",
+    "groups": 27
+   },
+   {
+    "brand": "AQUA-DYNAMIC",
+    "groups": 15
+   },
+   {
+    "brand": "BOSHART",
+    "groups": 10
+   },
+   {
+    "brand": "AQUADYNAMIC",
+    "groups": 5
+   },
+   {
+    "brand": "OATEY",
+    "groups": 3
+   }
+  ],
+  "max_examples": [
+   {
+    "ratio": 63.28,
+    "brand": "AQUADYNAMIC",
+    "name": "bouchon en plastique pex 1 2 po",
+    "display": "Bouchon en plastique pex, 1/2 po",
+    "items": [
+     {
+      "pid": "2940557",
+      "price": 0.79,
+      "inv": 79,
+      "title": "Bouchon en plastique pex, 1/2 po",
+      "url": "https://patrickmorin.com/fr/bouchon-en-plastique-pex-1-2-po-2940557"
+     },
+     {
+      "pid": "2940575",
+      "price": 49.99,
+      "inv": 2,
+      "title": "Bouchon en plastique pex, 1/2 po",
+      "url": "https://patrickmorin.com/fr/bouchon-en-plastique-pex-1-2-po-2940575"
+     }
+    ]
+   },
+   {
+    "ratio": 44.03,
+    "brand": "AQUADYNAMIC",
+    "name": "coude en plastique pex 90 1 2 po",
+    "display": "Coude en plastique pex 90°, 1/2 po",
+    "items": [
+     {
+      "pid": "2940544",
+      "price": 1.09,
+      "inv": 57,
+      "title": "Coude en plastique pex 90°, 1/2 po",
+      "url": "https://patrickmorin.com/fr/coude-en-plastique-pex-90-1-2-po-2940544"
+     },
+     {
+      "pid": "2940568",
+      "price": 47.99,
+      "inv": 7,
+      "title": "Coude en plastique pex 90°, 1/2 po",
+      "url": "https://patrickmorin.com/fr/coude-en-plastique-pex-90-1-2-po-2940568"
+     }
+    ]
+   },
+   {
+    "ratio": 34.16,
+    "brand": "AQUADYNAMIC",
+    "name": "manchon en plastique pex 1 2 po",
+    "display": "Manchon en plastique pex, 1/2 po",
+    "items": [
+     {
+      "pid": "2940541",
+      "price": 0.79,
+      "inv": 49,
+      "title": "Manchon en plastique pex, 1/2 po",
+      "url": "https://patrickmorin.com/fr/manchon-en-plastique-pex-1-2-po-2940541"
+     },
+     {
+      "pid": "2940566",
+      "price": 26.99,
+      "inv": 2,
+      "title": "Manchon en plastique pex, 1/2 po",
+      "url": "https://patrickmorin.com/fr/manchon-en-plastique-pex-1-2-po-2940566"
+     }
+    ]
+   },
+   {
+    "ratio": 30.29,
+    "brand": "AQUA-DYNAMIC",
+    "name": "adaptateur coude 45 en cuivre 1 2 po",
+    "display": "Adaptateur coude 45° en cuivre, 1/2 po",
+    "items": [
+     {
+      "pid": "1424072",
+      "price": 0.99,
+      "inv": 46,
+      "title": "Adaptateur coude 45° en cuivre, 1/2 po",
+      "url": "https://patrickmorin.com/fr/adaptateur-coude-45-en-cuivre-1-2-po-1424072"
+     },
+     {
+      "pid": "0030257",
+      "price": 29.99,
+      "inv": 1,
+      "title": "Adaptateur coude 45° en cuivre, 1/2 po",
+      "url": "https://patrickmorin.com/fr/adaptateur-coude-45-en-cuivre-1-2-po-0030257"
+     }
+    ]
+   },
+   {
+    "ratio": 28.97,
+    "brand": "AQUA-DYNAMIC",
+    "name": "adaptateur manchon en cuivre 1 2 po",
+    "display": "Adaptateur manchon en cuivre, 1/2 po",
+    "items": [
+     {
+      "pid": "1424001",
+      "price": 0.69,
+      "inv": 146,
+      "title": "Adaptateur manchon en cuivre, 1/2 po",
+      "url": "https://patrickmorin.com/fr/adaptateur-manchon-en-cuivre-1-2-po-1424001"
+     },
+     {
+      "pid": "0030256",
+      "price": 19.99,
+      "inv": 3,
+      "title": "Adaptateur manchon en cuivre, 1/2 po",
+      "url": "https://patrickmorin.com/fr/adaptateur-manchon-en-cuivre-1-2-po-0030256"
+     }
+    ]
+   },
+   {
+    "ratio": 22.83,
+    "brand": "AQUADYNAMIC",
+    "name": "t en plastique pex 3 4 po",
+    "display": "T en plastique pex, 3/4 po",
+    "items": [
+     {
+      "pid": "2940550",
+      "price": 2.19,
+      "inv": 11,
+      "title": "T en plastique pex, 3/4 po",
+      "url": "https://patrickmorin.com/fr/t-en-plastique-pex-3-4-po-2940550"
+     },
+     {
+      "pid": "2940574",
+      "price": 49.99,
+      "inv": 0,
+      "title": "T en plastique pex, 3/4 po",
+      "url": "https://patrickmorin.com/fr/t-en-plastique-pex-3-4-po-2940574"
+     }
+    ]
+   },
+   {
+    "ratio": 21.51,
+    "brand": "AQUA-DYNAMIC",
+    "name": "adaptateur capuchon en cuivre 1 2 po",
+    "display": "Adaptateur capuchon en cuivre, 1/2 po",
+    "items": [
+     {
+      "pid": "1424100",
+      "price": 0.79,
+      "inv": 78,
+      "title": "Adaptateur capuchon en cuivre, 1/2 po",
+      "url": "https://patrickmorin.com/fr/adaptateur-capuchon-en-cuivre-1-2-po-1424100"
+     },
+     {
+      "pid": "0030260",
+      "price": 16.99,
+      "inv": 2,
+      "title": "Adaptateur capuchon en cuivre, 1/2 po",
+      "url": "https://patrickmorin.com/fr/adaptateur-capuchon-en-cuivre-1-2-po-0030260"
+     }
+    ]
+   },
+   {
+    "ratio": 18.82,
+    "brand": "AQUA-DYNAMIC",
+    "name": "adaptateur coude 90 pex laiton 3 4 po",
+    "display": "Adaptateur coude 90°, pex, laiton, 3/4 po",
+    "items": [
+     {
+      "pid": "2940478",
+      "price": 2.39,
+      "inv": 94,
+      "title": "Adaptateur coude 90°- pex, laiton, 3/4 po",
+      "url": "https://patrickmorin.com/fr/adaptateur-coude-90-pex-laiton-3-4-po-2940478"
+     },
+     {
+      "pid": "2940525",
+      "price": 44.99,
+      "inv": 2,
+      "title": "Adaptateur coude 90°, pex, laiton, 3/4 po",
+      "url": "https://patrickmorin.com/fr/adaptateur-coude-90-pex-laiton-3-4-po-2940525"
+     }
+    ]
+   }
+  ]
+ },
+ "length": {
+  "rows_with_length": 123,
+  "groups": 23,
+  "ratio_median": 1.128,
+  "ratio_max": 1.657,
+  "ratio_min": 1.0,
+  "groups_flat": 2,
+  "longest_cheapest": 14,
+  "longest_cheapest_pct": 60.9,
+  "longest_priciest": 7,
+  "groups_measured": 23,
+  "examples": [
+   {
+    "ratio": 1.66,
+    "brand": "BOW",
+    "name": "tuyau abs 3 po",
+    "display": "Tuyau ABS, 3 po x 3 pi",
+    "items": [
+     {
+      "pid": "ABS3",
+      "price": 34.99,
+      "ft": 12.0,
+      "per_ft": 2.9158,
+      "title": "Tuyau ABS, 3 po X 12 pi"
+     },
+     {
+      "pid": "ABS303",
+      "price": 14.39,
+      "ft": 3.0,
+      "per_ft": 4.7967,
+      "title": "Tuyau ABS, 3 po x 3 pi"
+     },
+     {
+      "pid": "ABS306",
+      "price": 28.99,
+      "ft": 6.0,
+      "per_ft": 4.8317,
+      "title": "Tuyau ABS, 3 po x 6 pi"
+     }
+    ]
+   },
+   {
+    "ratio": 1.61,
+    "brand": "BOW",
+    "name": "tuyau abs 2 po",
+    "display": "Tuyau ABS, 2 po x 6 pi",
+    "items": [
+     {
+      "pid": "ABS2",
+      "price": 18.39,
+      "ft": 12.0,
+      "per_ft": 1.5325,
+      "title": "Tuyau ABS, 2 po X 12 pi"
+     },
+     {
+      "pid": "ABS206",
+      "price": 14.19,
+      "ft": 6.0,
+      "per_ft": 2.365,
+      "title": "Tuyau ABS, 2 po x 6 pi"
+     },
+     {
+      "pid": "ABS203",
+      "price": 7.39,
+      "ft": 3.0,
+      "per_ft": 2.4633,
+      "title": "Tuyau ABS, 2 po x 3 pi"
+     }
+    ]
+   },
+   {
+    "ratio": 1.5,
+    "brand": "BOW",
+    "name": "tuyau abs 4 po",
+    "display": "Tuyau ABS, 4 po X 12 pi",
+    "items": [
+     {
+      "pid": "ABS4",
+      "price": 51.99,
+      "ft": 12.0,
+      "per_ft": 4.3325,
+      "title": "Tuyau ABS, 4 po X 12 pi"
+     },
+     {
+      "pid": "ABS403",
+      "price": 19.49,
+      "ft": 3.0,
+      "per_ft": 6.4967,
+      "title": "Tuyau ABS, 4 po x 3 pi"
+     }
+    ]
+   },
+   {
+    "ratio": 1.49,
+    "brand": "BOW",
+    "name": "tuyau abs 1 1 2 po",
+    "display": "Tuyau ABS, 1 1/2 po x 3 pi",
+    "items": [
+     {
+      "pid": "ABS112",
+      "price": 13.09,
+      "ft": 12.0,
+      "per_ft": 1.0908,
+      "title": "Tuyau ABS, 1 1/2 po X 12 pi"
+     },
+     {
+      "pid": "ABS11203",
+      "price": 4.89,
+      "ft": 3.0,
+      "per_ft": 1.63,
+      "title": "Tuyau ABS, 1 1/2 po x 3 pi"
+     }
+    ]
+   },
+   {
+    "ratio": 1.36,
+    "brand": "BOW",
+    "name": "tuyau superpex 1 2 po",
+    "display": "Tuyau superpex, 1/2 po x 10 pi",
+    "items": [
+     {
+      "pid": "1159179",
+      "price": 32.99,
+      "ft": 100.0,
+      "per_ft": 0.3299,
+      "title": "Tuyau superpex, 1/2 po x 100 pi"
+     },
+     {
+      "pid": "1159176",
+      "price": 4.49,
+      "ft": 10.0,
+      "per_ft": 0.449,
+      "title": "Tuyau superpex, 1/2 po x 10 pi"
+     }
+    ]
+   },
+   {
+    "ratio": 1.32,
+    "brand": "GREAT LAKES COPPER",
+    "name": "tuyau type l en cuivre 1 2 po",
+    "display": "Tuyau type L en cuivre, 1/2 po x 12 pi",
+    "items": [
+     {
+      "pid": "COPL1212",
+      "price": 64.99,
+      "ft": 12.0,
+      "per_ft": 5.4158,
+      "title": "Tuyau type L en cuivre, 1/2 po x 12 pi"
+     },
+     {
+      "pid": "0144801",
+      "price": 214.0,
+      "ft": 30.0,
+      "per_ft": 7.1333,
+      "title": "Tuyau type L en cuivre, 1/2 po x 30 pi"
+     }
+    ]
+   },
+   {
+    "ratio": 1.19,
+    "brand": "(none)",
+    "name": "tuyau en poly 75psi 3 4 po",
+    "display": "Tuyau en poly, 75psi, 3/4 po x 400 pi",
+    "items": [
+     {
+      "pid": "0068014",
+      "price": 154.99,
+      "ft": 400.0,
+      "per_ft": 0.3875,
+      "title": "Tuyau en poly, 75psi, 3/4 po x 400 pi"
+     },
+     {
+      "pid": "0068013",
+      "price": 45.99,
+      "ft": 100.0,
+      "per_ft": 0.4599,
+      "title": "Tuyau en poly, 75psi, 3/4 po x 100 pi"
+     }
+    ]
+   },
+   {
+    "ratio": 1.18,
+    "brand": "(none)",
+    "name": "tuyau en poly 100psi 1 2 po",
+    "display": "Tuyau en poly, 100psi, 1/2 po x 400 pi",
+    "items": [
+     {
+      "pid": "0068024",
+      "price": 134.99,
+      "ft": 400.0,
+      "per_ft": 0.3375,
+      "title": "Tuyau en poly, 100psi, 1/2 po x 400 pi"
+     },
+     {
+      "pid": "0068023",
+      "price": 39.99,
+      "ft": 100.0,
+      "per_ft": 0.3999,
+      "title": "Tuyau en poly, 100psi, 1/2 po x 100 pi"
+     }
+    ]
+   }
+  ]
+ },
+ "baskets": [
+  {
+   "name": "tuyau de drain simple paroi perforee flexible 4 po",
+   "brand": "ADS HANCOR",
+   "pids": [
+    "DRAIN415",
+    "DRAIN43",
+    "DRAIN430",
+    "DRAIN445",
+    "DRAIN475"
+   ],
+   "sizes": {
+    "10.0": 8.99,
+    "50.0": 42.99,
+    "100.0": 93.99,
+    "150.0": 124.99,
+    "250.0": 209.99
+   },
+   "need_ft": 50.0,
+   "all_smallest": {
+    "ft": 10.0,
+    "count": 5,
+    "cost": 44.95
+   },
+   "all_largest": {
+    "ft": 250.0,
+    "count": 1,
+    "cost": 209.99
+   },
+   "cheapest": {
+    "cost": 42.99,
+    "counts": {
+     "50.0": 1
+    },
+    "delivered": 50.0
+   },
+   "premium_smallest_only_pct": 4.6,
+   "premium_largest_only_pct": 388.5,
+   "mixed_basket_wins": true
+  },
+  {
+   "name": "tuyau superpex 3 4 po",
+   "brand": "BOW",
+   "pids": [
+    "1159180",
+    "1159182"
+   ],
+   "sizes": {
+    "10.0": 6.99,
+    "100.0": 59.99
+   },
+   "need_ft": 50.0,
+   "all_smallest": {
+    "ft": 10.0,
+    "count": 5,
+    "cost": 34.95
+   },
+   "all_largest": {
+    "ft": 100.0,
+    "count": 1,
+    "cost": 59.99
+   },
+   "cheapest": {
+    "cost": 34.95,
+    "counts": {
+     "10.0": 5
+    },
+    "delivered": 50.0
+   },
+   "premium_smallest_only_pct": 0.0,
+   "premium_largest_only_pct": 71.6,
+   "mixed_basket_wins": false
+  },
+  {
+   "name": "tuyau en poly 75psi 1 2 po",
+   "brand": "(none)",
+   "pids": [
+    "0068011",
+    "0068012"
+   ],
+   "sizes": {
+    "100.0": 30.99,
+    "400.0": 124.99
+   },
+   "need_ft": 500.0,
+   "all_smallest": {
+    "ft": 100.0,
+    "count": 5,
+    "cost": 154.95
+   },
+   "all_largest": {
+    "ft": 400.0,
+    "count": 2,
+    "cost": 249.98
+   },
+   "cheapest": {
+    "cost": 154.95,
+    "counts": {
+     "100.0": 5
+    },
+    "delivered": 500.0
+   },
+   "premium_smallest_only_pct": 0.0,
+   "premium_largest_only_pct": 61.3,
+   "mixed_basket_wins": false
+  },
+  {
+   "name": "tuyau en poly 100psi 3 4 po",
+   "brand": "(none)",
+   "pids": [
+    "0068025",
+    "0068026"
+   ],
+   "sizes": {
+    "100.0": 54.99,
+    "400.0": 187.99
+   },
+   "need_ft": 500.0,
+   "all_smallest": {
+    "ft": 100.0,
+    "count": 5,
+    "cost": 274.95
+   },
+   "all_largest": {
+    "ft": 400.0,
+    "count": 2,
+    "cost": 375.98
+   },
+   "cheapest": {
+    "cost": 242.98,
+    "counts": {
+     "100.0": 1,
+     "400.0": 1
+    },
+    "delivered": 500.0
+   },
+   "premium_smallest_only_pct": 13.2,
+   "premium_largest_only_pct": 54.7,
+   "mixed_basket_wins": true
+  },
+  {
+   "name": "tuyau en poly 100psi 1 2 po",
+   "brand": "(none)",
+   "pids": [
+    "0068023",
+    "0068024"
+   ],
+   "sizes": {
+    "100.0": 39.99,
+    "400.0": 134.99
+   },
+   "need_ft": 500.0,
+   "all_smallest": {
+    "ft": 100.0,
+    "count": 5,
+    "cost": 199.95
+   },
+   "all_largest": {
+    "ft": 400.0,
+    "count": 2,
+    "cost": 269.98
+   },
+   "cheapest": {
+    "cost": 174.98,
+    "counts": {
+     "100.0": 1,
+     "400.0": 1
+    },
+    "delivered": 500.0
+   },
+   "premium_smallest_only_pct": 14.3,
+   "premium_largest_only_pct": 54.3,
+   "mixed_basket_wins": true
+  },
+  {
+   "name": "tuyau en poly 75psi 3 4 po",
+   "brand": "(none)",
+   "pids": [
+    "0068013",
+    "0068014"
+   ],
+   "sizes": {
+    "100.0": 45.99,
+    "400.0": 154.99
+   },
+   "need_ft": 500.0,
+   "all_smallest": {
+    "ft": 100.0,
+    "count": 5,
+    "cost": 229.95
+   },
+   "all_largest": {
+    "ft": 400.0,
+    "count": 2,
+    "cost": 309.98
+   },
+   "cheapest": {
+    "cost": 200.98,
+    "counts": {
+     "100.0": 1,
+     "400.0": 1
+    },
+    "delivered": 500.0
+   },
+   "premium_smallest_only_pct": 14.4,
+   "premium_largest_only_pct": 54.2,
+   "mixed_basket_wins": true
+  },
+  {
+   "name": "tuyau superpex 1 2 po",
+   "brand": "BOW",
+   "pids": [
+    "1159176",
+    "1159179"
+   ],
+   "sizes": {
+    "10.0": 4.49,
+    "100.0": 32.99
+   },
+   "need_ft": 50.0,
+   "all_smallest": {
+    "ft": 10.0,
+    "count": 5,
+    "cost": 22.45
+   },
+   "all_largest": {
+    "ft": 100.0,
+    "count": 1,
+    "cost": 32.99
+   },
+   "cheapest": {
+    "cost": 22.45,
+    "counts": {
+     "10.0": 5
+    },
+    "delivered": 50.0
+   },
+   "premium_smallest_only_pct": 0.0,
+   "premium_largest_only_pct": 46.9,
+   "mixed_basket_wins": false
+  },
+  {
+   "name": "tuyau abs 1 1 2 po",
+   "brand": "BOW",
+   "pids": [
+    "ABS112",
+    "ABS11203"
+   ],
+   "sizes": {
+    "3.0": 4.89,
+    "12.0": 13.09
+   },
+   "need_ft": 15.0,
+   "all_smallest": {
+    "ft": 3.0,
+    "count": 5,
+    "cost": 24.45
+   },
+   "all_largest": {
+    "ft": 12.0,
+    "count": 2,
+    "cost": 26.18
+   },
+   "cheapest": {
+    "cost": 17.98,
+    "counts": {
+     "3.0": 1,
+     "12.0": 1
+    },
+    "delivered": 15.0
+   },
+   "premium_smallest_only_pct": 36.0,
+   "premium_largest_only_pct": 45.6,
+   "mixed_basket_wins": true
+  }
+ ]
+}

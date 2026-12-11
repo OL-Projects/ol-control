@@ -1,0 +1,25 @@
+code,desc,qty,unit,basis,source,status
+D-01,Sawcut existing asphalt/sidewalk at the trench line,,m,run of the new conduit route; not dimensioned anywhere in the drawing set,C-01 TRAIT DE SCIE,open
+D-02,Remove and reinstate pavement markings near EV cables,,m2,"markings extent drawn, not dimensioned",C-01 MARQUAGES PROPOSÉS,open
+D-03,Remove and reinstall sign posts in place,,no,"count drawn as symbols on C-01, no schedule",C-01 SIGNALISATIONS À ENLEVER,open
+D-04,Protect existing lamp posts during work,,no,"2 lamp posts are annotated ""LAMPADAIRE À PROTÉGER""; protection, not a quantity",C-01,open
+D-05,Existing EV charging station to be removed (démolition),,no,"E-01 site plan / demolition names an existing charging station ""À ENLEVER""; count not legible in the vector layer",E-01 PLAN D'IMPLANTATION - DÉMOLITION,open
+D-06,Remove existing cables,,m,run not dimensioned,E-01 BASEMENT LEVEL PLAN,open
+N-01,Concrete bases for the charging stations (new),,no,"C-01 calls for ""BASES DE BÉTON POUR BORNE DE RECHARGE""; the E-01 callout states ONE DUO station is installed, so the base count follows the station count (1 duo = 2 pedestal bases) — confirm against C-02, which is not in the issued set",C-01 + E-01 callout,open
+N-02,"Concrete pedestal pad, each base",764,mm,pad outline measured on E-01 detail 1 (1:20): 108.3 pt = 764 mm square (2600 cm2),E-01 detail 1,derived
+N-03,"Steel bollards, galvanised HSS 68.3x6.35 filled with 35 MPa concrete on 400 mm sonotube",4,no,"C-01 annotation ""BOLLARDS (x4)"" — written twice, both times (x4)",C-01,quoted
+N-04,"Monolithic sidewalk, reconstructed at each base",,m2,"area drawn, not dimensioned; thickness 150 mm per C-02 detail (sheet not issued)",C-01 TROTOIR MONOLITHE,open
+N-05,Repair foundations and paving,,m2,"extent drawn, not dimensioned",C-01 FONDATIONS ET PAVAGE REFAITS,open
+N-06,Hydraulic grass seeding / lawn reinstatement,,m2,"extent drawn, not dimensioned",C-01 ENSEMENCEMENT HYDRAULIQUE,open
+N-07,"Asphalt reinstatement over the trench (single coat EB-10S PG-58-28, 60 mm)",,m2,trench run x trench width; neither is dimensioned in the issued set,C-01/C-02 detail + spec 26 05 00 §2.2,open
+N-08,"Underground PVC conduit, direct burial (4 new branch runs + site runs)",,m,"conduit run length is not dimensioned; the count of runs is 4 (E-01: ""4 NOUVELLES DÉRIVATIONS"" in 50 mm PVC)",E-01 + spec 33 65 76,open
+N-09,"PVC pull box 460x460x100 mm, NEMA 3R, at each station",,no,"E-01 detail shows the pull box; count = one per station run, not scheduled",E-01,open
+N-10,"New distribution panel A-S1-L2NX, 120/208 V 3ph 4W 225 A, 24 ckt (25.2 kW connected)",1,no,single panel on E-01 single-line diagram,E-01,quoted
+N-11,"Dry-type transformer 600-120/208 V, 45 kVA",1,no,single transformer on E-01,E-01,quoted
+N-12,New 100 A 3P breaker in existing Eaton PRL4 panel A-S1-D6N1 (65 kA),1,no,E-01 note 1,E-01,quoted
+N-13,"Feeder 4x(2#4 + 1#6 V) in 50 mm PVC, transformer to panel",1,run,single feeder run on E-01; length not dimensioned,E-01,open
+N-14,"Branch circuit 2x(2#4 + 1#6 V) in 50 mm PVC, panel to each station outlet",4,runs,"E-01: ""4 NOUVELLES DÉRIVATIONS"" to 4 outlets (two outlets per duo station)",E-01,quoted
+N-15,"Fused disconnect switch 60 A, F-60A",,no,E-01 shows the disconnect at the panel and at the basement level; count not scheduled,E-01,open
+N-16,Duo charging station (OWNER SUPPLIED — exclude from bid),,no,excluded by spec 01 11 00 §1.4; carried here so the exclusion is auditable,spec 01 11 00,excluded
+N-17,Wall penetrations: core + seal (25 mm malleable sealant each side),,no,"E-01 ""PERCEMENT ET SCELLEMENT DE LA CLOISON""; count not scheduled",E-01 + spec 26 05 00 §2.6,open
+N-18,Hazardous-material controls: lead paint on select components in the work area,,forfait,"Lead-containing paint present on select building components in the work area; the HMS does not quantify the extent and no abatement schedule is issued, so this line cannot be priced from the documents",ITT SI9 + Appendix A HMS,open

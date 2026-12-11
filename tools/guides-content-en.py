@@ -99,6 +99,7 @@ cost {_m(cc["cost"], "en", 2)} — {_f(cc["premium_pct"], "en", 1)}% more for 60
 the truck. Fourteen cut lengths cost {_m(a["cost"], "en", 2)}, {_f(a["premium_pct"], "en", 1)}% more,
 and add nine extra fittings. The purchase quantity is a decision, and a decision gets written
 down.</p>
+<p class="lg-note">One product is one example: <a href="/en/specimens/package-length-cost.html">23 controlled length groups from the same capture</a> show the longest package is cheapest per foot only 61% of the time, and buying only the largest package can cost 388% more than the mixed basket.</p>
 </section>
 
 <section class="lg-sec">
@@ -150,6 +151,7 @@ in an occupied building. It also says nothing about the price of things that loo
 fitting; it finds <em>a</em> fitting. That is the subject of the next guide: an estimate is built on
 ids and dates, not on words.</p>
 <p><a href="/en/guides/estimating.html">Guide: five lines, one date, one range &rarr;</a></p>
+<p class="lg-note">The full measurement behind that one pair: <a href="/en/specimens/catalogue-name-collisions.html">113 name collisions in the same 1,791-SKU capture</a>, up to 63.3× apart, both products in stock.</p>
 </section>
 
 <section class="lg-sec">
@@ -253,6 +255,7 @@ line. That is more than the entire materials total of the bathroom group in the 
 the rule is mechanical: <strong>price by product id, and print the id on the estimate
 line</strong>. The client can then call the supplier with the right number, which is what makes a
 line verifiable.</p>
+<p class="lg-note">This is not one pair: <a href="/en/specimens/catalogue-name-collisions.html">113 names in the same capture cover two or more different products</a>, 17.9% of the priced catalogue, up to 63.3× apart.</p>
 </section>
 
 <section class="lg-sec">

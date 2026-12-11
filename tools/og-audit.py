@@ -73,6 +73,14 @@ ARTICLES = {
     # measured 2026-12-11T02:03:42Z run 48695105505).
     "en/specimens/chambly-roof-takeoff.html": "guides-takeoff-en",
     "specimens/prise-de-quantites-chambly-toiture.html": "guides-takeoff-fr",
+    # site-0177: two catalogue-measurement specimens, each with its own card
+    # (tools/build-catalogue-articles.py, tools/og-cards.py spec-collisions-en /
+    # spec-package-en). EN-only — no FR sibling exists, same policy as price-data.
+    "en/specimens/catalogue-name-collisions.html": "spec-collisions-en",
+    "en/specimens/package-length-cost.html": "spec-package-en",
+    # site-0212: the EV-charger specimen on a live federal tender had no head
+    # metadata at all (12 findings) and would have refused every deploy.
+    "en/specimens/ev-charger-takeoff-1000273230.html": "spec-ev-charger-en",
 }
 
 

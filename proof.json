@@ -1,7 +1,7 @@
 {
  "schema": "ol.control.proof/1",
- "build": "2dbcd539b6e5",
- "generated": "2026-12-11T21:33:39Z",
+ "build": "49d4d2e5a77f",
+ "generated": "2026-12-11T23:03:43Z",
  "algorithm": "sha256",
  "note": "Recomputed in the visitor's browser and in CI. A mismatch is a refusal, not a warning.",
  "files": [
@@ -59,6 +59,21 @@
    "path": "assets/services/capability.json",
    "sha256": "17d5cfd1b967aeb1e3e6d65a46bd885a590a16fa0778fd3828db757472c50443",
    "bytes": 6146
+  },
+  {
+   "path": "assets/services/data/catalogue-name-collisions.csv",
+   "sha256": "bd5d3093ebc56b7bbe084f0bb6639b7932b35d773a803904e79f2db5b0084061",
+   "bytes": 64154
+  },
+  {
+   "path": "assets/services/data/catalogue-package-length.csv",
+   "sha256": "10c43a31002acc4f366d38ff974dc3524116ce7768e38e6ae691fb3b0c823a1a",
+   "bytes": 6634
+  },
+  {
+   "path": "assets/services/data/catalogue-stats.json",
+   "sha256": "904ff41206faf258c6255a197e56877f1c4645afdc7c9357a2fa4acf449cd9ca",
+   "bytes": 15528
   },
   {
    "path": "assets/services/data/loi96-2026-11-30.json",
@@ -216,6 +231,21 @@
    "bytes": 38310
   },
   {
+   "path": "assets/v2/brand/og/spec-collisions-en.png",
+   "sha256": "0cce79a130a38ee69870ab0e46d3cdf4a3996b38b3c81a3a9274121fe056fa41",
+   "bytes": 38378
+  },
+  {
+   "path": "assets/v2/brand/og/spec-ev-charger-en.png",
+   "sha256": "73ad7bd59b4e5574890b09c7c3900b9130bfea3e144341c8917fbd38b29d51d8",
+   "bytes": 47367
+  },
+  {
+   "path": "assets/v2/brand/og/spec-package-en.png",
+   "sha256": "7e69ec612b10235f4bb4376cf1bfa53c7c440fcc2c953f37b3496e1a2646c7b9",
+   "bytes": 56563
+  },
+  {
    "path": "assets/v2/brand/og-1200x630.png",
    "sha256": "d6b7ad83f2e3d0115ca26e0dc415fa5ff72da69e727f740299d3d87647964a0e",
    "bytes": 57107
@@ -297,8 +327,8 @@
   },
   {
    "path": "en/guides/estimating.html",
-   "sha256": "0315f1f389188a20eddadd0dc506bd055152ebc39bbe76eccdc4bf4dc9a089d1",
-   "bytes": 20424
+   "sha256": "3c3a8030d30d2fb4586f0aa895ca555554b7e120db7b665188d6b8a522fde16b",
+   "bytes": 20647
   },
   {
    "path": "en/guides/index.html",
@@ -312,8 +342,8 @@
   },
   {
    "path": "en/guides/takeoff.html",
-   "sha256": "26acd8b0120dcb2c6fede744e40bdcbc900c5172eaa03c1a529f4b29ad773d88",
-   "bytes": 23435
+   "sha256": "aab81599fc7c91a28fcbfff7f021fe23fd2c69e82ca923b3c654d04f2070fa4f",
+   "bytes": 23955
   },
   {
    "path": "en/index.html",
@@ -337,8 +367,8 @@
   },
   {
    "path": "en/proof.html",
-   "sha256": "d0c6ed7895c751a098b177066280ab5825cd6ee4683559c25c4d4503c310a331",
-   "bytes": 40870
+   "sha256": "c6ecd137d1ac4d0c1551c5c4486ae40cc0b4288aff9b2cfe57b0ccb9802cfaef",
+   "bytes": 40975
   },
   {
    "path": "en/services/a11y-remediate.html",
@@ -352,8 +382,8 @@
   },
   {
    "path": "en/services/agent.html",
-   "sha256": "2652cfa1dff339cad592fe161082e6478e8310e39874e3766c948a8556287c77",
-   "bytes": 17431
+   "sha256": "3c7d26e5a66ea48255e56d6cf0afda5091341af33efa1b09ce01408cae1cb791",
+   "bytes": 17436
   },
   {
    "path": "en/services/carnet.html",
@@ -367,8 +397,8 @@
   },
   {
    "path": "en/services/estimate.html",
-   "sha256": "e8f383c31f0cee29e17368c21c4898f6706771a819029d3897175266d4f77eff",
-   "bytes": 16082
+   "sha256": "ecd3ea50813ae4961f5e8d98dd904812061e58d82ce46f70b9931ce79a8bb1e2",
+   "bytes": 16085
   },
   {
    "path": "en/services/fix-pdf.html",
@@ -377,8 +407,8 @@
   },
   {
    "path": "en/services/index.html",
-   "sha256": "eb13e1c37b55d2ffdfe887c6e9012745cc342157e4022d8f7bdd3b8882579872",
-   "bytes": 40426
+   "sha256": "a07dfa2fab4d0c49b55858d12f10bca508f0c6bd755293276961973fe26901b3",
+   "bytes": 40536
   },
   {
    "path": "en/services/intel.html",
@@ -397,8 +427,8 @@
   },
   {
    "path": "en/services/ops-audit.html",
-   "sha256": "31d27113e70d27565925d70d59536eab93acc95a57e6894ca023270c01471c6d",
-   "bytes": 18014
+   "sha256": "f3b91de05967ba86392287a375970505eea4889f53d760cd85a9e0c031094484",
+   "bytes": 18017
   },
   {
    "path": "en/services/pay.html",
@@ -434,6 +464,11 @@
    "path": "en/specimens/chambly-roof-takeoff.html",
    "sha256": "00ff95221f8e09c5db9959a867b3165ce7f0069237914d239748a9221bef9527",
    "bytes": 26929
+  },
+  {
+   "path": "en/specimens/ev-charger-takeoff-1000273230.html",
+   "sha256": "cd8c5c67bff666a723c31be4b5dd05e419690870af771af3ef4bb7472201f3d5",
+   "bytes": 17604
   },
   {
    "path": "en/specimens/package-length-cost.html",
@@ -512,8 +547,8 @@
   },
   {
    "path": "preuves.html",
-   "sha256": "6ab289bde13f25c922a216097612ab217c37c4741c2d093ea409e28af7aeca0d",
-   "bytes": 41812
+   "sha256": "054a1ebca52c3c549d02a5cb8d2932546b1ea33b64df0200b4ec7e71080270fd",
+   "bytes": 41917
   },
   {
    "path": "privacy.html",
@@ -627,13 +662,18 @@
   },
   {
    "path": "sitemap.xml",
-   "sha256": "e7bee0dff86e53629e3a34f90e6fb4b6b68e79e2dbe0338780b1b9c65ab76eba",
-   "bytes": 9475
+   "sha256": "f74b8ee9e33cd7526b16563224bbce4a90293f0c0f877e6b8f260daac6584c53",
+   "bytes": 9998
   },
   {
    "path": "specimens/chambly-roof-takeoff.csv",
    "sha256": "77084c9e83cdfccb92f002956d15c27feffaeea84add689a753e047321e9fa68",
    "bytes": 7222
+  },
+  {
+   "path": "specimens/ev-charger-takeoff-1000273230.csv",
+   "sha256": "3b6e6ce8fecff9b4ae116551d5be0f4302adf6030a90eabb52c27cbc05ba9f07",
+   "bytes": 4043
   },
   {
    "path": "specimens/prise-de-quantites-chambly-toiture.html",
@@ -652,8 +692,18 @@
   },
   {
    "path": "status.json",
-   "sha256": "2f16c02f8edc8a9a4f105130ab34255359b87524de42af1af0aafc6a4ede875a",
+   "sha256": "edf4ade35f8ec3c026ff81d72861002366123cb74934661c40ee1be2bd9baefd",
    "bytes": 1543
+  },
+  {
+   "path": "tools/_explore-catalogue2.py",
+   "sha256": "f0547a49d2eadf48c75cb9ebd18421b57153a6f55c11cac0fb75091c7c89ea59",
+   "bytes": 3462
+  },
+  {
+   "path": "tools/_explore-catalogue3.py",
+   "sha256": "7e098a02db6dae973361f3e8474b1ad834e2ae4b028e34a1a193c505702e0f29",
+   "bytes": 2431
   },
   {
    "path": "tools/a11y-audit.py",
@@ -711,6 +761,11 @@
    "bytes": 23221
   },
   {
+   "path": "tools/catalogue-stats.py",
+   "sha256": "f3f2bf2989f4ab7deabf58a936770ec3c1df9f6f790b68b780f9e763e8b595a2",
+   "bytes": 12244
+  },
+  {
    "path": "tools/check-no-retired-host.py",
    "sha256": "cbeddcec74b92c003a311ec29126afa41308f447d98660f65dd4611b165ff2d6",
    "bytes": 3324
@@ -727,8 +782,8 @@
   },
   {
    "path": "tools/guides-content-en.py",
-   "sha256": "91e6aa785578f8937ce6cb7c974bc5d7cae7caf463cc92dae5e4d3a4f43b80b5",
-   "bytes": 28298
+   "sha256": "bff7d11c7daf7148ab920a5986170bdda7be6cec5779cc104e70ad9e9ff760ca",
+   "bytes": 29041
   },
   {
    "path": "tools/guides-content-fr.py",
@@ -747,13 +802,13 @@
   },
   {
    "path": "tools/og-audit.py",
-   "sha256": "6f305694e5efbfc89f25453d3e6ba9d41ba66eaf2d6c7002426b42a811215898",
-   "bytes": 10483
+   "sha256": "6840d9b3bf0aec15fa3753bc371d6341555bd1ed745978a62f8b9b8bb4bb49cb",
+   "bytes": 11091
   },
   {
    "path": "tools/og-cards.py",
-   "sha256": "f3d31a608d1fec160c6c40d973cf8bb6ab58d069086c1410dcf215c053da5e00",
-   "bytes": 20446
+   "sha256": "18968dc1130f0b7ab0899890e3efdf040005fe6d6353b24b2b5574fd3b40d784",
+   "bytes": 21404
   },
   {
    "path": "tools/og-render-verify.py",

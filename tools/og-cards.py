@@ -117,6 +117,18 @@ CARDS = [
          eyebrow="OL / GUIDE", lang="en-CA", locale="en_CA",
          title=["A median,", "not an", "average."],
          foot="39,453 SEAO contracts · median $63,500 · CC BY 4.0"),
+    dict(slug="spec-collisions-en", division="specimen", url="olcontrol.com/en/specimens/catalogue-name-collisions.html",
+         eyebrow="OL / SPECIMEN", lang="en-CA", locale="en_CA",
+         title=["Two products,", "one name."],
+         foot="113 collisions · 1,791 SKUs · up to 63.3× apart"),
+    dict(slug="spec-package-en", division="specimen", url="olcontrol.com/en/specimens/package-length-cost.html",
+         eyebrow="OL / SPECIMEN", lang="en-CA", locale="en_CA",
+         title=["The longest", "package isn't", "always cheapest."],
+         foot="23 controlled groups · dated capture · basket arithmetic"),
+    dict(slug="spec-ev-charger-en", division="specimen", url="olcontrol.com/en/specimens/ev-charger-takeoff-1000273230.html",
+         eyebrow="OL / SPECIMEN", lang="en-CA", locale="en_CA",
+         title=["A live tender,", "measured", "line by line."],
+         foot="CanadaBuys 1000273230 · 24 lines · 7 quantified · 17 open"),
 ]
 
 MARK = (
