@@ -568,7 +568,7 @@
 
       <div class="form-card reveal d2" id="form">
         <h2>Request a quantity takeoff</h2>
-        <p class="hint">Reply within 24 business hours. The first takeoff is free up to 1,000 sq ft.</p>
+        <p class="hint">Reply within 1 business hour. The first takeoff is free up to 1,000 sq ft.</p>
         <form id="request-form">
           <div class="field-row">
             <div class="field">
@@ -938,7 +938,7 @@
       fetch(DELIVER, { method: 'POST', body: msg.payload, mode: 'cors' }).then(function (res) {
         if (res && res.ok) {
           try { f.reset(); } catch (e) {}
-          say('Request received. Reference ' + offer.ref + ' — OL replies within 24 business hours. To attach drawings (PDF, DWG, IFC), email ' + EMAIL + ' quoting the reference.', false);
+          say('Request received. Reference ' + offer.ref + ' — OL replies within 1 business hour with the payment link. To attach drawings (PDF, DWG, IFC), email ' + EMAIL + ' quoting the reference.', false);
         } else { fallback(); }
       }).catch(fallback);
     } else { fallback(); }

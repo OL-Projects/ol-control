@@ -564,7 +564,7 @@
 
       <div class="form-card reveal d2" id="formulaire">
         <h2>Demander une prise de quantités</h2>
-        <p class="hint">Réponse en 24 h ouvrées. La première prise est gratuite jusqu'à 1 000 pi².</p>
+        <p class="hint">Réponse en 1 heure ouvrée. La première prise est gratuite jusqu'à 1 000 pi².</p>
         <form id="demande-form">
           <div class="field-row">
             <div class="field">
@@ -936,7 +936,7 @@
       fetch(DELIVER, { method: 'POST', body: msg.payload, mode: 'cors' }).then(function (res) {
         if (res && res.ok) {
           try { f.reset(); } catch (e) {}
-          say('Demande reçue. Référence ' + offer.ref + ' — OL répond en 24 h ouvrées. Pour joindre vos plans (PDF, DWG, IFC), écrivez à ' + EMAIL + ' en mentionnant la référence.', false);
+          say('Demande reçue. Référence ' + offer.ref + ' — OL répond en 1 heure ouvrée avec le lien de paiement. Pour joindre vos plans (PDF, DWG, IFC), écrivez à ' + EMAIL + ' en mentionnant la référence.', false);
         } else { fallback(); }
       }).catch(fallback);
     } else { fallback(); }
