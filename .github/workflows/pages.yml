@@ -95,9 +95,26 @@ jobs:
       # a path that 404s, and every future tender issue was stamped with the retired host as its
       # canonical. Citing it re-leaks authority to a host we are trying to retire and costs a
       # redirect hop on every buyer click. Prose that names the host as history is still allowed;
-      # a URL that anyone would follow is a failed build.
+      # Nothing may cite the retired host
       - name: Nothing may cite the retired host
         run: python3 tools/check-no-retired-host.py
+
+      # The proof page states, in public, that no case study ships without a
+      # receipt: "no case study. ... this page publishes none and will publish
+      # none before the first payment." That sentence used to be enforced by
+      # memory alone -- the backlog regenerated the task to WRITE case study #1
+      # three times (site-0037, site-0143's sibling, site-0156) because nothing
+      # machine-checked the promise against the files actually being deployed.
+      # This step is the check: it reads every paid-amount source this repo and
+      # its OL state directory can see, and fails the build the moment a page
+      # declares itself a case study (`<meta name="cs:case-study">`,
+      # `data-case-study`, or a CaseStudy JSON-LD node) while no receipt at or
+      # above the site's cheapest printed price exists, or while it prints a
+      # dollar figure no receipt cleared. CI has no OL state directory, so the
+      # only source that can ever ALLOW here is a receipt committed in the repo
+      # at case-studies/receipts.json -- see tools/case-study-gate.py.
+      - name: Case study must carry a receipt
+        run: python3 tools/case-study-gate.py --check
 
       - name: Re-survey the cited sources for the proof page
         continue-on-error: true

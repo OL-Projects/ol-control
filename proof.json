@@ -1,7 +1,7 @@
 {
  "schema": "ol.control.proof/1",
  "build": "f4224d8b0b89",
- "generated": "2026-12-11T09:05:02Z",
+ "generated": "2026-12-11T13:09:15Z",
  "algorithm": "sha256",
  "note": "Recomputed in the visitor's browser and in CI. A mismatch is a refusal, not a warning.",
  "files": [
@@ -664,6 +664,11 @@
    "path": "tools/build-specimen.py",
    "sha256": "046926c795377848edf210c4a8d1ba674a06ee82fb5ed0081405990029ba0479",
    "bytes": 30836
+  },
+  {
+   "path": "tools/case-study-gate.py",
+   "sha256": "cc104360713188a776886b2a4f3ba77d098f70da392e44bc73ec9fdd7ea99646",
+   "bytes": 23221
   },
   {
    "path": "tools/check-no-retired-host.py",
