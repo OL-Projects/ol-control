@@ -52,6 +52,25 @@ def printed_price_re(price: float) -> re.Pattern:
 PAGE_TYPES = {"WebPage", "ContactPage", "AboutPage", "CollectionPage",
               "ItemPage", "ProfilePage", "FAQPage", "CheckoutPage", "QAPage"}
 
+# Absence is not compliance. Measured 2026-12-11 07:1x on the live bytes: the two
+# home pages print three price cards each and carried zero Service nodes, and the
+# two /services/ indexes printed a 14-entry catalogue and carried zero ItemList --
+# and this audit printed `failing=0`. It only checked the markup that happened to
+# be there, so the one thing a crawler needs (a priced product on the page that
+# sells it) could disappear entirely without a single row going red. Same defect
+# class as the perf gate that skipped 6 of 20 INP rows and still said PASS
+# (78f30d6). These two sets make the absence a failure.
+REQUIRE_PRICED_CATALOG = {
+    "/": "prints three price cards (h3 + .price)",
+    "/en/": "prints three price cards (h3 + .price)",
+}
+REQUIRE_ITEM_LIST = {
+    "/services/": "prints the 14-entry division catalogue",
+    "/en/services/": "prints the 14-entry division catalogue",
+}
+MIN_CATALOG_OFFERS = 2
+MIN_ITEM_LIST_ENTRIES = 2
+
 
 def sitemap_paths() -> list[str]:
     sm = (SITE / "sitemap.xml").read_text(encoding="utf-8")
@@ -258,8 +277,11 @@ def check_page(p: str, html_getter, use_validator: bool, require_validator: bool
     for g in graphs:
         find_services(g)
     for s in services:
-        p = s.get("provider")
-        if not (isinstance(p, dict) and p.get("@id") == ORG_ID):
+        # `prov`, not `p`: `p` is this page's sitemap path, and reusing it here
+        # turned the coverage requirement below into `TypeError: unhashable dict`
+        # (measured 2026-12-11 07:2x) -- a checker that crashes is a failure.
+        prov = s.get("provider")
+        if not (isinstance(prov, dict) and prov.get("@id") == ORG_ID):
             bad(f"Service {s.get('@id')} has no provider @id {ORG_ID}")
     row["services"] = len(services)
 
@@ -346,6 +368,27 @@ def check_page(p: str, html_getter, use_validator: bool, require_validator: bool
         len(n.get("itemListElement") or []) for n in nodes
         if isinstance(n, dict) and n.get("@type") == "ItemList")
 
+    # The coverage requirements. These pages sell something the markup did not
+    # describe on the live site; a page that prints prices and carries no priced
+    # OfferCatalog is invisible to a crawler as a product, and a catalogue index
+    # with no ItemList gives Google no list to index.
+    if p in REQUIRE_PRICED_CATALOG:
+        catalogs = [n for n in nodes if isinstance(n, dict)
+                    and isinstance(n.get("hasOfferCatalog"), dict)]
+        priced = sum(len((n["hasOfferCatalog"].get("itemListElement") or []))
+                     for n in catalogs)
+        row["required_catalog"] = True
+        if priced < MIN_CATALOG_OFFERS:
+            bad(f"{REQUIRE_PRICED_CATALOG[p]} but the page carries {len(catalogs)} "
+                f"OfferCatalog(s) with {priced} named offer(s) (need >= {MIN_CATALOG_OFFERS})")
+    if p in REQUIRE_ITEM_LIST:
+        ilists = [n for n in nodes if isinstance(n, dict) and n.get("@type") == "ItemList"]
+        entries = sum(len(n.get("itemListElement") or []) for n in ilists)
+        row["required_item_list"] = True
+        if entries < MIN_ITEM_LIST_ENTRIES:
+            bad(f"{REQUIRE_ITEM_LIST[p]} but the page carries {len(ilists)} "
+                f"ItemList(s) with {entries} entrie(s) (need >= {MIN_ITEM_LIST_ENTRIES})")
+
     if use_validator:
         try:
             n, errs = validate_with_third_party(html)
@@ -381,7 +424,17 @@ def main(argv: list[str]) -> int:
         out_path = Path(argv[argv.index("--out") + 1])
 
     getter = fetch_live if live else (lambda p: (200, path_to_file(p).read_text(encoding="utf-8")))
-    rows = [check_page(p, getter, use_validator, require_validator) for p in sitemap_paths()]
+    paths = sitemap_paths()
+    rows = [check_page(p, getter, use_validator, require_validator) for p in paths]
+
+    # A required route that vanished from the sitemap must fail loudly, not quietly
+    # stop being checked: renaming /services/ is a legitimate change, but it cannot
+    # be the way the requirement disappears.
+    required = list(REQUIRE_PRICED_CATALOG) + list(REQUIRE_ITEM_LIST)
+    missing = [p for p in required if p not in paths]
+    if missing:
+        rows.append({"path": "(coverage)", "fails": [
+            f"required route(s) absent from sitemap.xml, so nothing checked them: {missing}"]})
 
     failing = [r for r in rows if r["fails"]]
     unavailable = [r for r in rows if r.get("validator") == "unavailable"]
