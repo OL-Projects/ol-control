@@ -25,8 +25,33 @@ PROOF = SITE / "proof.json"
 SKIP = {"proof.json", ".nojekyll"}
 
 
+def tracked() -> set[str] | None:
+    """Files git knows about. None when git cannot answer (no repo, shallow CI).
+
+    WHY this filter exists (measured 2026-12-10 21:1x): the receipt hashed every
+    file in the working tree, so one lane's untracked scratch file
+    (tools/perf-budget-check.py) made the deploy gate REFUSE for everyone --
+    and a stamped receipt could name a file that a fresh clone does not have,
+    which refuses a second time from the other direction. A receipt describes
+    the repository, not whoever's working directory happened to contain it.
+    """
+    try:
+        out = subprocess.run(["git", "-C", str(SITE), "ls-files", "-z"],
+                             capture_output=True, check=True).stdout.decode()
+        return {x for x in out.split("\0") if x}
+    except Exception:
+        return None
+
+
+_SERVED: list[Path] | None = None
+
+
 def served_files() -> list[Path]:
-    out = []
+    global _SERVED
+    if _SERVED is not None:
+        return _SERVED
+    known = tracked()
+    out, untracked = [], []
     for p in sorted(SITE.rglob("*")):
         if not p.is_file():
             continue
@@ -35,7 +60,14 @@ def served_files() -> list[Path]:
             continue
         if rel.as_posix() in SKIP:
             continue
+        if known is not None and rel.as_posix() not in known:
+            untracked.append(rel.as_posix())
+            continue
         out.append(p)
+    if untracked:
+        print("note: not in git, excluded from the receipt: " + ", ".join(untracked),
+              file=sys.stderr)
+    _SERVED = out
     return out
 
 

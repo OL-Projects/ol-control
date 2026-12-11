@@ -1,7 +1,7 @@
 {
  "schema": "ol.control.proof/1",
- "build": "164c1a8bc39b",
- "generated": "2026-12-11T02:07:49Z",
+ "build": "4e992e3755cd",
+ "generated": "2026-12-11T02:08:13Z",
  "algorithm": "sha256",
  "note": "Recomputed in the visitor's browser and in CI. A mismatch is a refusal, not a warning.",
  "files": [
@@ -502,8 +502,8 @@
   },
   {
    "path": "proof.py",
-   "sha256": "a3e26ed75073fde92b474b01633678d16eb904abfcf206ac30360fcd4a00ba1f",
-   "bytes": 4329
+   "sha256": "ef1fb22372def07eb11154ed40c094b987b74582f8adefca32803617bada2123",
+   "bytes": 5587
   },
   {
    "path": "receipts.json",
@@ -647,8 +647,8 @@
   },
   {
    "path": "tools/build-specimen.py",
-   "sha256": "12b9863d5fe61d7112859e2abeb3563c42786fc627a0ac45e5b22e3a230bcf5a",
-   "bytes": 30232
+   "sha256": "046926c795377848edf210c4a8d1ba674a06ee82fb5ed0081405990029ba0479",
+   "bytes": 30836
   },
   {
    "path": "tools/enrich-org-jsonld.py",
