@@ -446,6 +446,8 @@ prix de décembre — c'est une observation datée, ce qui est déjà plus qu'un
 mandat</a> affiche les cinq, et les recalcule à chaque déploiement plutôt que de les recopier.</p>
 <p>Cette discipline coûte une ligne de plus par affirmation. Elle évite la seule faute qui compte
 ici : un chiffre qui a l'air d'une mesure et n'en est pas une.</p>
+<p class="lg-note">Écrit en français, ici — pas traduit. Une version qui recopierait la page anglaise
+serait un doublon aux yeux d'un moteur de recherche, sans rien ajouter à un lecteur québécois.</p>
 </section>
 
 <section class="lg-sec">

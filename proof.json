@@ -1,7 +1,7 @@
 {
  "schema": "ol.control.proof/1",
- "build": "e684c943f666",
- "generated": "2026-12-11T14:39:41Z",
+ "build": "525b008aab4e",
+ "generated": "2026-12-11T15:22:03Z",
  "algorithm": "sha256",
  "note": "Recomputed in the visitor's browser and in CI. A mismatch is a refusal, not a warning.",
  "files": [
@@ -307,8 +307,8 @@
   },
   {
    "path": "en/guides/price-data.html",
-   "sha256": "9bad62c9774c6ac141f5366a3fd61e9a687077e61e8c75d5d713797755d7657a",
-   "bytes": 19093
+   "sha256": "ff740b914200f203399b99b8be579372cc41ce3b0a2417e09c292996db1bc205",
+   "bytes": 19286
   },
   {
    "path": "en/guides/takeoff.html",
@@ -442,8 +442,8 @@
   },
   {
    "path": "guides/donnees-de-prix.html",
-   "sha256": "b906d87347d33b4ec7b0041eefdb49cdf656e2acb65c9dfc36eb296f7b396beb",
-   "bytes": 19967
+   "sha256": "e3fc8e34865fbb2ba7412da574f1acb093762c1727ebe864b7bc96ad76bc4dac",
+   "bytes": 20175
   },
   {
    "path": "guides/estimation.html",
@@ -617,7 +617,7 @@
   },
   {
    "path": "sitemap.xml",
-   "sha256": "9d31f0ebb86f7f5052ac87c10e1eae5bb41fdbd5227800ee46a294df724a63e2",
+   "sha256": "e7bee0dff86e53629e3a34f90e6fb4b6b68e79e2dbe0338780b1b9c65ab76eba",
    "bytes": 9475
   },
   {
@@ -642,7 +642,7 @@
   },
   {
    "path": "status.json",
-   "sha256": "c2251a319bc3ecc1a08a2e5537e2adefa89ba62dfad46a9bdfce82a540d2033e",
+   "sha256": "7a1779c21a6481e8de4d2585d014f179c401bcbed6be153d333ebf8bb62e75b9",
    "bytes": 1543
   },
   {
@@ -692,13 +692,13 @@
   },
   {
    "path": "tools/guides-content-en.py",
-   "sha256": "da5cff9905021ae5968a928d2072ee3de0832f6fcee1f7c5ddb0c57e8f0c1594",
-   "bytes": 28105
+   "sha256": "91e6aa785578f8937ce6cb7c974bc5d7cae7caf463cc92dae5e4d3a4f43b80b5",
+   "bytes": 28298
   },
   {
    "path": "tools/guides-content-fr.py",
-   "sha256": "9f89daaad65383874e65db6e0c8227a4fd9018fdbe644c84fa968acc194dec9e",
-   "bytes": 30711
+   "sha256": "e0a40b75b4b74d0b5c5ee7e88d8a00aafcbfb11d88c8657422e3db608e388412",
+   "bytes": 30919
   },
   {
    "path": "tools/guides-stats.py",
