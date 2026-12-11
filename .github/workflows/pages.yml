@@ -53,7 +53,7 @@ jobs:
         run: |
           sudo apt-get update -qq
           sudo apt-get install -y -qq tesseract-ocr tesseract-ocr-fra
-          python3 -c "import PIL" 2>/dev/null || pip install --quiet pillow
+          python3 -c "import PIL, numpy" 2>/dev/null || pip install --quiet pillow numpy
           python3 tools/og-render-verify.py --offline
 
       # A structured-data price that differs from the price printed on the page is

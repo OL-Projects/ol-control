@@ -1,7 +1,7 @@
 {
  "schema": "ol.control.proof/1",
- "build": "9a8d430368eb",
- "generated": "2026-12-11T09:03:52Z",
+ "build": "f4224d8b0b89",
+ "generated": "2026-12-11T09:05:02Z",
  "algorithm": "sha256",
  "note": "Recomputed in the visitor's browser and in CI. A mismatch is a refusal, not a warning.",
  "files": [
