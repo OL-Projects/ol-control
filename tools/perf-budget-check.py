@@ -18,6 +18,16 @@ Budget thresholds are the published Core Web Vitals ones (per-load, not p75):
     CLS  good <= 0.10      poor > 0.25
     INP  good <= 200 ms    poor > 500 ms
 
+The INP floor (measured 2026-12-11 on the seven shell routes): the Event Timing API
+refuses a `durationThreshold` below 16 ms and Chrome rounds event durations to 8 ms,
+so a row whose interactions were all faster than 16 ms reports `inp: null`. That is
+NOT missing data — it is a measurement of excellent responsiveness. The first version
+of this script skipped every null, which silently dropped INP from 6 of 20 desktop
+rows and still printed "PASS": a gate that cannot see half of what it claims to check.
+Null INP is therefore scored at the 16 ms floor when interactions were dispatched, and
+a row with no interaction record at all is reported as UNMEASURED (a failure), never
+quietly skipped.
+
 Regression allowances exist because two separate runs of the same bytes are not identical:
 CLS is deterministic for a given viewport, but LCP and INP move with machine load. A regression
 therefore needs to clear BOTH an absolute delta and a proportional one, so a noisy 120 ms page
@@ -34,6 +44,7 @@ from __future__ import annotations
 import argparse
 import json
 import sys
+import tempfile
 from pathlib import Path
 
 # Published Core Web Vitals thresholds, applied per measured load.
@@ -42,6 +53,11 @@ BUDGET = {
     "cls": {"good": 0.10, "poor": 0.25},
     "inp": {"good": 200.0, "poor": 500.0},
 }
+
+# Event Timing will not report an event shorter than this (durationThreshold floor)
+# and Chrome rounds durations to 8 ms. A null INP with interactions dispatched
+# means "below the floor", i.e. excellent -- so it is scored at the floor.
+EVENT_FLOOR_MS = 16.0
 
 # A regression must clear BOTH numbers: absolute delta AND relative growth.
 REGRESSION = {
@@ -68,6 +84,12 @@ def load_rows(path: Path) -> dict:
                 raise SystemExit(f"{path}:{lineno}: not JSON ({exc})")
             if not r.get("loaded") or r.get("navError"):
                 continue  # a failed navigation is reported separately, never scored
+            dispatched = int(r.get("inp_clicks") or 0) + int(r.get("inp_keys") or 0)
+            if r.get("inp") is None and dispatched > 0:
+                # Null with real dispatched input = every interaction beat the floor.
+                r = dict(r)
+                r["inp"] = EVENT_FLOOR_MS
+                r["inp_floor"] = True
             key = (r["route"], str(r["size"]))
             rows[key] = r
     return rows
@@ -88,6 +110,20 @@ def budget_violations(rows: dict) -> list:
         for metric in ("lcp", "cls", "inp"):
             v = r.get(metric)
             if v is None:
+                if metric == "inp":
+                    out.append(
+                        {
+                            "kind": "unmeasured",
+                            "route": route,
+                            "size": size,
+                            "metric": "inp",
+                            "baseline": None,
+                            "current": None,
+                            "budget": BUDGET["inp"]["good"],
+                            "detail": "INP unmeasured: no dispatched interaction recorded, "
+                                      "so this row's responsiveness cannot be gated",
+                        }
+                    )
                 continue
             v = float(v)
             if verdict(metric, v) == "poor":
@@ -142,7 +178,10 @@ def regressions(base: dict, cur: dict) -> list:
 def describe(rows: dict) -> str:
     counts = {"good": 0, "needs-improvement": 0, "poor": 0}
     worst = {"lcp": 0.0, "cls": 0.0, "inp": 0.0}
+    floors = 0
     for r in rows.values():
+        if r.get("inp_floor"):
+            floors += 1
         for metric in ("lcp", "cls", "inp"):
             v = r.get(metric)
             if v is None:
@@ -153,7 +192,8 @@ def describe(rows: dict) -> str:
     total = sum(counts.values())
     return (
         f"scored={total} good={counts['good']} needs-improvement={counts['needs-improvement']} "
-        f"poor={counts['poor']} | worst LCP={worst['lcp']:g}ms CLS={worst['cls']:g} INP={worst['inp']:g}ms"
+        f"poor={counts['poor']} | worst LCP={worst['lcp']:g}ms CLS={worst['cls']:g} "
+        f"INP={worst['inp']:g}ms (inp_at_16ms_floor={floors})"
     )
 
 
@@ -200,6 +240,44 @@ def selftest() -> int:
     # 7. a failed navigation is skipped, never scored as 0
     failed = {("https://x/", "390"): {"route": "https://x/", "size": "390", "loaded": False, "navError": "timeout", "lcp": 0, "cls": 0, "inp": 0}}
     check("failed load skipped", len(budget_violations(failed)), 0)
+
+    # 8. null INP WITH dispatched input is the 16 ms floor (measured 2026-12-11: 6 of
+    #    20 desktop rows read null while the old script skipped them and still said PASS).
+    #    It must be scored, and must not fire a regression against a 24 ms baseline.
+    def load_tmp(rows):
+        with tempfile.NamedTemporaryFile("w", suffix=".jsonl", delete=False) as fh:
+            for r in rows:
+                fh.write(json.dumps(r) + "\n")
+            path = Path(fh.name)
+        try:
+            return load_rows(path)
+        finally:
+            path.unlink()
+
+    floored = load_tmp([
+        {"route": "https://x/", "size": "1440", "loaded": True, "lcp": 240, "cls": 0.0,
+         "inp": None, "inp_clicks": 3, "inp_keys": 2},
+    ])
+    row = floored[("https://x/", "1440")]
+    check("null INP + dispatched input scores at floor", (row["inp"], row.get("inp_floor")), (16.0, True))
+    check("floored row is not a budget violation", len(budget_violations(floored)), 0)
+    base24 = {("https://x/", "1440"): {"route": "https://x/", "size": "1440", "loaded": True,
+                                       "lcp": 240, "cls": 0.0, "inp": 24}}
+    check("24ms -> floor is not a regression", len(regressions(base24, floored)), 0)
+
+    # 9. null INP with NO interaction dispatched is unmeasured -> the gate fails loudly
+    silent = load_tmp([
+        {"route": "https://x/", "size": "1440", "loaded": True, "lcp": 240, "cls": 0.0,
+         "inp": None, "inp_clicks": 0, "inp_keys": 0},
+    ])
+    bad_v = budget_violations(silent)
+    check("null INP with no input is unmeasured", (len(bad_v), bad_v[0]["kind"] if bad_v else None), (1, "unmeasured"))
+
+    # 10. and the floor must not be able to hide a real spike: 16 -> 240 is a regression
+    spike = {("https://x/", "1440"): {"route": "https://x/", "size": "1440", "loaded": True,
+                                      "lcp": 240, "cls": 0.0, "inp": 240}}
+    reg = regressions(floored, spike)
+    check("16ms floor -> 240ms IS a regression", (len(reg), reg[0]["metric"] if reg else None), (1, "inp"))
 
     bad = 0
     for name, ok, got, want in checks:
@@ -266,9 +344,12 @@ def main() -> int:
         print(f"report  : {args.json_out}")
 
     if v or g:
-        print(f"RESULT: FAIL ({len(v)} budget violation(s), {len(g)} regression(s))")
+        unmeasured = [x for x in v if x["kind"] == "unmeasured"]
+        over = [x for x in v if x["kind"] == "budget"]
+        print(f"RESULT: FAIL ({len(over)} budget violation(s), "
+              f"{len(unmeasured)} unmeasured row(s), {len(g)} regression(s))")
         return 1
-    print("RESULT: PASS (no poor metric, no regression beyond the noise allowance)")
+    print("RESULT: PASS (no poor metric, every loaded row's INP scored, no regression beyond the noise allowance)")
     return 0
 
 

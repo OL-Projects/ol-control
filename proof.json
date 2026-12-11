@@ -1,7 +1,7 @@
 {
  "schema": "ol.control.proof/1",
- "build": "c44eb4c8b5de",
- "generated": "2026-12-11T04:14:37Z",
+ "build": "bfd90f380399",
+ "generated": "2026-12-11T04:57:36Z",
  "algorithm": "sha256",
  "note": "Recomputed in the visitor's browser and in CI. A mismatch is a refusal, not a warning.",
  "files": [
@@ -697,8 +697,8 @@
   },
   {
    "path": "tools/perf-budget-check.py",
-   "sha256": "6d8425a300c545976e899e660e65eed490e47f8397ab2d49204e21419b08cf1d",
-   "bytes": 11036
+   "sha256": "50e728bed565529d25cd8d242deb8d2e29b31786f6a449433e7cf8f4a1dcd8d5",
+   "bytes": 15383
   },
   {
    "path": "tools/proof-cards-check.py",
@@ -719,6 +719,11 @@
    "path": "tools/structured-data-audit.py",
    "sha256": "62d4de1937beda3adc3fc8c6b29533019433bf63f113eeee7d83c1eda8b04d58",
    "bytes": 12659
+  },
+  {
+   "path": "tools/wire-guides-footer.py",
+   "sha256": "9a960a45553276ebdc06c47eb344bfd27dafb8f0e60908a1cf5845c144d2a300",
+   "bytes": 5066
   },
   {
    "path": "tools/wire-jsonld.py",
