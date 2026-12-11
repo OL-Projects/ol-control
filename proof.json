@@ -1,7 +1,7 @@
 {
  "schema": "ol.control.proof/1",
- "build": "e6542979f6e5",
- "generated": "2026-12-10T23:44:45Z",
+ "build": "a5183ed03900",
+ "generated": "2026-12-11T00:14:05Z",
  "algorithm": "sha256",
  "note": "Recomputed in the visitor's browser and in CI. A mismatch is a refusal, not a warning.",
  "files": [
@@ -617,8 +617,8 @@
   },
   {
    "path": "tools/build-guides.py",
-   "sha256": "0193b0a44884b2ffbb902dc800500f924353935de3d95244508662f7b8e235f4",
-   "bytes": 29526
+   "sha256": "e4886378061b284f31b98f7f2261fecf9c7c138652c2c9ee1da083b7bfe89787",
+   "bytes": 37112
   },
   {
    "path": "tools/build-proof-pages.py",

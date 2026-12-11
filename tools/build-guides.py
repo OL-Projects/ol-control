@@ -21,6 +21,143 @@ SITE = Path(__file__).resolve().parent.parent
 BASE = "https://olcontrol.com"
 NB = "\u00a0"
 
+# ---------------------------------------------------------------------------
+# Slot boundaries. The generators own what they compute: title, description,
+# JSON-LD from measured stats. Human/other passes own presentation: the full OG
+# block (added by the 2026-12-10 social-card pass) and any prose. Before these
+# markers existed, the site and the generator disagreed on all eight pages, so a
+# clean build DELETED the completion pass and dropped /guides/ back to the
+# *services* card. Measured 2026-12-10: `build-guides.py --check` was stale on
+# 8/8 pages, and regenerating would have been a regression.
+#   og block    <meta property="og:type"> .. <meta name="twitter:card">
+#   jsonld      <!-- ol:seo-jsonld:start --> .. <!-- ol:seo-jsonld:end -->
+#   body        <main ...> .. </main>
+#
+# POLICY, decided by measurement rather than preference:
+#   * og block  -- the file on disk wins. The 2026-12-10 social-card pass
+#                  (tools/og-audit.py guards it) is the authority; this generator
+#                  must never change an og: meta on a guides page.
+#   * body      -- the generator wins. The prose is built from measured stats.
+#   * JSON-LD   -- neither wholesale. The generator owns the nodes it knows
+#                  (WebPage/Article/BreadcrumbList: url, headline, description);
+#                  anything a later enrichment pass added to an existing node
+#                  (the Organization identifiers NEQ/TPS/TVQ, knowsLanguage,
+#                  areaServed, contactPoint, from tools/enrich-org-jsonld.py) is
+#                  CARRIED OVER from disk. Without this, a clean build silently
+#                  deleted the legal identity from every guide page.
+# ---------------------------------------------------------------------------
+OG_RE = r'<meta property="og:type"[^>]*>.*?<meta name="twitter:card"[^>]*>'
+JSONLD_RE = r'(<!-- ol:seo-jsonld:start -->)(.*?)(<!-- ol:seo-jsonld:end -->)'
+BODY_RE = r'(<main class="wrap inner-main lg-body" id="main">)(.*?)(</main>)'
+
+
+def _nodes(block: str) -> dict:
+    """@graph nodes by @type (first wins); a bare object is one node."""
+    blob = re.search(r'<script type="application/ld\+json">(.*?)</script>', block, re.S)
+    if not blob:
+        raise SystemExit("a slot carries no application/ld+json script")
+    doc = json.loads(blob.group(1))
+    graph = doc.get("@graph", [doc]) if isinstance(doc, dict) else doc
+    return {n.get("@type"): n for n in graph if isinstance(n, dict)}
+
+
+def carry_jsonld(existing: str, generated: str) -> tuple[str, list[str]]:
+    """Keep every key a later pass added to a node this generator also writes."""
+    m_old = re.search(JSONLD_RE, existing, re.S)
+    if not m_old:
+        raise SystemExit("existing page has no ol:seo-jsonld block")
+    old = _nodes(m_old.group(2))
+    blob = re.search(r'<script type="application/ld\+json">(.*?)</script>', generated, re.S)
+    doc = json.loads(blob.group(1))
+    graph = doc["@graph"]
+    carried = []
+    for node in graph:
+        t = node.get("@type")
+        if t in ("WebPage", "CollectionPage"):
+            t_old = "CollectionPage" if t == "CollectionPage" else (
+                "WebPage" if "WebPage" in old else t)
+            prev = old.get(t) or old.get(t_old) or {}
+        else:
+            prev = old.get(t, {})
+        for k, v in prev.items():
+            if k not in node and k != "@type":
+                node[k] = v
+                carried.append(f"{t}.{k}")
+        # Preserve the on-disk key order for nodes the enrichment pass touched, so
+        # an unchanged page stays byte-identical (a no-op build must be a no-op).
+        if t in old:
+            ordered = {k: node[k] for k in prev if k in node}
+            for k in node:
+                if k not in ordered:
+                    ordered[k] = node[k]
+            node.clear()
+            node.update(ordered)
+    new_blob = ("<script type=\"application/ld+json\">\n"
+                + json.dumps(doc, indent=1, ensure_ascii=False)
+                + "\n</script>")
+    return m_old.group(1) + "\n" + new_blob + "\n" + m_old.group(3), carried
+
+
+# Fields a later enrichment pass (tools/enrich-org-jsonld.py) owns on the
+# Organization node. They are not computed here, so their ABSENCE cannot be
+# detected by re-running this generator -- a rebuild reproduces whatever is on
+# disk, missing keys included. That is why main() also runs integrity() below:
+# the first version of this merge was idempotent and still blind to a stripped
+# identifier. Measured 2026-12-10: deleting 451 bytes of `identifier` from
+# guides/estimation.html left `--check` printing OK.
+ENRICHED_ORG_KEYS = ("knowsLanguage", "areaServed", "contactPoint", "identifier")
+
+
+def integrity(existing: str, rel: str) -> list[str]:
+    """Faults visible in the page on disk alone, independent of any rebuild."""
+    faults = []
+    m = re.search(JSONLD_RE, existing, re.S)
+    if not m:
+        return [f"{rel}: no ol:seo-jsonld block"]
+    try:
+        org = _nodes(m.group(2)).get("Organization", {})
+    except SystemExit as e:
+        return [f"{rel}: {e}"]
+    for k in ENRICHED_ORG_KEYS:
+        if k not in org:
+            faults.append(f"{rel}: Organization.{k} missing")
+    ident = {i.get("propertyID") for i in org.get("identifier", [])
+             if isinstance(i, dict)}
+    for need in ("NEQ", "GST", "QST"):
+        if need not in ident:
+            faults.append(f"{rel}: Organization.identifier lacks {need}")
+    if len(re.findall(r'<!-- ol:seo-jsonld:start -->', existing)) != 1:
+        faults.append(f"{rel}: duplicated ol:seo-jsonld marker")
+    og = re.search(OG_RE, existing, re.S)
+    if not og:
+        faults.append(f"{rel}: no complete og block")
+    else:
+        block = og.group(0)
+        for need in ('og:image"', 'og:image:alt"', 'og:image:width"',
+                     'og:image:height"', 'og:site_name"', 'twitter:card"'):
+            if need not in block:
+                faults.append(f"{rel}: og block lacks {need.rstrip(chr(34))}")
+    return faults
+
+
+def merge(existing: str, rendered: str) -> tuple[str, list[str]]:
+    """Body from the generator, og from disk, JSON-LD generator-nodes + disk extras."""
+    m_gen = re.search(BODY_RE, rendered, re.S)
+    if not m_gen:
+        raise SystemExit("rendered page lost its main body")
+    out, n = re.subn(BODY_RE, lambda mm: m_gen.group(1) + m_gen.group(2)
+                     + m_gen.group(3), existing, count=1, flags=re.S)
+    if n != 1:
+        raise SystemExit("existing page has no <main id=\"main\"> slot")
+    m_genj = re.search(JSONLD_RE, rendered, re.S)
+    if not m_genj:
+        raise SystemExit("rendered page lost its JSON-LD block")
+    fixed_jsonld, carried = carry_jsonld(out, m_genj.group(2))
+    out, n = re.subn(JSONLD_RE, lambda mm: fixed_jsonld, out, count=1, flags=re.S)
+    if n != 1:
+        raise SystemExit("existing page has no ol:seo-jsonld block")
+    return out, carried
+
 
 def fmt(n, lang: str, decimals: int = 0) -> str:
     """39 453 (fr) / 39,453 (en). NBSP so a number never breaks across lines."""
@@ -298,6 +435,21 @@ def jsonld(page: dict) -> str:
 
 
 def render(page: dict) -> str:
+    og_block = f"""<meta property="og:type" content="article">
+<meta property="og:site_name" content="OL">
+<meta property="og:title" content="{page['title']}">
+<meta property="og:description" content="{page['desc']}">
+<meta property="og:url" content="{page['url']}">
+<meta property="og:image" content="{page['og_image']}">
+<meta property="og:image:type" content="image/png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="{page['og_alt']}">
+<meta property="og:locale" content="{page['locale']}">
+<meta property="og:locale:alternate" content="{page['locale_alt']}">
+<meta name="twitter:card" content="summary_large_image">"""
+    page["og_block"] = og_block
+    page["jsonld"] = jsonld(page)
     return f"""<!doctype html>
 <html lang="{page['lang_tag']}">
 <head>
@@ -309,25 +461,16 @@ def render(page: dict) -> str:
 <link rel="alternate" hreflang="fr-CA" href="{page['alt_fr']}">
 <link rel="alternate" hreflang="en-CA" href="{page['alt_en']}">
 <link rel="alternate" hreflang="x-default" href="{page['alt_fr']}">
-<meta property="og:type" content="article">
-<meta property="og:title" content="{page['title']}">
-<meta property="og:description" content="{page['desc']}">
-<meta property="og:url" content="{page['url']}">
-<meta property="og:image" content="{page['og_image']}">
-<meta property="og:image:width" content="1200">
-<meta property="og:image:height" content="630">
-<meta property="og:image:alt" content="{page['og_alt']}">
-<meta property="og:locale" content="{page['locale']}">
-<meta property="og:locale:alternate" content="{page['locale_alt']}">
-<meta property="og:site_name" content="OL">
-<meta name="twitter:card" content="summary_large_image">
+{og_block}
 <link rel="icon" href="/assets/v2/brand/favicon.svg" type="image/svg+xml">
 <link rel="stylesheet" href="/assets/v2/styles.css">
 <link rel="stylesheet" href="/assets/v2/inner-v2.css">
 <link rel="stylesheet" href="/assets/v2/division.css">
 {THEME_HEAD}
 {ANALYTICS}
-{jsonld(page)}
+<!-- ol:seo-jsonld:start -->
+{page['jsonld']}
+<!-- ol:seo-jsonld:end -->
 </head>
 {header(page['lang'], page['alt_href'])}
 <main class="wrap inner-main lg-body" id="main">
@@ -602,16 +745,27 @@ def build() -> dict[str, str]:
 def main(argv: list[str]) -> int:
     files = build()
     check = "--check" in argv
-    bad = []
+    bad, carried_all = [], {}
     for rel, text in files.items():
         path = SITE / rel
-        if check:
-            if not path.exists() or path.read_text(encoding="utf-8") != text:
-                bad.append(rel)
-        else:
-            path.parent.mkdir(parents=True, exist_ok=True)
-            path.write_text(text, encoding="utf-8")
-            print(f"wrote {rel:44s} {len(text):7d} B")
+        if not path.exists():
+            bad.append(rel + " (missing)")
+            continue
+        cur = path.read_text(encoding="utf-8")
+        faults = integrity(cur, rel)
+        if faults:
+            bad.extend(faults)
+        merged, carried = merge(cur, text)
+        carried_all[rel] = carried
+        if merged != cur:
+            bad.append(rel)
+        if not check:
+            path.write_text(merged, encoding="utf-8")
+            print(f"wrote {rel:44s} {len(merged):7d} B  carried={len(carried)}")
+    if carried_all and not check:
+        total = sum(len(v) for v in carried_all.values())
+        print(f"JSON-LD: {total} node key(s) carried over from disk "
+              f"(e.g. {sorted({c for v in carried_all.values() for c in v})[:6]})")
     if not check:
         sp = SITE / "sitemap.xml"
         new = update_sitemap(sp.read_text(encoding="utf-8"))

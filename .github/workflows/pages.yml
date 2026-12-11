@@ -47,6 +47,16 @@ jobs:
       - name: Structured data must agree with the page
         run: python3 tools/structured-data-audit.py --local --no-validator
 
+      # The three guides are built from measured stats, but the page on disk also
+      # carries work another pass owns: the complete OG block and the Organization
+      # identifiers. Re-running the generator reproduces whatever is on disk, so it
+      # cannot notice a key was deleted -- measured 2026-12-10, removing 451 bytes
+      # of `identifier` still printed OK. This check reads the page itself and
+      # fails on a missing identifier, a duplicated JSON-LD marker, or an
+      # incomplete og block, and is also a real staleness check on the body.
+      - name: Guides are built, intact and current
+        run: python3 tools/build-guides.py --check
+
       # The proof page (/preuves.html, /en/proof.html) says every source it cites
       # was contacted. This is what makes that true of *this* deploy rather than of
       # whatever day the file was last edited: re-survey the sources now, so the page
