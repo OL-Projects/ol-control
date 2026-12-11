@@ -1,7 +1,7 @@
 {
  "schema": "ol.control.proof/1",
- "build": "d652aedefbf9",
- "generated": "2026-12-11T07:14:01Z",
+ "build": "6aa0cc879c3b",
+ "generated": "2026-12-11T08:15:06Z",
  "algorithm": "sha256",
  "note": "Recomputed in the visitor's browser and in CI. A mismatch is a refusal, not a warning.",
  "files": [
@@ -26,6 +26,16 @@
    "bytes": 1314
   },
   {
+   "path": "SAMPLE-01-EN.pdf",
+   "sha256": "aaff80ce4068ea034c84d5dc83f373564d76d5ebb15a4d49252f70fc26a28fef",
+   "bytes": 489968
+  },
+  {
+   "path": "SAMPLE-01-FR.pdf",
+   "sha256": "3e6ca1a5b60b1cc35e668039f68b31c9b591591bb3ac5f5c7d35bf1dd6015b1c",
+   "bytes": 506448
+  },
+  {
    "path": "assets/inner.css",
    "sha256": "bd5b849d3c4f895b836f5ec4cfa99a16e24211f08b0e8b46d95d375e37b5d61e",
    "bytes": 8178
@@ -47,13 +57,13 @@
   },
   {
    "path": "assets/services/capability.json",
-   "sha256": "e1cba4b747b08b841306ec93efed4f47b3736331aa322a888cddd6bffc46fe35",
-   "bytes": 6184
+   "sha256": "17d5cfd1b967aeb1e3e6d65a46bd885a590a16fa0778fd3828db757472c50443",
+   "bytes": 6146
   },
   {
    "path": "assets/services/data/loi96-2026-11-30.json",
-   "sha256": "723bfe9585f6fdc7100339cbb10b0e1dfb0f995c5d3e778b0a2edb9abef507e0",
-   "bytes": 1756
+   "sha256": "20d9125eaab27f579da8e4f209d2a88866d4165de5bd91c30ba9d0852ac358b8",
+   "bytes": 1757
   },
   {
    "path": "assets/services/data/loi96_scan.py",
@@ -92,8 +102,8 @@
   },
   {
    "path": "assets/services/tools/tender/build_tender_issue.py",
-   "sha256": "09f9202862c3e418160405b16dacf686c924334134a0416fa889187ae91cebc8",
-   "bytes": 22342
+   "sha256": "62a7776a354fa338e592c41994b98d95dfc11f4dec6bbc4832a19c1432b9b0b3",
+   "bytes": 22421
   },
   {
    "path": "assets/services/tools/tender/tender-issue-2026-11-30.json",
@@ -342,8 +352,8 @@
   },
   {
    "path": "en/services/agent.html",
-   "sha256": "339f4f84080aea98015b87a50e965764285978b39ea01c2156c1a057aa800c25",
-   "bytes": 17427
+   "sha256": "2652cfa1dff339cad592fe161082e6478e8310e39874e3766c948a8556287c77",
+   "bytes": 17431
   },
   {
    "path": "en/services/carnet.html",
@@ -516,6 +526,11 @@
    "bytes": 67
   },
   {
+   "path": "sample-estimate.pdf",
+   "sha256": "8ae6569b8dc3617bf2e26e2fa01c3d771fe536d12a9e8925556e5ed2c26fa332",
+   "bytes": 91206
+  },
+  {
    "path": "services/a11y-remediate.html",
    "sha256": "7f8b7f681eb7b730ebd5cfff8cb2f0f92b5a90839220e8bfb4d37abcfa332aae",
    "bytes": 19321
@@ -527,8 +542,8 @@
   },
   {
    "path": "services/agent.html",
-   "sha256": "b098050cec2369a13147d1390e41266b8886ffea161a8c1a1dee81faf087d4a1",
-   "bytes": 18239
+   "sha256": "0df75bbd2bd92618a0a78e81adc07817514c51604df6ef466df3827c692d0df0",
+   "bytes": 18243
   },
   {
    "path": "services/carnet.html",
@@ -649,6 +664,11 @@
    "path": "tools/build-specimen.py",
    "sha256": "046926c795377848edf210c4a8d1ba674a06ee82fb5ed0081405990029ba0479",
    "bytes": 30836
+  },
+  {
+   "path": "tools/check-no-retired-host.py",
+   "sha256": "cbeddcec74b92c003a311ec29126afa41308f447d98660f65dd4611b165ff2d6",
+   "bytes": 3324
   },
   {
    "path": "tools/enrich-org-jsonld.py",

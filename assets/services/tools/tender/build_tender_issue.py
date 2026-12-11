@@ -283,9 +283,10 @@ def render(items, meta, lang):
 <title>{e(t['title'])}</title>
 <meta name="description" content="{e(t['desc'])}">
 <link rel="icon" href="{root}ol-mark.svg" type="image/svg+xml">
-<link rel="canonical" href="https://services.olcontrol.com/{'' if fr else 'en/'}tender-watch.html">
-<link rel="alternate" hreflang="fr-CA" href="https://services.olcontrol.com/tender-watch.html">
-<link rel="alternate" hreflang="en-CA" href="https://services.olcontrol.com/en/tender-watch.html">
+<link rel="canonical" href="https://olcontrol.com/services/tender-watch.html">
+<link rel="alternate" hreflang="fr-CA" href="https://olcontrol.com/services/tender-watch.html">
+<link rel="alternate" hreflang="en-CA" href="https://olcontrol.com/en/services/tender-watch.html">
+<link rel="alternate" hreflang="x-default" href="https://olcontrol.com/services/tender-watch.html">
 <link rel="stylesheet" href="{root}site.css">{CSS_EXTRA}
 </head>
 <body>

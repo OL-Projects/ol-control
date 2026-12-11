@@ -72,6 +72,16 @@ jobs:
       - name: Every cited host must have a receipt row
         run: python3 tools/receipts.py --coverage
 
+      # The retired host is a one-way door. Measured 2026-12-11 on the live apex: the redirect
+      # map forwarded every legacy URL off services.olcontrol.com, and meanwhile the site's own
+      # capability.json named it in 8 of 8 URL values, both agent pages told other agents to GET
+      # a path that 404s, and every future tender issue was stamped with the retired host as its
+      # canonical. Citing it re-leaks authority to a host we are trying to retire and costs a
+      # redirect hop on every buyer click. Prose that names the host as history is still allowed;
+      # a URL that anyone would follow is a failed build.
+      - name: Nothing may cite the retired host
+        run: python3 tools/check-no-retired-host.py
+
       - name: Re-survey the cited sources for the proof page
         continue-on-error: true
         run: |
