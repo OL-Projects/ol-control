@@ -259,7 +259,7 @@
         </div>
         <div class="sv-list" id="sv-body"></div>
         <div class="sv-foot">
-          <span class="sv-sum" id="sv-sum">Prêt à vérifier.</span>
+          <span class="sv-sum" id="sv-sum" role="status" aria-live="polite">Prêt à vérifier.</span>
           <button class="btn small" id="sv-run" type="button">Vérifier les empreintes →</button>
         </div>
       </div>
@@ -411,8 +411,13 @@
     var staleDays = genDate ? Math.floor((Date.now() - genDate.getTime()) / 86400000) : null;
     var parts = [];
     if (s.headline) parts.push(s.headline);
-    if (staleDays !== null) parts.push('Mesuré il y a ' + staleDays + ' jour' + (staleDays === 1 ? '' : 's') + '.');
-    note.innerHTML = parts.join(' ') + (staleDays !== null && staleDays > 14 ? ' <span class="sv-stale">figure non rafraîchie récemment</span>' : '');
+    if (staleDays !== null) parts.push('Instantané pris il y a ' + staleDays + ' jour' + (staleDays === 1 ? '' : 's') + '.');
+    if (s.roadmap_updated) parts.push('Feuille de route arrêtée au ' + String(s.roadmap_updated).slice(0, 10) + (s.roadmap_age_days != null ? ' (il y a ' + s.roadmap_age_days + ' jours)' : '') + '.');
+    if (s.checks_at) parts.push('Vérifications exécutées le ' + String(s.checks_at).slice(0, 10) + '.');
+    var staleLimit = s.max_age_days != null ? s.max_age_days : 7;
+    var ledgerLimit = s.roadmap_soft_age_days != null ? s.roadmap_soft_age_days : 7;
+    var warn = (staleDays !== null && staleDays > staleLimit) || (s.roadmap_age_days != null && s.roadmap_age_days > ledgerLimit);
+    note.innerHTML = parts.join(' ') + (warn ? ' <span class="sv-stale">ce n\'est pas une mesure du jour — la page le dit au lieu de le masquer</span>' : '');
     note.hidden = false;
   }).catch(function () {
     d.getElementById('sv-status-lede').textContent = 'status.json n\'a pas pu être lu — ce qui est au-dessus (le reçu) reste vrai indépendamment de ceci.';

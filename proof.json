@@ -1,7 +1,7 @@
 {
  "schema": "ol.control.proof/1",
- "build": "f4224d8b0b89",
- "generated": "2026-12-11T13:09:15Z",
+ "build": "96e59d902114",
+ "generated": "2026-12-11T13:49:54Z",
  "algorithm": "sha256",
  "note": "Recomputed in the visitor's browser and in CI. A mismatch is a refusal, not a warning.",
  "files": [
@@ -337,8 +337,8 @@
   },
   {
    "path": "en/proof.html",
-   "sha256": "be9a08980386c4f1983390f068036c14cf973973df928cf83129ca572e800d12",
-   "bytes": 40281
+   "sha256": "d0c6ed7895c751a098b177066280ab5825cd6ee4683559c25c4d4503c310a331",
+   "bytes": 40870
   },
   {
    "path": "en/services/a11y-remediate.html",
@@ -437,8 +437,8 @@
   },
   {
    "path": "en/status.html",
-   "sha256": "c78b61d58168c4cee873b634cd433e8b53c3e6c47d8556ed080deaec6c86ebde",
-   "bytes": 22202
+   "sha256": "317cf95559552a0989064abe04551bc21cbf2c63c65b801cfc70734d2ae6b705",
+   "bytes": 22824
   },
   {
    "path": "guides/donnees-de-prix.html",
@@ -502,8 +502,8 @@
   },
   {
    "path": "preuves.html",
-   "sha256": "5ca43ddb2805953a8621e6522d0e76caf56ad76f4b548d32316d0566ee06de2f",
-   "bytes": 41202
+   "sha256": "6ab289bde13f25c922a216097612ab217c37c4741c2d093ea409e28af7aeca0d",
+   "bytes": 41812
   },
   {
    "path": "privacy.html",
@@ -637,13 +637,13 @@
   },
   {
    "path": "status.html",
-   "sha256": "bdc62ae26a75a6b2df63ad5e18fd50c2efc69c82c139d50081146d8b4dbf29ad",
-   "bytes": 22498
+   "sha256": "1fa3893a9fe1a570c6d0c597dac61905893a7f2b0a404f241b730cb8b378faf5",
+   "bytes": 23141
   },
   {
    "path": "status.json",
-   "sha256": "14e69df146d4a6a0166ca8d8ba7d437fa17a69a0c6126d0d1993b82d936d9896",
-   "bytes": 696
+   "sha256": "fd351848af00ccd5eb605cf8cea913e14975425ce95546829053bd705b1f8ab2",
+   "bytes": 1543
   },
   {
    "path": "tools/add-service-node.py",

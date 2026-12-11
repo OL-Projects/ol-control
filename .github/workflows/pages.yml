@@ -135,6 +135,23 @@ jobs:
           python3 proof.py --check
           grep -E '"build"' proof.json
 
+      # status.json told a visitor "119 of 156 roadmap legs closed, measured
+      # 2026-11-13" for 27.6 days before anyone noticed (site-0169, measured
+      # 2026-12-11) -- the page said "read live" and the fetch *was* live, the
+      # file on disk was simply stale. This rebuilds it from the receipt that
+      # was just stamped (so status.json's `build` matches proof.json's), then
+      # re-stamps proof.json once more because status.json's own bytes changed,
+      # and finally --check confirms the republished snapshot is not older than
+      # its own max_age_days. The roadmap ledger itself lives on the author's
+      # Mac, not in this repo, so build-status.py skips that one recheck when
+      # GITHUB_ACTIONS=true -- everything else about the snapshot is verified.
+      - name: Rebuild and verify the live status snapshot
+        run: |
+          python3 tools/build-status.py
+          python3 proof.py
+          python3 proof.py --check
+          python3 tools/build-status.py --check
+
       - uses: actions/configure-pages@v5
       - uses: actions/upload-pages-artifact@v3
         with:

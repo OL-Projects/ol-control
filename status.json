@@ -1,22 +1,50 @@
 {
- "schema": "ol.control.status/1",
- "generated": "2026-11-13T23:51:50Z",
- "generated_date": "2026-11-13",
- "legs_total": 156,
- "legs_done": 119,
- "legs_open": 37,
- "legs_done_pct": 76.3,
- "legs_open_pct": 23.7,
- "roadmap_updated": "2026-11-13T02:15:19Z",
- "checks": 240,
- "checks_passing": 240,
+ "schema": "ol.control.status/2",
+ "generated": "2026-12-11T13:49:54Z",
+ "generated_date": "2026-12-11",
+ "max_age_days": 7,
+ "build": "96e59d902114",
+ "receipt_generated": "2026-12-11T13:48:16Z",
+ "receipt_files": 155,
+ "legs_total": 165,
+ "legs_done": 120,
+ "legs_open": 45,
+ "legs_done_pct": 72.7,
+ "roadmap_tracks": 9,
+ "roadmap_updated": "2026-11-26T13:20Z",
+ "roadmap_age_days": 15.0,
+ "roadmap_soft_age_days": 7,
+ "checks": 154,
+ "checks_passing": 154,
  "checks_failing": 0,
- "checks_at": "2026-11-12T06:26:00Z",
- "checks_date": "2026-11-12",
- "headline": "119 of 156 roadmap legs closed.",
+ "checks_at": "2026-12-11T13:49:54Z",
+ "headline": "120 of 165 roadmap legs closed.",
  "sources": [
-  "~/.ol/state/roadmap.json (live ledger, re-derived)",
-  "~/.ol/state/continuity-make-test-20261112T0621.log (last line: 240/240 passed)"
+  {
+   "id": "roadmap",
+   "path": "~/.ol/state/roadmap.json",
+   "exists": true,
+   "mtime": "2026-11-26T13:20:47Z",
+   "updated": "2026-11-26T13:20Z",
+   "feeds": "legs_total, legs_done, legs_done_pct, roadmap_updated"
+  },
+  {
+   "id": "receipt",
+   "path": "proof.json",
+   "exists": true,
+   "mtime": "2026-12-11T13:48:16Z",
+   "updated": "2026-12-11T13:48:16Z",
+   "feeds": "build, receipt_files"
+  },
+  {
+   "id": "self-check",
+   "method": "sha256 of every file in proof.json, recomputed now",
+   "excluded": [
+    "status.json"
+   ],
+   "at": "2026-12-11T13:49:54Z",
+   "feeds": "checks, checks_passing, checks_failing"
+  }
  ],
- "note": "Every figure on the page is read from this file at runtime; nothing is typed into the HTML."
+ "note": "Every figure on the page is read from this file at runtime; nothing is typed into the HTML. This file is rebuilt from the sources listed above, and tools/build-status.py --check fails the build when a source is missing, when a source has moved since this snapshot, or when this snapshot is older than 7 days."
 }

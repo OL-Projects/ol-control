@@ -418,8 +418,13 @@
     var staleDays = genDate ? Math.floor((Date.now() - genDate.getTime()) / 86400000) : null;
     var parts = [];
     if (s.headline) parts.push(s.headline);
-    if (staleDays !== null) parts.push('Measured ' + staleDays + ' day' + (staleDays === 1 ? '' : 's') + ' ago.');
-    note.innerHTML = parts.join(' ') + (staleDays !== null && staleDays > 14 ? ' <span class="sv-stale">figure not recently refreshed</span>' : '');
+    if (staleDays !== null) parts.push('Snapshot taken ' + staleDays + ' day' + (staleDays === 1 ? '' : 's') + ' ago.');
+    if (s.roadmap_updated) parts.push('Roadmap ledger frozen at ' + String(s.roadmap_updated).slice(0, 10) + (s.roadmap_age_days != null ? ' (' + s.roadmap_age_days + ' days ago)' : '') + '.');
+    if (s.checks_at) parts.push('Checks executed ' + String(s.checks_at).slice(0, 10) + '.');
+    var staleLimit = s.max_age_days != null ? s.max_age_days : 7;
+    var ledgerLimit = s.roadmap_soft_age_days != null ? s.roadmap_soft_age_days : 7;
+    var warn = (staleDays !== null && staleDays > staleLimit) || (s.roadmap_age_days != null && s.roadmap_age_days > ledgerLimit);
+    note.innerHTML = parts.join(' ') + (warn ? ' <span class="sv-stale">this is not today\'s measurement — the page says so instead of hiding it</span>' : '');
     note.hidden = false;
   }).catch(function () {
     d.getElementById('sv-status-lede').textContent = 'status.json could not be read — what is above (the receipt) remains true regardless.';
