@@ -64,6 +64,20 @@ jobs:
       - name: Structured data must agree with the page
         run: python3 tools/structured-data-audit.py --local --no-validator
 
+      # The post-deploy rail below does prove the tracker from outside -- on six pages,
+      # by three attributes, against whatever hash the same tree just stamped. That
+      # leaves four blind spots, measured 2026-12-11 (site-0201): a page outside those
+      # six can lose its snippet unnoticed; data-website-id / data-host-url / data-domains
+      # are never compared to the pin; an edited vendored script is re-stamped and passes;
+      # and an ad pixel added to one page is not something that check looks for at all.
+      # This gate is offline and covers all 65 tracked pages: exactly one first-party
+      # tag per page with the pinned attributes, no ad-tracker token anywhere, no resource
+      # fetched from a host outside the first-party allowlist, the vendored script's own
+      # bytes equal to the upstream release it claims to be, one website-id on the whole
+      # surface, and both privacy pages still describing the code as it is.
+      - name: Analytics must stay first-party, cookieless and on every page
+        run: python3 tools/analytics-audit.py --static
+
       # The three guides are built from measured stats, but the page on disk also
       # carries work another pass owns: the complete OG block and the Organization
       # identifiers. Re-running the generator reproduces whatever is on disk, so it

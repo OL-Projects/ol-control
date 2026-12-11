@@ -1,0 +1,74 @@
+{
+  "schema": "ol.analytics.pin/1",
+  "decided": "2026-12-10",
+  "restated": "2026-12-11",
+  "what": "First-party-served, cookieless, no-consent-banner audience measurement (Umami Cloud). No advertising tracker, no pixel, no fingerprint, no cross-site identifier.",
+  "why": "The site must learn which pages earn a request without asking a visitor for consent it does not need and without shipping anyone's data to an ad network. A tracker fetched from olcontrol.com and pinned by sha256 answers 'what script ran' with bytes we can name.",
+  "vendor": {
+    "path": "assets/v2/vendor/umami.js",
+    "url_path": "/assets/v2/vendor/umami.js",
+    "sha256": "fb58afd68dffb51b49e4c200ab5941703c59e53597d34c398b725aad62af5f9e",
+    "upstream": "https://cloud.umami.is/script.js",
+    "upstream_sha256": "417a0b92f86899cb94acadcfabc431f1dbff2cb8d2b131f029580e3fd26713dd",
+    "license": "MIT"
+  },
+  "collector": {
+    "host_url": "https://gateway.umami.is",
+    "processor": "Umami Cloud (Umami Software, Inc.)",
+    "website_id": "abf15bb5-8ba9-4ad2-ba9d-3d8fd84a213e"
+  },
+  "tag_required_attrs": {
+    "data-website-id": "abf15bb5-8ba9-4ad2-ba9d-3d8fd84a213e",
+    "data-host-url": "https://gateway.umami.is",
+    "data-exclude-search": "true",
+    "data-exclude-hash": "true",
+    "data-do-not-track": "true",
+    "data-performance": "true"
+  },
+  "tag_forbidden_attrs": ["data-before-send", "data-auto-pageview", "data-fetch-credentials"],
+  "tag_required_domains": ["olcontrol.com"],
+  "resource_hosts_allowed": ["olcontrol.com", "www.olcontrol.com", "gateway.umami.is"],
+  "forbidden_tracker_tokens": [
+    "googletagmanager.com", "google-analytics.com", "googlesyndication.com",
+    "googleadservices.com", "adservice.google", "doubleclick.net",
+    "connect.facebook.net", "fbq(", "gtag(", "dataLayer",
+    "hotjar.com", "clarity.ms", "matomo.js", "plausible.io", "posthog.com",
+    "segment.io", "segment.com/analytics", "mixpanel.com", "amplitude.com",
+    "static.klaviyo.com", "js.hs-scripts.com", "bat.bing.com", "analytics.tiktok.com",
+    "snap.licdn.com", "criteo.net", "taboola.com", "outbrain.com",
+    "mc.yandex.ru", "quantserve.com", "scorecardresearch.com", "adnxs.com",
+    "pagead2.", "rudderstack", "heapanalytics.com", "fullstory.com",
+    "smartlook.com", "mouseflow.com", "luckyorange.com", "inspectlet.com"
+  ],
+  "privacy_pages": {
+    "privacy.html": {
+      "must_match": [
+        "(?i)umami",
+        "(?i)aucun témoin|aucun cookie",
+        "(?i)do not track",
+        "(?i)six mois",
+        "(?i)adresse ip elle-même n'est pas conservée"
+      ],
+      "must_not_match": ["(?i)google analytics", "(?i)meta pixel", "(?i)facebook pixel"]
+    },
+    "en/privacy.html": {
+      "must_match": [
+        "(?i)umami",
+        "(?i)no cookies",
+        "(?i)do not track",
+        "(?i)six months",
+        "(?i)ip address itself is not kept"
+      ],
+      "must_not_match": ["(?i)google analytics", "(?i)meta pixel", "(?i)facebook pixel"]
+    }
+  },
+  "browser_expectations": {
+    "routes": ["/", "/en/", "/en/services/"],
+    "collector_path": "/api/send",
+    "allowed_request_hosts": ["olcontrol.com", "www.olcontrol.com", "gateway.umami.is"],
+    "allowed_send_types": ["event", "performance"],
+    "max_cookies": 0,
+    "max_storage_keys": 0,
+    "dnt_must_suppress": true
+  }
+}
