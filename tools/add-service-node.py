@@ -36,6 +36,15 @@ BLOCK_RE = re.compile(
 )
 
 # canonical URL -> the product that page sells, at the price the page prints.
+#
+# `kind` decides what may be claimed:
+#   "priced"  (default) — the page prints a number; the Offer carries it.
+#   "free"              — the page prints gratuit/free; the Offer is 0 and the
+#                         generator REFUSES if that word is gone.
+#   "quoted"            — the page states the price is fixed/quoted but prints
+#                         no number ("prix fixe par lot, chiffré au nombre de
+#                         fichiers"). A Service node with NO offers key is the
+#                         only honest shape: a price here would be invented.
 PRODUCTS: dict[str, dict] = {
     "https://olcontrol.com/leads/": {
         "name": "Pack Crème — liste de projets qualifiés",
@@ -100,11 +109,67 @@ PRODUCTS: dict[str, dict] = {
         "unit": None,
         "offer_name": "Full check, delivered as a PDF",
     },
+    # ---------------------------------------------------------------------
+    # Measured 2026-12-10: the three accessibility offers carry a full graph
+    # (Organization/WebSite/WebPage/Breadcrumb) and NO Service node, so Google
+    # had nothing tying "PDF accessibility screening" to OL on the pages that
+    # sell it. Two of them are free and say so; the batch remediation quotes a
+    # fixed price without printing a number, so it gets no Offer at all.
+    "https://olcontrol.com/services/fix-pdf.html": {
+        "kind": "free",
+        "name": "Réparation du titre et de la langue d'un PDF",
+        "serviceType": "Réparation des métadonnées PDF",
+        "price": 0.0,
+        "unit": None,
+        "offer_name": "Un document, réparé dans le navigateur",
+        "description": "Écrit le titre, la langue et l'affichage du titre dans un PDF sans que le fichier quitte l'ordinateur.",
+    },
+    "https://olcontrol.com/en/services/fix-pdf.html": {
+        "kind": "free",
+        "name": "PDF title and language repair",
+        "serviceType": "PDF metadata repair",
+        "price": 0.0,
+        "unit": None,
+        "offer_name": "One document, repaired in the browser",
+        "description": "Writes the title, the language and the display-title flag into a PDF without the file leaving your computer.",
+    },
+    "https://olcontrol.com/services/a11y-screen.html": {
+        "kind": "free",
+        "name": "Contrôle d'accessibilité d'un PDF d'appel d'offres",
+        "serviceType": "Contrôle d'accessibilité PDF",
+        "price": 0.0,
+        "unit": None,
+        "offer_name": "Contrôle d'un document, en une réponse",
+        "description": "Contrôle machine d'accessibilité d'un PDF d'appel d'offres : les défauts constatés, écrits, en une réponse. La correction est un travail distinct, à prix fixe.",
+    },
+    "https://olcontrol.com/en/services/a11y-screen.html": {
+        "kind": "free",
+        "name": "Tender PDF accessibility screening",
+        "serviceType": "PDF accessibility screening",
+        "price": 0.0,
+        "unit": None,
+        "offer_name": "One document, one reply",
+        "description": "A machine accessibility screen of one tender PDF: the findings, in writing, in one reply. Remediation is a separate, fixed-price job.",
+    },
+    "https://olcontrol.com/services/a11y-remediate.html": {
+        "kind": "quoted",
+        "name": "Réparation des métadonnées PDF en lot",
+        "serviceType": "Remédiation d'accessibilité PDF en lot",
+        "description": "Réparation en lot du titre, de la langue et de l'affichage du titre d'un ensemble de PDF, au prix fixe chiffré selon le nombre de fichiers et de pages.",
+    },
+    "https://olcontrol.com/en/services/a11y-remediate.html": {
+        "kind": "quoted",
+        "name": "Bulk PDF metadata remediation",
+        "serviceType": "Bulk PDF accessibility remediation",
+        "description": "Batch repair of a set of PDFs' titles, languages and display-title flags, at a fixed price quoted on file and page count.",
+    },
 }
 
 
 def variants_of(spec: dict) -> list[dict]:
     """A product is either one priced offer or a tiered list of them."""
+    if spec.get("kind") == "quoted":
+        return []
     return spec.get("variants") or [
         {"offer_name": spec["offer_name"], "price": spec["price"], "unit": spec.get("unit")}
     ]
@@ -120,8 +185,11 @@ def visible_text(html: str) -> str:
 
 def price_is_printed(html: str, price: float) -> bool:
     """Number-first ('250 $ CA') or currency-first ('$49'), honouring the French
-    space-grouped thousands separator ('1 450 $') the same way the audit does."""
+    space-grouped thousands separator ('1 450 $') the same way the audit does.
+    A price of 0 is proved by the words gratuit/free, exactly as the audit reads it."""
     t = visible_text(html)
+    if price == 0:
+        return bool(re.search(r"\bgratuit|\bfree\b", t, re.I))
     whole = str(int(price)) if price == int(price) else f"{price:.2f}"
     variants = {whole}
     if price == int(price) and int(price) >= 1000:
@@ -168,16 +236,18 @@ def service_node(canon: str, spec: dict, area: list[dict] | None) -> dict:
     svc_id = f"{canon}#service"
     vs = variants_of(spec)
     many = len(vs) > 1
-    offers = ([offer_node(canon, v, svc_id, i + 1, True) for i, v in enumerate(vs)]
-              if many else offer_node(canon, vs[0], svc_id, 1, False))
     node: dict = {
         "@type": "Service",
         "@id": svc_id,
         "name": spec["name"],
-        "serviceType": spec["serviceType"],
-        "provider": {"@id": ORG_ID},
-        "offers": offers,
     }
+    if spec.get("description"):
+        node["description"] = spec["description"]
+    node["serviceType"] = spec["serviceType"]
+    node["provider"] = {"@id": ORG_ID}
+    if vs:
+        node["offers"] = ([offer_node(canon, v, svc_id, i + 1, True) for i, v in enumerate(vs)]
+                          if many else offer_node(canon, vs[0], svc_id, 1, False))
     if area:
         node["areaServed"] = area
     return node
@@ -205,6 +275,14 @@ def main(argv: list[str]) -> int:
             failed.append(f"{rel}: canonical is {real_canon}, PRODUCTS says {canon}")
             continue
 
+        text = visible_text(html)
+        kind = spec.get("kind", "priced")
+        if kind == "free" and not re.search(r"\bgratuit|\bfree\b", text, re.I):
+            failed.append(f"{rel}: kind=free but the page never says gratuit/free — refusing")
+            continue
+        if kind == "quoted" and not re.search(r"prix fixe|fixed price", text, re.I):
+            failed.append(f"{rel}: kind=quoted but the page never says prix fixe/fixed price — refusing")
+            continue
         if not all(price_is_printed(html, v["price"]) for v in variants_of(spec)):
             missing = [v["price"] for v in variants_of(spec) if not price_is_printed(html, v["price"])]
             failed.append(f"{rel}: price(s) {missing} NOT printed on the page — refusing")
@@ -216,7 +294,8 @@ def main(argv: list[str]) -> int:
             continue
         if verify_only:
             prices = [v["price"] for v in variants_of(spec)]
-            print(f"  ok     {rel}  price(s) {prices} printed, block present")
+            what = f"price(s) {prices} printed" if prices else "no price printed (quoted only)"
+            print(f"  ok     {rel}  {what}, block present")
             continue
 
         graph = json.loads(m.group(2))["@graph"]

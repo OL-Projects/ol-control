@@ -1,7 +1,7 @@
 {
  "schema": "ol.control.proof/1",
- "build": "a5183ed03900",
- "generated": "2026-12-11T00:14:05Z",
+ "build": "b17b8f8542e9",
+ "generated": "2026-12-11T00:49:57Z",
  "algorithm": "sha256",
  "note": "Recomputed in the visitor's browser and in CI. A mismatch is a refusal, not a warning.",
  "files": [
@@ -327,13 +327,13 @@
   },
   {
    "path": "en/services/a11y-remediate.html",
-   "sha256": "5da638845942a2d6443da2f04351a79661cb83bb31cbaf49d0f269e14195295b",
-   "bytes": 17989
+   "sha256": "c31ca3b863895f90dfdbeda835ec9eb66edcece1aa0fca5109cd6cf4c84a537c",
+   "bytes": 18657
   },
   {
    "path": "en/services/a11y-screen.html",
-   "sha256": "4072cb8c4fcf2cb1d0f8a4add846687ef86a77654be1776e595323ebeb05a2ee",
-   "bytes": 41254
+   "sha256": "52f1f60be7c77a2554d978f8754c623ce3ce6e5de6719549183641f14dfc89ff",
+   "bytes": 42168
   },
   {
    "path": "en/services/agent.html",
@@ -357,8 +357,8 @@
   },
   {
    "path": "en/services/fix-pdf.html",
-   "sha256": "35bb6bc848d98af3db845a477579a15bc11e766b036fe0305ab34851df939e19",
-   "bytes": 15764
+   "sha256": "81b733a61aee659f4b91a4cd137df7a13c313c7ed8542fb924acaf54e244804a",
+   "bytes": 16642
   },
   {
    "path": "en/services/index.html",
@@ -507,13 +507,13 @@
   },
   {
    "path": "services/a11y-remediate.html",
-   "sha256": "2aedd2cadd54c7ca3099c6056be33f21d0683b3a193499f6f9bc035a319a679d",
-   "bytes": 18548
+   "sha256": "7f95dc004090b2ef1b10f1291f9215ab2e3ec9d3dd8a69aaace01a73d458add3",
+   "bytes": 19259
   },
   {
    "path": "services/a11y-screen.html",
-   "sha256": "bbe185697f3c7d62eda9c2e6244c808480464b09a68681320a279442af35c47b",
-   "bytes": 41863
+   "sha256": "0c47a43bf3b7813bc2a4bc2a1f413225847f534ff4280ee5c97d8cea7a64c853",
+   "bytes": 42839
   },
   {
    "path": "services/agent.html",
@@ -542,8 +542,8 @@
   },
   {
    "path": "services/fix-pdf.html",
-   "sha256": "6c33e7b60e1b0432f163a222fb234f997622f14c67251711cad5290e91072cdc",
-   "bytes": 16412
+   "sha256": "f6471fe780bc129dd52d4041ea534cce804a930afbe3978eb9570f143cfc3690",
+   "bytes": 17309
   },
   {
    "path": "services/index.html",
@@ -612,8 +612,8 @@
   },
   {
    "path": "tools/add-service-node.py",
-   "sha256": "f66a9b5c229920226f0d7f435c41c1c3d201b1d695ec936bfd2f0fd8de1abd10",
-   "bytes": 10440
+   "sha256": "66ebf0124a6ac19aec5b972605a555b7432835cfbec8af1be62628e56737fbbd",
+   "bytes": 14962
   },
   {
    "path": "tools/build-guides.py",
