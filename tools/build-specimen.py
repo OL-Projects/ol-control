@@ -25,6 +25,7 @@ import hashlib
 import importlib.util
 import json
 import csv
+import subprocess
 import io
 import sys
 from html.parser import HTMLParser
@@ -535,6 +536,14 @@ def main(argv: list[str]) -> int:
     csv_rel = d["specimen"]["csv"].lstrip("/")
     (ROOT / csv_rel).write_text(csv_text(d))
     print(f"wrote {csv_rel} {len(csv_text(d))} bytes")
+    # The pages must carry the same Organization identity as every other page
+    # (NEQ / GST / QST, areaServed, contactPoint). That block is owned by
+    # tools/enrich-org-jsonld.py, so the generator calls it instead of
+    # duplicating it -- otherwise regenerating a specimen would silently undo
+    # a compliance fix made elsewhere.
+    r = subprocess.run([sys.executable, str(ROOT / "tools/enrich-org-jsonld.py")],
+                       cwd=ROOT, capture_output=True, text=True)
+    print("enrich-org-jsonld:", (r.stdout or r.stderr).strip().splitlines()[-1:] or r.returncode)
     sm = SITEMAP.read_text()
     new = update_sitemap(sm, [r for r in files], d["specimen"]["as_of"])
     if new != sm:
