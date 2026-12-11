@@ -242,10 +242,10 @@
          prérempli au prix du mandat&nbsp;; les taxes (TPS 5&nbsp;%, TVQ 9,975&nbsp;%) sont indiquées
          séparément sur la facture numérotée émise le jour même.</p>
       <ol class="lg-limits">
-        <li>Micro-prise de quantités — <a class="pay" href="https://buy.stripe.com/bJeeVf3QJ24Vdws4Q00Fi00?prefilled_amount=2500" rel="noopener">payer 25&nbsp;$ (carte) →</a></li>
-        <li>Prise complète — <a class="pay" href="https://buy.stripe.com/bJeeVf3QJ24Vdws4Q00Fi00?prefilled_amount=7499" rel="noopener">payer 74,99&nbsp;$ (carte) →</a></li>
-        <li>Audit technique — <a class="pay" href="https://buy.stripe.com/bJeeVf3QJ24Vdws4Q00Fi00?prefilled_amount=29000" rel="noopener">payer 290&nbsp;$ (carte) →</a></li>
-        <li>Estimation standard, multi-corps — <a class="pay" href="https://buy.stripe.com/bJeeVf3QJ24Vdws4Q00Fi00?prefilled_amount=145000" rel="noopener">payer 1&nbsp;450&nbsp;$ (carte) →</a></li>
+        <li>Micro-prise de quantités — <a class="pay" href="https://buy.stripe.com/bJeeVf3QJ24Vdws4Q00Fi00?prefilled_amount=2500&client_reference_id=micro_prise" rel="noopener">payer 25&nbsp;$ (carte) →</a></li>
+        <li>Prise complète — <a class="pay" href="https://buy.stripe.com/bJeeVf3QJ24Vdws4Q00Fi00?prefilled_amount=7499&client_reference_id=prise_complete" rel="noopener">payer 74,99&nbsp;$ (carte) →</a></li>
+        <li>Audit technique — <a class="pay" href="https://buy.stripe.com/bJeeVf3QJ24Vdws4Q00Fi00?prefilled_amount=29000&client_reference_id=audit_technique" rel="noopener">payer 290&nbsp;$ (carte) →</a></li>
+        <li>Estimation standard, multi-corps — <a class="pay" href="https://buy.stripe.com/bJeeVf3QJ24Vdws4Q00Fi00?prefilled_amount=145000&client_reference_id=estimation_standard" rel="noopener">payer 1&nbsp;450&nbsp;$ (carte) →</a></li>
       </ol>
       <p><a href="/services/#prix">Voir le détail de chaque mandat et ce qu'il inclut →</a></p>
 
@@ -256,17 +256,18 @@
          <b>mémo</b> de la transaction. La chaîne est publique&nbsp;: le paiement est la preuve, et le travail
          commence à la confirmation.</p>
       <div class="lg-scroll"><table class="lg-ptable">
-        <thead><tr><th scope="col">Mandat</th><th scope="col">Prix CAD</th><th scope="col">Taxes</th><th scope="col">USDC à envoyer</th></tr></thead>
+        <thead><tr><th scope="col">Mandat</th><th scope="col">Prix CAD (total, taxes incluses)</th><th scope="col">Dont taxes</th><th scope="col">USDC à envoyer</th></tr></thead>
         <tbody>
-          <tr><td data-l="Mandat">Micro-prise de quantités</td><td data-l="Prix CAD" class="lg-time">25,00&nbsp;$</td><td data-l="Taxes" class="lg-time">3,74&nbsp;$</td><td data-l="USDC" class="lg-time"><strong>21 USDC</strong></td></tr>
-          <tr><td data-l="Mandat">Prise de quantités complète (lancement)</td><td data-l="Prix CAD" class="lg-time">74,99&nbsp;$</td><td data-l="Taxes" class="lg-time">11,23&nbsp;$</td><td data-l="USDC" class="lg-time"><strong>61 USDC</strong></td></tr>
-          <tr><td data-l="Mandat">Audit technique</td><td data-l="Prix CAD" class="lg-time">290,00&nbsp;$</td><td data-l="Taxes" class="lg-time">43,43&nbsp;$</td><td data-l="USDC" class="lg-time"><strong>235 USDC</strong></td></tr>
+          <tr><td data-l="Mandat">Micro-prise de quantités</td><td data-l="Prix CAD" class="lg-time">25,00&nbsp;$</td><td data-l="Taxes" class="lg-time">3,26&nbsp;$</td><td data-l="USDC" class="lg-time"><strong>18 USDC</strong></td></tr>
+          <tr><td data-l="Mandat">Prise de quantités complète (lancement)</td><td data-l="Prix CAD" class="lg-time">74,99&nbsp;$</td><td data-l="Taxes" class="lg-time">9,77&nbsp;$</td><td data-l="USDC" class="lg-time"><strong>53 USDC</strong></td></tr>
+          <tr><td data-l="Mandat">Audit technique</td><td data-l="Prix CAD" class="lg-time">290,00&nbsp;$</td><td data-l="Taxes" class="lg-time">37,77&nbsp;$</td><td data-l="USDC" class="lg-time"><strong>204 USDC</strong></td></tr>
         </tbody>
       </table></div>
-      <p class="lg-fine">Conversion à 1,4229&nbsp;CAD par USD, taux du 2026-12-05, arrondie au dollar supérieur. Les
-         prix CAD ne changent pas&nbsp;; le montant USDC est leur équivalent taxes incluses (TPS 5&nbsp;%,
-         TVQ 9,975&nbsp;%). Un paiement en SOL est accepté à la valeur du moment, ou écrivez-nous pour le
-         montant exact.</p>
+      <p class="lg-fine">Conversion à 1,4229&nbsp;CAD par USD, taux du 2026-12-05, arrondie au dollar supérieur. Le
+         prix CAD publié est le total à payer, taxes comprises (TPS 5&nbsp;%, TVQ 9,975&nbsp;%); la colonne
+         «&nbsp;dont taxes&nbsp;» en montre la part déjà contenue. Le montant USDC est la conversion de ce
+         même total, jamais un montant plus taxes ajoutées&nbsp;: c'est le prix que le lien carte débite.
+         Un paiement en SOL est accepté à la valeur du moment, ou écrivez-nous pour le montant exact.</p>
       <p><b>Adresse de réception (Solana mainnet)&nbsp;:</b><br>
          <code>BfXXnQW6RwaxZACZ4pQTTV4SrCkyKpQPoEgweZxCgCnQ</code><br>
          <a href="https://solscan.io/account/BfXXnQW6RwaxZACZ4pQTTV4SrCkyKpQPoEgweZxCgCnQ">Vérifier l'adresse sur Solscan →</a></p>
@@ -296,10 +297,10 @@
       <div class="lg-scroll"><table class="lg-ptable">
         <thead><tr><th scope="col">Poste</th><th scope="col">Montant</th></tr></thead>
         <tbody>
-          <tr><td data-l="Poste">Prise de quantités complète (tarif de lancement)</td><td data-l="Montant" class="lg-time">74,99&nbsp;$</td></tr>
-          <tr><td data-l="Poste">TPS 5&nbsp;%</td><td data-l="Montant" class="lg-time">3,75&nbsp;$</td></tr>
-          <tr><td data-l="Poste">TVQ 9,975&nbsp;%</td><td data-l="Montant" class="lg-time">7,48&nbsp;$</td></tr>
-          <tr><td data-l="Poste"><strong>Total</strong></td><td data-l="Montant" class="lg-time"><strong>86,22&nbsp;$</strong></td></tr>
+          <tr><td data-l="Poste">Prise de quantités complète (tarif de lancement) — sous-total (avant taxes)</td><td data-l="Montant" class="lg-time">65,22&nbsp;$</td></tr>
+          <tr><td data-l="Poste">TPS 5&nbsp;%</td><td data-l="Montant" class="lg-time">3,26&nbsp;$</td></tr>
+          <tr><td data-l="Poste">TVQ 9,975&nbsp;%</td><td data-l="Montant" class="lg-time">6,51&nbsp;$</td></tr>
+          <tr><td data-l="Poste"><strong>Total (taxes incluses)</strong></td><td data-l="Montant" class="lg-time"><strong>74,99&nbsp;$</strong></td></tr>
         </tbody>
       </table></div>
       <p class="lg-fine">Exemple seulement. NEQ 2270669312 · TPS 81902 9992 RT0001 · TVQ 4024451921 TQ0002.

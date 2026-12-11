@@ -241,10 +241,10 @@
          to the job price; GST 5% and QST 9.975% are shown separately on the numbered invoice issued the
          same day.</p>
       <ol class="lg-limits">
-        <li>Micro takeoff — <a class="pay" href="https://buy.stripe.com/bJeeVf3QJ24Vdws4Q00Fi00?prefilled_amount=2500" rel="noopener">pay $25 (card) →</a></li>
-        <li>Full takeoff — <a class="pay" href="https://buy.stripe.com/bJeeVf3QJ24Vdws4Q00Fi00?prefilled_amount=7499" rel="noopener">pay $74.99 (card) →</a></li>
-        <li>Technical audit — <a class="pay" href="https://buy.stripe.com/bJeeVf3QJ24Vdws4Q00Fi00?prefilled_amount=29000" rel="noopener">pay $290 (card) →</a></li>
-        <li>Standard estimate, multi-trade — <a class="pay" href="https://buy.stripe.com/bJeeVf3QJ24Vdws4Q00Fi00?prefilled_amount=145000" rel="noopener">pay $1,450 (card) →</a></li>
+        <li>Micro takeoff — <a class="pay" href="https://buy.stripe.com/bJeeVf3QJ24Vdws4Q00Fi00?prefilled_amount=2500&client_reference_id=micro_prise" rel="noopener">pay $25 (card) →</a></li>
+        <li>Full takeoff — <a class="pay" href="https://buy.stripe.com/bJeeVf3QJ24Vdws4Q00Fi00?prefilled_amount=7499&client_reference_id=prise_complete" rel="noopener">pay $74.99 (card) →</a></li>
+        <li>Technical audit — <a class="pay" href="https://buy.stripe.com/bJeeVf3QJ24Vdws4Q00Fi00?prefilled_amount=29000&client_reference_id=audit_technique" rel="noopener">pay $290 (card) →</a></li>
+        <li>Standard estimate, multi-trade — <a class="pay" href="https://buy.stripe.com/bJeeVf3QJ24Vdws4Q00Fi00?prefilled_amount=145000&client_reference_id=estimation_standard" rel="noopener">pay $1,450 (card) →</a></li>
       </ol>
       <p><a href="/en/services/#pricing">See what each job includes →</a></p>
 
@@ -254,16 +254,18 @@
          your job reference in the transaction <b>memo</b>. The chain is public: the payment is the proof,
          and the work starts at confirmation.</p>
       <div class="lg-scroll"><table class="lg-ptable">
-        <thead><tr><th scope="col">Job</th><th scope="col">Price CAD</th><th scope="col">Taxes</th><th scope="col">USDC to send</th></tr></thead>
+        <thead><tr><th scope="col">Job</th><th scope="col">Price CAD (total, taxes included)</th><th scope="col">Tax included</th><th scope="col">USDC to send</th></tr></thead>
         <tbody>
-          <tr><td data-l="Job">Micro takeoff</td><td data-l="Price CAD" class="lg-time">$25.00</td><td data-l="Taxes" class="lg-time">$3.74</td><td data-l="USDC" class="lg-time"><strong>21 USDC</strong></td></tr>
-          <tr><td data-l="Job">Full takeoff (founding price)</td><td data-l="Price CAD" class="lg-time">$74.99</td><td data-l="Taxes" class="lg-time">$11.23</td><td data-l="USDC" class="lg-time"><strong>61 USDC</strong></td></tr>
-          <tr><td data-l="Job">Technical audit</td><td data-l="Price CAD" class="lg-time">$290.00</td><td data-l="Taxes" class="lg-time">$43.43</td><td data-l="USDC" class="lg-time"><strong>235 USDC</strong></td></tr>
+          <tr><td data-l="Job">Micro takeoff</td><td data-l="Price CAD" class="lg-time">$25.00</td><td data-l="Taxes" class="lg-time">$3.26</td><td data-l="USDC" class="lg-time"><strong>18 USDC</strong></td></tr>
+          <tr><td data-l="Job">Full takeoff (founding price)</td><td data-l="Price CAD" class="lg-time">$74.99</td><td data-l="Taxes" class="lg-time">$9.77</td><td data-l="USDC" class="lg-time"><strong>53 USDC</strong></td></tr>
+          <tr><td data-l="Job">Technical audit</td><td data-l="Price CAD" class="lg-time">$290.00</td><td data-l="Taxes" class="lg-time">$37.77</td><td data-l="USDC" class="lg-time"><strong>204 USDC</strong></td></tr>
         </tbody>
       </table></div>
       <p class="lg-fine">Converted at 1.4229 CAD per USD, the live rate on 2026-12-05, rounded up to the whole
-         dollar. The CAD prices do not change; the USDC amount is their tax-included equivalent (GST 5%,
-         QST 9.975%). Paying in SOL is accepted at the rate of the moment, or write to us for the exact amount.</p>
+         dollar. The published CAD price is the total to pay, taxes included (GST 5%, QST 9.975%); the
+         &ldquo;tax included&rdquo; column shows the part already contained in it. The USDC amount is that same
+         total converted &mdash; never the price with taxes added on top; it is the amount the card link
+         charges. Paying in SOL is accepted at the rate of the moment, or write to us for the exact amount.</p>
       <p><b>Receiving address (Solana mainnet):</b><br>
          <code>BfXXnQW6RwaxZACZ4pQTTV4SrCkyKpQPoEgweZxCgCnQ</code><br>
          <a href="https://solscan.io/account/BfXXnQW6RwaxZACZ4pQTTV4SrCkyKpQPoEgweZxCgCnQ">Verify the address on Solscan →</a></p>
@@ -292,10 +294,10 @@
       <div class="lg-scroll"><table class="lg-ptable">
         <thead><tr><th scope="col">Line</th><th scope="col">Amount</th></tr></thead>
         <tbody>
-          <tr><td data-l="Line">Full takeoff (founding price)</td><td data-l="Amount" class="lg-time">$74.99</td></tr>
-          <tr><td data-l="Line">GST 5%</td><td data-l="Amount" class="lg-time">$3.75</td></tr>
-          <tr><td data-l="Line">QST 9.975%</td><td data-l="Amount" class="lg-time">$7.48</td></tr>
-          <tr><td data-l="Line"><strong>Total</strong></td><td data-l="Amount" class="lg-time"><strong>$86.22</strong></td></tr>
+          <tr><td data-l="Line">Full takeoff (founding price) &mdash; subtotal (before tax)</td><td data-l="Amount" class="lg-time">$65.22</td></tr>
+          <tr><td data-l="Line">GST 5%</td><td data-l="Amount" class="lg-time">$3.26</td></tr>
+          <tr><td data-l="Line">QST 9.975%</td><td data-l="Amount" class="lg-time">$6.51</td></tr>
+          <tr><td data-l="Line"><strong>Total (taxes included)</strong></td><td data-l="Amount" class="lg-time"><strong>$74.99</strong></td></tr>
         </tbody>
       </table></div>
       <p class="lg-fine">Example only. NEQ 2270669312 · GST 81902 9992 RT0001 · QST 4024451921 TQ0002. Taxes are
@@ -313,7 +315,7 @@
          with the job reference. If a payment was taken for work that was not delivered, it is refunded in
          full.</p>
 
-      <p class="lg-closing"><a href="/en/services/#prix">← Back to the prices</a></p>
+      <p class="lg-closing"><a href="/en/services/#pricing">← Back to the prices</a></p>
     </div>
   </section>
 
