@@ -67,6 +67,12 @@ ARTICLES = {
     "guides/estimation.html": "guides-estimating-fr",
     "en/guides/price-data.html": "guides-price-en",
     "guides/donnees-de-prix.html": "guides-price-fr",
+    # Published specimen takeoffs (revenue-0109): articles, not division pages, and
+    # they carry the takeoff card their guide sibling carries. Without these two rows
+    # they fall through to the brand card and every deploy is refused (OG006 x2,
+    # measured 2026-12-11T02:03:42Z run 48695105505).
+    "en/specimens/chambly-roof-takeoff.html": "guides-takeoff-en",
+    "specimens/prise-de-quantites-chambly-toiture.html": "guides-takeoff-fr",
 }
 
 

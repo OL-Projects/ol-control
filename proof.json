@@ -1,7 +1,7 @@
 {
  "schema": "ol.control.proof/1",
  "build": "164c1a8bc39b",
- "generated": "2026-12-11T02:03:18Z",
+ "generated": "2026-12-11T02:06:22Z",
  "algorithm": "sha256",
  "note": "Recomputed in the visitor's browser and in CI. A mismatch is a refusal, not a warning.",
  "files": [
@@ -417,8 +417,8 @@
   },
   {
    "path": "en/specimens/chambly-roof-takeoff.html",
-   "sha256": "e84eab2f77e223c45cb5d22d59000760442f5dac9894bb2ff8d96c1ebf32e024",
-   "bytes": 26080
+   "sha256": "00ff95221f8e09c5db9959a867b3165ce7f0069237914d239748a9221bef9527",
+   "bytes": 26929
   },
   {
    "path": "en/start.html",
@@ -612,8 +612,8 @@
   },
   {
    "path": "specimens/prise-de-quantites-chambly-toiture.html",
-   "sha256": "352a4f6caa8e9e8a14596d41c6c6e5c6dee91d3dc5486fc273c888ad9d9ee5c6",
-   "bytes": 27634
+   "sha256": "d5f218fd64799fb4f7c55ed9e90b3586fabbb4865e965a3d28b98a9818a1ad16",
+   "bytes": 28483
   },
   {
    "path": "start.html",
@@ -682,8 +682,8 @@
   },
   {
    "path": "tools/og-audit.py",
-   "sha256": "b1e72b0d01d610e6a5d9287ee86685e779b78ccf5587d52504d91723412dfe0d",
-   "bytes": 10033
+   "sha256": "6f305694e5efbfc89f25453d3e6ba9d41ba66eaf2d6c7002426b42a811215898",
+   "bytes": 10483
   },
   {
    "path": "tools/og-cards.py",
