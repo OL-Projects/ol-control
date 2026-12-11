@@ -182,7 +182,16 @@ def targets() -> list[Path]:
 
 
 def main() -> int:
-    check = "--check" in sys.argv
+    # argparse, not `"--check" in sys.argv`: measured 2026-12-11T02:06Z, an
+    # operator ran `enrich-org-jsonld.py --help` to read the usage and the script
+    # WROTE both specimen pages, because any argv without "--check" is the write
+    # path. Unknown arguments are now a usage error (exit 2), never a write.
+    import argparse
+    ap = argparse.ArgumentParser(
+        description="Enrich the site's Organization JSON-LD with the legal identity it already prints.")
+    ap.add_argument("--check", action="store_true",
+                    help="exit 1 if anything would change; write nothing")
+    check = ap.parse_args().check
     touched = 0
     all_changes = []
     for p in targets():

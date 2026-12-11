@@ -1,7 +1,7 @@
 {
  "schema": "ol.control.proof/1",
  "build": "164c1a8bc39b",
- "generated": "2026-12-11T02:06:22Z",
+ "generated": "2026-12-11T02:07:49Z",
  "algorithm": "sha256",
  "note": "Recomputed in the visitor's browser and in CI. A mismatch is a refusal, not a warning.",
  "files": [
@@ -652,8 +652,8 @@
   },
   {
    "path": "tools/enrich-org-jsonld.py",
-   "sha256": "7a0b5e406e1bd89bd7f71b03d60ecdd0c5bd6ee90ebf4c1255d6594c7c82ee92",
-   "bytes": 7541
+   "sha256": "d44981f58b233e44c420b2936d392b8408ba1098fe1f88a1f8ea199abf794d29",
+   "bytes": 8143
   },
   {
    "path": "tools/fix-subpage-og.py",
