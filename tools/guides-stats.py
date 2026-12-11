@@ -5,9 +5,13 @@ Two sources, both dated:
 
   1. assets/services/data/seao-q3-2026-awards.csv -- the site's own published
      extract of SEAO weekly awards files (CC BY 4.0). 39,453 rows.
-  2. missions/empire/evidence/data/data-0060/dataset-patrickmorin-plomberie-cat1261.csv
-     -- 1,791 plumbing SKUs captured from the supplier's own search API on
-     2026-12-10T19:35:42Z.
+  2. assets/services/data/patrickmorin-plomberie-cat1261.csv -- 1,791 plumbing
+     SKUs captured from the supplier's own search API on 2026-12-10T19:35:42Z,
+     vendored into the repo from
+     missions/empire/evidence/data/data-0060/dataset-patrickmorin-plomberie-cat1261.csv
+     (identical sha256). Both sources are repo-relative so the deploy can
+     reproduce these numbers: an absolute path outside the repo made the
+     /guides/ build impossible on CI.
 
 Nothing here is a hand-typed figure: run this script and compare. If a number in
 an article cannot be produced by this script, the article is wrong.
@@ -25,8 +29,13 @@ from pathlib import Path
 
 SITE = Path(__file__).resolve().parent.parent
 SEAO = SITE / "assets/services/data/seao-q3-2026-awards.csv"
-CAT = Path("/Users/spiro/OL-Virgin/missions/empire/evidence/data/data-0060/"
-           "dataset-patrickmorin-plomberie-cat1261.csv")
+CAT = SITE / "assets/services/data/patrickmorin-plomberie-cat1261.csv"
+# Provenance: the capture this file was vendored from (2026-12-10T20:39Z, sha256
+# c2c62b9e2bff91fa43082667def3265df539913b7bb71b03b3d57fc6289726a9) lives at
+# missions/empire/evidence/data/data-0060/. It is copied INTO the repo because a
+# site that cannot be built from its own bytes cannot be deployed: measured
+# 2026-12-11 — the Pages run for c04d0b7 failed in 12 s because this script
+# read that absolute path, which no CI runner has, so /guides/ never shipped.
 
 
 def q(v: list[float], p: float) -> float:
@@ -126,7 +135,7 @@ def catalogue() -> dict:
     wh = [p for p in wh if p]
 
     return {
-        "source": str(CAT),
+        "source": str(CAT.relative_to(SITE)),
         "captured_at_utc": rows[0]["captured_at_utc"],
         "n": len(rows),
         "n_distinct_pid": len({r["pid"] for r in rows}),

@@ -1,7 +1,7 @@
 {
  "schema": "ol.control.proof/1",
- "build": "b17b8f8542e9",
- "generated": "2026-12-11T00:49:57Z",
+ "build": "c04d0b7dad7e",
+ "generated": "2026-12-11T01:40:22Z",
  "algorithm": "sha256",
  "note": "Recomputed in the visitor's browser and in CI. A mismatch is a refusal, not a warning.",
  "files": [
@@ -59,6 +59,11 @@
    "path": "assets/services/data/loi96_scan.py",
    "sha256": "8d4b3bf187fa7f08285b6e1d58eaf82de83fb9512e138f77fc5dd0d1ca69b138",
    "bytes": 6146
+  },
+  {
+   "path": "assets/services/data/patrickmorin-plomberie-cat1261.csv",
+   "sha256": "c2c62b9e2bff91fa43082667def3265df539913b7bb71b03b3d57fc6289726a9",
+   "bytes": 676793
   },
   {
    "path": "assets/services/data/seao-q3-2026-awards.csv",
@@ -647,8 +652,8 @@
   },
   {
    "path": "tools/guides-stats.py",
-   "sha256": "5f82bfed0ab05410ba292bff0ad8fa8526957dba41298172ef22ae87cce57081",
-   "bytes": 11176
+   "sha256": "c14a39ce6d7c979a5495a98bcd5eadb649183675ad5af874402c2407588e9ec9",
+   "bytes": 11876
   },
   {
    "path": "tools/local-browser-pass.py",
