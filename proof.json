@@ -1,7 +1,7 @@
 {
  "schema": "ol.control.proof/1",
- "build": "a3493ef929ea",
- "generated": "2026-12-11T15:22:35Z",
+ "build": "b218a54a0dd5",
+ "generated": "2026-12-11T16:06:40Z",
  "algorithm": "sha256",
  "note": "Recomputed in the visitor's browser and in CI. A mismatch is a refusal, not a warning.",
  "files": [
@@ -252,8 +252,8 @@
   },
   {
    "path": "assets/v2/styles.css",
-   "sha256": "9f3c37cdf33f332ccfc3b445715f01eb6214f54407384ecd6fbd40b80dacc4af",
-   "bytes": 31375
+   "sha256": "bbe6cfcd181daff3c863bc2a153934d41938c249e4635e96cc1f368164fcb3e0",
+   "bytes": 32348
   },
   {
    "path": "assets/v2/vendor/umami.js",
@@ -644,6 +644,16 @@
    "path": "status.json",
    "sha256": "7a1779c21a6481e8de4d2585d014f179c401bcbed6be153d333ebf8bb62e75b9",
    "bytes": 1543
+  },
+  {
+   "path": "tools/a11y-audit.py",
+   "sha256": "eb9127ac15c9621c28888e1f7f93135f172466a5e7368875ccd4f2f77472fbf0",
+   "bytes": 17348
+  },
+  {
+   "path": "tools/a11y-focus-pixels.py",
+   "sha256": "890d270a9b8c4ba773f8e7cf33285c701aa3406af514a32018893277bcb523a9",
+   "bytes": 7157
   },
   {
    "path": "tools/add-service-node.py",

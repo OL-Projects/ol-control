@@ -43,6 +43,9 @@
   --band-rule: #636d73;
   --band-muted: #a9b2b8;
   --focus: #c4512e;
+  /* signal is tuned against --paper; an inverted card flips the surface to
+     --ink, so it needs its own token. light card #10161a -> #e0784f = 6.05:1 */
+  --signal-on-invert: #e0784f;
 
   --font-sans: "Instrument Sans", -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif;
   --font-mono: "Plex Mono", "SF Mono", Menlo, monospace;
@@ -70,6 +73,8 @@
     --band-rule: #68757d;
     --band-muted: #a9b2b8;
     --focus: #e0784f;
+    /* dark theme inverts to a LIGHT card (#f0ebdd), so the signal must be dark */
+    --signal-on-invert: #8f3418;
   }
 }
 
@@ -80,7 +85,7 @@
   /* rule-strong darkened 2026-12-10 for WCAG 1.4.11 (measured 1.91:1 -> 3.26:1 vs --paper) */
   --signal: #b34422; --signal-ink: #ffffff; --steel: #2f5c78; --wash: #eae4d6;
   --band-bg: #10161a; --band-fg: #f4f1e9; --band-rule: #636d73; --band-muted: #a9b2b8;
-  --focus: #c4512e;
+  --focus: #c4512e; --signal-on-invert: #e0784f;
 }
 :root[data-theme="dark"] {
   --paper: #0c1115; --paper-2: #11181d; --ink: #f0ebdd; --ink-2: #e2dccd;
@@ -88,7 +93,7 @@
   /* rule-strong lightened 2026-12-10 for WCAG 1.4.11 (measured 2.10:1 -> 3.46:1 vs --paper) */
   --signal: #e0784f; --signal-ink: #10161a; --steel: #79a8c4; --wash: #161f25;
   --band-bg: #1a252d; --band-fg: #f4f1e9; --band-rule: #68757d; --band-muted: #a9b2b8;
-  --focus: #e0784f;
+  --focus: #e0784f; --signal-on-invert: #8f3418;
 }
 
 *, *::before, *::after { box-sizing: border-box; }
@@ -464,7 +469,10 @@ section { position: relative; }
   font-family: var(--font-mono); font-size: 9.5px; letter-spacing: .14em;
   text-transform: uppercase; color: var(--signal); margin-bottom: 18px;
 }
-.price-card.featured .tag { color: var(--signal); }
+/* An inverted card flips its surface to --ink, so a signal colour tuned
+   against --paper cannot be reused there. Measured 2026-12-11 with axe-core
+   4.11.4: .tag read 3.27:1 (light) and 2.53:1 (dark) against the card. */
+.price-card.featured .tag { color: var(--signal-on-invert); }
 .price-card h3 { margin: 0 0 6px; font-size: 20px; font-weight: 600; letter-spacing: -0.02em; }
 .price-card .sub { margin: 0 0 22px; font-size: 13.5px; color: var(--slate); line-height: 1.45; }
 .price-card.featured .sub { color: color-mix(in srgb, var(--paper) 78%, var(--ink)); }
@@ -545,8 +553,14 @@ footer { border-top: 1px solid var(--rule); padding: 56px 0 34px; background: va
   border-radius: var(--radius); padding: 11px 12px; font-size: 14.5px; color: var(--ink);
   transition: border-color .15s ease;
 }
-.field input:focus, .field select:focus, .field textarea:focus {
-  outline: none; border-color: var(--ink);
+/* `outline: none` here removed the global 2px :focus-visible ring and left only
+   a 1px border tint — measured 2026-12-11: 20 form fields across /services/ and
+   /en/services/ (x2 themes) had no AA focus indicator (WCAG 2.4.7 / 2.4.11). */
+.field input:focus, .field select:focus, .field textarea:focus,
+.field input:focus-visible, .field select:focus-visible, .field textarea:focus-visible {
+  border-color: var(--ink);
+  outline: 2px solid var(--focus);
+  outline-offset: 2px;
 }
 .field input[type="file"] { padding: 8px 10px; }
 .field input[type="file"]::file-selector-button {
