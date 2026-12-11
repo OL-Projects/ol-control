@@ -1,7 +1,7 @@
 {
  "schema": "ol.control.proof/1",
- "build": "bfd90f380399",
- "generated": "2026-12-11T04:57:36Z",
+ "build": "78f30d6cfc0f",
+ "generated": "2026-12-11T05:19:59Z",
  "algorithm": "sha256",
  "note": "Recomputed in the visitor's browser and in CI. A mismatch is a refusal, not a warning.",
  "files": [
@@ -307,8 +307,8 @@
   },
   {
    "path": "en/index.html",
-   "sha256": "f9a5092fbaad2015bc9bdd25685474c10339ed0da8f5271b94c4699546ac6ad1",
-   "bytes": 22117
+   "sha256": "e551b5c00421f970ecfec37cd91ec7dd5d30ff16b1b51ec4f8887c1bc49cb66e",
+   "bytes": 23600
   },
   {
    "path": "en/leads/index.html",
@@ -367,8 +367,8 @@
   },
   {
    "path": "en/services/index.html",
-   "sha256": "59ed60e7930237da618e78e52c3dafd74b71ee630a29fdd1419c7006faddaf33",
-   "bytes": 34797
+   "sha256": "469ceca50662775dd17d9bc1ab47c486fe8949b3ac6e1eb0cfd78f3561db5229",
+   "bytes": 40162
   },
   {
    "path": "en/services/intel.html",
@@ -452,8 +452,8 @@
   },
   {
    "path": "index.html",
-   "sha256": "c2ba299fc26a30fcf1d26b77a56f99009a626060967fa56d1a8c6bed9bc91573",
-   "bytes": 22743
+   "sha256": "307a39cc05256a448fb779e07cdae78e081c5b617b83bf23cd3ed4b2772bb00d",
+   "bytes": 24254
   },
   {
    "path": "leads/index.html",
@@ -557,8 +557,8 @@
   },
   {
    "path": "services/index.html",
-   "sha256": "55fdfb2c75cf48ab7150f0fc7f5f464eaf29925b1e31a71a58106dc95226c698",
-   "bytes": 35705
+   "sha256": "1b2cfcded6624ef5ff281aaf43deb2a9bbe151bda132763c3d19530b19d9be87",
+   "bytes": 41209
   },
   {
    "path": "services/intel.html",
@@ -717,8 +717,8 @@
   },
   {
    "path": "tools/structured-data-audit.py",
-   "sha256": "62d4de1937beda3adc3fc8c6b29533019433bf63f113eeee7d83c1eda8b04d58",
-   "bytes": 12659
+   "sha256": "bd921febc67a62939e21ab57522fd3a1cda201e4fa9847d35507351f7a98a6bd",
+   "bytes": 16615
   },
   {
    "path": "tools/wire-guides-footer.py",
@@ -729,6 +729,11 @@
    "path": "tools/wire-jsonld.py",
    "sha256": "e7226b11660149fab80e324429765a816da1baaa2d42d5494c70f9147e0a2ffd",
    "bytes": 9660
+  },
+  {
+   "path": "tools/wire-offer-catalog.py",
+   "sha256": "77a835403e6c1d66b231303c848169a0dad3fb8ef3b546466fde8e78fe003cc1",
+   "bytes": 11396
   },
   {
    "path": "tools/wire-og-cards.py",

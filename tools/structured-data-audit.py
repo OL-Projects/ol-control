@@ -117,15 +117,29 @@ def visible_text(html: str) -> str:
 
 
 def price_strings(price: float) -> list[str]:
+    """Every way the site prints the same number. Measured 2026-12-11: the audit
+    flagged /en/ (price 1450, printed "$1,450") and /partners/ (price 1087.5,
+    printed "1 087,50 $") as "not printed" when both were printed — the checker
+    only knew "1450"/"1 450" and "1087,50". A checker that cannot read the
+    page's own convention is a false positive, and false positives get gates
+    switched off."""
     out = set()
     if price == int(price):
         whole = str(int(price))
         out.add(whole)
-        groups = f"{int(price):,}".replace(",", " ")
-        out.add(groups)
+        grouped = f"{int(price):,}"
+        out.add(grouped)
+        out.add(grouped.replace(",", " "))
+        out.add(grouped.replace(",", "."))
     else:
-        out.add(f"{price:.2f}".replace(".", ","))
-        out.add(f"{price:.2f}")
+        plain = f"{price:.2f}"
+        grouped = f"{price:,.2f}"              # 1,087.50
+        out.add(plain)                          # 1087.50
+        out.add(plain.replace(".", ","))        # 1087,50
+        out.add(grouped)                        # 1,087.50
+        out.add(grouped.replace(".", ","))      # 1,087,50
+        out.add(grouped.replace(",", " "))      # 1 087.50
+        out.add(grouped.replace(",", " ").replace(".", ","))  # 1 087,50
     return sorted(out)
 
 
@@ -249,26 +263,88 @@ def check_page(p: str, html_getter, use_validator: bool, require_validator: bool
             bad(f"Service {s.get('@id')} has no provider @id {ORG_ID}")
     row["services"] = len(services)
 
-    # structured-data prices must be printed on the page
+    # structured-data prices must be printed on the page. Measured 2026-12-11:
+    # the first pass only looked at `offers` keys and therefore never saw the
+    # offers nested under hasOfferCatalog on the home pages. Collect every Offer
+    # node anywhere in the graph, whatever shape it arrived in.
     text = visible_text(html)
     prices = []
-    for n in nodes:
-        if not isinstance(n, dict):
-            continue
-        offers = n.get("offers")
-        for o in (offers if isinstance(offers, list) else [offers]):
-            if not isinstance(o, dict) or "price" not in o:
-                continue
-            price = float(o["price"])
-            prices.append(price)
-            if price == 0:
-                if not re.search(r"\bgratuit|\bfree\b", text, re.I):
-                    bad("Offer price 0 but the page never says gratuit/free")
+    all_offers: list = []
+
+    def find_offers(x) -> None:
+        if isinstance(x, dict):
+            if x.get("@type") == "Offer":
+                all_offers.append(x)
             else:
-                found = bool(printed_price_re(price).search(text))
-                if not found:
-                    bad(f"Offer price {price} is not printed on the page")
+                for v in x.values():
+                    find_offers(v)
+        elif isinstance(x, list):
+            for v in x:
+                find_offers(v)
+
+    for g in graphs:
+        find_offers(g)
+    for o in all_offers:
+        if "price" not in o:
+            continue
+        price = float(o["price"])
+        prices.append(price)
+        if price == 0:
+            if not re.search(r"\bgratuit|\bfree\b", text, re.I):
+                bad("Offer price 0 but the page never says gratuit/free")
+        else:
+            found = bool(printed_price_re(price).search(text))
+            if not found:
+                bad(f"Offer price {price} is not printed on the page")
     row["service_prices"] = prices
+
+    # An OfferCatalog is a claim to sell a set of things at those prices; one
+    # offer is not a catalogue, and an offer without a name or currency is a
+    # number with no product attached.
+    for n in nodes:
+        if not isinstance(n, dict) or not isinstance(n.get("hasOfferCatalog"), dict):
+            continue
+        cat = n["hasOfferCatalog"]
+        items = cat.get("itemListElement") or []
+        if len(items) < 2:
+            bad(f"OfferCatalog {cat.get('@id') or n.get('@id')} has {len(items)} offers")
+        for o in items:
+            if not isinstance(o, dict):
+                bad("OfferCatalog contains a non-object offer")
+                continue
+            if not o.get("name"):
+                bad("OfferCatalog offer has no name")
+            if o.get("priceCurrency") != "CAD":
+                bad(f"OfferCatalog offer {o.get('name')!r} currency {o.get('priceCurrency')!r}")
+    row["offer_catalog_offers"] = sum(
+        len((n.get("hasOfferCatalog") or {}).get("itemListElement") or [])
+        for n in nodes if isinstance(n, dict))
+
+    # An ItemList of the site's own pages must list pages this page really links
+    # to: a list of URLs the visitor cannot reach from here is markup that
+    # describes a different page.
+    body_hrefs = set(re.findall(r'href="([^"]+)"', html))
+    for n in nodes:
+        if not isinstance(n, dict) or n.get("@type") != "ItemList":
+            continue
+        urls = []
+        for it in n.get("itemListElement") or []:
+            item = it.get("item") if isinstance(it, dict) else None
+            u = item.get("@id") if isinstance(item, dict) else item
+            if isinstance(u, str):
+                urls.append(u)
+        unlinked = [u for u in urls
+                    if u.startswith(BASE)
+                    and u.replace(BASE, "") not in body_hrefs
+                    and u not in body_hrefs
+                    and u.rstrip("/").replace(BASE, "").lstrip("/") + "/" not in body_hrefs]
+        if unlinked:
+            bad(f"ItemList {n.get('@id')} lists {len(unlinked)} URL(s) this page does not link: {unlinked[:3]}")
+        if urls and n.get("numberOfItems") not in (None, len(urls)):
+            bad(f"ItemList numberOfItems {n.get('numberOfItems')} != {len(urls)} entries")
+    row["item_list_entries"] = sum(
+        len(n.get("itemListElement") or []) for n in nodes
+        if isinstance(n, dict) and n.get("@type") == "ItemList")
 
     if use_validator:
         try:
@@ -312,8 +388,12 @@ def main(argv: list[str]) -> int:
     total_blocks = sum(r.get("blocks") or 0 for r in rows)
     with_service = sum(1 for r in rows if r.get("service_prices"))
     total_services = sum(r.get("services") or 0 for r in rows)
+    total_catalog_offers = sum(r.get("offer_catalog_offers") or 0 for r in rows)
+    total_item_list = sum(r.get("item_list_entries") or 0 for r in rows)
     print(f"mode={'live' if live else 'local'} urls={len(rows)} blocks={total_blocks} "
-          f"service_pages={with_service} service_nodes={total_services} failing={len(failing)} "
+          f"service_pages={with_service} service_nodes={total_services} "
+          f"catalog_offers={total_catalog_offers} item_list_entries={total_item_list} "
+          f"failing={len(failing)} "
           f"validator_unavailable={len(unavailable)}")
     if unavailable:
         reason = unavailable[0].get("validator_reason")
