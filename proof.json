@@ -1,7 +1,7 @@
 {
  "schema": "ol.control.proof/1",
- "build": "c04d0b7dad7e",
- "generated": "2026-12-11T01:40:22Z",
+ "build": "164c1a8bc39b",
+ "generated": "2026-12-11T02:03:18Z",
  "algorithm": "sha256",
  "note": "Recomputed in the visitor's browser and in CI. A mismatch is a refusal, not a warning.",
  "files": [
@@ -367,8 +367,8 @@
   },
   {
    "path": "en/services/index.html",
-   "sha256": "58e92904d150bdf01fa368abcfd941b1bd36509b680d06a1ecf3f096d8137b5e",
-   "bytes": 34038
+   "sha256": "a98bc4835f5420d2b4d06f0d49c0c598efa737e0d38528a72a137b16f585565c",
+   "bytes": 34420
   },
   {
    "path": "en/services/intel.html",
@@ -414,6 +414,11 @@
    "path": "en/services/tender-watch.html",
    "sha256": "8f2726839b19887634bb42b8cc577ff15374894c79b2720d72a458c8295311e6",
    "bytes": 23460
+  },
+  {
+   "path": "en/specimens/chambly-roof-takeoff.html",
+   "sha256": "e84eab2f77e223c45cb5d22d59000760442f5dac9894bb2ff8d96c1ebf32e024",
+   "bytes": 26080
   },
   {
    "path": "en/start.html",
@@ -552,8 +557,8 @@
   },
   {
    "path": "services/index.html",
-   "sha256": "37a23de62245065fbd7a658f3161e0abad3e83f277b7760e5131176f8030d4d4",
-   "bytes": 35183
+   "sha256": "bedea5b152b8be6385bb2d7c23c29583111f25baaf96a8951c7cd1e3ca219f9e",
+   "bytes": 35309
   },
   {
    "path": "services/intel.html",
@@ -597,8 +602,18 @@
   },
   {
    "path": "sitemap.xml",
-   "sha256": "c8d55ffd4c16440d34a80921a3337329794566c09d9e34ee05c999bc2c6f75c5",
-   "bytes": 9124
+   "sha256": "9d31f0ebb86f7f5052ac87c10e1eae5bb41fdbd5227800ee46a294df724a63e2",
+   "bytes": 9475
+  },
+  {
+   "path": "specimens/chambly-roof-takeoff.csv",
+   "sha256": "77084c9e83cdfccb92f002956d15c27feffaeea84add689a753e047321e9fa68",
+   "bytes": 7222
+  },
+  {
+   "path": "specimens/prise-de-quantites-chambly-toiture.html",
+   "sha256": "352a4f6caa8e9e8a14596d41c6c6e5c6dee91d3dc5486fc273c888ad9d9ee5c6",
+   "bytes": 27634
   },
   {
    "path": "start.html",
@@ -629,6 +644,11 @@
    "path": "tools/build-proof-pages.py",
    "sha256": "0f2b7792acfacdce579dae3f2539dc442d95c7b6063f5c059cb879e254f65cf5",
    "bytes": 29013
+  },
+  {
+   "path": "tools/build-specimen.py",
+   "sha256": "12b9863d5fe61d7112859e2abeb3563c42786fc627a0ac45e5b22e3a230bcf5a",
+   "bytes": 30232
   },
   {
    "path": "tools/enrich-org-jsonld.py",
@@ -679,6 +699,11 @@
    "path": "tools/receipts.py",
    "sha256": "79dcda7fcfd1323cf095b52d16c16c0a53ac95e946e477a174f8085343a5a567",
    "bytes": 25189
+  },
+  {
+   "path": "tools/specimens/chambly-roof-takeoff.json",
+   "sha256": "9ba78f8b93d89429ae75fc315a8802abd7014e08300b53f0777bc9b6ff7685aa",
+   "bytes": 9379
   },
   {
    "path": "tools/structured-data-audit.py",
