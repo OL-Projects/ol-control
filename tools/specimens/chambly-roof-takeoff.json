@@ -1,0 +1,248 @@
+{
+ "specimen": {
+  "slug_en": "/en/specimens/chambly-roof-takeoff.html",
+  "slug_fr": "/specimens/prise-de-quantites-chambly-toiture.html",
+  "csv": "/specimens/chambly-roof-takeoff.csv",
+  "as_of": "2026-12-10",
+  "tender_url": "https://canadabuys.canada.ca/en/tender-opportunities/tender-notice/cb-301-34318302",
+  "solicitation": "5P468-26-0300/A",
+  "client_ref": "DA 10260073",
+  "buyer": "Parks Canada Agency / Agence Parcs Canada",
+  "buyer_site": "Chambly Canal National Historic Site",
+  "address": "1840 avenue Bourgogne, Chambly, QC J3L 1Z3",
+  "published": "2026-11-27",
+  "closing": "2027-01-14T14:00:00-05:00",
+  "value_band": "CAD 500,001 – 1,000,000 (taxes extra, per notice)",
+  "drawing_set": "XL Architecture 2025-121 / CCHM-2692, 4 plan sheets + devis + ITT",
+  "sheets_used": "A101 (plan, 1:100), A102 (sections), A103 (details 1-14)"
+ },
+ "geometry": {
+  "source_sheet": "A101 (plan de demolition de la toiture / plan de refraction), 1:100",
+  "length_chain_mm": 85402,
+  "length_chain_terms": "4181 + 18x4280 + 4181",
+  "length_m": 85.402,
+  "roof_width_m": 7.951,
+  "wall_width_m": 7.63,
+  "roof_area_m2": 679.0,
+  "wall_footprint_m2": 651.6,
+  "roof_perimeter_m": 186.7,
+  "section_dims_for_reconciliation_mm": [
+   15791,
+   13175,
+   10000,
+   7700
+  ],
+  "check": "A101 bottom strings: view1 7,630/7,879 mm, view2 7,630/7,951 mm. 7,951/7,630 differ by 321 mm = eave/parapet line vs wall line. A102 sections carry 10,000 and 7,700 mm strings: 7,700 is within 70 mm of the 7,630 wall line, so the section width agrees with the plan; 15,791 / 13,175 mm are longer runs on the section sheet (building + adjacent structure) and are NOT used for the roof area."
+ },
+ "lines": [
+  {
+   "id": "D-01",
+   "en": "Demolish existing roof assembly to steel deck: 4-ply asphalt membrane, embedded gravel, 2x50 mm fibreglass insulation",
+   "fr": "Démolition de l'assemblage de toiture existant jusqu'au pontage d'acier : membrane asphaltique 4 plis, gravier incrusté, 2x50 mm d'isolant fibre de verre",
+   "qty": 679.0,
+   "unit": "m2",
+   "basis_en": "roof area, out-to-out",
+   "basis_fr": "surface de toiture, hors-tout",
+   "confidence": "derived",
+   "source": "A101 note D01 + A103 det. 1-11; devis 04 02 00"
+  },
+  {
+   "id": "D-02",
+   "en": "Demolish wood-stack parapet 38x184 mm and 38x235 mm plywood/wood fascia",
+   "fr": "Démolition du parapet en bois empilé 38x184 mm et de la fascia contreplaqué/bois 38x235 mm",
+   "qty": 186.7,
+   "unit": "m",
+   "basis_en": "roof perimeter",
+   "basis_fr": "périmètre de toiture",
+   "confidence": "derived",
+   "source": "A103 det. 1,3,5,7 demolition sections"
+  },
+  {
+   "id": "D-03",
+   "en": "Demolish metal flashing and clips at parapet",
+   "fr": "Démolition du solin métallique et des attaches au parapet",
+   "qty": 186.7,
+   "unit": "m",
+   "basis_en": "roof perimeter",
+   "basis_fr": "périmètre de toiture",
+   "confidence": "derived",
+   "source": "A103 det. 1,3,5 demolition sections"
+  },
+  {
+   "id": "D-04",
+   "en": "Demolish exterior chimney; dismantle interior portions at ground and upper floor",
+   "fr": "Démolition de la cheminée extérieure ; démontage des portions intérieures au rez-de-chaussée et à l'étage",
+   "qty": 1,
+   "unit": "no",
+   "basis_en": "single chimney, detail 11",
+   "basis_fr": "une cheminée, détail 11",
+   "confidence": "count-from-plan",
+   "source": "A101 view1 mark, A103 det.11"
+  },
+  {
+   "id": "D-05",
+   "en": "Remove vent sleeve / vent pipe to be demolished; retain existing vent pipe (det.9/10)",
+   "fr": "Retrait du manchon / tuyau d'évent à démolir ; conservation du tuyau d'évent existant (dét. 9/10)",
+   "qty": null,
+   "unit": "no",
+   "basis_en": "count on A101 view 1 not machine-readable",
+   "basis_fr": "comptage sur A101 vue 1 non lisible par machine",
+   "confidence": "open",
+   "source": "A103 det. 9,10"
+  },
+  {
+   "id": "D-06",
+   "en": "Steel deck opening closure: new deck sections up to 5% of roof area, lapped over existing deck",
+   "fr": "Fermeture d'ouverture dans le pontage d'acier : nouvelles sections de pontage jusqu'à 5 % de la surface de toiture, posées en recouvrement",
+   "qty": 34.0,
+   "unit": "m2",
+   "basis_en": "5% x roof area (cap stated in note D01)",
+   "basis_fr": "5 % de la surface de toiture (plafond énoncé à la note D01)",
+   "confidence": "derived",
+   "source": "A101 note D01, A103 det.12"
+  },
+  {
+   "id": "D-07",
+   "en": "Detach building electrical entry from parapet and protect pole/line during work",
+   "fr": "Détachement de l'entrée électrique du bâtiment du parapet et protection du poteau et de la ligne pendant les travaux",
+   "qty": 1,
+   "unit": "no",
+   "basis_en": "single entry",
+   "basis_fr": "une seule entrée",
+   "confidence": "count-from-plan",
+   "source": "A101 note D09, A103 det.13"
+  },
+  {
+   "id": "D-08",
+   "en": "Asbestos abatement: control-joint sealant (11.51% chrysotile) and parapet sealant (7.15-11.53% chrysotile) before demolition",
+   "fr": "Retrait de l'amiante : scellant des joints de contrôle (11,51 % chrysotile) et scellant du parapet (7,15-11,53 % chrysotile) avant démolition",
+   "qty": null,
+   "unit": "m",
+   "basis_en": "joint + parapet run; parapet run = perimeter",
+   "basis_fr": "longueur de joints + périmètre ; périmètre du parapet = périmètre de toiture",
+   "confidence": "open",
+   "source": "Englobe 35-02510647 SACM report, tables 1-2 (+/- 7 m for joints)"
+  },
+  {
+   "id": "N-01",
+   "en": "Vapour barrier membrane, self-adhesive, turned up at parapets and curbs",
+   "fr": "Pare-vapeur autocollant, relevé aux parapets et aux costières",
+   "qty": 733.4,
+   "unit": "m2",
+   "basis_en": "roof area + 8% turn-ups",
+   "basis_fr": "surface de toiture + 8 % de relevés",
+   "confidence": "derived",
+   "source": "A103 comp. T01; devis 07 26 00"
+  },
+  {
+   "id": "N-02",
+   "en": "Rigid polyisocyanurate insulation, two layers + tapered fill to slope",
+   "fr": "Isolant rigide en polyisocyanurate, deux couches + panneaux fuselés pour la pente",
+   "qty": 699.4,
+   "unit": "m2",
+   "basis_en": "roof area + 3%",
+   "basis_fr": "surface de toiture + 3 %",
+   "confidence": "derived",
+   "source": "A103 comp. T01; devis 07 21 00"
+  },
+  {
+   "id": "N-03",
+   "en": "Cover board / fibre-board support layer",
+   "fr": "Panneau de support / panneau de fibre",
+   "qty": 699.4,
+   "unit": "m2",
+   "basis_en": "roof area + 3%",
+   "basis_fr": "surface de toiture + 3 %",
+   "confidence": "derived",
+   "source": "A103 comp. T01"
+  },
+  {
+   "id": "N-04",
+   "en": "White EPDM membrane, reinforced, fully adhered with laps",
+   "fr": "Membrane EPDM blanche armée, entièrement collée avec recouvrements",
+   "qty": 746.9,
+   "unit": "m2",
+   "basis_en": "roof area + 10% laps",
+   "basis_fr": "surface de toiture + 10 % de recouvrements",
+   "confidence": "derived",
+   "source": "A103 comp. T01; devis 07 55 00"
+  },
+  {
+   "id": "N-05",
+   "en": "Protection / reinforcement membrane at parapets and terminations",
+   "fr": "Membrane de protection / renfort aux parapets et aux extrémités",
+   "qty": 186.7,
+   "unit": "m",
+   "basis_en": "roof perimeter",
+   "basis_fr": "périmètre de toiture",
+   "confidence": "derived",
+   "source": "A103 det. 2,4,6,8,10"
+  },
+  {
+   "id": "N-06",
+   "en": "New metal flashing, colour to match existing, with clips, at parapet (upper, lower, side profiles)",
+   "fr": "Solin métallique neuf, couleur assortie à l'existant, avec attaches, au parapet (profils supérieur, inférieur, latéraux)",
+   "qty": 186.7,
+   "unit": "m",
+   "basis_en": "roof perimeter",
+   "basis_fr": "périmètre de toiture",
+   "confidence": "derived",
+   "source": "A103 det. 2,4,6"
+  },
+  {
+   "id": "N-07",
+   "en": "Sealant at all joints and terminations (incl. parapet base)",
+   "fr": "Scellant à tous les joints et extrémités (incluant la base du parapet)",
+   "qty": 186.7,
+   "unit": "m",
+   "basis_en": "roof perimeter",
+   "basis_fr": "périmètre de toiture",
+   "confidence": "derived",
+   "source": "A103 det. 2,4,6,8"
+  },
+  {
+   "id": "N-08",
+   "en": "Expansion joint assembly, new (detail 8)",
+   "fr": "Joint de dilatation neuf (détail 8)",
+   "qty": null,
+   "unit": "m",
+   "basis_en": "joint count on A101 not machine-readable",
+   "basis_fr": "nombre de joints sur A101 non lisible par machine",
+   "confidence": "open",
+   "source": "A103 det. 7,8"
+  },
+  {
+   "id": "N-09",
+   "en": "Basin separator / roof drain assembly",
+   "fr": "Séparateur de bassin / ensemble de drain de toiture",
+   "qty": null,
+   "unit": "no",
+   "basis_en": "count on A101 view 2",
+   "basis_fr": "comptage sur A101 vue 2",
+   "confidence": "open",
+   "source": "A103 det.14"
+  },
+  {
+   "id": "N-10",
+   "en": "Base for electrical line support at roof",
+   "fr": "Base pour support de ligne électrique en toiture",
+   "qty": 1,
+   "unit": "no",
+   "basis_en": "single support",
+   "basis_fr": "un seul support",
+   "confidence": "count-from-plan",
+   "source": "A103 det.13"
+  },
+  {
+   "id": "N-11",
+   "en": "Roof access ladder, steel, with fall arrest where height > 6 m",
+   "fr": "Échelle d'accès en acier avec protection contre les chutes où la hauteur > 6 m",
+   "qty": null,
+   "unit": "no",
+   "basis_en": "count on elevations",
+   "basis_fr": "comptage sur les élévations",
+   "confidence": "open",
+   "source": "devis 05 51 29"
+  }
+ ]
+}
