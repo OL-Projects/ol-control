@@ -15,11 +15,14 @@ refused or dead, and an empty file is shown as an error rather than as "verified
 """
 from __future__ import annotations
 
+import html as htmlmod
+import json
 import re
 import sys
 from pathlib import Path
 
 SITE = Path(__file__).resolve().parent.parent
+RECEIPTS = SITE / "receipts.json"
 
 PAGES = [
     {
@@ -256,7 +259,155 @@ CSS = """
     .pf-cell { border-right: 0; padding: 16px 0; border-bottom: 1px solid var(--rule); }
     .pf-cell + .pf-cell { padding-left: 0; }
   }
+  .pf-stale { display: block; margin-top: 6px; font-size: 12px; color: var(--slate); }
 """
+
+# --- static receipts -------------------------------------------------------
+# Measured 2026-12-11: the two proof pages carried ZERO receipt rows in their
+# served bytes -- every card was created by fetch('/receipts.json'). A crawler,
+# an answer engine and a reader with JavaScript off all got "Chargement du
+# relevé…". The proof page is the site's trust asset, so its content is now
+# written into the HTML at build time from the same measured file, and the
+# browser upgrade still refreshes it in place. Nothing is typed by hand: every
+# number below comes out of receipts.json, and the build refuses if that file
+# is missing, unreadable or inconsistent with its own rows.
+T = {
+    "fr": {
+        "verified": "vérifié", "refused": "refusé (robots)", "unreachable": "injoignable",
+        "mismatch": "écart", "http": "HTTP", "bytes": "octets", "sha": "SHA-256 du relevé",
+        "rows": "lignes au fichier", "org": "organisme", "modified": "mis à jour",
+        "etag": "ETag du fichier brut", "rawbytes": "fichier brut", "open": "Ouvrir la source ↗",
+        "stamp": "Relevé généré le %s UTC",
+        "stale": "Ces cartes sont écrites au déploiement ; votre navigateur les rafraîchit depuis /receipts.json.",
+        "lede": "%s des %s sources ont répondu comme prévu au dernier déploiement ; %s non, et elles sont listées comme telles.",
+        "cards": "sources contactées", "sumv": "vérifiées", "sumr": "refusent les robots",
+        "sumu": "injoignables",
+    },
+    "en": {
+        "verified": "verified", "refused": "refused (robots)", "unreachable": "unreachable",
+        "mismatch": "mismatch", "http": "HTTP", "bytes": "bytes", "sha": "SHA-256 of the survey",
+        "rows": "datastore rows", "org": "agency", "modified": "updated",
+        "etag": "raw file ETag", "rawbytes": "raw file", "open": "Open the source ↗",
+        "stamp": "Survey generated %s UTC",
+        "stale": "These cards are written at deploy; your browser refreshes them from /receipts.json.",
+        "lede": "%s of %s sources answered as expected on the last deploy; %s did not, and are listed as such.",
+        "cards": "sources contacted", "sumv": "verified", "sumr": "refuse robots",
+        "sumu": "unreachable",
+    },
+}
+
+
+def num(n: int, lang: str) -> str:
+    s = f"{int(n):,}"
+    return s.replace(",", "\u202f") if lang == "fr" else s
+
+
+def load_receipts() -> dict:
+    if not RECEIPTS.exists():
+        raise SystemExit(f"{RECEIPTS.name} missing: the proof page cannot claim a survey that was never run")
+    try:
+        doc = json.loads(RECEIPTS.read_text(encoding="utf-8"))
+    except json.JSONDecodeError as exc:
+        raise SystemExit(f"{RECEIPTS.name} is not valid JSON ({exc}): refusing to publish a broken survey")
+    summary, checks = doc.get("summary") or {}, doc.get("checks") or []
+    if not doc.get("generated") or not checks:
+        raise SystemExit(f"{RECEIPTS.name} has no generated stamp or no checks: refusing to publish")
+    # the file's own summary must agree with the rows it carries, or one of the
+    # two is lying and neither may be printed
+    for key in ("checks", "verified", "refused", "unreachable"):
+        if key in summary and key != "checks" and summary[key] != sum(
+                1 for c in checks if c.get("state") == key):
+            raise SystemExit(f"{RECEIPTS.name}: summary.{key}={summary[key]} disagrees with its rows")
+    if "checks" in summary and summary["checks"] != len(checks):
+        raise SystemExit(f"{RECEIPTS.name}: summary.checks={summary['checks']} but {len(checks)} rows")
+    return doc
+
+
+def fact(label: str, value: str) -> str:
+    return f'<div><span>{htmlmod.escape(label)} </span><b>{htmlmod.escape(value)}</b></div>'
+
+
+def static_card(c: dict, lang: str) -> str:
+    t = T[lang]
+    url = htmlmod.escape(c.get("url") or "", quote=True)
+    claim = c.get("claim_en") if lang == "en" else c.get("claim_fr")
+    method = (c.get("method_en") if lang == "en" else c.get("method_fr")) or ""
+    state = c.get("state") or "unreachable"
+    facts = [fact(t["http"], "—" if c.get("http_status") is None else str(c["http_status"]))]
+    if c.get("bytes"):
+        facts.append(fact(t["bytes"], num(c["bytes"], lang)))
+    if c.get("sha256"):
+        facts.append(fact(t["sha"], c["sha256"][:16] + "…"))
+    d = c.get("detail") or {}
+    if d.get("datastore_rows"):
+        facts.append(fact(t["rows"], num(d["datastore_rows"], lang)))
+    if d.get("organization"):
+        facts.append(fact(t["org"], d["organization"]))
+    if d.get("metadata_modified"):
+        facts.append(fact(t["modified"], str(d["metadata_modified"])[:19].replace("T", " ")))
+    raw = d.get("raw_file") or {}
+    if raw.get("bytes"):
+        facts.append(fact(t["rawbytes"], num(raw["bytes"], lang) + " " + t["bytes"]))
+    if raw.get("etag"):
+        facts.append(fact(t["etag"], str(raw["etag"]).replace('"', "")[:16] + "…"))
+    if c.get("error"):
+        facts.append(f'<div style="grid-column:1/-1"><span>{htmlmod.escape(t["http"])} </span>'
+                     f'<b>{htmlmod.escape(str(c["error"]))}</b></div>')
+    return (
+        '<article class="pf-card">'
+        '<div class="pf-card-h">'
+        f'<h3>{htmlmod.escape(c.get("source") or c.get("id") or "")}</h3>'
+        f'<span class="pf-state" data-s="{htmlmod.escape(state, quote=True)}">{htmlmod.escape(t.get(state, state))}</span>'
+        "</div>"
+        f'<p class="pf-claim">{htmlmod.escape(claim or "")}</p>'
+        f'<p class="pf-meta"><a href="{url}" target="_blank" rel="noopener nofollow">{url}</a></p>'
+        f'<div class="pf-facts">{"".join(facts)}</div>'
+        f'<p class="pf-meta">{htmlmod.escape(method)}</p>'
+        f'<p class="pf-meta"><a href="{url}" target="_blank" rel="noopener nofollow">{htmlmod.escape(t["open"])}</a></p>'
+        "</article>"
+    )
+
+
+def static_receipts(lang: str) -> dict:
+    """The build-time HTML for both pages, rendered from the measured file."""
+    doc = load_receipts()
+    s, checks = doc["summary"], doc["checks"]
+    when = str(doc["generated"]).replace("T", " ")[:16]
+    t = T[lang]
+    nums = [
+        num(s.get("checks", len(checks)), lang),
+        num(s.get("verified", 0), lang),
+        num(s.get("refused", 0), lang),
+        num(s.get("unreachable", 0), lang),
+    ]
+    lede = t["lede"] % (nums[1], nums[0], num(s.get("refused", 0) + s.get("unreachable", 0), lang))
+    if s.get("mismatch"):
+        lede += " — " + num(s["mismatch"], lang) + " " + t["mismatch"] + "."
+    return {
+        "nums": nums,
+        "lede": lede,
+        "stamp": t["stamp"] % when + ". " + t["stale"],
+        "cards": "".join(static_card(c, lang) for c in checks),
+    }
+
+
+def inject_static(body: str, lang: str) -> str:
+    """Replace the JS-only placeholders in one page body with rendered HTML."""
+    r = static_receipts(lang)
+    body = body.replace('<div class="pf-grid" id="pf-summary" hidden>', '<div class="pf-grid" id="pf-summary">')
+    for i, aid in enumerate(("pf-checks", "pf-verified", "pf-refused", "pf-unreachable")):
+        body = body.replace(f'<b id="{aid}">—</b>', f'<b id="{aid}">{r["nums"][i]}</b>', 1)
+    body = body.replace('<p class="pf-note" id="pf-stamp" hidden></p>',
+                        f'<p class="pf-note" id="pf-stamp">{htmlmod.escape(r["stamp"])}</p>', 1)
+    body = re.sub(r'(<p class="lede" id="pf-lede">).*?(</p>)',
+                  lambda m: m.group(1) + htmlmod.escape(r["lede"]) + m.group(2), body, count=1, flags=re.S)
+    placeholder = re.search(r'\n\s*<p class="pf-note">(?:Chargement du relevé…|Loading the survey…)</p>\n', body)
+    if not placeholder:
+        raise SystemExit("cards placeholder not found: the body template changed and the static "
+                         "receipts would be silently dropped")
+    body = body.replace(placeholder.group(0), "\n" + r["cards"] + "\n", 1)
+    return body
+
 
 JS = r"""
 (function () {
@@ -271,7 +422,8 @@ JS = r"""
       verified: 'vérifié', refused: 'refusé (robots)', unreachable: 'injoignable', mismatch: 'écart',
       http: 'HTTP', bytes: 'octets', sha: 'SHA-256 du relevé', rows: 'lignes au fichier', dataset: 'jeu de données',
       org: 'organisme', modified: 'mis à jour', etag: 'ETag du fichier brut', rawbytes: 'fichier brut', method: 'méthode',
-      open: 'Ouvrir la source ↗', none: 'aucun'
+      open: 'Ouvrir la source ↗', none: 'aucun',
+      offline: 'Le rafraîchissement en direct a échoué ; les chiffres ci-dessous sont ceux écrits au déploiement — '
     },
     en: {
       reading: 'Reading /receipts.json…',
@@ -281,7 +433,8 @@ JS = r"""
       verified: 'verified', refused: 'refused (robots)', unreachable: 'unreachable', mismatch: 'mismatch',
       http: 'HTTP', bytes: 'bytes', sha: 'SHA-256 of the survey', rows: 'datastore rows', dataset: 'dataset',
       org: 'agency', modified: 'updated', etag: 'raw file ETag', rawbytes: 'raw file', method: 'method',
-      open: 'Open the source ↗', none: 'none'
+      open: 'Open the source ↗', none: 'none',
+      offline: 'The live refresh failed; the figures below are the ones written at deploy — '
     }
   }[LANG];
   var el = function (id) { return d.getElementById(id); };
@@ -341,10 +494,11 @@ JS = r"""
   }
 
   function fail(msg) {
+    // measured 2026-12-11: the cards are now written into the HTML at build time
+    // from the same file. A failed refresh therefore degrades to the deploy-time
+    // survey and says so -- it must never erase the page's only reason to exist.
     var lede = el('pf-lede');
-    if (lede) lede.textContent = T.failed + msg;
-    var cards = el('pf-cards');
-    if (cards) { cards.textContent = T.failed + msg; }
+    if (lede) lede.textContent = T.offline + msg + '.';
   }
 
   fetch('/receipts.json', { cache: 'no-store' }).then(function (r) {
@@ -411,7 +565,24 @@ def rewrite_head(page: dict, html: str) -> str:
         f'<meta property="og:locale:alternate" content="{page["og_locale_alt"]}">\n'
         f'<meta property="og:site_name" content="OL">'
     )
-    html = sub(r'<meta property="og:image" content="[^"]*">', og_block, html)
+    # measured 2026-12-11: this block used to replace only the single og:image line
+    # and leave the template's other og lines alone. That was true when status.html
+    # had an incomplete og block; once the shell was completed by another pass, every
+    # rebuild of these two pages shipped SIX duplicated tags (og:image:type, width,
+    # height, alt, locale, site_name) and tools/og-audit.py -- fatal in CI -- refused
+    # the deploy with OG010 x12. So the block now owns its keys: all of them are
+    # removed first, the block is written once, and the count is asserted.
+    owned = ["og:image", "og:image:type", "og:image:width", "og:image:height",
+             "og:image:alt", "og:locale", "og:locale:alternate", "og:site_name"]
+    mark = "\x00OLOGBLOCK\x00"
+    html = sub(r'<meta property="og:image" content="[^"]*">', mark, html)
+    for key in owned[1:]:
+        html = re.sub(rf'<meta property="{key}"[^>]*>[ \t]*\n?', "", html, flags=re.I)
+    html = html.replace(mark, og_block)
+    for key in owned:
+        n = len(re.findall(rf'<meta property="{key}"', html))
+        if n != 1:
+            raise SystemExit(f"og block not singular: {key} appears {n}x in {page['out'].name}")
     if page["lang"] == "fr-CA":
         html = sub(r'<meta name="twitter:title"[^>]*>', '', html) if '<meta name="twitter:title"' in html else html
     return html
@@ -433,7 +604,7 @@ def build(page: dict) -> str:
     head = re.sub(r"<!-- ol:seo-jsonld:start -->.*?<!-- ol:seo-jsonld:end -->\s*", "", head, flags=re.S)
     # the proof pages carry their own scoped styles and no page-local script before </head>
     head = head.rstrip() + "\n<style>" + CSS + "</style>\n"
-    body = FR_BODY if page["lang"] == "fr-CA" else EN_BODY
+    body = inject_static(FR_BODY, "fr") if page["lang"] == "fr-CA" else inject_static(EN_BODY, "en")
     tail = src[footer_start:]
     # the copied shell still points aria-current at status.html: on this page the
     # current page is the proof page, so drop it and let the footer wiring set it

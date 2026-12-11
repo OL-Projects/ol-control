@@ -120,7 +120,12 @@ CHECKS = [
         "id": "github-release",
         "kind": "release",
         "source": "GitHub — la version OL publiée pour téléchargement",
-        "covers": ["github.com"],
+        # measured 2026-12-11: the proof page now prints each receipt's measured
+        # URL into the HTML instead of building it in script, so the host that this
+        # row actually contacts (api.github.com) is cited by a served page and must
+        # name itself here -- otherwise the coverage gate refuses the deploy for a
+        # host this very check measures.
+        "covers": ["github.com", "api.github.com"],
         "url": "https://api.github.com/repos/OL-Projects/ol-control/releases/latest",
         "claim_fr": "Le bouton de téléchargement de /download.html remet la version exacte que la page annonce, publiée sur GitHub avec son empreinte SHA-256.",
         "claim_en": "The download button on /download.html serves the exact version the page advertises, published on GitHub with its SHA-256 digest.",

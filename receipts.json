@@ -1,6 +1,6 @@
 {
  "schema": "ol.control.receipts/1",
- "generated": "2026-12-10T23:43:29Z",
+ "generated": "2026-12-11T04:01:08Z",
  "generator": "tools/receipts.py",
  "how_to_verify": {
   "fr": "Ouvrez l'URL de la source, ou lancez la même commande que le script : chaque ligne porte le statut obtenu et l'empreinte SHA-256 des octets lus. Un 403 ou un nom de domaine qui ne résout pas est publié tel quel.",
@@ -29,7 +29,7 @@
    "sha256": "1a118cff0bcddd6071689af55062f28e087f198aa5d8a787804822e2acbc4222",
    "etag": null,
    "last_modified": null,
-   "ms": 384,
+   "ms": 461,
    "error": null,
    "detail": {
     "dataset_title": "Permis de construction, transformation et démolition",
@@ -70,7 +70,7 @@
    "sha256": "5abb51b36ac695bb511e4c710004bbd4ea27174eaa26ebca5f3ac327781f3b60",
    "etag": null,
    "last_modified": null,
-   "ms": 290,
+   "ms": 227,
    "error": null,
    "detail": {
     "dataset_title": "Permis de construction",
@@ -110,7 +110,7 @@
    "sha256": null,
    "etag": null,
    "last_modified": null,
-   "ms": 46,
+   "ms": 5,
    "error": "gaierror: [Errno 8] nodename nor servname provided, or not known",
    "detail": {}
   },
@@ -129,7 +129,7 @@
    "sha256": null,
    "etag": null,
    "last_modified": null,
-   "ms": 145,
+   "ms": 178,
    "error": "HTTP 403 Forbidden",
    "detail": {}
   },
@@ -144,11 +144,11 @@
    "state": "verified",
    "http_status": 200,
    "final_url": "https://canadabuys.canada.ca/en",
-   "bytes": 11389,
-   "sha256": "874b3d6e2f78900f60b6f4eb13c2c9f4754f793c68bc0dc59dca4df14957e20a",
-   "etag": "\"1796945631-gzip\"",
-   "last_modified": "Thu, 10 Dec 2026 23:33:51 GMT",
-   "ms": 401,
+   "bytes": 11390,
+   "sha256": "e8b9f7dd7a94111f5e3a2c7c637f4a32c851f44b0644be3e18468d39565dcabd",
+   "etag": "\"1796956537-gzip\"",
+   "last_modified": "Fri, 11 Dec 2026 02:35:37 GMT",
+   "ms": 426,
    "error": null,
    "detail": {
     "title": null
@@ -168,8 +168,8 @@
    "bytes": 667953,
    "sha256": "9408177fd781307066ae299347c6cb7bcdabdfef05fcb0a3dac701fd4c082fb1",
    "etag": "\"24b0785c209bcfcf89e35e641b5f1ffa\"",
-   "last_modified": "Thu, 10 Dec 2026 22:43:12 GMT",
-   "ms": 273,
+   "last_modified": "Thu, 10 Dec 2026 22:58:08 GMT",
+   "ms": 573,
    "error": null,
    "detail": {
     "title": "Stripe Checkout"
@@ -187,10 +187,10 @@
    "http_status": 200,
    "final_url": "https://api.github.com/repos/OL-Projects/ol-control/releases/latest",
    "bytes": 3673,
-   "sha256": "7790e17797ef89bb56233a271048f9b98277abe309bee39c3f1eab6f0556c796",
-   "etag": "W/\"7b813b57804f4a6c292c3e68c3d5226e9b7d9827acbb853973894eee01a7e190\"",
+   "sha256": "b7656e4552ea70ab92516380b31212f25f2d73f1ca5ba5777e27ca18b0ad8c06",
+   "etag": "W/\"3d3d0acc011fe43e2eb258d24e1cb7aced6f849e20ca2cce4a77b0bb15f5605e\"",
    "last_modified": "Mon, 09 Nov 2026 05:47:06 GMT",
-   "ms": 345,
+   "ms": 322,
    "error": null,
    "detail": {
     "tag": "v0.17.1",
@@ -218,10 +218,10 @@
    "http_status": 200,
    "final_url": "https://portal.us.bn.cloud.ariba.com/dashboard/public/appext/comsapsbncdiscoveryui",
    "bytes": 23091,
-   "sha256": "8c1019640a4026599836db3a209393e53ede4d81a65cfee7fbdffb318de8e1f5",
+   "sha256": "2ecf37e851bd288739ab026b0f158cf98b02b94c03b705a2b2c3c6e1288ec985",
    "etag": null,
    "last_modified": null,
-   "ms": 296,
+   "ms": 338,
    "error": null,
    "detail": {
     "title": "SAP Business Network"
@@ -242,7 +242,7 @@
    "sha256": null,
    "etag": null,
    "last_modified": null,
-   "ms": 147,
+   "ms": 229,
    "error": "HTTP 403 Forbidden",
    "detail": {}
   },
@@ -261,7 +261,7 @@
    "sha256": null,
    "etag": null,
    "last_modified": null,
-   "ms": 242,
+   "ms": 169,
    "error": "HTTP 403 Forbidden",
    "detail": {}
   }

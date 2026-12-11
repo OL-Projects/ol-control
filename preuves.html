@@ -10,7 +10,6 @@
 <link rel="alternate" hreflang="en-CA" href="https://olcontrol.com/en/proof.html">
 <link rel="alternate" hreflang="x-default" href="https://olcontrol.com/preuves.html">
 <meta property="og:type" content="website">
-<meta property="og:site_name" content="OL">
 <meta property="og:title" content="OL — Preuves : chaque source citée, vérifiée au déploiement">
 <meta property="og:description" content="Chaque source que ce site cite est contactée au moment du déploiement : statut HTTP, octets, empreinte SHA-256 et horodatage publiés dans /receipts.json — refus et pannes compris.">
 <meta property="og:url" content="https://olcontrol.com/preuves.html">
@@ -21,6 +20,7 @@
 <meta property="og:image:alt" content="OL — Preuves : chaque source citée, vérifiée au déploiement">
 <meta property="og:locale" content="fr_CA">
 <meta property="og:locale:alternate" content="en_CA">
+<meta property="og:site_name" content="OL">
 <meta name="twitter:card" content="summary_large_image">
 <link rel="icon" href="/assets/v2/brand/favicon.svg" type="image/svg+xml">
 <link rel="stylesheet" href="/assets/v2/styles.css">
@@ -71,6 +71,7 @@
     .pf-cell { border-right: 0; padding: 16px 0; border-bottom: 1px solid var(--rule); }
     .pf-cell + .pf-cell { padding-left: 0; }
   }
+  .pf-stale { display: block; margin-top: 6px; font-size: 12px; color: var(--slate); }
 </style>
 <!-- ol:seo-jsonld:start -->
 <script type="application/ld+json">
@@ -229,21 +230,21 @@
     <div class="wrap">
       <p class="kicker">OL · Preuve</p>
       <h1 class="display">Chaque source citée,<br><em>vérifiée au déploiement.</em></h1>
-      <p class="div-lede">Ce site nomme ses sources : permis de la Ville de Montréal et de Laval, SEAO, portail fédéral Ariba, CanadaBuys, registre des entreprises, versions GitHub et explorateur Solscan, caisse Stripe. Ce sont exactement les domaines que le site lie — aucun ne manque, aucun n'est mesuré en double. Cette page les contacte à chaque mise en ligne et publie ce qu'elles ont répondu — le statut, le nombre d'octets, l'empreinte SHA-256 et l'heure. Un refus et une panne sont affichés comme tels. Rien de ce qui suit n'est tapé à la main.</p>
+      <p class="div-lede">Ce site nomme ses sources : permis de la Ville de Montréal et de Laval, SEAO, CanadaBuys, registre des entreprises, caisse Stripe. Cette page les contacte à chaque mise en ligne et publie ce qu'elles ont répondu — le statut, le nombre d'octets, l'empreinte SHA-256 et l'heure. Un refus et une panne sont affichés comme tels. Rien de ce qui suit n'est tapé à la main.</p>
     </div>
   </section>
 
   <section class="section">
     <div class="wrap">
       <div class="section-head"><div class="index">01</div><h2 class="section-title">Le relevé, en une ligne.</h2></div>
-      <p class="lede" id="pf-lede">Lecture de <code>/receipts.json</code>…</p>
-      <div class="pf-grid" id="pf-summary" hidden>
-        <div class="pf-cell"><b id="pf-checks">—</b><span>sources contactées</span></div>
-        <div class="pf-cell"><b id="pf-verified">—</b><span>vérifiées</span></div>
-        <div class="pf-cell"><b id="pf-refused">—</b><span>refusent les robots</span></div>
-        <div class="pf-cell"><b id="pf-unreachable">—</b><span>injoignables</span></div>
+      <p class="lede" id="pf-lede">6 des 10 sources ont répondu comme prévu au dernier déploiement ; 4 non, et elles sont listées comme telles.</p>
+      <div class="pf-grid" id="pf-summary">
+        <div class="pf-cell"><b id="pf-checks">10</b><span>sources contactées</span></div>
+        <div class="pf-cell"><b id="pf-verified">6</b><span>vérifiées</span></div>
+        <div class="pf-cell"><b id="pf-refused">3</b><span>refusent les robots</span></div>
+        <div class="pf-cell"><b id="pf-unreachable">1</b><span>injoignables</span></div>
       </div>
-      <p class="pf-note" id="pf-stamp" hidden></p>
+      <p class="pf-note" id="pf-stamp">Relevé généré le 2026-12-11 04:01 UTC. Ces cartes sont écrites au déploiement ; votre navigateur les rafraîchit depuis /receipts.json.</p>
       <p class="pf-note">Le relevé est refait à chaque déploiement par <a href="https://github.com/OL-Projects/ol-control/blob/main/tools/receipts.py">tools/receipts.py</a>, dans le même flux que la vérification des empreintes du site. Le fichier publié est <a href="/receipts.json">/receipts.json</a> ; il n'est jamais édité à la main.</p>
     </div>
   </section>
@@ -255,7 +256,7 @@
       <div class="section-head"><div class="index">02</div><h2 class="section-title">Les sources, une par une.</h2></div>
       <p class="lede">Chaque carte est une affirmation du site et l'adresse exacte où elle s'origine. La ligne du bas donne l'état mesuré, le code HTTP obtenu et l'empreinte des octets lus — de quoi refaire la mesure sans nous croire.</p>
       <div class="pf-cards" id="pf-cards" aria-live="polite">
-        <p class="pf-note">Chargement du relevé…</p>
+<article class="pf-card"><div class="pf-card-h"><h3>Ville de Montréal — jeux de données ouverts</h3><span class="pf-state" data-s="verified">vérifié</span></div><p class="pf-claim">Les permis de Montréal sont lus dans le fichier brut que la Ville publie, pas dans un agrégateur.</p><p class="pf-meta"><a href="https://donnees.montreal.ca/api/3/action/package_show?id=permis-construction" target="_blank" rel="noopener nofollow">https://donnees.montreal.ca/api/3/action/package_show?id=permis-construction</a></p><div class="pf-facts"><div><span>HTTP </span><b>200</b></div><div><span>octets </span><b>17 800</b></div><div><span>SHA-256 du relevé </span><b>1a118cff0bcddd60…</b></div><div><span>lignes au fichier </span><b>565 233</b></div><div><span>organisme </span><b>Ville de Montréal</b></div><div><span>mis à jour </span><b>2026-12-10 06:23:53</b></div><div><span>fichier brut </span><b>187 640 007 octets</b></div><div><span>ETag du fichier brut </span><b>b1609f05e5939bf9…</b></div></div><p class="pf-meta">GET du catalogue CKAN de la Ville, puis HEAD sur le CSV brut qu&#x27;il déclare.</p><p class="pf-meta"><a href="https://donnees.montreal.ca/api/3/action/package_show?id=permis-construction" target="_blank" rel="noopener nofollow">Ouvrir la source ↗</a></p></article><article class="pf-card"><div class="pf-card-h"><h3>Ville de Laval — Données Québec</h3><span class="pf-state" data-s="verified">vérifié</span></div><p class="pf-claim">Les permis de Laval sont lus dans le fichier brut publié sur Données Québec.</p><p class="pf-meta"><a href="https://www.donneesquebec.ca/recherche/api/3/action/package_show?id=permis-de-construction" target="_blank" rel="noopener nofollow">https://www.donneesquebec.ca/recherche/api/3/action/package_show?id=permis-de-construction</a></p><div class="pf-facts"><div><span>HTTP </span><b>200</b></div><div><span>octets </span><b>8 005</b></div><div><span>SHA-256 du relevé </span><b>5abb51b36ac695bb…</b></div><div><span>lignes au fichier </span><b>172 168</b></div><div><span>organisme </span><b>Ville de Laval</b></div><div><span>mis à jour </span><b>2026-03-31 21:07:33</b></div><div><span>fichier brut </span><b>40 799 763 octets</b></div><div><span>ETag du fichier brut </span><b>1774991171.53081…</b></div></div><p class="pf-meta">GET du catalogue CKAN de Données Québec, puis HEAD sur le CSV brut qu&#x27;il déclare.</p><p class="pf-meta"><a href="https://www.donneesquebec.ca/recherche/api/3/action/package_show?id=permis-de-construction" target="_blank" rel="noopener nofollow">Ouvrir la source ↗</a></p></article><article class="pf-card"><div class="pf-card-h"><h3>SEAO — système électronique d&#x27;appel d&#x27;offres du Québec</h3><span class="pf-state" data-s="unreachable">injoignable</span></div><p class="pf-claim">Les appels d&#x27;offres publics du Québec viennent du SEAO.</p><p class="pf-meta"><a href="https://www.seao.ca/" target="_blank" rel="noopener nofollow">https://www.seao.ca/</a></p><div class="pf-facts"><div><span>HTTP </span><b>—</b></div><div style="grid-column:1/-1"><span>HTTP </span><b>gaierror: [Errno 8] nodename nor servname provided, or not known</b></div></div><p class="pf-meta">GET de la page d&#x27;accueil du SEAO depuis le réseau qui construit le site.</p><p class="pf-meta"><a href="https://www.seao.ca/" target="_blank" rel="noopener nofollow">Ouvrir la source ↗</a></p></article><article class="pf-card"><div class="pf-card-h"><h3>Registraire des entreprises du Québec</h3><span class="pf-state" data-s="refused">refusé (robots)</span></div><p class="pf-claim">Le NEQ 2270669312 imprimé sur chaque page est celui du registre des entreprises du Québec.</p><p class="pf-meta"><a href="https://www.registreentreprises.gouv.qc.ca/" target="_blank" rel="noopener nofollow">https://www.registreentreprises.gouv.qc.ca/</a></p><div class="pf-facts"><div><span>HTTP </span><b>403</b></div><div style="grid-column:1/-1"><span>HTTP </span><b>HTTP 403 Forbidden</b></div></div><p class="pf-meta">GET de la page d&#x27;accueil du registre. Le registre refuse les robots : la fiche se consulte au navigateur avec le NEQ.</p><p class="pf-meta"><a href="https://www.registreentreprises.gouv.qc.ca/" target="_blank" rel="noopener nofollow">Ouvrir la source ↗</a></p></article><article class="pf-card"><div class="pf-card-h"><h3>CanadaBuys — Achats publics fédéraux</h3><span class="pf-state" data-s="verified">vérifié</span></div><p class="pf-claim">Les appels d&#x27;offres fédéraux viennent de CanadaBuys.</p><p class="pf-meta"><a href="https://canadabuys.canada.ca/" target="_blank" rel="noopener nofollow">https://canadabuys.canada.ca/</a></p><div class="pf-facts"><div><span>HTTP </span><b>200</b></div><div><span>octets </span><b>11 390</b></div><div><span>SHA-256 du relevé </span><b>e8b9f7dd7a94111f…</b></div></div><p class="pf-meta">GET de la page d&#x27;accueil, redirections suivies, statut final enregistré.</p><p class="pf-meta"><a href="https://canadabuys.canada.ca/" target="_blank" rel="noopener nofollow">Ouvrir la source ↗</a></p></article><article class="pf-card"><div class="pf-card-h"><h3>Stripe — lien de paiement du site</h3><span class="pf-state" data-s="verified">vérifié</span></div><p class="pf-claim">Le bouton de paiement ouvre une caisse Stripe et le montant y est prérempli.</p><p class="pf-meta"><a href="https://buy.stripe.com/bJeeVf3QJ24Vdws4Q00Fi00?prefilled_amount=7499" target="_blank" rel="noopener nofollow">https://buy.stripe.com/bJeeVf3QJ24Vdws4Q00Fi00?prefilled_amount=7499</a></p><div class="pf-facts"><div><span>HTTP </span><b>200</b></div><div><span>octets </span><b>667 953</b></div><div><span>SHA-256 du relevé </span><b>9408177fd7813070…</b></div></div><p class="pf-meta">GET du lien de paiement. Le montant affiché est lu dans un navigateur par scripts/site-paylink-check.py (cron quotidien), parce que Stripe le pose en JavaScript.</p><p class="pf-meta"><a href="https://buy.stripe.com/bJeeVf3QJ24Vdws4Q00Fi00?prefilled_amount=7499" target="_blank" rel="noopener nofollow">Ouvrir la source ↗</a></p></article><article class="pf-card"><div class="pf-card-h"><h3>GitHub — la version OL publiée pour téléchargement</h3><span class="pf-state" data-s="verified">vérifié</span></div><p class="pf-claim">Le bouton de téléchargement de /download.html remet la version exacte que la page annonce, publiée sur GitHub avec son empreinte SHA-256.</p><p class="pf-meta"><a href="https://api.github.com/repos/OL-Projects/ol-control/releases/latest" target="_blank" rel="noopener nofollow">https://api.github.com/repos/OL-Projects/ol-control/releases/latest</a></p><div class="pf-facts"><div><span>HTTP </span><b>200</b></div><div><span>octets </span><b>3 673</b></div><div><span>SHA-256 du relevé </span><b>b7656e4552ea70ab…</b></div></div><p class="pf-meta">GET de l&#x27;API des versions GitHub, puis comparaison du numéro imprimé sur /download.html avec l&#x27;étiquette et le nom du fichier publiés. Un écart entre la page et GitHub est un écart, pas un succès.</p><p class="pf-meta"><a href="https://api.github.com/repos/OL-Projects/ol-control/releases/latest" target="_blank" rel="noopener nofollow">Ouvrir la source ↗</a></p></article><article class="pf-card"><div class="pf-card-h"><h3>SAP Ariba — portail public des appels d&#x27;offres fédéraux</h3><span class="pf-state" data-s="verified">vérifié</span></div><p class="pf-claim">Les avis fédéraux cités sur /services/tender-watch.html s&#x27;ouvrent sur le portail public SAP Ariba, sans compte.</p><p class="pf-meta"><a href="https://portal.us.bn.cloud.ariba.com/dashboard/public/appext/comsapsbncdiscoveryui" target="_blank" rel="noopener nofollow">https://portal.us.bn.cloud.ariba.com/dashboard/public/appext/comsapsbncdiscoveryui</a></p><div class="pf-facts"><div><span>HTTP </span><b>200</b></div><div><span>octets </span><b>23 091</b></div><div><span>SHA-256 du relevé </span><b>2ecf37e851bd2887…</b></div></div><p class="pf-meta">GET du tableau de bord public. Les avis individuels sont des fragments (#/RfxEvent/…) servis par ce même chemin.</p><p class="pf-meta"><a href="https://portal.us.bn.cloud.ariba.com/dashboard/public/appext/comsapsbncdiscoveryui" target="_blank" rel="noopener nofollow">Ouvrir la source ↗</a></p></article><article class="pf-card"><div class="pf-card-h"><h3>Ville de Laval — site municipal</h3><span class="pf-state" data-s="refused">refusé (robots)</span></div><p class="pf-claim">Les permis de Laval renvoient à la Ville de Laval elle-même, pas à un revendeur de données.</p><p class="pf-meta"><a href="https://www.laval.ca/" target="_blank" rel="noopener nofollow">https://www.laval.ca/</a></p><div class="pf-facts"><div><span>HTTP </span><b>403</b></div><div style="grid-column:1/-1"><span>HTTP </span><b>HTTP 403 Forbidden</b></div></div><p class="pf-meta">GET de la page d&#x27;accueil. La Ville refuse les robots : le statut est publié tel quel et le lien reste fourni pour un lecteur dans un navigateur.</p><p class="pf-meta"><a href="https://www.laval.ca/" target="_blank" rel="noopener nofollow">Ouvrir la source ↗</a></p></article><article class="pf-card"><div class="pf-card-h"><h3>Solscan — explorateur de la chaîne Solana</h3><span class="pf-state" data-s="refused">refusé (robots)</span></div><p class="pf-claim">L&#x27;adresse USDC affichée sur /services/pay.html se vérifie sur un explorateur public, pas sur notre parole.</p><p class="pf-meta"><a href="https://solscan.io/account/BfXXnQW6RwaxZACZ4pQTTV4SrCkyKpQPoEgweZxCgCnQ" target="_blank" rel="noopener nofollow">https://solscan.io/account/BfXXnQW6RwaxZACZ4pQTTV4SrCkyKpQPoEgweZxCgCnQ</a></p><div class="pf-facts"><div><span>HTTP </span><b>403</b></div><div style="grid-column:1/-1"><span>HTTP </span><b>HTTP 403 Forbidden</b></div></div><p class="pf-meta">GET de la page publique du compte. L&#x27;explorateur refuse les robots : le statut est publié tel quel, l&#x27;adresse reste dans le lien.</p><p class="pf-meta"><a href="https://solscan.io/account/BfXXnQW6RwaxZACZ4pQTTV4SrCkyKpQPoEgweZxCgCnQ" target="_blank" rel="noopener nofollow">Ouvrir la source ↗</a></p></article>
       </div>
     </div>
   </section>
@@ -457,8 +458,8 @@
       verified: 'vérifié', refused: 'refusé (robots)', unreachable: 'injoignable', mismatch: 'écart',
       http: 'HTTP', bytes: 'octets', sha: 'SHA-256 du relevé', rows: 'lignes au fichier', dataset: 'jeu de données',
       org: 'organisme', modified: 'mis à jour', etag: 'ETag du fichier brut', rawbytes: 'fichier brut', method: 'méthode',
-      asset: 'SHA-256 du fichier publié', assetbytes: 'taille du fichier publié',
-      open: 'Ouvrir la source ↗', none: 'aucun'
+      open: 'Ouvrir la source ↗', none: 'aucun',
+      offline: 'Le rafraîchissement en direct a échoué ; les chiffres ci-dessous sont ceux écrits au déploiement — '
     },
     en: {
       reading: 'Reading /receipts.json…',
@@ -468,8 +469,8 @@
       verified: 'verified', refused: 'refused (robots)', unreachable: 'unreachable', mismatch: 'mismatch',
       http: 'HTTP', bytes: 'bytes', sha: 'SHA-256 of the survey', rows: 'datastore rows', dataset: 'dataset',
       org: 'agency', modified: 'updated', etag: 'raw file ETag', rawbytes: 'raw file', method: 'method',
-      asset: 'SHA-256 of the published file', assetbytes: 'published file size',
-      open: 'Open the source ↗', none: 'none'
+      open: 'Open the source ↗', none: 'none',
+      offline: 'The live refresh failed; the figures below are the ones written at deploy — '
     }
   }[LANG];
   var el = function (id) { return d.getElementById(id); };
@@ -514,8 +515,6 @@
     if (c.detail && c.detail.metadata_modified) facts.appendChild(line(T.modified, String(c.detail.metadata_modified).slice(0, 19).replace('T', ' ')));
     if (c.detail && c.detail.raw_file && c.detail.raw_file.bytes) facts.appendChild(line(T.rawbytes, num(c.detail.raw_file.bytes) + ' ' + T.bytes));
     if (c.detail && c.detail.raw_file && c.detail.raw_file.etag) facts.appendChild(line(T.etag, c.detail.raw_file.etag.replace(/"/g, '').slice(0, 16) + '…'));
-    if (c.detail && c.detail.asset_sha256) facts.appendChild(line(T.asset, c.detail.asset_sha256.slice(0, 16) + '…'));
-    if (c.detail && c.detail.asset_bytes) facts.appendChild(line(T.assetbytes, num(c.detail.asset_bytes) + ' ' + T.bytes));
     if (c.error) { var e = line(T.http, c.error); e.style.gridColumn = '1 / -1'; facts.appendChild(e); }
 
     var m = d.createElement('p'); m.className = 'pf-meta';
@@ -531,10 +530,11 @@
   }
 
   function fail(msg) {
+    // measured 2026-12-11: the cards are now written into the HTML at build time
+    // from the same file. A failed refresh therefore degrades to the deploy-time
+    // survey and says so -- it must never erase the page's only reason to exist.
     var lede = el('pf-lede');
-    if (lede) lede.textContent = T.failed + msg;
-    var cards = el('pf-cards');
-    if (cards) { cards.textContent = T.failed + msg; }
+    if (lede) lede.textContent = T.offline + msg + '.';
   }
 
   fetch('/receipts.json', { cache: 'no-store' }).then(function (r) {
