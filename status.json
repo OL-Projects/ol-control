@@ -1,23 +1,23 @@
 {
  "schema": "ol.control.status/2",
- "generated": "2026-12-11T14:39:41Z",
+ "generated": "2026-12-11T21:33:38Z",
  "generated_date": "2026-12-11",
  "max_age_days": 7,
- "build": "e684c943f666",
- "receipt_generated": "2026-12-11T14:39:41Z",
- "receipt_files": 156,
+ "build": "2dbcd539b6e5",
+ "receipt_generated": "2026-12-11T21:32:48Z",
+ "receipt_files": 164,
  "legs_total": 165,
  "legs_done": 120,
  "legs_open": 45,
  "legs_done_pct": 72.7,
  "roadmap_tracks": 9,
  "roadmap_updated": "2026-11-26T13:20Z",
- "roadmap_age_days": 15.1,
+ "roadmap_age_days": 15.3,
  "roadmap_soft_age_days": 7,
- "checks": 155,
- "checks_passing": 155,
+ "checks": 163,
+ "checks_passing": 163,
  "checks_failing": 0,
- "checks_at": "2026-12-11T14:39:41Z",
+ "checks_at": "2026-12-11T21:33:38Z",
  "headline": "120 of 165 roadmap legs closed.",
  "sources": [
   {
@@ -32,8 +32,8 @@
    "id": "receipt",
    "path": "proof.json",
    "exists": true,
-   "mtime": "2026-12-11T14:39:41Z",
-   "updated": "2026-12-11T14:39:41Z",
+   "mtime": "2026-12-11T21:32:48Z",
+   "updated": "2026-12-11T21:32:48Z",
    "feeds": "build, receipt_files"
   },
   {
@@ -42,7 +42,7 @@
    "excluded": [
     "status.json"
    ],
-   "at": "2026-12-11T14:39:41Z",
+   "at": "2026-12-11T21:33:38Z",
    "feeds": "checks, checks_passing, checks_failing"
   }
  ],

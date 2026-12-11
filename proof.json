@@ -1,7 +1,7 @@
 {
  "schema": "ol.control.proof/1",
- "build": "71e0e6ef0e55",
- "generated": "2026-12-11T20:50:04Z",
+ "build": "2dbcd539b6e5",
+ "generated": "2026-12-11T21:33:39Z",
  "algorithm": "sha256",
  "note": "Recomputed in the visitor's browser and in CI. A mismatch is a refusal, not a warning.",
  "files": [
@@ -297,8 +297,8 @@
   },
   {
    "path": "en/guides/estimating.html",
-   "sha256": "3c3a8030d30d2fb4586f0aa895ca555554b7e120db7b665188d6b8a522fde16b",
-   "bytes": 20647
+   "sha256": "0315f1f389188a20eddadd0dc506bd055152ebc39bbe76eccdc4bf4dc9a089d1",
+   "bytes": 20424
   },
   {
    "path": "en/guides/index.html",
@@ -312,8 +312,8 @@
   },
   {
    "path": "en/guides/takeoff.html",
-   "sha256": "aab81599fc7c91a28fcbfff7f021fe23fd2c69e82ca923b3c654d04f2070fa4f",
-   "bytes": 23955
+   "sha256": "26acd8b0120dcb2c6fede744e40bdcbc900c5172eaa03c1a529f4b29ad773d88",
+   "bytes": 23435
   },
   {
    "path": "en/index.html",
@@ -337,8 +337,8 @@
   },
   {
    "path": "en/proof.html",
-   "sha256": "c6ecd137d1ac4d0c1551c5c4486ae40cc0b4288aff9b2cfe57b0ccb9802cfaef",
-   "bytes": 40975
+   "sha256": "d0c6ed7895c751a098b177066280ab5825cd6ee4683559c25c4d4503c310a331",
+   "bytes": 40870
   },
   {
    "path": "en/services/a11y-remediate.html",
@@ -352,8 +352,8 @@
   },
   {
    "path": "en/services/agent.html",
-   "sha256": "3c7d26e5a66ea48255e56d6cf0afda5091341af33efa1b09ce01408cae1cb791",
-   "bytes": 17436
+   "sha256": "2652cfa1dff339cad592fe161082e6478e8310e39874e3766c948a8556287c77",
+   "bytes": 17431
   },
   {
    "path": "en/services/carnet.html",
@@ -367,8 +367,8 @@
   },
   {
    "path": "en/services/estimate.html",
-   "sha256": "ecd3ea50813ae4961f5e8d98dd904812061e58d82ce46f70b9931ce79a8bb1e2",
-   "bytes": 16085
+   "sha256": "e8f383c31f0cee29e17368c21c4898f6706771a819029d3897175266d4f77eff",
+   "bytes": 16082
   },
   {
    "path": "en/services/fix-pdf.html",
@@ -397,8 +397,8 @@
   },
   {
    "path": "en/services/ops-audit.html",
-   "sha256": "f3b91de05967ba86392287a375970505eea4889f53d760cd85a9e0c031094484",
-   "bytes": 18017
+   "sha256": "31d27113e70d27565925d70d59536eab93acc95a57e6894ca023270c01471c6d",
+   "bytes": 18014
   },
   {
    "path": "en/services/pay.html",
@@ -426,9 +426,19 @@
    "bytes": 23525
   },
   {
+   "path": "en/specimens/catalogue-name-collisions.html",
+   "sha256": "5111e42ea056da75b6b4554d0e5310659e59176d3f981af972478729758c6273",
+   "bytes": 22212
+  },
+  {
    "path": "en/specimens/chambly-roof-takeoff.html",
    "sha256": "00ff95221f8e09c5db9959a867b3165ce7f0069237914d239748a9221bef9527",
    "bytes": 26929
+  },
+  {
+   "path": "en/specimens/package-length-cost.html",
+   "sha256": "c924558507a494099625e561bb2a4e2e3e05a7936a4ce1fa5e54130ba5313813",
+   "bytes": 23042
   },
   {
    "path": "en/start.html",
@@ -502,8 +512,8 @@
   },
   {
    "path": "preuves.html",
-   "sha256": "054a1ebca52c3c549d02a5cb8d2932546b1ea33b64df0200b4ec7e71080270fd",
-   "bytes": 41917
+   "sha256": "6ab289bde13f25c922a216097612ab217c37c4741c2d093ea409e28af7aeca0d",
+   "bytes": 41812
   },
   {
    "path": "privacy.html",
@@ -617,8 +627,8 @@
   },
   {
    "path": "sitemap.xml",
-   "sha256": "c9771f13788cf503804e976749f69c696abf827567f6d2dae9fdc2a0a650e07d",
-   "bytes": 9819
+   "sha256": "e7bee0dff86e53629e3a34f90e6fb4b6b68e79e2dbe0338780b1b9c65ab76eba",
+   "bytes": 9475
   },
   {
    "path": "specimens/chambly-roof-takeoff.csv",
@@ -642,7 +652,7 @@
   },
   {
    "path": "status.json",
-   "sha256": "7a1779c21a6481e8de4d2585d014f179c401bcbed6be153d333ebf8bb62e75b9",
+   "sha256": "2f16c02f8edc8a9a4f105130ab34255359b87524de42af1af0aafc6a4ede875a",
    "bytes": 1543
   },
   {
@@ -671,6 +681,11 @@
    "bytes": 3315
   },
   {
+   "path": "tools/build-catalogue-articles.py",
+   "sha256": "69f758141fac720aa4d9aa99a4ccc336e47acec47f0ebdce6870894739a9d638",
+   "bytes": 31357
+  },
+  {
    "path": "tools/build-guides.py",
    "sha256": "e4886378061b284f31b98f7f2261fecf9c7c138652c2c9ee1da083b7bfe89787",
    "bytes": 37112
@@ -687,8 +702,8 @@
   },
   {
    "path": "tools/build-status.py",
-   "sha256": "2238ef1e9d9d6ffb3355b5b9eeb5d943d685f3cd592969c969b3382ac8a83d01",
-   "bytes": 14097
+   "sha256": "54f5dbce33795866107349a4f27b9364598dbb0fa28a41809ce85158df85a3f8",
+   "bytes": 14143
   },
   {
    "path": "tools/case-study-gate.py",
@@ -712,8 +727,8 @@
   },
   {
    "path": "tools/guides-content-en.py",
-   "sha256": "bff7d11c7daf7148ab920a5986170bdda7be6cec5779cc104e70ad9e9ff760ca",
-   "bytes": 29041
+   "sha256": "91e6aa785578f8937ce6cb7c974bc5d7cae7caf463cc92dae5e4d3a4f43b80b5",
+   "bytes": 28298
   },
   {
    "path": "tools/guides-content-fr.py",
@@ -732,13 +747,13 @@
   },
   {
    "path": "tools/og-audit.py",
-   "sha256": "e06c9893592b80719eff56e55749e67a4de6ccc776769a4b0a219d8dd9c13526",
-   "bytes": 10863
+   "sha256": "6f305694e5efbfc89f25453d3e6ba9d41ba66eaf2d6c7002426b42a811215898",
+   "bytes": 10483
   },
   {
    "path": "tools/og-cards.py",
-   "sha256": "33a2a92f7d6af28521c0c2edfbab771a2ab5f67cb63a30a8354bef6b8ad68149",
-   "bytes": 21071
+   "sha256": "f3d31a608d1fec160c6c40d973cf8bb6ab58d069086c1410dcf215c053da5e00",
+   "bytes": 20446
   },
   {
    "path": "tools/og-render-verify.py",

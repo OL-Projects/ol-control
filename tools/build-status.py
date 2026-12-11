@@ -310,7 +310,8 @@ def check() -> int:
         rc = json.loads(PROOF.read_text(encoding="utf-8"))
         if rc.get("build") and cur.get("build") and rc["build"] != cur["build"]:
             problems.append(
-                f"build {cur['build']} != proof.json build {rc['build']} (run proof.py then build-status.py)"
+                f"build {cur['build']} != proof.json build {rc['build']} "
+                f"(run tools/build-status.py, then proof.py, then both --check)"
             )
 
     if problems:
