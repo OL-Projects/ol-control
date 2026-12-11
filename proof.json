@@ -1,7 +1,7 @@
 {
  "schema": "ol.control.proof/1",
- "build": "4e992e3755cd",
- "generated": "2026-12-11T02:08:13Z",
+ "build": "2cab0e91397b",
+ "generated": "2026-12-11T02:11:16Z",
  "algorithm": "sha256",
  "note": "Recomputed in the visitor's browser and in CI. A mismatch is a refusal, not a warning.",
  "files": [
@@ -689,6 +689,16 @@
    "path": "tools/og-cards.py",
    "sha256": "f3d31a608d1fec160c6c40d973cf8bb6ab58d069086c1410dcf215c053da5e00",
    "bytes": 20446
+  },
+  {
+   "path": "tools/perf-baseline.jsonl",
+   "sha256": "e167d3cbceb449537a24eade8e3e44bcb9433ac08d969c7eea3190eae39682e4",
+   "bytes": 68888
+  },
+  {
+   "path": "tools/perf-budget-check.py",
+   "sha256": "6d8425a300c545976e899e660e65eed490e47f8397ab2d49204e21419b08cf1d",
+   "bytes": 11036
   },
   {
    "path": "tools/proof-cards-check.py",
