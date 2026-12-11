@@ -1,7 +1,7 @@
 {
  "schema": "ol.control.proof/1",
- "build": "d6ceb0108a10",
- "generated": "2026-12-11T20:03:22Z",
+ "build": "71e0e6ef0e55",
+ "generated": "2026-12-11T20:50:04Z",
  "algorithm": "sha256",
  "note": "Recomputed in the visitor's browser and in CI. A mismatch is a refusal, not a warning.",
  "files": [
@@ -382,8 +382,8 @@
   },
   {
    "path": "en/services/intel.html",
-   "sha256": "1ded6d753e3992584eb1ef3f4586b0a2f2b931a7ab0b56d3bd1712dfbe93bd09",
-   "bytes": 23258
+   "sha256": "f2a8c5b6a5dd19e49da4937a21074dec9f5ce25e72813d742717657976eca43d",
+   "bytes": 23271
   },
   {
    "path": "en/services/loi96-website.html",
@@ -661,6 +661,16 @@
    "bytes": 14962
   },
   {
+   "path": "tools/analytics-audit.py",
+   "sha256": "89b1b25880a8880684f88541b77f51a1c3a0d8c26e799739c109392521997320",
+   "bytes": 22424
+  },
+  {
+   "path": "tools/analytics-pin.json",
+   "sha256": "92005ef39b6796bfce1c7ac97e307e6bcf1d747beb334a8ba379fad16abc2cb7",
+   "bytes": 3315
+  },
+  {
    "path": "tools/build-guides.py",
    "sha256": "e4886378061b284f31b98f7f2261fecf9c7c138652c2c9ee1da083b7bfe89787",
    "bytes": 37112
@@ -717,8 +727,8 @@
   },
   {
    "path": "tools/local-browser-pass.py",
-   "sha256": "227a6f5b5460e5ea05dc6d756f669f49c9820b9006443e3540aa805264e72651",
-   "bytes": 12100
+   "sha256": "c9b3a31b6dd7ffa441bf0c52eea9d851dea1223b4a8368badd7aabd300338d64",
+   "bytes": 12976
   },
   {
    "path": "tools/og-audit.py",

@@ -108,6 +108,17 @@ PROBE = r"""
       errors: errs,
       elements: document.getElementsByTagName('*').length
     };
+    if (rep.scrollWidth > rep.innerWidth + 1) {
+      rep.offenders = [].slice.call(document.querySelectorAll('body *')).map(function (el) {
+        return { el: el, r: el.getBoundingClientRect() };
+      }).filter(function (o) { return o.r.width > 0 && o.r.right > rep.innerWidth + 1; })
+        .slice(0, 10).map(function (o) {
+          var el = o.el, cls = el.className ? '.' + String(el.className).trim().split(/\s+/).join('.') : '';
+          return el.tagName.toLowerCase() + cls + (el.id ? '#' + el.id : '') +
+            ' w=' + Math.round(o.r.width) + ' right=' + Math.round(o.r.right) +
+            ' "' + (el.textContent || '').trim().replace(/\s+/g, ' ').slice(0, 40) + '"';
+        });
+    }
     var pre = document.createElement('pre');
     pre.id = 'probe';
     pre.textContent = 'PROBE-REPORT ' + JSON.stringify(rep) + ' END-PROBE';
@@ -220,7 +231,8 @@ def main(argv: list[str]) -> int:
                 if rep["innerWidth"] != w:
                     bad(f"viewport is {rep['innerWidth']}px, not the requested {w}px")
                 if rep["scrollWidth"] > rep["innerWidth"] + 1:
-                    bad(f"horizontal overflow {rep['scrollWidth']} > {rep['innerWidth']}")
+                    names = "; ".join(rep.get("offenders") or []) or "no element named"
+                    bad(f"horizontal overflow {rep['scrollWidth']} > {rep['innerWidth']} — {names}")
                 if rep["theme"] != theme: bad(f"theme={rep['theme']} not {theme}")
                 got = rep["bodyBg"].replace("rgb(", "").replace(")", "").split(",")
                 got = tuple(int(x) for x in got[:3])
@@ -251,7 +263,8 @@ def main(argv: list[str]) -> int:
                              "innerWidth": rep["innerWidth"], "scrollWidth": rep["scrollWidth"],
                              "bodyBg": rep["bodyBg"],
                              "links_checked": checked, "elements": rep["elements"],
-                             "og_image": rep["og"]["image"]})
+                             "og_image": rep["og"]["image"],
+                             "offenders": rep.get("offenders") or []})
         print(f"{page:28s} card={want_card}")
     srv.shutdown()
 
