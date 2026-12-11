@@ -39,6 +39,23 @@ jobs:
       - name: Social cards must be complete and match their division
         run: python3 tools/og-audit.py
 
+      # og-audit proves the card is wired and the declared dimensions are real.
+      # It cannot tell you what the card SAYS: those three pixel tests (size, ink
+      # ratio, clean 24px frame) all pass on a card whose webfonts failed, because
+      # a lost font still paints ink in the safe area. Measured 2026-12-11: all 19
+      # cards read back correctly, so this gate exists to keep it that way -- it
+      # OCRs the title and foot band of every card and requires the words to match
+      # the spec in tools/og-cards.py, and it refuses a homepage card that
+      # advertises a price the homepage no longer states.
+      # --offline: live bytes are checked after deploy, not against the commit
+      # that is about to change them.
+      - name: Social cards must read back the words they promise
+        run: |
+          sudo apt-get update -qq
+          sudo apt-get install -y -qq tesseract-ocr tesseract-ocr-fra
+          python3 -c "import PIL" 2>/dev/null || pip install --quiet pillow
+          python3 tools/og-render-verify.py --offline
+
       # A structured-data price that differs from the price printed on the page is
       # a lie a crawler repeats faster than a human can correct it, and an
       # Organization node that loses its identifiers on some URLs stops naming the
