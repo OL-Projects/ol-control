@@ -490,7 +490,7 @@ published 31 August to 29 November 2026.</caption>
 </tbody></table></div>
 <p>{_f(u1["pct_n"], "en", 1)}% of the awards sit under $1M and carry
 {_f(u1["pct_value"], "en", 1)}% of the dollars. The {_f(s["bands"][-1]["pct_n"], "en", 1)}%
-of contracts above $10M carry {_f(s["bands"][-1]["pct_value"], "en", 1)}% of them. A shop that can bond a
+of contracts above $10M carry {_f(s["bands"][-1]["pct_value"], "en", 1)}% of the dollars. A shop that can bond a
 half-million reads "Québec awarded ${_f(s["sum"] / 1e9, "en", 2)}B" and is reading a market it cannot
 enter: {_f(s["bands"][2]["cum_pct_n"], "en", 1)}% of the awards — {_f(sum(b["n"] for b in s["bands"][:3]), "en")}
 contracts — were signed below $250,000.</p>

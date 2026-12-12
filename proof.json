@@ -1,7 +1,7 @@
 {
  "schema": "ol.control.proof/1",
- "build": "d91fc7e0c995",
- "generated": "2026-12-12T11:56:26Z",
+ "build": "472e15dbbaff",
+ "generated": "2026-12-12T11:59:24Z",
  "algorithm": "sha256",
  "note": "Recomputed in the visitor's browser and in CI. A mismatch is a refusal, not a warning.",
  "files": [
@@ -337,8 +337,8 @@
   },
   {
    "path": "en/guides/price-data.html",
-   "sha256": "f777fa5c41f79fd934b90ead34b44f1787ac3149343a8176a5688abe36ac217a",
-   "bytes": 23782
+   "sha256": "f5f2d38b32537442391a76e0fab34787775e9152f95546b73923b56cef5e54da",
+   "bytes": 23789
   },
   {
    "path": "en/guides/takeoff.html",
@@ -797,8 +797,8 @@
   },
   {
    "path": "tools/guides-content-en.py",
-   "sha256": "444205cc08316ee5a530d97edd1d8f0d729918ba8dbc974c98b08421bb96eff9",
-   "bytes": 34790
+   "sha256": "acd96fd25a19ef862607b69268c1f7134129ff90517b5edb6554ad486ba4bf82",
+   "bytes": 34797
   },
   {
    "path": "tools/guides-content-fr.py",
