@@ -360,14 +360,35 @@ def en_price(S):
 
 <section class="lg-sec">
 <h2>What the file contains</h2>
-<p>Thirteen SEAO weekly files (31 August – 29 November 2026, 233 MB) hold 57,341 publications. SEAO
-republishes an active contract in every file: merged by contract id (ocid) they give 43,887 distinct
-contracts, of which {_f(s["n"], "en")} carry an amount. That is the file of {_f(s["n"], "en")} lines
-the price page publishes and <a href="/assets/services/data/seao-q3-2026-awards.csv">the CSV</a> gives
-in full.</p>
+<p>Thirteen SEAO weekly files ({_f(s["n_publications"], "en")} publications, 233 MB, published between
+31 August and 29 November 2026) hold the awards in force each week. SEAO republishes an active
+contract in every file: merged by contract id (ocid) they give {_f(s["n_distinct_contracts"], "en")}
+distinct contracts, of which {_f(s["n"], "en")} carry an amount. That is the file of {_f(s["n"], "en")}
+lines the price page publishes and <a href="/assets/services/data/seao-q3-2026-awards.csv">the CSV</a>
+gives in full (sha256 <code>{s["sha256"][:16]}…</code>, {_f(s["bytes"] / 1e6, "en", 1)} MB).</p>
 <p>An awarded amount is a fact, not an opinion. What can be drawn from it is a distribution — and a
 distribution is not summarised by its centre.</p>
 </section>
+
+<section class="lg-sec">
+<h2>What the thirteen-week window means — and does not mean</h2>
+<p>"Published 31 August to 29 November 2026" describes when SEAO <em>republished</em> each row, not
+when the contract was awarded. SEAO republishes an active contract on every weekly cycle; a large
+share of the rows captured in this window carry an award date far older than the capture window.
+Measured on this file: award dates run from {s["release_date_min"]} to {s["release_date_max"]}, and
+{_f(s["n_before_window"], "en")} of the {_f(s["n"], "en")} rows ({_f(s["pct_before_window"], "en", 1)}%)
+carry an award date before 31 August 2026.</p>
+<p>Restricted to the {_f(s["in_window"]["n"], "en")} contracts actually awarded inside the window, the
+median is {_m(s["in_window"]["median"], "en")} — against {_m(s["median"], "en")} for the full file, a
+{_f(s["full_over_window_median_pct"], "en", 1)}% gap. Both numbers are true; they answer two different
+questions ("what did we capture this season" versus "what was signed this season"), and conflating the
+two is exactly the error this page is trying to avoid elsewhere.</p>
+<p class="lg-note">One row in the file has no mandate title in the SEAO source itself (ocid
+<code>{s["missing_title_ocids"][0] if s["missing_title_ocids"] else "—"}</code>,
+{_m(774760.19, "en", 2)}, Municipalité de Yamachiche, 2019-03-19) — flagged, not deleted, under the
+same plausibility rule as the billion-dollar row further down this page.</p>
+</section>
+
 
 <section class="lg-sec">
 <h2>The arithmetic that kills the average</h2>

@@ -156,20 +156,33 @@
 }
 </script>
 <!-- ol:seo-jsonld:end -->
+<link rel="stylesheet" href="/assets/v2/styles.css">
+<script>
+  (function () {
+    var t = null;
+    try { t = localStorage.getItem('ol-theme'); } catch (e) {}
+    var m = location.search.match(/theme=(light|dark)/);
+    if (m) t = m[1];
+    if (!t) t = matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light';
+    document.documentElement.dataset.theme = t;
+  })();
+</script>
 <style>
- body{font-family:-apple-system,Helvetica,Arial,sans-serif;max-width:920px;margin:0 auto;padding:24px 18px 80px;color:#1a1a1a;line-height:1.5}
- h1{font-size:1.6rem}
- .kicker{letter-spacing:.08em;font-size:.78rem;color:#555;text-transform:uppercase}
+ :root{color-scheme:light}
+ :root[data-theme="dark"]{color-scheme:dark}
+ body{font-family:var(--font-sans);max-width:920px;margin:0 auto;padding:24px 18px 80px;color:var(--ink);background:var(--paper);line-height:1.5}
+ h1{font-size:1.6rem;font-family:var(--font-sans)}
+ .kicker{letter-spacing:.08em;font-size:.78rem;color:var(--slate);text-transform:uppercase}
  table{border-collapse:collapse;width:100%;margin:14px 0;font-size:.92rem}
- th,td{border:1px solid #ccc;padding:6px 8px;text-align:left;vertical-align:top}
+ th,td{border:1px solid var(--rule);padding:6px 8px;text-align:left;vertical-align:top}
  th[scope=row]{white-space:nowrap;font-weight:600}
  .num{text-align:right;font-variant-numeric:tabular-nums}
- .open{color:#9a4b00}
- code{font-size:.78rem;word-break:break-all}
+ .open{color:var(--signal)}
+ code{font-family:var(--font-mono);font-size:.78rem;word-break:break-all}
  .scroll{overflow-x:auto}
- a.btn{display:inline-block;padding:9px 16px;border-radius:6px;background:#0a5;color:#fff;text-decoration:none;margin-right:8px}
- a.btn.ghost{background:#eee;color:#1a1a1a}
- footer{margin-top:40px;font-size:.82rem;color:#666;border-top:1px solid #ddd;padding-top:14px}
+ a.btn{display:inline-block;padding:9px 16px;border-radius:6px;background:var(--signal);color:var(--signal-ink);text-decoration:none;margin-right:8px}
+ a.btn.ghost{background:var(--wash);color:var(--ink)}
+ footer{margin-top:40px;font-size:.82rem;color:var(--slate);border-top:1px solid var(--rule);padding-top:14px}
 </style>
 <!-- ol:analytics:start --><script defer src="/assets/v2/vendor/umami.js" data-website-id="abf15bb5-8ba9-4ad2-ba9d-3d8fd84a213e" data-host-url="https://gateway.umami.is" data-domains="olcontrol.com,www.olcontrol.com" data-exclude-search="true" data-exclude-hash="true" data-do-not-track="true" data-performance="true"></script><!-- ol:analytics:end -->
 </head>

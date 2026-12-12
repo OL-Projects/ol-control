@@ -168,7 +168,7 @@
     "@id": "https://olcontrol.com/#site"
    },
    "articleSection": "Price data",
-   "wordCount": 988,
+   "wordCount": 1184,
    "license": "https://creativecommons.org/licenses/by/4.0/"
   },
   {
@@ -259,14 +259,35 @@
 
 <section class="lg-sec">
 <h2>What the file contains</h2>
-<p>Thirteen SEAO weekly files (31 August – 29 November 2026, 233 MB) hold 57,341 publications. SEAO
-republishes an active contract in every file: merged by contract id (ocid) they give 43,887 distinct
-contracts, of which 39,453 carry an amount. That is the file of 39,453 lines
-the price page publishes and <a href="/assets/services/data/seao-q3-2026-awards.csv">the CSV</a> gives
-in full.</p>
+<p>Thirteen SEAO weekly files (57,341 publications, 233 MB, published between
+31 August and 29 November 2026) hold the awards in force each week. SEAO republishes an active
+contract in every file: merged by contract id (ocid) they give 43,887
+distinct contracts, of which 39,453 carry an amount. That is the file of 39,453
+lines the price page publishes and <a href="/assets/services/data/seao-q3-2026-awards.csv">the CSV</a>
+gives in full (sha256 <code>3592ada4d78a6f12…</code>, 10.0 MB).</p>
 <p>An awarded amount is a fact, not an opinion. What can be drawn from it is a distribution — and a
 distribution is not summarised by its centre.</p>
 </section>
+
+<section class="lg-sec">
+<h2>What the thirteen-week window means — and does not mean</h2>
+<p>"Published 31 August to 29 November 2026" describes when SEAO <em>republished</em> each row, not
+when the contract was awarded. SEAO republishes an active contract on every weekly cycle; a large
+share of the rows captured in this window carry an award date far older than the capture window.
+Measured on this file: award dates run from 2009-04-01 to 2026-11-27, and
+27,419 of the 39,453 rows (69.5%)
+carry an award date before 31 August 2026.</p>
+<p>Restricted to the 12,034 contracts actually awarded inside the window, the
+median is $51,045 — against $63,500 for the full file, a
+24.4% gap. Both numbers are true; they answer two different
+questions ("what did we capture this season" versus "what was signed this season"), and conflating the
+two is exactly the error this page is trying to avoid elsewhere.</p>
+<p class="lg-note">One row in the file has no mandate title in the SEAO source itself (ocid
+<code>ocds-ec9k95-1249725</code>,
+$774,760.19, Municipalité de Yamachiche, 2019-03-19) — flagged, not deleted, under the
+same plausibility rule as the billion-dollar row further down this page.</p>
+</section>
+
 
 <section class="lg-sec">
 <h2>The arithmetic that kills the average</h2>

@@ -1,7 +1,7 @@
 {
  "schema": "ol.control.proof/1",
- "build": "bad5612832a0",
- "generated": "2026-12-12T00:24:51Z",
+ "build": "47554cbfa82e",
+ "generated": "2026-12-12T01:51:15Z",
  "algorithm": "sha256",
  "note": "Recomputed in the visitor's browser and in CI. A mismatch is a refusal, not a warning.",
  "files": [
@@ -337,8 +337,8 @@
   },
   {
    "path": "en/guides/price-data.html",
-   "sha256": "d8e9065605367cb3143e18a91febe7bbadec5eb52a224b60b0707e2d459322c3",
-   "bytes": 19468
+   "sha256": "557d95c4a5f28566cbf8d0d338265a29ea3ffbddf2b4b445fd45e9776ca53edc",
+   "bytes": 20786
   },
   {
    "path": "en/guides/takeoff.html",
@@ -467,8 +467,8 @@
   },
   {
    "path": "en/specimens/ev-charger-takeoff-1000273230.html",
-   "sha256": "e6e97cc27d421fdad9de30beceaae9d8201b3f089996b96e74a8f6ec9947ee1f",
-   "bytes": 21051
+   "sha256": "73e5c6b9fcfd58957000bb31ce5ed1f002c62ef4e77bfa312d45bd221ca28c33",
+   "bytes": 21643
   },
   {
    "path": "en/specimens/package-length-cost.html",
@@ -487,8 +487,8 @@
   },
   {
    "path": "guides/donnees-de-prix.html",
-   "sha256": "651f3bc4fc8d0151c45ffd5697426c4b832587dc2ec3cdc54f23d81941749e4b",
-   "bytes": 20394
+   "sha256": "e73a0b0e0dea5514764862af34766d9cf22506959d8764441f2cf162eedf1d6e",
+   "bytes": 21933
   },
   {
    "path": "guides/estimation.html",
@@ -787,18 +787,18 @@
   },
   {
    "path": "tools/guides-content-en.py",
-   "sha256": "526443cf69e398989bf7a54438979ff87b30deed4a9fee314b70a1b9407da2d2",
-   "bytes": 30011
+   "sha256": "553b8c7414123be8242c450bc35180ff9a621e0eec5a6060f961246f88f13c3e",
+   "bytes": 31685
   },
   {
    "path": "tools/guides-content-fr.py",
-   "sha256": "a6458d3cb2b270a901631ddbac348377791c8e29737ab7c4c600e45b3fd8af1f",
-   "bytes": 31951
+   "sha256": "d7f1eace7cd9adb31cee874f10a3396ce19534dc269420e64621e3d549398591",
+   "bytes": 33891
   },
   {
    "path": "tools/guides-stats.py",
-   "sha256": "c14a39ce6d7c979a5495a98bcd5eadb649183675ad5af874402c2407588e9ec9",
-   "bytes": 11876
+   "sha256": "71f3f75bb218df8eb360f794d5493ff5b1cfedc6894ab87b3f0eebaa44bed452",
+   "bytes": 17010
   },
   {
    "path": "tools/local-browser-pass.py",

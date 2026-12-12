@@ -374,14 +374,39 @@ def fr_price(S):
 
 <section class="lg-sec">
 <h2>Ce que contient le fichier</h2>
-<p>Treize fichiers hebdomadaires du SEAO (31 août – 29 novembre 2026, 233 Mo) contiennent
-57 341 publications. Le SEAO republie un contrat actif dans chaque fichier : fusionnés par
-identifiant de contrat (ocid), ils donnent 43 887 contrats distincts, dont {_f(s["n"], "fr")} portent
+<p>Treize fichiers hebdomadaires du SEAO ({_f(s["n_publications"], "fr")} publications, 233 Mo,
+publiés entre le {s["window_from"].split("-")[2]} août et le {s["window_to"].split("-")[2]} novembre
+2026) contiennent les attributions en vigueur à chaque semaine. Le SEAO republie un contrat actif
+dans chaque fichier : fusionnés par identifiant de contrat (ocid), ils donnent
+{_f(s["n_distinct_contracts"], "fr")} contrats distincts, dont {_f(s["n"], "fr")} portent
 un montant. C'est ce fichier de {_f(s["n"], "fr")} lignes que la page de prix publie et que
-<a href="/assets/services/data/seao-q3-2026-awards.csv">le CSV</a> donne en entier.</p>
+<a href="/assets/services/data/seao-q3-2026-awards.csv">le CSV</a> donne en entier
+(empreinte sha256 <code>{s["sha256"][:16]}…</code>, {_f(s["bytes"] / 1e6, "fr", 1)} Mo).</p>
 <p>Un montant adjugé est un fait, pas une opinion. Ce qu'on peut en tirer, c'est une distribution —
 et une distribution ne se résume pas par son centre.</p>
 </section>
+
+<section class="lg-sec">
+<h2>Ce que la fenêtre de treize semaines veut dire — et ce qu'elle ne veut pas dire</h2>
+<p>« Publié entre le 31 août et le 29 novembre 2026 » décrit le moment où le SEAO a <em>republié</em>
+chaque ligne, pas le moment où le contrat a été attribué. Le SEAO republie un contrat actif à chaque
+cycle hebdomadaire ; une bonne partie des lignes capturées dans cette fenêtre datent d'une attribution
+bien plus ancienne. Mesuré sur ce fichier : les dates d'attribution vont du
+{s["release_date_min"]} au {s["release_date_max"]}, et {_f(s["n_before_window"], "fr")} des
+{_f(s["n"], "fr")} lignes ({_f(s["pct_before_window"], "fr", 1)} %) portent une date d'attribution
+antérieure au 31 août 2026.</p>
+<p>Restreint aux {_f(s["in_window"]["n"], "fr")} contrats réellement attribués dans la fenêtre, la
+médiane vaut {_m(s["in_window"]["median"], "fr")} — contre {_m(s["median"], "fr")} sur l'ensemble du
+fichier, un écart de {_f(s["full_over_window_median_pct"], "fr", 1)} %. Les deux chiffres sont vrais ;
+ils répondent à deux questions différentes (« qu'a-t-on capturé cette saison » contre « qu'a-t-on
+signé cette saison »), et confondre les deux est l'erreur que cette page essaie précisément d'éviter
+ailleurs.</p>
+<p class="lg-note">Une ligne du fichier n'a pas de titre de mandat dans la source SEAO elle-même
+(ocid <code>{s["missing_title_ocids"][0] if s["missing_title_ocids"] else "—"}</code>,
+{_m(774760.19, "fr", 2)}, Municipalité de Yamachiche, 2019-03-19) — signalée, pas supprimée, par le
+même principe de vraisemblance que le contrat d'un milliard plus bas sur cette page.</p>
+</section>
+
 
 <section class="lg-sec">
 <h2>L'arithmétique qui tue la moyenne</h2>

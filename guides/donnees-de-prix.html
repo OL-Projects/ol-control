@@ -168,7 +168,7 @@
     "@id": "https://olcontrol.com/#site"
    },
    "articleSection": "Données de prix",
-   "wordCount": 1160,
+   "wordCount": 1395,
    "license": "https://creativecommons.org/licenses/by/4.0/"
   },
   {
@@ -259,14 +259,39 @@
 
 <section class="lg-sec">
 <h2>Ce que contient le fichier</h2>
-<p>Treize fichiers hebdomadaires du SEAO (31 août – 29 novembre 2026, 233 Mo) contiennent
-57 341 publications. Le SEAO republie un contrat actif dans chaque fichier : fusionnés par
-identifiant de contrat (ocid), ils donnent 43 887 contrats distincts, dont 39 453 portent
+<p>Treize fichiers hebdomadaires du SEAO (57 341 publications, 233 Mo,
+publiés entre le 31 août et le 29 novembre
+2026) contiennent les attributions en vigueur à chaque semaine. Le SEAO republie un contrat actif
+dans chaque fichier : fusionnés par identifiant de contrat (ocid), ils donnent
+43 887 contrats distincts, dont 39 453 portent
 un montant. C'est ce fichier de 39 453 lignes que la page de prix publie et que
-<a href="/assets/services/data/seao-q3-2026-awards.csv">le CSV</a> donne en entier.</p>
+<a href="/assets/services/data/seao-q3-2026-awards.csv">le CSV</a> donne en entier
+(empreinte sha256 <code>3592ada4d78a6f12…</code>, 10,0 Mo).</p>
 <p>Un montant adjugé est un fait, pas une opinion. Ce qu'on peut en tirer, c'est une distribution —
 et une distribution ne se résume pas par son centre.</p>
 </section>
+
+<section class="lg-sec">
+<h2>Ce que la fenêtre de treize semaines veut dire — et ce qu'elle ne veut pas dire</h2>
+<p>« Publié entre le 31 août et le 29 novembre 2026 » décrit le moment où le SEAO a <em>republié</em>
+chaque ligne, pas le moment où le contrat a été attribué. Le SEAO republie un contrat actif à chaque
+cycle hebdomadaire ; une bonne partie des lignes capturées dans cette fenêtre datent d'une attribution
+bien plus ancienne. Mesuré sur ce fichier : les dates d'attribution vont du
+2009-04-01 au 2026-11-27, et 27 419 des
+39 453 lignes (69,5 %) portent une date d'attribution
+antérieure au 31 août 2026.</p>
+<p>Restreint aux 12 034 contrats réellement attribués dans la fenêtre, la
+médiane vaut 51 045 $ — contre 63 500 $ sur l'ensemble du
+fichier, un écart de 24,4 %. Les deux chiffres sont vrais ;
+ils répondent à deux questions différentes (« qu'a-t-on capturé cette saison » contre « qu'a-t-on
+signé cette saison »), et confondre les deux est l'erreur que cette page essaie précisément d'éviter
+ailleurs.</p>
+<p class="lg-note">Une ligne du fichier n'a pas de titre de mandat dans la source SEAO elle-même
+(ocid <code>ocds-ec9k95-1249725</code>,
+774 760,19 $, Municipalité de Yamachiche, 2019-03-19) — signalée, pas supprimée, par le
+même principe de vraisemblance que le contrat d'un milliard plus bas sur cette page.</p>
+</section>
+
 
 <section class="lg-sec">
 <h2>L'arithmétique qui tue la moyenne</h2>

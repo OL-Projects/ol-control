@@ -48,11 +48,69 @@ def q(v: list[float], p: float) -> float:
     return s[lo] + (s[hi] - s[lo]) * (k - lo)
 
 
+def _index() -> dict:
+    p = SITE / "assets/services/data/seao-q3-2026-index.json"
+    return json.loads(p.read_text(encoding="utf-8"))
+
+
 def seaos() -> dict:
+    import hashlib
+
+    raw = SEAO.read_bytes()
     rows = list(csv.DictReader(SEAO.open(encoding="utf-8-sig")))
-    amts = [float(r["amount"]) for r in rows if r["amount"].strip()]
+    idx = _index()
+
+    # The published extract is the input to every figure on the price-data and
+    # takeoff articles. Until 2026-12-12 this function read it without ever
+    # checking it: a truncated file, a duplicated row or a non-numeric amount
+    # would have printed a *consistent* but wrong page, and `build-guides.py
+    # --check` would have stayed green because it regenerates from the same
+    # corrupt file. Measured that day: 39,453 rows, 39,453 distinct ocids,
+    # 0 blank amounts. The three checks below keep those three facts true.
+    problems: list[str] = []
+    blank = [r for r in rows if not (r.get("amount") or "").strip()]
+    bad = []
+    for r in rows:
+        try:
+            float(r["amount"])
+        except (TypeError, ValueError, KeyError):
+            bad.append(r)
+    if blank:
+        problems.append(f"{len(blank)} rows carry no amount")
+    if bad:
+        problems.append(f"{len(bad)} rows carry a non-numeric amount "
+                        f"(first ocid {bad[0].get('ocid')!r})")
+    ocids = {r["ocid"] for r in rows}
+    if len(ocids) != len(rows):
+        problems.append(f"{len(rows) - len(ocids)} duplicate ocid rows")
+    for col in ("date", "category", "ocid"):
+        missing = sum(1 for r in rows if not (r.get(col) or "").strip())
+        if missing:
+            problems.append(f"{missing} rows without {col}")
+    # A blank title or buyer is a defect *in the source*, not in the arithmetic:
+    # measured 2026-12-12, exactly one row (ocds-ec9k95-1249725, 774,760.19 $,
+    # 2019-03-19, Municipalité de Yamachiche) comes from a SEAO release whose
+    # tender.title is null. It changes no figure, so it must not block a deploy;
+    # it must be counted and published, because the article's own rule is
+    # "signal it, never delete it" and a silent blank looks like an extractor bug.
+    missing_title = [r["ocid"] for r in rows if not (r.get("title") or "").strip()]
+    missing_buyer = [r["ocid"] for r in rows if not (r.get("buyer") or "").strip()]
+    if problems:
+        raise SystemExit("dataset rejected by tools/guides-stats.py: "
+                         + "; ".join(problems)
+                         + " -- fix assets/services/data/seao-q3-2026-awards.csv "
+                           "before any page is built from it")
+
+    amts = [float(r["amount"]) for r in rows]
+    dates = [r["date"] for r in rows]
     total = sum(amts)
     top = sorted(amts, reverse=True)
+    window = idx["source"]["window"]                    # e.g. 20260831..20261129
+    w_start, w_end = window.split("..")
+    w_from = f"{w_start[:4]}-{w_start[4:6]}-{w_start[6:]}"
+    w_to = f"{w_end[:4]}-{w_end[4:6]}-{w_end[6:]}"
+    inw = [a for r, a in zip(rows, amts) if w_from <= r["date"] <= w_to]
+    pre = [r for r in rows if r["date"] < w_from]
     fam: dict[str, list[float]] = {}
     cat: dict[str, list[float]] = {}
     for r in rows:
@@ -62,6 +120,16 @@ def seaos() -> dict:
             continue
         fam.setdefault(r["family_desc"], []).append(a)
         cat.setdefault(r["category"], []).append(a)
+
+    years: dict[str, list[float]] = {}
+    for r, a in zip(rows, amts):
+        years.setdefault(r["date"][:4], []).append(a)
+    by_year = [{"year": y, "n": len(v), "median": round(statistics.median(v), 2)}
+               for y, v in sorted(years.items(), reverse=True) if len(v) >= 100]
+    old = [a for y, v in years.items() if y < "2019" for a in v]
+    if old:
+        by_year.append({"year": "before 2019", "n": len(old),
+                        "median": round(statistics.median(old), 2)})
 
     families = []
     for k, v in sorted(fam.items(), key=lambda kv: -len(kv[1])):
@@ -97,6 +165,41 @@ def seaos() -> dict:
         "max": round(top[0], 2),
         "families": families,
         "categories": cats,
+        # --- provenance and datation (added 2026-12-12) --------------------
+        # Every row carries a release date, and the file's rows span years, not
+        # the thirteen-week publication window. Measured on the published
+        # extract: rows dated 2009-04-01 .. 2026-11-27, 27,419 of 39,453 before
+        # the window (69.5%), because SEAO republishes a contract every time it
+        # is modified. The articles used to print "du 31 août au 29 novembre
+        # 2026" as if it described every row. These fields make the true span
+        # printable instead of a claim.
+        "sha256": hashlib.sha256(raw).hexdigest(),
+        "bytes": len(raw),
+        "publication_window": window,
+        "window_from": w_from,
+        "window_to": w_to,
+        "release_date_min": min(dates),
+        "release_date_max": max(dates),
+        "n_before_window": len(pre),
+        "pct_before_window": round(100 * len(pre) / len(rows), 1),
+        "in_window": {
+            "n": len(inw),
+            "median": round(statistics.median(inw), 2),
+            "mean": round(sum(inw) / len(inw), 2),
+            "p25": round(q(inw, 25), 2),
+            "p90": round(q(inw, 90), 2),
+            "sum": round(sum(inw), 2),
+        },
+        "n_missing_title": len(missing_title),
+        "missing_title_ocids": missing_title,
+        "n_missing_buyer": len(missing_buyer),
+        "full_over_window_median_pct": round(
+            100 * (statistics.median(amts) / statistics.median(inw) - 1), 1),
+        "by_year": by_year,
+        "n_publications": idx["totals"]["publications"],
+        "n_distinct_contracts": idx["totals"]["distinct_contracts"],
+        "index_priced_contracts": idx["totals"]["priced_contracts"],
+        "index_total_value": idx["totals"]["total_value"],
     }
 
 
