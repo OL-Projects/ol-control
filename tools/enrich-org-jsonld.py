@@ -80,6 +80,15 @@ ORG_EXTRA = {
         {"@type": "Country", "name": "Canada"},
     ],
     "knowsLanguage": ["fr-CA", "en-CA"],
+    # One @id is one entity, so these two are held to the canonical values the
+    # home page already published. Measured 2026-12-12: the same #org node
+    # shipped in THREE shapes across the sitemap -- 12 specimen pages carried no
+    # description and no image at all, and the 9 EN pages carried an English
+    # description against the 44 French ones, so a crawler had three candidate
+    # descriptions for one registered corporation. Copied verbatim from the
+    # live home page; nothing invented.
+    "description": "Prises de quantités, estimations et audits pour la construction, à Montréal.",
+    "image": "https://olcontrol.com/assets/v2/brand/og-1200x630.png",
 }
 
 # Insert after this key so the graph keeps a stable, readable order.
@@ -135,12 +144,20 @@ def enrich(graph: list) -> tuple[list, list[str]]:
         if not isinstance(node, dict):
             return
         if node.get("@type") == "Organization" and node.get("@id") == ORG_ID:
+            # Adding a missing key is only half the job. A key that is PRESENT
+            # with a different value is worse than absent: the same @id then
+            # describes two different things on two pages. Normalise to the
+            # canonical value and report the old one, so the diff is visible.
             for key, value in ORG_EXTRA.items():
                 if key not in node:
                     new = insert_after(node, key, value)
                     node.clear()
                     node.update(new)
                     changes.append(f"Organization.{key} added")
+                elif node[key] != value:
+                    changes.append(
+                        f"Organization.{key} {node[key]!r} -> canonical {value!r}")
+                    node[key] = value
         if node.get("@type") == "Service":
             name = node.get("name")
             want = SERVICE_TYPES.get(name)
@@ -218,6 +235,10 @@ def main() -> int:
                if n.get("@type") == "Organization" and n.get("@id") == ORG_ID][0]
         missing = [k for k in ORG_EXTRA if k not in org]
         assert not missing, f"{rel}: read-back lost {missing}"
+        # read-back of the VALUE, not just the key: a present-but-wrong value is
+        # the defect this pass exists to remove.
+        wrong = [k for k in ORG_EXTRA if org.get(k) != ORG_EXTRA[k]]
+        assert not wrong, f"{rel}: read-back value drift on {wrong}"
 
     print(f"\n{touched} file(s) {'would change' if check else 'changed'}")
     for c in all_changes:

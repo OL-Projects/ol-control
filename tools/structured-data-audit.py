@@ -38,7 +38,8 @@ VALIDATOR = "https://validator.schema.org/validate"
 # A page whose #org node drops contactPoint or the tax identifiers asks Google
 # to guess which Quebec corporation the page belongs to.
 ORG_REQUIRED = ("name", "url", "logo", "address", "identifier", "sameAs",
-                "contactPoint", "areaServed", "knowsLanguage", "legalName")
+                "contactPoint", "areaServed", "knowsLanguage", "legalName",
+                "description", "image")
 
 # A price can be printed number-first ("250 $ CA", the French convention) or
 # currency-first ("CA$250", "$290", the English one). Both are checked.
@@ -230,6 +231,7 @@ def check_page(p: str, html_getter, use_validator: bool, require_validator: bool
                (isinstance(n, dict) and isinstance(n.get("@type"), list) and "Organization" in n["@type"]):
                 orgs.append(n)
     org = next((o for o in orgs if o.get("@id") == ORG_ID), None)
+    row["org_node"] = org
     if not org:
         bad(f"no Organization node with @id {ORG_ID}")
     else:
@@ -437,6 +439,33 @@ def main(argv: list[str]) -> int:
             f"required route(s) absent from sitemap.xml, so nothing checked them: {missing}"]})
 
     failing = [r for r in rows if r["fails"]]
+
+    # One @id is one entity. Measured 2026-12-12: the #org node shipped in three
+    # shapes across the 65 sitemap URLs (12 pages without description/image, 9 EN
+    # pages with an English description against 44 French), and every per-page
+    # check above passed, because each page was only ever compared with itself.
+    # A per-page check cannot see a contradiction BETWEEN pages, so this one runs
+    # over the set: every page's #org node must be byte-identical once sorted.
+    variants = {}
+    for r in rows:
+        node = r.get("org_node")
+        if not isinstance(node, dict):
+            continue
+        key = json.dumps(node, sort_keys=True, ensure_ascii=False)
+        variants.setdefault(key, []).append(r["path"])
+    if len(variants) > 1:
+        biggest = max(variants, key=lambda k: len(variants[k]))
+        canon = json.loads(biggest)
+        detail = []
+        for key, paths in sorted(variants.items(), key=lambda kv: -len(kv[1])):
+            node = json.loads(key)
+            diff = [f for f in sorted(set(canon) | set(node)) if canon.get(f) != node.get(f)]
+            detail.append(f"{len(paths)} page(s) eg {paths[0]}: fields differing "
+                          f"from the {len(variants[biggest])}-page majority {diff}")
+        failing.append({"path": "(entity-consistency)", "fails": [
+            f"Organization {ORG_ID} appears in {len(variants)} different shapes across "
+            f"{len(rows)} pages; one @id must name one entity"] + detail})
+
     unavailable = [r for r in rows if r.get("validator") == "unavailable"]
     total_blocks = sum(r.get("blocks") or 0 for r in rows)
     with_service = sum(1 for r in rows if r.get("service_prices"))
