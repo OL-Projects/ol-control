@@ -89,6 +89,11 @@ ARTICLES = {
     # site-0212: the EV-charger specimen on a live federal tender had no head
     # metadata at all (12 findings) and would have refused every deploy.
     "en/specimens/ev-charger-takeoff-1000273230.html": "spec-ev-charger-en",
+    # site-0287: the diptera collections-room specimen (tender ESC-2627-143)
+    # carried its own card at render time but was never added here, so the
+    # audit's expected-card lookup would have fallen through to BRAND and
+    # the page's own spec-diptera-en card would have refused the deploy.
+    "en/specimens/diptera-collections-takeoff-esc-2627-143.html": "spec-diptera-en",
 }
 
 

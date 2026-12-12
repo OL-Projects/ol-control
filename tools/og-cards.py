@@ -129,6 +129,10 @@ CARDS = [
          eyebrow="OL / SPECIMEN", lang="en-CA", locale="en_CA",
          title=["A live tender,", "measured", "line by line."],
          foot="CanadaBuys 1000273230 · 24 lines · 7 quantified · 17 open"),
+    dict(slug="spec-diptera-en", division="specimen", url="olcontrol.com/en/specimens/diptera-collections-takeoff-esc-2627-143.html",
+         eyebrow="OL / SPECIMEN", lang="en-CA", locale="en_CA",
+         title=["16 lines that", "refused to be", "measured."],
+         foot="Tender ESC-2627-143 (AAFC) · 30 lines · 14 quantified · 16 open"),
 ]
 
 MARK = (

@@ -1,7 +1,7 @@
 {
  "schema": "ol.control.proof/1",
- "build": "57ceb23d12cd",
- "generated": "2026-12-12T16:50:05Z",
+ "build": "49b2dc24d7b6",
+ "generated": "2026-12-12T18:22:55Z",
  "algorithm": "sha256",
  "note": "Recomputed in the visitor's browser and in CI. A mismatch is a refusal, not a warning.",
  "files": [
@@ -236,6 +236,11 @@
    "bytes": 38378
   },
   {
+   "path": "assets/v2/brand/og/spec-diptera-en.png",
+   "sha256": "04c2dbc7a8e5f8724a45ff889640032f59a9072d25ab644510a1a2fab0650a20",
+   "bytes": 53078
+  },
+  {
    "path": "assets/v2/brand/og/spec-ev-charger-en.png",
    "sha256": "73ad7bd59b4e5574890b09c7c3900b9130bfea3e144341c8917fbd38b29d51d8",
    "bytes": 47367
@@ -466,6 +471,11 @@
    "bytes": 27200
   },
   {
+   "path": "en/specimens/diptera-collections-takeoff-esc-2627-143.html",
+   "sha256": "e1d11de3b7ab8610f2c55e5b360303c8b46240a23f7ccbc4edd1b83059bf7562",
+   "bytes": 32838
+  },
+  {
    "path": "en/specimens/ev-charger-takeoff-1000273230.html",
    "sha256": "737107acc35972402d7601c7fc8579b93063453e04edc2e3b3c1cf5f44d8798b",
    "bytes": 22082
@@ -676,6 +686,11 @@
    "bytes": 7222
   },
   {
+   "path": "specimens/diptera-collections-takeoff-esc-2627-143.csv",
+   "sha256": "7ae0265c13a87a678d02a242ca0a5a53a4b03be1c8566d5af820961251133f85",
+   "bytes": 6749
+  },
+  {
    "path": "specimens/ev-charger-takeoff-1000273230.csv",
    "sha256": "3b6e6ce8fecff9b4ae116551d5be0f4302adf6030a90eabb52c27cbc05ba9f07",
    "bytes": 4043
@@ -756,6 +771,11 @@
    "bytes": 42115
   },
   {
+   "path": "tools/build-specimen-diptera.py",
+   "sha256": "961eaf8589f10c9e8134d08f3c44fc98e67bb7ccf5479cbb179714045721ec7b",
+   "bytes": 22342
+  },
+  {
    "path": "tools/build-specimen.py",
    "sha256": "046926c795377848edf210c4a8d1ba674a06ee82fb5ed0081405990029ba0479",
    "bytes": 30836
@@ -817,13 +837,13 @@
   },
   {
    "path": "tools/og-audit.py",
-   "sha256": "e15968ca25330d26d7e698ae0cda66b3f52133d2194da3c44e22b8116fec385e",
-   "bytes": 11802
+   "sha256": "f2b1d21f557eb819d27b56b2a79393e7b758a0f27405531faa84a2e10918c4b5",
+   "bytes": 12186
   },
   {
    "path": "tools/og-cards.py",
-   "sha256": "18968dc1130f0b7ab0899890e3efdf040005fe6d6353b24b2b5574fd3b40d784",
-   "bytes": 21404
+   "sha256": "3a7fac328f1ef1e67d6dc9f5aac56af80fc78b7e058c0334e35d968ea7e2eddc",
+   "bytes": 21751
   },
   {
    "path": "tools/og-render-verify.py",
