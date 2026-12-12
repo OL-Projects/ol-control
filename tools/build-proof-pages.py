@@ -583,9 +583,45 @@ def rewrite_head(page: dict, html: str) -> str:
         n = len(re.findall(rf'<meta property="{key}"', html))
         if n != 1:
             raise SystemExit(f"og block not singular: {key} appears {n}x in {page['out'].name}")
+    # measured 2026-12-12: site-0253 wired twitter:image on every served page with a
+    # separate pass over the built HTML, so the next regeneration of these two pages
+    # silently reverted them to the template's generic card and og-audit.py -- fatal
+    # in CI -- refused the deploy with OG011 x2. A card wired in the output of a
+    # generator is not wired; the generator must own it.
+    tw = f'<meta name="twitter:image" content="https://olcontrol.com/assets/v2/brand/og/{page["og_card"]}">'
+    if '<meta name="twitter:image"' in html:
+        html = sub(r'<meta name="twitter:image" content="[^"]*">', tw, html)
+    else:
+        html = sub(r'(<meta name="twitter:card" content="[^"]*">)', r'\1' + "\n" + tw, html)
+
     if page["lang"] == "fr-CA":
         html = sub(r'<meta name="twitter:title"[^>]*>', '', html) if '<meta name="twitter:title"' in html else html
     return html
+
+
+def wire_language_switch(doc: str) -> str:
+    """Point the shell's FR/EN switch at the counterpart proof page.
+
+    Measured 2026-12-12 on the live host: the header switch on both proof pages
+    pointed at /status.html and /en/status.html, because build() copies the header
+    verbatim out of status.html and nothing rewrote it. A visitor clicking FR on the
+    English proof page landed on Status -- the one page in the shell whose job is the
+    opposite of this one's. tools/proof-page-gate.py refuses it; this is the fix.
+    """
+    fr_path, en_path = "/preuves.html", "/en/proof.html"
+
+    def block(m: "re.Match[str]") -> str:
+        out = re.sub(r'href="[^"]*"(\s+hreflang="fr")', f'href="{fr_path}"\\1', m.group(0))
+        out = re.sub(r'href="[^"]*"(\s+hreflang="en")', f'href="{en_path}"\\1', out)
+        return out
+
+    doc, n = re.subn(r'<div class="lang"[^>]*>.*?</div>', block, doc, flags=re.S)
+    if n != 2:
+        raise SystemExit(f"language switch not found twice (header + mobile menu): {n} blocks")
+    for m in re.findall(r'<div class="lang"[^>]*>.*?</div>', doc, re.S):
+        if "status.html" in m:
+            raise SystemExit(f"language switch still routes through status.html: {m[:120]}")
+    return doc
 
 
 def build(page: dict) -> str:
@@ -620,6 +656,9 @@ def build(page: dict) -> str:
     label = "Preuve" if page["lang"] == "fr-CA" else "Proof"
     doc = doc.replace(f'<a href="{proof}">{label}</a>',
                       f'<a href="{proof}" aria-current="page">{label}</a>')
+    # the language switch is inherited from status.html; on this page it must reach
+    # the counterpart proof page, not Status (measured defect, 2026-12-12)
+    doc = wire_language_switch(doc)
     # structured data: reuse the site's own generator so the graph is built from
     # this page's head, exactly as every other page's is -- no second source of truth
     doc = add_jsonld(doc)

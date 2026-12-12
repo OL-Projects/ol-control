@@ -173,6 +173,28 @@ jobs:
           python3 tools/receipts.py
           python3 tools/receipts.py --check
 
+      # Measured 2026-12-12T09:16Z, on the live host: /en/proof.html printed
+      # "6 of 10 sources answered as expected ... 3 refuse robots" while the
+      # /receipts.json uploaded in the SAME artifact said verified=7, refused=2 --
+      # Solscan had stopped refusing robots and the page never heard about it. The
+      # cause is order: this workflow re-surveys (above) and uploads the fresh
+      # JSON, but nothing recomposed the pages, so every deploy paired a measurement
+      # taken minutes ago with markup built from the previous one. proof.py cannot
+      # see it: it proves a file's bytes match that file's hash, and a page compared
+      # with itself can never agree or disagree with the file beside it.
+      # So the pages are rebuilt from the survey taken in this run, and
+      # tools/proof-page-gate.py then reads the pair the way a visitor does -- the
+      # HTML as text, the JSON as data -- and fails on a counter, a timestamp, a
+      # missing source, a language switch or a hreflang pair that disagrees.
+      # --selftest is fatal too: a gate whose refusals are not demonstrated is a
+      # gate nobody has seen work.
+      - name: The proof pages must carry the survey this run measured
+        run: |
+          python3 tools/build-proof-pages.py
+          python3 tools/build-proof-pages.py --check
+          python3 tools/proof-page-gate.py --selftest
+          python3 tools/proof-page-gate.py
+
       # The check above compares file hashes but never reads `build`, so a receipt
       # written just before its own commit names the PARENT commit and still passes
       # (measured: 6/6 deploys named the parent; c0727e6bf0db was published while
