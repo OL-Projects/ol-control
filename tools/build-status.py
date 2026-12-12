@@ -49,6 +49,17 @@ LEDGER_SOFT_AGE_DAYS = 7
 
 SCHEMA = "ol.control.status/2"
 
+# The pages that PUBLISH this snapshot. Measured 2026-12-12 (site-0299): both printed
+# every figure as a placeholder filled only by a client-side fetch, so a crawler or a
+# reader without JavaScript saw "Build —, Généré —" on the one page whose value is the
+# measurement. The numbers are now baked at build time and tools/status-static.py --check
+# is the acceptance criterion on the pair.
+STATIC_TOOL = SITE / "tools" / "status-static.py"
+
+
+def _static(*args: str) -> int:
+    return subprocess.run([sys.executable, str(STATIC_TOOL), *args], capture_output=True, text=True).returncode
+
 
 def now() -> datetime:
     return datetime.now(timezone.utc)
@@ -275,11 +286,12 @@ def build(rm: dict | None = None) -> dict:
              "feeds": "checks, checks_passing, checks_failing"},
         ],
         "note": (
-            "Every figure on the page is read from this file at runtime; nothing is typed "
-            "into the HTML. This file is rebuilt from the sources listed above, and "
-            "tools/build-status.py --check fails the build when a source is missing, when a "
-            "source has moved since this snapshot, or when this snapshot is older than "
-            f"{MAX_AGE_DAYS} days."
+            "Every figure on the page is written into the HTML from this file at build time, "
+            "and recomputed in the reader's browser at load; nothing is typed by hand. This "
+            "file is rebuilt from the sources listed above, and tools/build-status.py --check "
+            "fails the build when a source is missing, when a source has moved since this "
+            "snapshot, when this snapshot is older than "
+            f"{MAX_AGE_DAYS} days, or when the page no longer prints these values."
         ),
     }
 
@@ -352,6 +364,11 @@ def check() -> int:
                 f"(run tools/build-status.py, then proof.py, then both --check)"
             )
 
+    # The snapshot is only published if the page PRINTS it. A status.json that agrees with
+    # itself while both status pages show "—" is the defect this pair exists to prevent.
+    if _static("--check") != 0:
+        problems.append("the status pages do not print this snapshot (tools/status-static.py --check)")
+
     if problems:
         print("REFUSED: status.json is not a current measurement:", file=sys.stderr)
         for p in problems:
@@ -395,6 +412,12 @@ def main() -> int:
     back = json.loads(STATUS.read_text(encoding="utf-8"))
     if back.get("generated") != data["generated"] or back.get("legs_total") != data["legs_total"]:
         print("FAIL: status.json did not read back as written", file=sys.stderr)
+        return 1
+    # The snapshot is published only if the pages carry it. Bake before the receipt is
+    # re-stamped, so proof.json hashes the bytes that will actually be served.
+    if _static("--bake") != 0:
+        print("FAIL: status.json was written but the status pages could not be baked from it; "
+              "run python3 tools/status-static.py --bake", file=sys.stderr)
         return 1
     print(f"wrote status.json: {back['legs_done']}/{back['legs_total']} legs "
           f"({back['legs_done_pct']}%), {back['checks_passing']}/{back['checks']} checks, "

@@ -244,7 +244,7 @@
     <div class="wrap">
       <p class="kicker">OL · Status</p>
       <h1 class="display">What is actually live.</h1>
-      <p class="div-lede">Not a dashboard someone fills in by hand — the numbers below are read live from <code>proof.json</code> and <code>status.json</code> at the moment you load this page. If a file is missing or disagrees, this page says so; it does not hide it.</p>
+      <p class="div-lede">Not a dashboard someone fills in by hand — the numbers below are printed here at the last deploy from <code>proof.json</code> and <code>status.json</code>, then recomputed in your browser as the page loads. A reader without JavaScript, a crawler or an agent reads the same values. If a file is missing or disagrees, this page says so; it does not hide it.</p>
     </div>
   </section>
 
@@ -254,9 +254,9 @@
       <p class="lede">Every file olcontrol.com serves has a SHA-256 fingerprint published in <a href="/proof.json">/proof.json</a>. The button below re-downloads each file and recomputes its fingerprint <em>in this browser</em> — verification does not go back through our server a second time.</p>
       <div class="sv-panel">
         <div class="sv-panel-h">
-          <span>Build <b id="sv-build">—</b></span>
-          <span>Generated <b id="sv-gen">—</b></span>
-          <span><b id="sv-count">—</b></span>
+          <span>Build <b id="sv-build">3375f24f05eb</b></span>
+          <span>Generated <b id="sv-gen">2026-12-12T23:22:35Z</b></span>
+          <span><b id="sv-count">188 files</b></span>
         </div>
         <div class="sv-list" id="sv-body"></div>
         <div class="sv-foot">
@@ -273,13 +273,13 @@
   <section class="section">
     <div class="wrap">
       <div class="section-head"><div class="index">02</div><h2 class="section-title">The state of the build.</h2></div>
-      <p class="lede" id="sv-status-lede">Reading /status.json…</p>
-      <div class="sv-grid" id="sv-grid" hidden>
-        <div class="sv-cell"><b id="sv-legs">—</b><span>roadmap legs</span></div>
-        <div class="sv-cell"><b id="sv-done">—</b><span>closed (<span id="sv-pct">—</span>%)</span></div>
-        <div class="sv-cell"><b id="sv-checks">—</b><span><span id="sv-pass">—</span> checks passing</span></div>
+      <p class="lede" id="sv-status-lede">Roadmap last measured: 2026-12-12.</p>
+      <div class="sv-grid" id="sv-grid">
+        <div class="sv-cell"><b id="sv-legs">165</b><span>roadmap legs</span></div>
+        <div class="sv-cell"><b id="sv-done">120</b><span>closed (<span id="sv-pct">72.7</span>%)</span></div>
+        <div class="sv-cell"><b id="sv-checks">187</b><span><span id="sv-pass">187</span> checks passing</span></div>
       </div>
-      <p class="sv-note" id="sv-status-note" hidden></p>
+      <p class="sv-note" id="sv-status-note">120 of 165 roadmap legs closed. Snapshot taken 2026-12-12T23:22:35Z. Roadmap last updated 2026-11-26; it was 16.4 days old when this measurement was taken. Checks run 2026-12-12. <span class="sv-stale">this is not a measurement of today — the page says so instead of hiding it</span></p>
     </div>
   </section>
 

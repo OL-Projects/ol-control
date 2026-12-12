@@ -1,7 +1,7 @@
 {
  "schema": "ol.control.proof/1",
- "build": "b7dedda885ca",
- "generated": "2026-12-12T22:31:40Z",
+ "build": "3375f24f05eb",
+ "generated": "2026-12-12T23:22:36Z",
  "algorithm": "sha256",
  "note": "Recomputed in the visitor's browser and in CI. A mismatch is a refusal, not a warning.",
  "files": [
@@ -492,8 +492,8 @@
   },
   {
    "path": "en/status.html",
-   "sha256": "dc193f8a9f581d1c34cd7b722033111fe0aa8b83995591e8a1d31563605aa26c",
-   "bytes": 22925
+   "sha256": "af06afa5861837f3829a9c5ec1ec7661e38ced55ba202ed2f8e211bf383ca7d2",
+   "bytes": 23354
   },
   {
    "path": "guides/donnees-de-prix.html",
@@ -707,13 +707,13 @@
   },
   {
    "path": "status.html",
-   "sha256": "1619fdd7b5f31875121b5e5c0e5b2b201f7ce8160d13cda8afc9f2ac3c16c6c5",
-   "bytes": 23233
+   "sha256": "2c90cac426c57b9f01af2b646a753c96938f2ba8ceaaad3eaa516ca95ab1b074",
+   "bytes": 23706
   },
   {
    "path": "status.json",
-   "sha256": "e9e6aacf4ac695256d8861c7668fc3929c2ae39e4ef87c8f21d34a9f3839ba79",
-   "bytes": 1589
+   "sha256": "d44de1b25a6548e676d79e7156445a8810a967f0211a46904526b17e692024da",
+   "bytes": 1696
   },
   {
    "path": "tools/_explore-catalogue2.py",
@@ -782,8 +782,8 @@
   },
   {
    "path": "tools/build-status.py",
-   "sha256": "c894aae8e6a392027ac677a1a28332a42d039a1e78779510df8e82aaecb280ab",
-   "bytes": 16963
+   "sha256": "76c650ba3182e00cc62831d03ac20b12f9a52a0a579349e39d439cf0ebe39164",
+   "bytes": 18386
   },
   {
    "path": "tools/case-study-gate.py",
@@ -899,6 +899,11 @@
    "path": "tools/specimens/chambly-roof-takeoff.json",
    "sha256": "9ba78f8b93d89429ae75fc315a8802abd7014e08300b53f0777bc9b6ff7685aa",
    "bytes": 9379
+  },
+  {
+   "path": "tools/status-static.py",
+   "sha256": "9122e68eea508ac4b72d9f4bc9efdaf24b2c91e519ebc5d351a770cdb24ae1d9",
+   "bytes": 16244
   },
   {
    "path": "tools/structured-data-audit.py",

@@ -290,6 +290,17 @@ jobs:
           python3 proof.py --check
           python3 tools/build-status.py --check
 
+      # Measured 2026-12-12 (site-0299): both status pages printed "Build —, Généré —,
+      # — fichiers, — legs, — vérifications" in their own HTML and filled those slots only
+      # after two client-side fetches, so a crawler, an AI agent or a reader without
+      # JavaScript saw a status page with no measurement on it. The figures are baked from
+      # status.json at build time now; this refuses the deploy if a slot is a placeholder,
+      # if a baked value disagrees with the snapshot, or if the grid is hidden again.
+      - name: The status pages must print the snapshot they were built from
+        run: |
+          python3 tools/status-static.py --selftest
+          python3 tools/status-static.py --check
+
       - uses: actions/configure-pages@v5
       - uses: actions/upload-pages-artifact@v3
         with:
