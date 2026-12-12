@@ -138,6 +138,21 @@ jobs:
       - name: Nothing may cite the retired host
         run: python3 tools/check-no-retired-host.py
 
+      # Measured 2026-12-12 (site-0299) on the live host: /contact.html leads with
+      # "Une adresse. Une entité qui répond." and publishes support@olcontrol.com as its primary
+      # action — a `mailto:` link. Every gate on this repo passed and none of them could see it:
+      # tools/local-browser-pass.py skips mailto: hrefs by design (it walks same-origin links),
+      # receipts.py --coverage only probes HTTP hosts quoted in prose, and proof.py proves a file
+      # matches its own hash. So the one pointer where the money writes to was outside every check.
+      # Same shape as the llms.txt 404 and the NXDOMAIN source: a pointer we publish is an
+      # acceptance criterion on its destination. This refuses an address whose domain has no MX,
+      # a domain with two SPF records (RFC 7208 voids both), and an enforcing DMARC with no DKIM
+      # selector (a reply from that address would be quarantined at the recipient).
+      - name: Every address we publish must be able to receive mail
+        run: |
+          python3 tools/mailto-gate.py --selftest
+          python3 tools/mailto-gate.py
+
       # Measured 2026-12-12 (site-0245): the retired host's robots.txt (200) advertised
       # "AI-readable summary: https://olcontrol.com/llms.txt" and that URL answered 404, while the
       # only llms.txt that existed was on the retired host and named it in every link — our own

@@ -1,7 +1,7 @@
 {
  "schema": "ol.control.proof/1",
- "build": "c3f9c6b4c5b8",
- "generated": "2026-12-12T20:41:06Z",
+ "build": "9cd347840a46",
+ "generated": "2026-12-12T22:22:57Z",
  "algorithm": "sha256",
  "note": "Recomputed in the visitor's browser and in CI. A mismatch is a refusal, not a warning.",
  "files": [
@@ -834,6 +834,11 @@
    "path": "tools/local-browser-pass.py",
    "sha256": "c9b3a31b6dd7ffa441bf0c52eea9d851dea1223b4a8368badd7aabd300338d64",
    "bytes": 12976
+  },
+  {
+   "path": "tools/mailto-gate.py",
+   "sha256": "d010499400ee9ca35ac9d06005bd29d42303f670c4959dcbb5c5e2c081c94f15",
+   "bytes": 10367
   },
   {
    "path": "tools/og-audit.py",
