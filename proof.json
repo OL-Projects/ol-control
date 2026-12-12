@@ -1,7 +1,7 @@
 {
  "schema": "ol.control.proof/1",
- "build": "ac6306333d10",
- "generated": "2026-12-12T15:37:28Z",
+ "build": "57ceb23d12cd",
+ "generated": "2026-12-12T16:50:05Z",
  "algorithm": "sha256",
  "note": "Recomputed in the visitor's browser and in CI. A mismatch is a refusal, not a warning.",
  "files": [
@@ -407,8 +407,8 @@
   },
   {
    "path": "en/services/index.html",
-   "sha256": "69c46c39447403ab82620ee43c04644ac1fcfc6e96622eaf78b1e7409ae26440",
-   "bytes": 40640
+   "sha256": "d802fcb3a081874b483d5a14ab60b5ff9efdaaa51f3a7c5fbca5b91689af0809",
+   "bytes": 40763
   },
   {
    "path": "en/services/intel.html",
@@ -667,8 +667,8 @@
   },
   {
    "path": "sitemap.xml",
-   "sha256": "e1491954c8d94d2c2ab1abb52edd76018e2e94f08fb763c472823a84291feca3",
-   "bytes": 10319
+   "sha256": "5432afac951b81637e8dc60ab811b3758c99c1ad06e57f320a7a6e193091382e",
+   "bytes": 10509
   },
   {
    "path": "specimens/chambly-roof-takeoff.csv",
