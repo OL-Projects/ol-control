@@ -130,8 +130,8 @@ def link_matches(target: str, wanted: str) -> bool:
 
     Measured 2026-12-12: the checkout row is measured at
     https://buy.stripe.com/bJeeVf3QJ24Vdws4Q00Fi00?prefilled_amount=7499 and every
-    page links it with &client_reference_id=prise_complete added by the checkout
-    wiring. An exact-string test calls that a missing source; a substring test would
+    page links it with &client_reference_id=proof_page added by the builder.
+    An exact-string test calls that a missing source; a substring test would
     accept any URL that merely starts the same way. So: same scheme, host and path,
     and every parameter the receipt declares present with the same value -- extra
     parameters are allowed, a changed prefilled_amount is not (that amount is money).

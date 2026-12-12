@@ -327,9 +327,32 @@ def fact(label: str, value: str) -> str:
     return f'<div><span>{htmlmod.escape(label)} </span><b>{htmlmod.escape(value)}</b></div>'
 
 
+CHECKOUT_REF = "proof_page"
+
+
+def card_url(c: dict) -> str:
+    """The link a card prints: the measured URL, plus an attribution reference.
+
+    checkout-truth.py and paylink-consistency.py are both fatal in CI and both
+    refuse a buy.stripe.com link with no client_reference_id -- a charge that cannot
+    be attributed to a surface, a tier or a job. Measured 2026-12-12: the two proof
+    pages carried `...&client_reference_id=prise_complete` because it had been put
+    there by hand on the built HTML, and the first regeneration this tick dropped it
+    and killed the deploy at "Printed prices must equal the amounts their links
+    charge". A link wired in the output of a generator is reverted by the next
+    regeneration; the generator has to own it. `proof_page` is deliberately its own
+    reference, not the tier's: a click that starts on the evidence page is a
+    different fact from a click on a price button, and both are worth counting.
+    """
+    url = str(c.get("url") or "")
+    if "buy.stripe.com" in url and "client_reference_id=" not in url:
+        url += ("&" if "?" in url else "?") + "client_reference_id=" + CHECKOUT_REF
+    return url
+
+
 def static_card(c: dict, lang: str) -> str:
     t = T[lang]
-    url = htmlmod.escape(c.get("url") or "", quote=True)
+    url = htmlmod.escape(card_url(c), quote=True)
     claim = c.get("claim_en") if lang == "en" else c.get("claim_fr")
     method = (c.get("method_en") if lang == "en" else c.get("method_fr")) or ""
     state = c.get("state") or "unreachable"
@@ -466,8 +489,12 @@ JS = r"""
 
     var meta = d.createElement('p'); meta.className = 'pf-meta';
     var a = d.createElement('a');
-    a.href = c.url; a.target = '_blank'; a.rel = 'noopener nofollow';
-    a.textContent = c.url;
+    var u = c.url || '';
+    if (u.indexOf('buy.stripe.com') !== -1 && u.indexOf('client_reference_id=') === -1) {
+      u += (u.indexOf('?') === -1 ? '?' : '&') + 'client_reference_id=proof_page';
+    }
+    a.href = u; a.target = '_blank'; a.rel = 'noopener nofollow';
+    a.textContent = u;
     meta.appendChild(a);
 
     var facts = d.createElement('div'); facts.className = 'pf-facts';
