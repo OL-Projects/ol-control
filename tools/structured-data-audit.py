@@ -11,7 +11,10 @@ Checks, per page:
   4. a BreadcrumbList, when present, ends at the canonical URL;
   5. a Service/Offer price equals a price string the page visibly prints
      (no structured-data price may differ from the page, or from Stripe);
-  6. validator.schema.org -- Google's own schema tool -- reports zero errors.
+  6. no page carries an unlabelled second copy of the site's own entity: an
+     Organization or WebSite node with no @id cannot be merged with
+     https://olcontrol.com/#org, so every check above is blind to it;
+  7. validator.schema.org -- Google's own schema tool -- reports zero errors.
 
   python3 tools/structured-data-audit.py --local     # working tree, no network
   python3 tools/structured-data-audit.py --live      # https://olcontrol.com
@@ -127,6 +130,50 @@ def refs(node, acc: list) -> None:
             refs(v, acc)
 
 
+# An unlabelled copy of an entity the page already declares is invisible to every
+# check above, by construction: `collect_ids` counts only nodes that carry an @id
+# (a node without one is neither a definition nor a reference), `refs` collects
+# only one-key {"@id"} objects, and the Organization requirement reads top-level
+# @graph entries only. Measured 2026-12-12 (site-0270) on
+# /en/specimens/ev-charger-takeoff-1000273230.html: alongside the canonical
+# #org node the page shipped THREE more copies of the same entity --
+# Article.author, Article.publisher and a WebSite at Article.isPartOf -- each a
+# bare {name, url} with no @id, so a consumer cannot merge them with
+# https://olcontrol.com/#org, while the gate printed failing=0. The set-level
+# entity-consistency check could not see them either: it compares the nodes it
+# can find BY @id. One @id is one entity; a copy with no @id is a second entity.
+SELF_ENTITY_TYPES = ("Organization", "WebSite")
+
+
+def entity_copies(graphs: list, org_name: str) -> list[tuple[str, str]]:
+    """Own-entity Organization/WebSite nodes that carry no @id.
+
+    A node is "the site's own entity" when it names the organization or points at
+    the site root. Third-party Organizations (a supplier in a dataset, a public
+    body) are left alone: they are not copies of #org and a gate that flagged
+    them would be a gate somebody switches off.
+    """
+    roots = {BASE, BASE + "/"}
+    out: list[tuple[str, str]] = []
+
+    def walk(x, path: str) -> None:
+        if isinstance(x, dict):
+            t = x.get("@type")
+            tl = [t] if isinstance(t, str) else (t if isinstance(t, list) else [])
+            if any(tt in SELF_ENTITY_TYPES for tt in tl) and "@id" not in x:
+                if x.get("name") == org_name or x.get("url") in roots:
+                    out.append((path, "/".join(str(v) for v in tl)))
+            for k, v in x.items():
+                walk(v, f"{path}.{k}")
+        elif isinstance(x, list):
+            for i, v in enumerate(x):
+                walk(v, f"{path}[{i}]")
+
+    for i, g in enumerate(graphs):
+        walk(g, f"block{i}")
+    return out
+
+
 def visible_text(html: str) -> str:
     s = re.sub(r"<script.*?</script>", " ", html, flags=re.S | re.I)
     s = re.sub(r"<style.*?</style>", " ", s, flags=re.S | re.I)
@@ -240,6 +287,16 @@ def check_page(p: str, html_getter, use_validator: bool, require_validator: bool
                 bad(f"Organization lacks {k}")
         idents = {i.get("propertyID") for i in org.get("identifier") or [] if isinstance(i, dict)}
         row["org_identifiers"] = sorted(x for x in idents if x)
+
+    # one @id is one entity -- a copy with no @id is a second entity. This runs on
+    # every page, whether or not the canonical #org node is present, because the
+    # defect is the *copy*, not the absence.
+    copies = entity_copies(graphs, (org or {}).get("name") or "OL")
+    row["entity_copies"] = len(copies)
+    if copies:
+        shown = ", ".join(f"{p} ({t}, no @id)" for p, t in copies[:4])
+        bad(f"{len(copies)} unlabelled cop{'y' if len(copies) == 1 else 'ies'} of the "
+            f"site's own entity: {shown} — restate as {{\"@id\": \"{ORG_ID}\"}}")
 
     canon = re.search(r'<link[^>]*rel="canonical"[^>]*href="([^"]+)"', html, re.S)
     canonical = canon.group(1) if canon else None
@@ -417,7 +474,53 @@ def check_page(p: str, html_getter, use_validator: bool, require_validator: bool
     return row
 
 
+def selftest() -> int:
+    """Negative controls for entity_copies: the check must fire on a copy and stay
+    silent on a reference, on a correct definition, and on a third-party org.
+    A check that cannot be shown to fail is not a check (measured 2026-12-12:
+    the previous generation of this audit printed failing=0 on a page carrying
+    three extra Organization nodes)."""
+    ok_ref = {"@graph": [
+        {"@type": "Organization", "@id": ORG_ID, "name": "OL", "url": BASE + "/"},
+        {"@type": "Article", "@id": "#a", "author": {"@id": ORG_ID},
+         "publisher": {"@id": ORG_ID}, "isPartOf": {"@id": BASE + "/#site"}},
+    ]}
+    copy_author = {"@graph": [
+        {"@type": "Organization", "@id": ORG_ID, "name": "OL", "url": BASE + "/"},
+        {"@type": "Article", "@id": "#a",
+         "author": {"@type": "Organization", "name": "OL", "url": BASE + "/"}},
+    ]}
+    copy_site = {"@graph": [
+        {"@type": "Organization", "@id": ORG_ID, "name": "OL", "url": BASE + "/"},
+        {"@type": "Article", "@id": "#a",
+         "isPartOf": {"@type": "WebSite", "name": "OL", "url": BASE + "/"}},
+    ]}
+    third_party = {"@graph": [
+        {"@type": "Organization", "@id": ORG_ID, "name": "OL", "url": BASE + "/"},
+        {"@type": "Dataset", "@id": "#d",
+         "provider": {"@type": "Organization", "name": "Hydro-Québec",
+                      "url": "https://www.hydroquebec.com/"}},
+    ]}
+    cases = [
+        ("reference to #org is not a copy", ok_ref, 0),
+        ("inline Organization in Article.author is a copy", copy_author, 1),
+        ("inline WebSite in Article.isPartOf is a copy", copy_site, 1),
+        ("a third-party Organization is not a copy of #org", third_party, 0),
+    ]
+    fails = 0
+    for name, g, want in cases:
+        got = entity_copies([g], "OL")
+        good = len(got) == want
+        fails += 0 if good else 1
+        print(f"  {'PASS' if good else 'FAIL'}  {name}: expected {want}, got {len(got)}"
+              + ("" if good else f" {got}"))
+    print(f"selftest: {len(cases) - fails}/{len(cases)} PASS")
+    return 1 if fails else 0
+
+
 def main(argv: list[str]) -> int:
+    if "--selftest" in argv:
+        return selftest()
     live = "--live" in argv
     use_validator = "--no-validator" not in argv
     require_validator = "--require-validator" in argv

@@ -1,7 +1,7 @@
 {
  "schema": "ol.control.proof/1",
- "build": "f699c93af6c2",
- "generated": "2026-12-12T14:43:23Z",
+ "build": "ac6306333d10",
+ "generated": "2026-12-12T15:37:28Z",
  "algorithm": "sha256",
  "note": "Recomputed in the visitor's browser and in CI. A mismatch is a refusal, not a warning.",
  "files": [
@@ -467,8 +467,8 @@
   },
   {
    "path": "en/specimens/ev-charger-takeoff-1000273230.html",
-   "sha256": "5e6c1f2f3cfdcb58cdcc6e8747f97c783df8ea8fc18a37c12538a66a6f40a27f",
-   "bytes": 21821
+   "sha256": "737107acc35972402d7601c7fc8579b93063453e04edc2e3b3c1cf5f44d8798b",
+   "bytes": 22082
   },
   {
    "path": "en/specimens/package-length-cost.html",
@@ -877,8 +877,8 @@
   },
   {
    "path": "tools/structured-data-audit.py",
-   "sha256": "50b29052f46d394cc9731e36aa85e68ea5e29e89178ac2d6b3bfe6ce52170262",
-   "bytes": 21296
+   "sha256": "f5b4a14049b808ef99ff5cda4d48552b30ed55cdab23ae5049be48df9fe92a20",
+   "bytes": 26379
   },
   {
    "path": "tools/wire-analytics.py",

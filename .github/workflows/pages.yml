@@ -62,7 +62,9 @@ jobs:
       # corporation. Local mode only: the vendor validator is a third-party service
       # whose 405/429 says nothing about these bytes (measured 2026-12-10).
       - name: Structured data must agree with the page
-        run: python3 tools/structured-data-audit.py --local --no-validator
+        run: |
+          python3 tools/structured-data-audit.py --selftest
+          python3 tools/structured-data-audit.py --local --no-validator
 
       # A page that prints "then $74.99" and links only to a form collects nothing; a
       # button that prints 74,99 $ but pre-fills 7499 cents of something else charges the

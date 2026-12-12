@@ -132,6 +132,7 @@
   {
    "@context": "https://schema.org",
    "@type": "Article",
+   "@id": "https://olcontrol.com/en/specimens/ev-charger-takeoff-1000273230.html#article",
    "headline": "Specimen — EV charging station takeoff, tender 1000273230 (Health Canada / Longueuil QC)",
    "description": "A measured quantity takeoff on a live federal tender (CanadaBuys 1000273230, closes 2026-12-18), published with the plan sheet numbers, source PDF hashes, and every open line named.",
    "url": "https://olcontrol.com/en/specimens/ev-charger-takeoff-1000273230.html",
@@ -139,20 +140,21 @@
    "datePublished": "2026-12-11",
    "dateModified": "2026-12-11",
    "author": {
-    "@type": "Organization",
-    "name": "OL",
-    "url": "https://olcontrol.com/"
+    "@id": "https://olcontrol.com/#org"
    },
    "publisher": {
-    "@type": "Organization",
-    "name": "OL",
-    "url": "https://olcontrol.com/"
+    "@id": "https://olcontrol.com/#org"
+   },
+   "image": [
+    "https://olcontrol.com/assets/v2/brand/og/spec-ev-charger-en.png"
+   ],
+   "mainEntityOfPage": {
+    "@id": "https://olcontrol.com/en/specimens/ev-charger-takeoff-1000273230.html#webpage"
    },
    "isPartOf": {
-    "@type": "WebSite",
-    "name": "OL",
-    "url": "https://olcontrol.com/"
-   }
+    "@id": "https://olcontrol.com/#site"
+   },
+   "articleSection": "Specimen"
   }
  ]
 }
@@ -197,7 +199,8 @@ Solicitation <strong>1000273230</strong> (amendment 002) closes
 24 lines, 7 quantified, 17 named open rather than guessed.</p>
 
 <h2>The tender</h2>
-<table class="scroll">
+<div class="scroll">
+<table>
 <tr><th scope="row">Solicitation</th><td>1000273230 (amendment 002)</td></tr>
 <tr><th scope="row">Title</th><td>Installation of Charging Stations for Electric Vehicles</td></tr>
 <tr><th scope="row">Buyer</th><td>Health Canada / Santé Canada</td></tr>
@@ -210,17 +213,18 @@ Solicitation <strong>1000273230</strong> (amendment 002) closes
 <tr><th scope="row">Notice (live)</th><td><a href="https://canadabuys.canada.ca/en/tender-opportunities/tender-notice/cb-608-76914904" rel="noopener">canadabuys.canada.ca · cb-608-76914904</a></td></tr>
 <tr><th scope="row">Open-tender CSV (live)</th><td><a href="https://canadabuys.canada.ca/opendata/pub/openTenderNotice-ouvertAvisAppelOffres.csv" rel="noopener">openTenderNotice-ouvertAvisAppelOffres.csv</a> — row for 1000273230 cross-checked against the notice page</td></tr>
 </table>
+</div>
 <p>Nothing here is a bid. Health Canada has not seen this document, has not endorsed it, and no
 relationship exists between OL and the buyer. The notice is cited because a specimen without a
 source is an advertisement; with a source it is a record.</p>
 
 <h2>Scope and what's excluded</h2>
 <p>Spec 01 11 00 §1.3/1.4 (spec.pdf p6 of 119): contractor supplies all materials EXCEPT the EV charging stations (owner supplied); work must run in stages with the building in continuous use; work hours 7:00-16:00 weekdays, no weekends/holidays.</p>
-<table class="scroll"><tr><th scope='row'>station</th><td>ChargePoint CPF50-L18-PEEDMNT-DUAL-GW-CAN (duo pedestal, owner supplied)</td></tr>
+<div class="scroll"><table><tr><th scope='row'>station</th><td>ChargePoint CPF50-L18-PEEDMNT-DUAL-GW-CAN (duo pedestal, owner supplied)</td></tr>
 <tr><th scope='row'>new_panel_A-S1-L2NX</th><td>120/208 V, 3ph 4W, 225 A bus, 24-circuit, 25.2 kW connected load (E-01)</td></tr>
 <tr><th scope='row'>transformer</th><td>600-120/208 V, 45 kVA, 3ph (E-01)</td></tr>
 <tr><th scope='row'>breaker</th><td>new 100 A 3P in existing Eaton PRL4 panel A-S1-D6N1, 65 kA (E-01 note 1)</td></tr>
-<tr><th scope='row'>feeders</th><td>4x(2#4 + 1#6 V) in 50 mm PVC (4 NEW branch conduits to the 4 outlets) (E-01)</td></tr></table>
+<tr><th scope='row'>feeders</th><td>4x(2#4 + 1#6 V) in 50 mm PVC (4 NEW branch conduits to the 4 outlets) (E-01)</td></tr></table></div>
 
 <h2>The security gate (this tender is not open to everyone)</h2>
 <p>Clause page 9 (ITT, Section II — Supplementary Conditions, SC1):
@@ -272,12 +276,14 @@ such as C-02). They are listed open, never filled with an assumption: an assumpt
 number someone will bid on.</p>
 
 <h2>What was counted directly off the electrical sheet (E-01)</h2>
-<table class="scroll">
+<div class="scroll">
+<table>
 <tr><th scope="row">Vector circle clusters on sheet</th><td>389</td></tr>
 <tr><th scope="row">Pedestal-pad outline (1:20 detail)</th><td>108.3 pt → 764 mm square, measured from the drawn rectangle, not typed in</td></tr>
 <tr><th scope="row">Duo-station callout present</th><td>True</td></tr>
 <tr><th scope="row">Drawing file tags found in the text layer</th><td>2024CA0019247.4683_E01.DWG, E01, E01/02</td></tr>
 </table>
+</div>
 
 <h2>What this document is, and what it is not</h2>
 <ul>
@@ -297,10 +303,10 @@ signed and presented by an authorised professional.</li>
 <p>Every quantity above comes from these four files, downloaded directly from the notice's own
 file list on CanadaBuys. A number is only checkable if the reader can prove they hold the same
 bytes the measurer held:</p>
-<table class="scroll"><tr><th scope='row'>plans1.pdf</th><td>1,134,195 bytes</td><td><code>1eae878646442e888dc374beff805ae841d866660ad027df627bbbe34977037d</code></td></tr>
+<div class="scroll"><table><tr><th scope='row'>plans1.pdf</th><td>1,134,195 bytes</td><td><code>1eae878646442e888dc374beff805ae841d866660ad027df627bbbe34977037d</code></td></tr>
 <tr><th scope='row'>plans2.pdf</th><td>1,135,231 bytes</td><td><code>1ac3b96ce4f43464493eb30535146b65a5b4d0aadb9d369bb1da7f4020bca77e</code></td></tr>
 <tr><th scope='row'>spec.pdf</th><td>4,796,263 bytes</td><td><code>8962c13146f2beb2d70d8bd44e35579cebab79d1e99995b3c061dd212b03c46e</code></td></tr>
-<tr><th scope='row'>itt.pdf</th><td>516,167 bytes</td><td><code>b8599fddd92c1cb8081369ed7c7153afa02079b480685669c9c0963bbadcd60d</code></td></tr></table>
+<tr><th scope='row'>itt.pdf</th><td>516,167 bytes</td><td><code>b8599fddd92c1cb8081369ed7c7153afa02079b480685669c9c0963bbadcd60d</code></td></tr></table></div>
 
 <h2>What a takeoff like this costs</h2>
 <p>A tender lot — one public bid, measured this way, every line tied to its sheet, the open
