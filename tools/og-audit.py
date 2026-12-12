@@ -44,6 +44,14 @@ REQUIRED = ["og:type", "og:site_name", "og:title", "og:description", "og:url",
             "og:image", "og:image:type", "og:image:width", "og:image:height",
             "og:image:alt", "og:locale"]
 
+# site-0253: measured 2026-12-12 -- 0/68 pages declared twitter:image. X falls
+# back to og:image when it is absent, but that fallback is an X-specific
+# behaviour, not a shared standard; other unfurlers (LinkedIn, Slack, Discord,
+# iMessage) read what is declared and some do not fall back at all. Every page
+# already states a correct og:image, so the fix is to say the same thing twice,
+# not to invent anything. twitter:image is now required and must equal og:image
+# (OG011 refuses a *mismatched* twitter:image; OG013 refuses an absent one).
+
 # path prefix -> card stem. Order matters: first match wins.
 DIVISIONS = [
     ("en/services/", "services-en"),
@@ -185,7 +193,10 @@ def audit_page(rel: str) -> list[dict]:
     elif tw[0] != "summary_large_image":
         f("OG009", f"twitter:card {tw[0]} != summary_large_image")
     twi = got.get("twitter:image", [])
-    if twi and img and twi[0] != img:
+    if not twi:
+        f("OG013", "twitter:image missing (X falls back to og:image, but "
+                    "LinkedIn/Slack/Discord/iMessage are not guaranteed to)")
+    elif img and twi[0] != img:
         f("OG011", f"twitter:image {twi[0]} != og:image {img}")
 
     # A tag after </head> is ignored by some clients and parsed by others; either

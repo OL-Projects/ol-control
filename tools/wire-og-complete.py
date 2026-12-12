@@ -39,7 +39,7 @@ ALTS = {
         "OL — Guides: measure in the buying unit, estimate in five lines, read a median.",
 }
 
-FIELD = re.compile(r'^<meta\s+(?:property|name)="(og:[a-z:_]+)"\s+content="([^"]*)"\s*>$', re.I)
+FIELD = re.compile(r'^<meta\s+(?:property|name)="(og:[a-z:_]+|twitter:[a-z:_]+)"\s+content="([^"]*)"\s*>$', re.I)
 ALT_LINK = re.compile(r'^<link\s+rel="alternate"\s+hreflang="x-default"[^>]*>$', re.I)
 CANON = re.compile(r'^<link\s+rel="canonical"[^>]*>$', re.I)
 
@@ -75,6 +75,12 @@ def wanted(rel: str, text: str) -> dict[str, str]:
         "og:image:alt": alt,
         "og:locale": "en_CA" if langs == "en" else "fr_CA",
         "og:locale:alternate": "fr_CA" if langs == "en" else "en_CA",
+        # site-0253: twitter:card already existed on every page but stood
+        # outside this managed block, so a card change could leave it behind.
+        # twitter:image never existed anywhere (measured 0/68) -- X falls back
+        # to og:image, LinkedIn/Slack/Discord/iMessage are not guaranteed to.
+        "twitter:card": got.get("twitter:card") or "summary_large_image",
+        "twitter:image": f"{ogaudit.HOST}/{card_rel}",
     }
     if not out["og:description"]:
         raise SystemExit(f"{rel}: no og:description; refusing to invent one")
@@ -90,7 +96,7 @@ def rewrite(rel: str, text: str) -> tuple[str, list[str]]:
 
     for line in lines:
         m = FIELD.match(line.strip())
-        if m and m.group(1).lower().startswith("og:"):
+        if m and (m.group(1).lower().startswith("og:") or m.group(1).lower().startswith("twitter:")):
             k = m.group(1).lower()
             seen.add(k)
             if k in want:
@@ -105,7 +111,14 @@ def rewrite(rel: str, text: str) -> tuple[str, list[str]]:
         if k not in seen:
             changed.append(f"{k}: added {v!r}")
 
-    block = "".join(f'<meta property="{k}" content="{v}">\n' for k, v in want.items())
+    # twitter:* fields use name=, not property= -- that is the convention
+    # Twitter/X documents and the attribute every page already carried before
+    # this tool existed; og:* fields keep property= (the Open Graph spec).
+    block = "".join(
+        f'<meta name="{k}" content="{v}">\n' if k.startswith("twitter:")
+        else f'<meta property="{k}" content="{v}">\n'
+        for k, v in want.items()
+    )
 
     # Re-insert where the block belongs: after the x-default alternate link if
     # the page has one, else after canonical, else after description.
