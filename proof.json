@@ -1,7 +1,7 @@
 {
  "schema": "ol.control.proof/1",
- "build": "49d4d2e5a77f",
- "generated": "2026-12-11T23:03:43Z",
+ "build": "ea2a893a7f63",
+ "generated": "2026-12-12T00:02:46Z",
  "algorithm": "sha256",
  "note": "Recomputed in the visitor's browser and in CI. A mismatch is a refusal, not a warning.",
  "files": [
@@ -327,8 +327,8 @@
   },
   {
    "path": "en/guides/estimating.html",
-   "sha256": "3c3a8030d30d2fb4586f0aa895ca555554b7e120db7b665188d6b8a522fde16b",
-   "bytes": 20647
+   "sha256": "72e5e5532b1496f1717044e8b1c84eec170111ce82337a40930e27a94c1ed553",
+   "bytes": 20997
   },
   {
    "path": "en/guides/index.html",
@@ -337,13 +337,13 @@
   },
   {
    "path": "en/guides/price-data.html",
-   "sha256": "ff740b914200f203399b99b8be579372cc41ce3b0a2417e09c292996db1bc205",
-   "bytes": 19286
+   "sha256": "d8e9065605367cb3143e18a91febe7bbadec5eb52a224b60b0707e2d459322c3",
+   "bytes": 19468
   },
   {
    "path": "en/guides/takeoff.html",
-   "sha256": "aab81599fc7c91a28fcbfff7f021fe23fd2c69e82ca923b3c654d04f2070fa4f",
-   "bytes": 23955
+   "sha256": "9087de8a0b72d956865b18a1d3b5d3ef5c3faf475c34cd34b6fd61808755a7f1",
+   "bytes": 24381
   },
   {
    "path": "en/index.html",
@@ -467,8 +467,8 @@
   },
   {
    "path": "en/specimens/ev-charger-takeoff-1000273230.html",
-   "sha256": "cd8c5c67bff666a723c31be4b5dd05e419690870af771af3ef4bb7472201f3d5",
-   "bytes": 17604
+   "sha256": "e6e97cc27d421fdad9de30beceaae9d8201b3f089996b96e74a8f6ec9947ee1f",
+   "bytes": 21051
   },
   {
    "path": "en/specimens/package-length-cost.html",
@@ -487,13 +487,13 @@
   },
   {
    "path": "guides/donnees-de-prix.html",
-   "sha256": "e3fc8e34865fbb2ba7412da574f1acb093762c1727ebe864b7bc96ad76bc4dac",
-   "bytes": 20175
+   "sha256": "651f3bc4fc8d0151c45ffd5697426c4b832587dc2ec3cdc54f23d81941749e4b",
+   "bytes": 20394
   },
   {
    "path": "guides/estimation.html",
-   "sha256": "52359f88d60ef3704121a1619c2c60acc3e7621594723fe736d024883dd923a1",
-   "bytes": 21450
+   "sha256": "e8385d158696453fee75bd7c46d7cf4fdb228aea2f914ee5aa66c1e86d3514de",
+   "bytes": 21823
   },
   {
    "path": "guides/index.html",
@@ -502,8 +502,8 @@
   },
   {
    "path": "guides/prise-de-quantites.html",
-   "sha256": "3f6c0f090508909a65ed516544cf763eaf7452209fb0c165d4d2fd23eafe1004",
-   "bytes": 24822
+   "sha256": "48a9b364f159b70713500a7239642e0a032b862b3c65c3b1b7b8ba9773d02796",
+   "bytes": 25251
   },
   {
    "path": "index.html",
@@ -782,13 +782,13 @@
   },
   {
    "path": "tools/guides-content-en.py",
-   "sha256": "bff7d11c7daf7148ab920a5986170bdda7be6cec5779cc104e70ad9e9ff760ca",
-   "bytes": 29041
+   "sha256": "526443cf69e398989bf7a54438979ff87b30deed4a9fee314b70a1b9407da2d2",
+   "bytes": 30011
   },
   {
    "path": "tools/guides-content-fr.py",
-   "sha256": "e0a40b75b4b74d0b5c5ee7e88d8a00aafcbfb11d88c8657422e3db608e388412",
-   "bytes": 30919
+   "sha256": "a6458d3cb2b270a901631ddbac348377791c8e29737ab7c4c600e45b3fd8af1f",
+   "bytes": 31951
   },
   {
    "path": "tools/guides-stats.py",
@@ -821,6 +821,11 @@
    "bytes": 7418
   },
   {
+   "path": "tools/paylink-consistency.py",
+   "sha256": "e1033dedf6ff9fa0f9676580f0eba2abe34fe61c6c60b7ad26632aeb7e04417c",
+   "bytes": 8295
+  },
+  {
    "path": "tools/perf-baseline.jsonl",
    "sha256": "e167d3cbceb449537a24eade8e3e44bcb9433ac08d969c7eea3190eae39682e4",
    "bytes": 68888
@@ -851,14 +856,19 @@
    "bytes": 19628
   },
   {
+   "path": "tools/wire-analytics.py",
+   "sha256": "f75bf7b9e4d17f71270900841097f2169555108d34571f000131ac8fd15ac678",
+   "bytes": 5227
+  },
+  {
    "path": "tools/wire-guides-footer.py",
    "sha256": "9a960a45553276ebdc06c47eb344bfd27dafb8f0e60908a1cf5845c144d2a300",
    "bytes": 5066
   },
   {
    "path": "tools/wire-jsonld.py",
-   "sha256": "e7226b11660149fab80e324429765a816da1baaa2d42d5494c70f9147e0a2ffd",
-   "bytes": 9660
+   "sha256": "283f7bdf7318f50b9142519a8daf40f80f47f15e96140f29b11c4b3ed078a349",
+   "bytes": 13981
   },
   {
    "path": "tools/wire-offer-catalog.py",

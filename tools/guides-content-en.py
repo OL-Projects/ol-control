@@ -172,11 +172,14 @@ second, date the price last.</p>
 
 <section class="division-cta" aria-labelledby="h-cta">
   <p class="inner-eyebrow">Order</p>
-  <h2 id="h-cta" class="inner-h2">Send the drawings. Get the price before you pay.</h2>
-  <p>First takeoff free up to 1,000 sq ft, then $74.99. Standard estimate $1,450. Every request
-  creates a durable file, a priced PDF and a payment link.</p>
-  <p class="division-cta-actions"><a class="btn signal" href="/en/services/#demande">Send a plan <span aria-hidden="true">&rarr;</span></a>
-  <a class="btn ghost" href="mailto:support@olcontrol.com">Write to OL</a></p>
+  <h2 id="h-cta" class="inner-h2">You counted it. Someone still has to price it.</h2>
+  <p>The complete takeoff — quantities, unit prices, Quebec taxes and margin, PDF, XLSX and marked
+  drawings, in 48 hours — is <strong>$74.99 CAD</strong>, taxes included. Under 1,000 sq ft the
+  takeoff is free: send the plan and the price comes back before you pay.</p>
+  <p class="division-cta-actions"><a class="btn signal" href="https://buy.stripe.com/bJeeVf3QJ24Vdws4Q00Fi00?prefilled_amount=7499&amp;client_reference_id=prise_complete" rel="noopener">Pay $74.99 for the complete takeoff <span aria-hidden="true">&rarr;</span></a>
+  <a class="btn ghost" href="/en/services/#demande">Under 1,000 sq ft — send the plan</a></p>
+  <p class="lg-note">Every payment creates a durable file and a receipt. A full project estimate is
+  priced on the <a href="/en/services/#prix">services page</a>.</p>
 </section>
 """
 
@@ -322,11 +325,14 @@ agreement and region; they are not published here, they are cited with their sou
 
 <section class="division-cta" aria-labelledby="h-cta">
   <p class="inner-eyebrow">Order</p>
-  <h2 id="h-cta" class="inner-h2">Send the drawings. Get the price before you pay.</h2>
-  <p>Takeoff free up to 1,000 sq ft, then $74.99. Standard estimate $1,450. The labour line arrives
-  with its source, or it is labelled as an assumption.</p>
-  <p class="division-cta-actions"><a class="btn signal" href="/en/services/#demande">Send a plan <span aria-hidden="true">&rarr;</span></a>
-  <a class="btn ghost" href="mailto:support@olcontrol.com">Write to OL</a></p>
+  <h2 id="h-cta" class="inner-h2">The five lines, priced on your drawings.</h2>
+  <p>The standard estimate is <strong>$1,450 CAD</strong>, taxes included: quantities, dated unit
+  prices, labour with its source or labelled as an assumption, Quebec taxes and margin — PDF and
+  XLSX. The labour line never arrives without a source.</p>
+  <p class="division-cta-actions"><a class="btn signal" href="https://buy.stripe.com/bJeeVf3QJ24Vdws4Q00Fi00?prefilled_amount=145000&amp;client_reference_id=estimation_standard" rel="noopener">Pay $1,450 for the standard estimate <span aria-hidden="true">&rarr;</span></a>
+  <a class="btn ghost" href="/en/services/#demande">Send a plan first</a></p>
+  <p class="lg-note">A takeoff alone, for a smaller job, is priced on the
+  <a href="/en/services/#prix">services page</a>.</p>
 </section>
 """
 
@@ -465,7 +471,9 @@ detect an order-of-magnitude gap, not to set a price.</p>
   <h2 id="h-cta" class="inner-h2">30 mandate categories, with median and quartiles.</h2>
   <p>The price-by-mandate page sorts the {_f(s["n"], "en")} contracts into 30 keyword categories and
   publishes the median, 25th and 75th percentile for each. Updated on every deploy.</p>
-  <p class="division-cta-actions"><a class="btn signal" href="/en/services/market-prices.html">See prices by mandate <span aria-hidden="true">&rarr;</span></a>
-  <a class="btn ghost" href="/en/services/#demande">Send a plan</a></p>
+  <p class="division-cta-actions"><a class="btn signal" href="/assets/services/data/seao-q3-2026-awards.csv">Download the extract — {_f(s["n"], "en")} rows, CSV <span aria-hidden="true">&rarr;</span></a>
+  <a class="btn ghost" href="/en/services/market-prices.html">See prices by mandate</a></p>
+  <p class="lg-note">No form, no account: the file behind this page is free to download and free to
+  cite under CC BY 4.0.</p>
 </section>
 """

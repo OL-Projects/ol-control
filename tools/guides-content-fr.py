@@ -181,11 +181,14 @@ nommer l'emballage ensuite, dater le prix enfin.</p>
 
 <section class="division-cta" aria-labelledby="h-cta">
   <p class="inner-eyebrow">Commander</p>
-  <h2 id="h-cta" class="inner-h2">Envoyez le plan. Recevez le prix avant de payer.</h2>
-  <p>Première prise de quantités gratuite jusqu'à 1 000 pi², puis 74,99 $. Estimation standard
-  1 450 $. Chaque demande crée un dossier durable, un PDF chiffré et un lien de paiement.</p>
-  <p class="division-cta-actions"><a class="btn signal" href="/services/#demande">Envoyer un plan <span aria-hidden="true">&rarr;</span></a>
-  <a class="btn ghost" href="mailto:support@olcontrol.com">Écrire à OL</a></p>
+  <h2 id="h-cta" class="inner-h2">Vous l'avez compté. Reste à le chiffrer.</h2>
+  <p>La prise de quantités complète — quantités, prix unitaires, taxes du Québec et marge, PDF, XLSX
+  et plans annotés, en 48 heures — coûte <strong>74,99 $ CA</strong>, taxes incluses. Sous
+  1 000 pi², c'est gratuit : envoyez le plan et le prix revient avant que vous payiez.</p>
+  <p class="division-cta-actions"><a class="btn signal" href="https://buy.stripe.com/bJeeVf3QJ24Vdws4Q00Fi00?prefilled_amount=7499&amp;client_reference_id=prise_complete" rel="noopener">Payer 74,99 $ pour la prise de quantités complète <span aria-hidden="true">&rarr;</span></a>
+  <a class="btn ghost" href="/services/#demande">Sous 1 000 pi² — envoyer le plan</a></p>
+  <p class="lg-note">Chaque paiement crée un dossier durable et un reçu. L'estimation d'un projet
+  complet est chiffrée sur la <a href="/services/#prix">page des services</a>.</p>
 </section>
 """
 
@@ -336,11 +339,14 @@ citent avec leur source.</p>
 
 <section class="division-cta" aria-labelledby="h-cta">
   <p class="inner-eyebrow">Commander</p>
-  <h2 id="h-cta" class="inner-h2">Envoyez le plan. Recevez le prix avant de payer.</h2>
-  <p>Prise de quantités gratuite jusqu'à 1 000 pi², puis 74,99 $. Estimation standard 1 450 $.
-  La ligne main-d'œuvre arrive avec sa source, ou elle est marquée comme hypothèse.</p>
-  <p class="division-cta-actions"><a class="btn signal" href="/services/#demande">Envoyer un plan <span aria-hidden="true">&rarr;</span></a>
-  <a class="btn ghost" href="mailto:support@olcontrol.com">Écrire à OL</a></p>
+  <h2 id="h-cta" class="inner-h2">Les cinq lignes, chiffrées sur vos plans.</h2>
+  <p>L'estimation standard coûte <strong>1 450 $ CA</strong>, taxes incluses : quantités, prix
+  unitaires datés, main-d'œuvre avec sa source ou marquée comme hypothèse, taxes du Québec et marge
+  — PDF et XLSX. La ligne main-d'œuvre n'arrive jamais sans source.</p>
+  <p class="division-cta-actions"><a class="btn signal" href="https://buy.stripe.com/bJeeVf3QJ24Vdws4Q00Fi00?prefilled_amount=145000&amp;client_reference_id=estimation_standard" rel="noopener">Payer 1 450 $ pour l'estimation standard <span aria-hidden="true">&rarr;</span></a>
+  <a class="btn ghost" href="/services/#demande">Envoyer un plan d'abord</a></p>
+  <p class="lg-note">Une prise de quantités seule, pour un mandat plus petit, est chiffrée sur la
+  <a href="/services/#prix">page des services</a>.</p>
 </section>
 """
 
@@ -483,7 +489,9 @@ différentes. Les bandes servent à détecter un écart d'ordre de grandeur, pas
   <p>La page des prix par mandat classe les {_f(s["n"], "fr")} contrats en 30 catégories par mot-clé
   de titre, et publie pour chacune la médiane, le 25e et le 75e centile. Mise à jour à chaque
   déploiement.</p>
-  <p class="division-cta-actions"><a class="btn signal" href="/services/prix-marche.html">Voir les prix par mandat <span aria-hidden="true">&rarr;</span></a>
-  <a class="btn ghost" href="/services/#demande">Envoyer un plan</a></p>
+  <p class="division-cta-actions"><a class="btn signal" href="/assets/services/data/seao-q3-2026-awards.csv">Télécharger l'extrait — {_f(s["n"], "fr")} lignes, CSV <span aria-hidden="true">&rarr;</span></a>
+  <a class="btn ghost" href="/services/prix-marche.html">Voir les prix par mandat</a></p>
+  <p class="lg-note">Aucun formulaire, aucun compte : le fichier derrière cette page est libre de
+  téléchargement et libre de citation, sous CC BY 4.0.</p>
 </section>
 """

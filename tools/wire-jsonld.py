@@ -178,6 +178,71 @@ def render(graph: dict) -> str:
             + "\n</script>\n" + END)
 
 
+def graph_ids(text: str) -> tuple[set, int]:
+    """Every @id carried by the page's ld+json blocks, PARSED. Returns (ids, unparsable).
+
+    Measured 2026-12-11 (site-0218): the guard was `if "application/ld+json" in text` --
+    a substring. /en/specimens/ev-charger-takeoff-1000273230.html carries one block, a bare
+    Article node with no Organization and no WebPage, and this tool counted it as wired for
+    two days (`already-marked: 64, to-wire: 0`) while tools/structured-data-audit.py failed
+    it. Same defect as the legacy-map stub that passed a `target in body` test: a marker is
+    not the thing it marks.
+    """
+    ids: set = set()
+    unparsable = 0
+    for m in re.finditer(r'<script type="application/ld\+json">(.*?)</script>', text, re.S):
+        try:
+            doc = json.loads(m.group(1))
+        except Exception:
+            unparsable += 1
+            continue
+        nodes = doc.get("@graph", [doc]) if isinstance(doc, dict) else doc
+        for n in (nodes if isinstance(nodes, list) else [nodes]):
+            if isinstance(n, dict) and n.get("@id"):
+                ids.add(n["@id"])
+    return ids, unparsable
+
+
+RAW_RE = re.compile(r'<script type="application/ld\+json">(.*?)</script>', re.S)
+
+
+def repair_block(text: str, facts: dict, org: dict, site: dict) -> str:
+    """Merge the standard identity nodes into the block a page already carries.
+
+    The page's own nodes (Article, Service, ...) are kept verbatim; only what the audit
+    requires and the page lacks is added. Nothing already on the page is deleted.
+
+    Handles both shapes: a block already wrapped in the ol:seo-jsonld markers (its markers
+    are rewritten with the merged graph) and a bare <script> with no markers at all --
+    which is what /en/specimens/ev-charger-takeoff-1000273230.html shipped, invisible to
+    every marker-based tool on the site.
+    """
+    m = BLOCK_RE.search(text)
+    if m:
+        whole = m.group(0)
+        inner = RAW_RE.search(whole)
+    else:
+        inner = RAW_RE.search(text)
+        whole = inner.group(0) if inner else None
+    if not inner:
+        raise ValueError("no ld+json block to repair")
+    doc = json.loads(inner.group(1))
+    existing = doc.get("@graph") if (isinstance(doc, dict) and "@graph" in doc) else [doc]
+    if not isinstance(existing, list):
+        existing = [existing]
+    std = build_graph(facts, org, site)["@graph"]
+    std_ids = {n.get("@id") for n in std}
+    keep = [n for n in existing
+            if isinstance(n, dict) and n.get("@id") not in std_ids
+            and not (n.get("@type") == "Organization" and "@id" not in n)]
+    merged = {"@context": "https://schema.org", "@graph": std + keep}
+    new_block = render(merged)
+    if whole and whole is not inner.group(0):
+        return text.replace(whole, new_block, 1)          # marker block -> marker block
+    base = text.replace(inner.group(0), "", 1)             # bare script -> marker block
+    return base.replace("</head>", new_block + "\n</head>", 1)
+
+
 def targets() -> list[Path]:
     """Every page linked from sitemap.xml, when it is a real file without markup."""
     sm = (SITE / "sitemap.xml").read_text(encoding="utf-8")
@@ -198,7 +263,7 @@ def main() -> int:
     org, site = org_and_site_nodes()
     org_before = json.dumps(org, sort_keys=True)
 
-    wired = already = 0
+    wired = already = repaired = 0
     changed: list[str] = []
     skipped: list[str] = []
 
@@ -206,8 +271,31 @@ def main() -> int:
         rel = f.relative_to(SITE).as_posix()
         text = f.read_text(encoding="utf-8")
         if "application/ld+json" in text:
-            if BLOCK_RE.search(text):
+            ids, unparsable = graph_ids(text)
+            wired_ok = (ORG_ID in ids
+                        and any(str(i).endswith("#webpage") for i in ids)
+                        and not unparsable)
+            if wired_ok:
                 already += 1
+                continue
+            # A block that exists but does not name the organization or the page is not
+            # wired; it is a page whose structured data describes nothing about itself.
+            facts = head_facts(text)
+            missing = [k for k in ("title", "description", "lang", "canonical") if not facts[k]]
+            if missing or unparsable:
+                skipped.append(f"{rel}: block unrepairable ({'unparsable' if unparsable else missing})")
+                continue
+            new_text = repair_block(text, facts, org, site)
+            repaired += 1
+            changed.append(rel)
+            if not check:
+                f.write_text(new_text, encoding="utf-8")
+                disk = f.read_text(encoding="utf-8")
+                d_ids, d_bad = graph_ids(disk)
+                assert ORG_ID in d_ids and not d_bad, f"{rel}: read-back lost the org node"
+                assert json.loads(re.search(
+                    r'<script type="application/ld\+json">(.*?)</script>', disk, re.S).group(1)
+                ), f"{rel}: read-back is not JSON"
             continue
         facts = head_facts(text)
         missing = [k for k in ("title", "description", "lang", "canonical") if not facts[k]]
@@ -238,12 +326,12 @@ def main() -> int:
     assert json.dumps(org, sort_keys=True) == org_before, "Organization node was mutated"
 
     print(f"sitemap pages: {len(targets())}  already-marked: {already}  "
-          f"to-wire: {wired}  skipped: {len(skipped)}")
+          f"to-wire: {wired}  repaired: {repaired}  skipped: {len(skipped)}")
     for rel in changed:
         print(("  DRIFT  " if check else "  edited ") + rel)
     for s in skipped:
         print("  skip   " + s)
-    return 1 if check and wired else 0
+    return 1 if check and (wired or repaired) else 0
 
 
 if __name__ == "__main__":

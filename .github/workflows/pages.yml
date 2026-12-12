@@ -64,6 +64,16 @@ jobs:
       - name: Structured data must agree with the page
         run: python3 tools/structured-data-audit.py --local --no-validator
 
+      # A page that prints "then $74.99" and links only to a form collects nothing; a
+      # button that prints 74,99 $ but pre-fills 7499 cents of something else charges the
+      # buyer a number he did not click. Measured 2026-12-11 (site-0218): all three guides
+      # printed the takeoff and estimate prices with no payable link at all. The live rail
+      # (site-paylink-check.py) reads six anchors on two pages, after deploy; this reads
+      # every anchor in the tree, before deploy, and holds one client_reference_id to one
+      # amount everywhere.
+      - name: Printed prices must equal the amounts their links charge
+        run: python3 tools/paylink-consistency.py
+
       # The post-deploy rail below does prove the tracker from outside -- on six pages,
       # by three attributes, against whatever hash the same tree just stamped. That
       # leaves four blind spots, measured 2026-12-11 (site-0201): a page outside those
