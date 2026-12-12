@@ -74,6 +74,19 @@ jobs:
       - name: Printed prices must equal the amounts their links charge
         run: python3 tools/paylink-consistency.py
 
+      # paylink-consistency proves the *printed* number equals the amount the link
+      # carries. It cannot see the other half of a correct checkout, measured
+      # 2026-12-11 (revenue-0230): the live tree published all nine tiers of the one
+      # payment link with prefilled_amount and NO client_reference_id, so a charge
+      # arrived indistinguishable from any other -- and the same bare URL, opened
+      # without its query string, opened a session at 71,89 $, a price no page
+      # publishes (it was 71,50 $, then 71,92 $, now 71,89 $: it drifts). This gate
+      # refuses a bare link anywhere in the served tree, a link with no amount, a
+      # link with no reference, a reference carrying two different amounts, and a
+      # button whose own label disagrees with the amount it charges.
+      - name: Every checkout link must be attributable and non-bare
+        run: python3 tools/checkout-truth.py .
+
       # The post-deploy rail below does prove the tracker from outside -- on six pages,
       # by three attributes, against whatever hash the same tree just stamped. That
       # leaves four blind spots, measured 2026-12-11 (site-0201): a page outside those

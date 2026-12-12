@@ -1,7 +1,7 @@
 {
  "schema": "ol.control.proof/1",
- "build": "ea2a893a7f63",
- "generated": "2026-12-12T00:02:46Z",
+ "build": "961d9dd0fc6a",
+ "generated": "2026-12-12T00:22:14Z",
  "algorithm": "sha256",
  "note": "Recomputed in the visitor's browser and in CI. A mismatch is a refusal, not a warning.",
  "files": [
@@ -769,6 +769,11 @@
    "path": "tools/check-no-retired-host.py",
    "sha256": "cbeddcec74b92c003a311ec29126afa41308f447d98660f65dd4611b165ff2d6",
    "bytes": 3324
+  },
+  {
+   "path": "tools/checkout-truth.py",
+   "sha256": "cb359a21ab4d7fe65547272ae7ba8f973b8ee9ce364d6b2e108c16c1be830712",
+   "bytes": 3502
   },
   {
    "path": "tools/enrich-org-jsonld.py",
