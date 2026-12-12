@@ -18,6 +18,12 @@ So this gate reads the pair the way a visitor does: the HTML as text, the JSON a
 data. It fails when
   (summary)  a printed counter differs from the count of rows carrying that state
   (stamp)    the survey time printed on the page is not the JSON's generated stamp
+  (survey)   with --require-since, the published survey was generated BEFORE the run
+             that is deploying it -- the pair agrees with itself and both are old.
+             Measured 2026-12-12T20:5xZ: live receipts.json generated 18:24:05Z while
+             live /en/proof.html printed "These cards are written at deploy"; the CI
+             survey step is continue-on-error, so a failed survey leaves an old pair
+             that every check above accepts.
   (sources)  a measured source is not linked on the page, or a card is unaccounted
   (switcher) the FR/EN switch points somewhere other than the counterpart page
              (measured: both proof pages sent every language click to /status.html)
@@ -26,12 +32,15 @@ data. It fails when
   python3 tools/proof-page-gate.py            # the committed pair
   python3 tools/proof-page-gate.py --live     # the bytes olcontrol.com serves now
   python3 tools/proof-page-gate.py --selftest # prove each refusal on a mutated copy
+  python3 tools/proof-page-gate.py --require-since 2026-12-12T20:50:00Z
+                                              # AND the survey must be from this run
 
 Exit 0 only when every check passes on every page.
 """
 from __future__ import annotations
 
 import argparse
+import datetime
 import html as htmlmod
 import json
 import re
@@ -122,6 +131,44 @@ def check_stamp(page: str, doc: dict) -> list[str]:
     if printed[0] != want:
         return [f"(stamp) the page says the survey was taken {printed[0]} but receipts.json "
                 f"was generated {want}"]
+    return []
+
+
+def parse_iso(stamp: object) -> datetime.datetime | None:
+    """An ISO-8601 stamp to an aware UTC datetime, or None when it is not one."""
+    try:
+        parsed = datetime.datetime.fromisoformat(str(stamp or "").replace("Z", "+00:00"))
+    except ValueError:
+        return None
+    return parsed if parsed.tzinfo else parsed.replace(tzinfo=datetime.timezone.utc)
+
+
+def check_survey_run(doc: dict, require_since: str) -> list[str]:
+    """The published survey must have been taken by the run that publishes it.
+
+    Measured 2026-12-12T20:52Z on the live host: /receipts.json carried
+    generated=2026-12-12T18:24:05Z (132.7 minutes old) and /en/proof.html's own note
+    read "These cards are written at deploy". Every other check passed, because a page
+    and the JSON beside it that were both written by the same earlier run agree
+    perfectly -- an old pair is self-consistent. The CI survey step is
+    continue-on-error, so a failed survey rebuilds the pages from yesterday's
+    measurement and nothing in the deploy can see it. This check needs the run's own
+    start time, which is why it is opt-in: only a caller that knows when *this* run
+    began can ask "was this measurement taken now?".
+    """
+    since = parse_iso(require_since)
+    if since is None:
+        return [f"(survey) --require-since {require_since!r} is not an ISO-8601 timestamp; "
+                f"refusing rather than skipping the freshness check"]
+    generated = parse_iso(doc.get("generated"))
+    if generated is None:
+        return [f"(survey) receipts.json carries no parseable generated stamp "
+                f"({doc.get('generated')!r}): the survey's age cannot be established"]
+    if generated < since:
+        late = (since - generated).total_seconds() / 60.0
+        return [f"(survey) the deployed survey was generated {doc.get('generated')}, "
+                f"{late:.0f} min BEFORE this run began ({require_since}): the page would "
+                f"say 'written at deploy' and publish a measurement from an earlier run"]
     return []
 
 
@@ -217,9 +264,10 @@ def check_hreflang(pages: dict[str, str]) -> list[str]:
     return fails
 
 
-def check_pair(root: Path) -> tuple[list[str], dict[str, str]]:
+def check_pair(root: Path, require_since: str | None = None) -> tuple[list[str], dict[str, str]]:
     fails: list[str] = []
     pages: dict[str, str] = {}
+    doc: dict = {}
     for key in PAGES:
         page, doc = load(root, key)
         pages[key] = page
@@ -228,6 +276,8 @@ def check_pair(root: Path) -> tuple[list[str], dict[str, str]]:
         fails += check_sources(page, doc)
         fails += check_switcher(page, key)
     fails += check_hreflang(pages)
+    if require_since:
+        fails += check_survey_run(doc, require_since)
     return fails, pages
 
 
@@ -296,6 +346,43 @@ def selftest() -> int:
                   f"fails seen: {fails}")
             bad += 1
         shutil.rmtree(tmp, ignore_errors=True)
+    # (survey) the deploy-freshness invariant: an OLD pair that agrees with itself --
+    # the exact shape measured on the live host at 20:52Z. Both artifacts are moved to
+    # 2020, so every pre-existing check still passes: that is the negative control
+    # against the old gate. Only --require-since can refuse it.
+    old_iso, old_text = "2020-01-01T00:00:00Z", "2020-01-01 00:00"
+    tmp = Path(tempfile.mkdtemp(prefix="proof-selftest-survey-"))
+    (tmp / "en").mkdir()
+    for f in [RECEIPTS] + [p["path"] for p in PAGES.values()]:
+        shutil.copy(root / f, tmp / f)
+    jf = tmp / RECEIPTS
+    aged = json.loads(jf.read_text(encoding="utf-8"))
+    aged["generated"] = old_iso
+    jf.write_text(json.dumps(aged, ensure_ascii=False, indent=2) + "\n", encoding="utf-8")
+    for key in PAGES:
+        target = tmp / PAGES[key]["path"]
+        text = target.read_text(encoding="utf-8")
+        target.write_text(
+            re.sub(r'(<p class="pf-note" id="pf-stamp"[^>]*>)(.*?)(</p>)',
+                   lambda m: m.group(1)
+                   + re.sub(r"\d{4}-\d{2}-\d{2} \d{2}:\d{2}", old_text, m.group(2))
+                   + m.group(3),
+                   text, count=1, flags=re.S), encoding="utf-8")
+    blind, _ = check_pair(tmp)
+    caught, _ = check_pair(tmp, require_since="2026-01-01T00:00:00Z")
+    survey_fails = [f for f in caught if f.startswith("(survey)")]
+    if blind:
+        print(f"  SELFTEST FAILED: the aged pair does not agree with itself: {blind}")
+        bad += 1
+    elif not survey_fails:
+        print("  SELFTEST FAILED: a 2020 survey was accepted by --require-since")
+        bad += 1
+    else:
+        print("  refused survey: a pair from 2020 that agrees with itself")
+        print(f"      old gate (no flag): {len(blind)} failing -- blind, as on the live host")
+        print(f"      new gate: {survey_fails[0]}")
+    shutil.rmtree(tmp, ignore_errors=True)
+
     # and a clean copy of the same tree must still pass, proving the refusals are
     # caused by the mutation and not by running the checks in a temp directory
     tmp = Path(tempfile.mkdtemp(prefix="proof-selftest-clean-"))
@@ -317,10 +404,20 @@ def main() -> int:
     ap = argparse.ArgumentParser()
     ap.add_argument("--live", action="store_true", help="check the bytes olcontrol.com serves")
     ap.add_argument("--selftest", action="store_true", help="prove each refusal on a mutated copy")
+    ap.add_argument("--require-since", metavar="ISO",
+                    help="the survey published must be generated at or after this ISO-8601 "
+                         "stamp (the deploy run's own start time); refuses a self-consistent "
+                         "but stale pair")
     args = ap.parse_args()
 
     if args.selftest:
         return selftest()
+    if args.live and args.require_since:
+        # A live pair was deployed before this process started, by definition. Accepting
+        # the flag and silently ignoring it would be a gate that only looks armed.
+        print("proof-page-gate: --require-since describes the run doing the deploying and "
+              "cannot be asked of the live host; run it on the tree being deployed")
+        return 1
 
     root = SITE
     label = "committed"
@@ -332,7 +429,7 @@ def main() -> int:
             return 1
         label = "live"
     try:
-        fails, _ = check_pair(root)
+        fails, _ = check_pair(root, args.require_since)
     finally:
         if args.live and root.exists():
             shutil.rmtree(root, ignore_errors=True)
@@ -340,7 +437,8 @@ def main() -> int:
     for f in fails:
         print("FAIL", f)
     doc_states = {}
-    print(f"proof-page-gate ({label}): {len(fails)} failing check(s)")
+    extra = f", since {args.require_since}" if args.require_since else ""
+    print(f"proof-page-gate ({label}{extra}): {len(fails)} failing check(s)")
     return 1 if fails else 0
 
 

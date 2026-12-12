@@ -1,6 +1,6 @@
 {
  "schema": "ol.control.receipts/1",
- "generated": "2026-12-12T19:47:56Z",
+ "generated": "2026-12-12T20:38:01Z",
  "generator": "tools/receipts.py",
  "how_to_verify": {
   "fr": "Ouvrez l'URL de la source, ou lancez la même commande que le script : chaque ligne porte le statut obtenu et l'empreinte SHA-256 des octets lus. Un 403 ou un nom de domaine qui ne résout pas est publié tel quel.",
@@ -29,7 +29,7 @@
    "sha256": "1a118cff0bcddd6071689af55062f28e087f198aa5d8a787804822e2acbc4222",
    "etag": null,
    "last_modified": null,
-   "ms": 518,
+   "ms": 520,
    "error": null,
    "detail": {
     "dataset_title": "Permis de construction, transformation et démolition",
@@ -71,7 +71,7 @@
    "sha256": "5abb51b36ac695bb511e4c710004bbd4ea27174eaa26ebca5f3ac327781f3b60",
    "etag": null,
    "last_modified": null,
-   "ms": 337,
+   "ms": 335,
    "error": null,
    "detail": {
     "dataset_title": "Permis de construction",
@@ -112,7 +112,7 @@
    "sha256": "af9fdeeb78637dce454e16e8057a14a9aca84057bb4f7456d30734377e04abe2",
    "etag": null,
    "last_modified": null,
-   "ms": 1188,
+   "ms": 1197,
    "error": null,
    "detail": {
     "dataset_title": "Système électronique d'appel d'offres (SEAO)",
@@ -152,7 +152,7 @@
    "sha256": null,
    "etag": null,
    "last_modified": null,
-   "ms": 262,
+   "ms": 192,
    "error": "HTTP 403 Forbidden",
    "detail": {}
   },
@@ -171,7 +171,7 @@
    "sha256": "4c5631d461d70990b7beb6744822d699cda5aa4afd7f2d66ced809b2131c3d29",
    "etag": "\"1797104742-gzip\"",
    "last_modified": "Sat, 12 Dec 2026 19:45:42 GMT",
-   "ms": 413,
+   "ms": 429,
    "error": null,
    "detail": {
     "title": null
@@ -191,8 +191,8 @@
    "bytes": 671051,
    "sha256": "bed5a4561e0031da6d91f66ef6ecd0bc1ed80d5c82ee3a18a95242bacaf00678",
    "etag": "\"27283ea7f47c270295f417d3952fbfe4\"",
-   "last_modified": "Fri, 11 Dec 2026 22:13:26 GMT",
-   "ms": 360,
+   "last_modified": "Fri, 11 Dec 2026 21:58:30 GMT",
+   "ms": 285,
    "error": null,
    "detail": {
     "title": "Stripe Checkout"
@@ -213,7 +213,7 @@
    "sha256": "16a1dacef8514c412402082278db66fe61a74e614ac37fcf3eeadb0f89762c5f",
    "etag": "W/\"9815a1673c02e199f320ff14c68602e86dc5789636c7c956184a45333eb063cb\"",
    "last_modified": "Mon, 09 Nov 2026 05:47:06 GMT",
-   "ms": 358,
+   "ms": 332,
    "error": null,
    "detail": {
     "tag": "v0.17.1",
@@ -241,10 +241,10 @@
    "http_status": 200,
    "final_url": "https://portal.us.bn.cloud.ariba.com/dashboard/public/appext/comsapsbncdiscoveryui",
    "bytes": 23090,
-   "sha256": "84dddd473609269b25b7e459c3437d04701747271d2caf5faf56ff7b94493e23",
+   "sha256": "22d8da56a1a17e8687524a871a369ea68f1dddc83fd29fe9d5449cfa8cac5abc",
    "etag": null,
    "last_modified": null,
-   "ms": 345,
+   "ms": 374,
    "error": null,
    "detail": {
     "title": "SAP Business Network"
@@ -265,7 +265,7 @@
    "sha256": null,
    "etag": null,
    "last_modified": null,
-   "ms": 222,
+   "ms": 207,
    "error": "HTTP 403 Forbidden",
    "detail": {}
   },
@@ -284,7 +284,7 @@
    "sha256": null,
    "etag": null,
    "last_modified": null,
-   "ms": 218,
+   "ms": 242,
    "error": "HTTP 403 Forbidden",
    "detail": {}
   }

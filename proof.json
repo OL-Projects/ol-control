@@ -1,7 +1,7 @@
 {
  "schema": "ol.control.proof/1",
- "build": "a0d9f7db5b11",
- "generated": "2026-12-12T19:53:24Z",
+ "build": "c3f9c6b4c5b8",
+ "generated": "2026-12-12T20:41:06Z",
  "algorithm": "sha256",
  "note": "Recomputed in the visitor's browser and in CI. A mismatch is a refusal, not a warning.",
  "files": [
@@ -372,7 +372,7 @@
   },
   {
    "path": "en/proof.html",
-   "sha256": "7e1d04d49b1b20277626c8e1738860fd1860b8278aad7d35c7389ab5e5557a9c",
+   "sha256": "0ce96fb99a1374e386980e1650767c8575e99d6e897ce7dd8eb78964db98bfdf",
    "bytes": 43052
   },
   {
@@ -562,7 +562,7 @@
   },
   {
    "path": "preuves.html",
-   "sha256": "f0e7fac397a81e627895fda5589d6a94de610ecb8160d2d2aa74e33a8841d8d5",
+   "sha256": "a57021ebdde2688ee3232e61e8ff421ea75469ed6406838e510640abe0eaabd1",
    "bytes": 43987
   },
   {
@@ -577,7 +577,7 @@
   },
   {
    "path": "receipts.json",
-   "sha256": "03c9c3eee58ffcbef4324b36119764cc77258a1ef0226649839ba900c0e071f0",
+   "sha256": "0050e7774fc069b065606715772d7d4a9d412e481fe2c1269ec92ace90516998",
    "bytes": 13656
   },
   {
@@ -882,8 +882,8 @@
   },
   {
    "path": "tools/proof-page-gate.py",
-   "sha256": "b9ca01ea9f3e615073fb6b66361444ac0df6b6549da8159911b9ba018b61f665",
-   "bytes": 14779
+   "sha256": "336f771bb8169497e71e8b52cfc20172e7e68f6c4a28b34c750941b1027dcf44",
+   "bytes": 20300
   },
   {
    "path": "tools/receipts.py",

@@ -183,11 +183,34 @@ jobs:
       - name: Case study must carry a receipt
         run: python3 tools/case-study-gate.py --check
 
+      # Measured 2026-12-12T20:52Z, on the live host: /receipts.json carried
+      # generated=18:24:05Z -- 132.7 minutes old -- while /en/proof.html printed "These
+      # cards are written at deploy". The survey step below was continue-on-error, and
+      # the pages are rebuilt from whatever JSON exists, so a failed survey silently
+      # re-published the previous run's measurement under a new deploy. Every gate
+      # passed: a page and the JSON beside it written by the same earlier run agree
+      # perfectly. A deploy that publishes a measurement must know when IT began, so
+      # that is recorded here, before any measurement is taken, and compared later.
+      - name: Note when this deploy began
+        run: date -u +%Y-%m-%dT%H:%M:%SZ | tee "$RUNNER_TEMP/run-started-at"
+
+      # Fatal on purpose since 2026-12-12. These pages say, in public, that every cited
+      # source is contacted at deploy. One retry, then refuse: an external source timing
+      # out is a reason to measure again, never a reason to publish yesterday's answer
+      # under today's stamp.
       - name: Re-survey the cited sources for the proof page
-        continue-on-error: true
         run: |
-          python3 tools/receipts.py
-          python3 tools/receipts.py --check
+          for attempt in 1 2 3; do
+            if python3 tools/receipts.py; then
+              python3 tools/receipts.py --check
+              exit 0
+            fi
+            echo "survey attempt $attempt failed; retrying in 20s"
+            sleep 20
+          done
+          echo "the cited sources could not be re-surveyed: refusing to publish a page"
+          echo "that claims its cards were written at deploy"
+          exit 1
 
       # Measured 2026-12-12T09:16Z, on the live host: /en/proof.html printed
       # "6 of 10 sources answered as expected ... 3 refuse robots" while the
@@ -209,7 +232,7 @@ jobs:
           python3 tools/build-proof-pages.py
           python3 tools/build-proof-pages.py --check
           python3 tools/proof-page-gate.py --selftest
-          python3 tools/proof-page-gate.py
+          python3 tools/proof-page-gate.py --require-since "$(cat "$RUNNER_TEMP/run-started-at")"
 
       # The check above compares file hashes but never reads `build`, so a receipt
       # written just before its own commit names the PARENT commit and still passes
