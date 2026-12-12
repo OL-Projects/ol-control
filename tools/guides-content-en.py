@@ -24,6 +24,33 @@ def _fam(S, code):
     raise SystemExit(f"family {code} not in stats")
 
 
+def _band_rows(bands, lang):
+    """Rows of the amount-band table. Labels come from the bins, never typed by hand."""
+    rows = []
+    for b in bands:
+        if b["hi"] is None:
+            label = ("plus de " if lang == "fr" else "over ") + _m(10_000_000, lang)
+        elif b["lo"] == 0:
+            label = ("moins de " if lang == "fr" else "under ") + _m(b["hi"], lang)
+        else:
+            label = f"{_m(b['lo'], lang)} – {_m(b['hi'], lang)}"
+        rows.append(
+            f'<tr><th scope="row">{label}</th><td class="lg-num">{_f(b["n"], lang)}</td>'
+            f'<td class="lg-num">{_f(b["pct_n"], lang, 1)}%</td>'
+            f'<td class="lg-num">{_f(b["cum_pct_n"], lang, 1)}%</td>'
+            f'<td class="lg-num">{_f(b["pct_value"], lang, 1)}%</td></tr>')
+    return "\n".join(rows)
+
+
+def _bands_under(bands, ceiling):
+    """Aggregate every band whose lower edge is below `ceiling`."""
+    sel = [b for b in bands if b["lo"] < ceiling]
+    n = sum(b["n"] for b in sel)
+    return {"n": n, "pct_n": round(100 * n / sum(b["n"] for b in bands), 1),
+            "pct_value": round(sum(b["pct_value"] for b in sel), 1)}
+
+
+
 def _bom_rows(S, lang):
     out = []
     for line in S["bom"]["lines"]:
@@ -342,6 +369,7 @@ def en_price(S):
     d = S["derived"]
     c01, s3 = _fam(S, "C01"), _fam(S, "S3")
     cats = s["categories"]
+    u1 = _bands_under(s["bands"], 1_000_000)
     return f"""<section class="lg-hero">
   <p class="lg-kicker">GUIDE · PRICE DATA</p>
   <h1>A median, not an average.</h1>
@@ -446,6 +474,32 @@ contractual reference.</li>
 </ol>
 <p>The window matters too: thirteen weeks, one quarter. A price awarded in September is not a December
 price — it is a dated observation, which is already more than a price with no date.</p>
+</section>
+
+<section class="lg-sec">
+<h2>The band you qualify for is the market you can actually address</h2>
+<p>No contractor bids all {_f(s["n"], "en")} awards. Bonding capacity, insurance limits and payroll set a
+ceiling, and that ceiling cuts this one file into two markets that share neither their count nor their
+dollars. The same amounts, sorted by size:</p>
+<div class="lg-scroll"><table>
+<caption>Awarded amounts by band — {_f(s["n"], "en")} contracts, ${_f(s["sum"] / 1e9, "en", 2)}B total,
+published 31 August to 29 November 2026.</caption>
+<thead><tr><th scope="col">Band</th><th scope="col">Contracts</th><th scope="col">Share of contracts</th><th scope="col">Cumulative</th><th scope="col">Share of dollars</th></tr></thead>
+<tbody>
+{_band_rows(s["bands"], "en")}
+</tbody></table></div>
+<p>{_f(u1["pct_n"], "en", 1)}% of the awards sit under $1M and carry
+{_f(u1["pct_value"], "en", 1)}% of the dollars. The {_f(s["bands"][-1]["pct_n"], "en", 1)}%
+of contracts above $10M carry {_f(s["bands"][-1]["pct_value"], "en", 1)}% of them. A shop that can bond a
+half-million reads "Québec awarded ${_f(s["sum"] / 1e9, "en", 2)}B" and is reading a market it cannot
+enter: {_f(s["bands"][2]["cum_pct_n"], "en", 1)}% of the awards — {_f(sum(b["n"] for b in s["bands"][:3]), "en")}
+contracts — were signed below $250,000.</p>
+<p>That is not a consolation prize. It is where the median lives ({_m(s["median"], "en")}, in the
+{_m(50_000, "en")}–{_m(100_000, "en")} band), it is where a first public job is won, and it is why a
+price taken from the aggregate — mean {_m(s["mean"], "en")} — describes none of these contracts. Filter
+the file to your band before you read a number out of it.</p>
+<p class="lg-note">The table is generated, not typed: <code>tools/guides-stats.py</code> bins the published
+CSV into these seven bands on every build, so the counts cannot drift from the file they describe.</p>
 </section>
 
 <section class="lg-sec">

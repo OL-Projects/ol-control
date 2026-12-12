@@ -1,7 +1,7 @@
 {
  "schema": "ol.control.proof/1",
- "build": "b9bc5d0d48a1",
- "generated": "2026-12-12T10:08:39Z",
+ "build": "d91fc7e0c995",
+ "generated": "2026-12-12T11:56:26Z",
  "algorithm": "sha256",
  "note": "Recomputed in the visitor's browser and in CI. A mismatch is a refusal, not a warning.",
  "files": [
@@ -337,8 +337,8 @@
   },
   {
    "path": "en/guides/price-data.html",
-   "sha256": "ad1ae9c18cad665c7e3de5c98025e8f26736ef08f0b8141e1ebe824d7fdb3e51",
-   "bytes": 21055
+   "sha256": "f777fa5c41f79fd934b90ead34b44f1787ac3149343a8176a5688abe36ac217a",
+   "bytes": 23782
   },
   {
    "path": "en/guides/takeoff.html",
@@ -487,8 +487,8 @@
   },
   {
    "path": "guides/donnees-de-prix.html",
-   "sha256": "64edaaeeac641d48828c4229df0c388dd6a19468a6335c3f79adfc968c538bc8",
-   "bytes": 22202
+   "sha256": "5695fa708eb2a3fa6f8aa5f711492f1c6237a5061c64cf890dcabdc4ce99191a",
+   "bytes": 25238
   },
   {
    "path": "guides/estimation.html",
@@ -667,7 +667,7 @@
   },
   {
    "path": "sitemap.xml",
-   "sha256": "15cbace98c15b203a7bf943d37677b51ef2e4f90b75b71c57ef661c355cb206c",
+   "sha256": "e1491954c8d94d2c2ab1abb52edd76018e2e94f08fb763c472823a84291feca3",
    "bytes": 10319
   },
   {
@@ -797,18 +797,18 @@
   },
   {
    "path": "tools/guides-content-en.py",
-   "sha256": "553b8c7414123be8242c450bc35180ff9a621e0eec5a6060f961246f88f13c3e",
-   "bytes": 31685
+   "sha256": "444205cc08316ee5a530d97edd1d8f0d729918ba8dbc974c98b08421bb96eff9",
+   "bytes": 34790
   },
   {
    "path": "tools/guides-content-fr.py",
-   "sha256": "d7f1eace7cd9adb31cee874f10a3396ce19534dc269420e64621e3d549398591",
-   "bytes": 33891
+   "sha256": "9b34a5f6326b819c984243e558363b8aee9c6743e06f138a04390d0ba26573f9",
+   "bytes": 37307
   },
   {
    "path": "tools/guides-stats.py",
-   "sha256": "71f3f75bb218df8eb360f794d5493ff5b1cfedc6894ab87b3f0eebaa44bed452",
-   "bytes": 17010
+   "sha256": "3b7c96c5c01d646bb09020d94fac0595978986a9b79715dc6d3e0af831617e5d",
+   "bytes": 18055
   },
   {
    "path": "tools/local-browser-pass.py",

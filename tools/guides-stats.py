@@ -144,6 +144,27 @@ def seaos() -> dict:
     cats = {k: {"n": len(v), "median": round(statistics.median(v), 2),
                 "sum": round(sum(v), 2)} for k, v in sorted(cat.items())}
 
+    # Amount bands — added 2026-12-12. The page argued from the centre and from
+    # the tail, but printed no table, so a reader could not see where the file
+    # actually sits. A contractor does not buy "the market": he is eligible for
+    # a range of award sizes (bonding capacity, insurance, payroll), and the
+    # count in each band is the only figure that answers "how many jobs like
+    # mine were signed". Same rows, same amounts, no new source.
+    edges = [0, 50_000, 100_000, 250_000, 1_000_000, 5_000_000, 10_000_000, float("inf")]
+    bands = []
+    run = 0
+    for lo, hi in zip(edges, edges[1:]):
+        v = [a for a in amts if lo <= a < hi]
+        run += len(v)
+        bands.append({
+            "lo": lo, "hi": (None if hi == float("inf") else hi),
+            "n": len(v),
+            "pct_n": round(100 * len(v) / len(amts), 1),
+            "sum": round(sum(v), 2),
+            "pct_value": round(100 * sum(v) / total, 1),
+            "cum_pct_n": round(100 * run / len(amts), 1),
+        })
+
     return {
         "source": "assets/services/data/seao-q3-2026-awards.csv",
         "n": len(rows),
@@ -165,6 +186,7 @@ def seaos() -> dict:
         "max": round(top[0], 2),
         "families": families,
         "categories": cats,
+        "bands": bands,
         # --- provenance and datation (added 2026-12-12) --------------------
         # Every row carries a release date, and the file's rows span years, not
         # the thirteen-week publication window. Measured on the published

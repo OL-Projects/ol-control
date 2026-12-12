@@ -28,6 +28,34 @@ def _fam(S, code):
     raise SystemExit(f"family {code} not in stats")
 
 
+def _band_rows(bands, lang):
+    """Lignes du tableau des bandes de montant. Les libellés viennent des bornes."""
+    rows = []
+    for b in bands:
+        if b["hi"] is None:
+            label = ("plus de " if lang == "fr" else "over ") + _m(10_000_000, lang)
+        elif b["lo"] == 0:
+            label = ("moins de " if lang == "fr" else "under ") + _m(b["hi"], lang)
+        else:
+            label = f"{_m(b['lo'], lang)} – {_m(b['hi'], lang)}"
+        pct = (lambda v: f"{_f(v, lang, 1)}{NB}%") if lang == "fr" else (lambda v: f"{_f(v, lang, 1)}%")
+        rows.append(
+            f'<tr><th scope="row">{label}</th><td class="lg-num">{_f(b["n"], lang)}</td>'
+            f'<td class="lg-num">{pct(b["pct_n"])}</td>'
+            f'<td class="lg-num">{pct(b["cum_pct_n"])}</td>'
+            f'<td class="lg-num">{pct(b["pct_value"])}</td></tr>')
+    return "\n".join(rows)
+
+
+def _bands_under(bands, ceiling):
+    """Agrège les bandes dont la borne inférieure est sous `ceiling`."""
+    sel = [b for b in bands if b["lo"] < ceiling]
+    n = sum(b["n"] for b in sel)
+    return {"n": n, "pct_n": round(100 * n / sum(b["n"] for b in bands), 1),
+            "pct_value": round(sum(b["pct_value"] for b in sel), 1)}
+
+
+
 def _bom_rows(S, lang):
     out = []
     for line in S["bom"]["lines"]:
@@ -356,6 +384,7 @@ def fr_price(S):
     d = S["derived"]
     c01, s3 = _fam(S, "C01"), _fam(S, "S3")
     cats = s["categories"]
+    u1 = _bands_under(s["bands"], 1_000_000)
     return f"""<section class="lg-hero">
   <p class="lg-kicker">GUIDE · DONNÉES DE PRIX</p>
   <h1>Une médiane, pas une moyenne.</h1>
@@ -467,6 +496,35 @@ une référence contractuelle.</li>
 </ol>
 <p>Et la fenêtre compte : treize semaines, un trimestre. Un prix adjugé en septembre n'est pas un
 prix de décembre — c'est une observation datée, ce qui est déjà plus qu'un prix sans date.</p>
+</section>
+
+<section class="lg-sec">
+<h2>La bande à laquelle vous vous qualifiez est le marché que vous pouvez adresser</h2>
+<p>Aucun entrepreneur ne soumissionne sur les {_f(s["n"], "fr")} adjudications. La capacité de
+cautionnement, les limites d'assurance et la masse salariale fixent un plafond — et ce plafond coupe le
+même fichier en deux marchés qui ne partagent ni leur nombre ni leurs dollars. Les mêmes montants,
+triés par taille :</p>
+<div class="lg-scroll"><table>
+<caption>Montants adjugés par bande — {_f(s["n"], "fr")} contrats, {_f(s["sum"] / 1e9, "fr", 2)}{NB}G$
+au total, publiés du 31 août au 29 novembre 2026.</caption>
+<thead><tr><th scope="col">Bande</th><th scope="col">Contrats</th><th scope="col">Part des contrats</th><th scope="col">Cumulatif</th><th scope="col">Part des dollars</th></tr></thead>
+<tbody>
+{_band_rows(s["bands"], "fr")}
+</tbody></table></div>
+<p>{_f(u1["pct_n"], "fr", 1)}{NB}% des adjudications sont sous 1{NB}M{NB}$ et portent
+{_f(u1["pct_value"], "fr", 1)}{NB}% des dollars. Les {_f(s["bands"][-1]["pct_n"], "fr", 1)}{NB}% de
+contrats de plus de 10{NB}M{NB}$ en portent {_f(s["bands"][-1]["pct_value"], "fr", 1)}{NB}%. Un
+entrepreneur qui peut cautionner un demi-million lit « le Québec a adjugé
+{_f(s["sum"] / 1e9, "fr", 2)}{NB}G$ » et lit un marché auquel il n'a pas accès :
+{_f(s["bands"][2]["cum_pct_n"], "fr", 1)}{NB}% des adjudications —
+{_f(sum(b["n"] for b in s["bands"][:3]), "fr")} contrats — ont été signées sous {_m(250_000, "fr")}.</p>
+<p>Ce n'est pas un lot de consolation. C'est là que vit la médiane ({_m(s["median"], "fr")}, dans la
+bande {_m(50_000, "fr")}–{_m(100_000, "fr")}), c'est là qu'un premier contrat public se gagne, et
+c'est pourquoi un prix tiré de l'agrégat — moyenne {_m(s["mean"], "fr")} — ne décrit aucun de ces
+contrats. Filtrez le fichier sur votre bande avant d'en lire un chiffre.</p>
+<p class="lg-note">Le tableau est généré, pas tapé : <code>tools/guides-stats.py</code> répartit le CSV
+publié dans ces sept bandes à chaque construction, donc les comptes ne peuvent pas dériver du fichier
+qu'ils décrivent.</p>
 </section>
 
 <section class="lg-sec">
