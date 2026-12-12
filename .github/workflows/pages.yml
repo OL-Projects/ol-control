@@ -150,6 +150,20 @@ jobs:
           python3 tools/build-llms.py --check
           python3 tools/build-llms.py --selftest
 
+      # Measured 2026-12-12 (site-0266): tools/perf-baseline.jsonl held 120 rows written by a
+      # harness that recorded no innerWidth and no user agent. Chrome on the build Mac floors
+      # `--window-size` at 500 px, so every row labelled "390" was an INTENT, not a measurement --
+      # the mobile half of the baseline the daily perf rail compares against did not exist, and
+      # nothing could see it because perf-budget-check.py reads metrics and never asks how wide
+      # the page was. The twenty shell rows are now measured with the viewport set through CDP
+      # (vw recorded per row, 390 verified) and carry the host load they were taken under, and
+      # this step refuses any future row that claims a width it did not measure, any shell pair
+      # that disappears, and any row whose recorded width contradicts its own label.
+      - name: The perf baseline must prove the width it claims
+        run: |
+          python3 tools/perf-baseline-check.py --selftest
+          python3 tools/perf-baseline-check.py
+
       # The proof page states, in public, that no case study ships without a
       # receipt: "no case study. ... this page publishes none and will publish
       # none before the first payment." That sentence used to be enforced by
