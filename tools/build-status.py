@@ -126,6 +126,42 @@ def read_roadmap() -> dict:
     }
 
 
+def carried_roadmap() -> dict:
+    """The roadmap block as the last Mac-stamped snapshot recorded it.
+
+    WHY (measured 2026-12-12, revenue-0230): `state/roadmap.json` lives in the
+    author's OL_HOME, so a GitHub runner cannot read it -- and the build half of
+    this file assumed it could. Every push since the status page shipped died at
+    "Rebuild and verify the live status snapshot" with
+    `REFUSED: roadmap ledger missing at ~/OL-Virgin/state/roadmap.json`, so the
+    deploy step below it never ran and the live site kept serving a December-11
+    tree. The counters are not recomputable here, so they are carried forward
+    unchanged, with their own date (`roadmap_updated`) untouched; `generated`
+    describes the receipt and the self-check, which ARE measured on the runner.
+    A visitor can still read exactly how old the roadmap numbers are, and the
+    age gate in check() still refuses a snapshot too old to trust.
+    """
+    if not STATUS.exists():
+        raise SystemExit(
+            "REFUSED: no roadmap ledger on this runner and no committed status.json to "
+            "carry its counters from; nothing honest can be written here."
+        )
+    cur = json.loads(STATUS.read_text(encoding="utf-8"))
+    if not cur.get("legs_total"):
+        raise SystemExit("REFUSED: the committed status.json carries no legs to carry forward.")
+    return {
+        "path": STATUS,
+        "display": STATUS.name,
+        "updated": cur.get("roadmap_updated") or "",
+        "tracks": cur.get("roadmap_tracks") or 0,
+        "total": cur["legs_total"],
+        "done": cur.get("legs_done") or 0,
+        "legs": [],
+        "carried": True,
+        "carried_from": cur.get("generated") or "",
+    }
+
+
 def run_proof_check() -> dict:
     """The check row is a measurement taken now, not a log line from a month ago.
 
@@ -191,8 +227,8 @@ def read_receipt() -> dict:
     }
 
 
-def build() -> dict:
-    rm = read_roadmap()
+def build(rm: dict | None = None) -> dict:
+    rm = rm or read_roadmap()
     proof = run_proof_check()
     rc = read_receipt()
     t = now()
@@ -226,8 +262,10 @@ def build() -> dict:
         "checks_at": proof["at"],
         "headline": f"{done} of {total} roadmap legs closed.",
         "sources": [
-            {"id": "roadmap", "path": tidied(rm["path"]), "exists": True,
+            {"id": "roadmap", "path": rm.get("display") or tidied(rm["path"]), "exists": True,
              "mtime": mtime_iso(rm["path"]), "updated": rm["updated"],
+             "carried": bool(rm.get("carried")),
+             "carried_from": rm.get("carried_from") or None,
              "feeds": "legs_total, legs_done, legs_done_pct, roadmap_updated"},
             {"id": "receipt", "path": "proof.json", "exists": True,
              "mtime": mtime_iso(rc["path"]), "updated": rc["generated"],
@@ -335,7 +373,19 @@ def main() -> int:
     if a.check:
         return check()
 
-    data = build()
+    # The roadmap ledger lives in the author's OL_HOME, so a GitHub runner can never
+    # see it -- and until 2026-12-12 the build half of this file did not know that:
+    # `python3 tools/build-status.py` raised REFUSED inside read_roadmap() on every
+    # CI run, so pages.yml died at "Rebuild and verify the live status snapshot"
+    # *before* deploying and every push since was silently red. Measured on run
+    # 48905256947: "REFUSED: roadmap ledger missing at ~/OL-Virgin/state/roadmap.json".
+    # --check already tolerates CI (see on_ci below); the build now does too, by
+    # carrying the ledger's counters forward untouched instead of inventing them.
+    # The build id and the self-check are measured here, and the age gate in
+    # check() still fails a snapshot too old to trust.
+    on_ci = os.environ.get("GITHUB_ACTIONS") == "true"
+    carried = on_ci and not ledger_path().exists()
+    data = build(carried_roadmap() if carried else None)
     if a.json:
         print(json.dumps(data, indent=1, ensure_ascii=False))
         return 0

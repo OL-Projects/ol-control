@@ -1,7 +1,7 @@
 {
  "schema": "ol.control.proof/1",
- "build": "961d9dd0fc6a",
- "generated": "2026-12-12T00:22:14Z",
+ "build": "bad5612832a0",
+ "generated": "2026-12-12T00:24:51Z",
  "algorithm": "sha256",
  "note": "Recomputed in the visitor's browser and in CI. A mismatch is a refusal, not a warning.",
  "files": [
@@ -692,8 +692,8 @@
   },
   {
    "path": "status.json",
-   "sha256": "edf4ade35f8ec3c026ff81d72861002366123cb74934661c40ee1be2bd9baefd",
-   "bytes": 1543
+   "sha256": "ac6ecbf6a9ce8c824775d0a8f84645307bef0a942490e90e5e0389b70ee9b6ba",
+   "bytes": 1589
   },
   {
    "path": "tools/_explore-catalogue2.py",
@@ -752,8 +752,8 @@
   },
   {
    "path": "tools/build-status.py",
-   "sha256": "54f5dbce33795866107349a4f27b9364598dbb0fa28a41809ce85158df85a3f8",
-   "bytes": 14143
+   "sha256": "c894aae8e6a392027ac677a1a28332a42d039a1e78779510df8e82aaecb280ab",
+   "bytes": 16963
   },
   {
    "path": "tools/case-study-gate.py",

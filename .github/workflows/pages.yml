@@ -182,8 +182,19 @@ jobs:
       # its own max_age_days. The roadmap ledger itself lives on the author's
       # Mac, not in this repo, so build-status.py skips that one recheck when
       # GITHUB_ACTIONS=true -- everything else about the snapshot is verified.
+      # Order is the whole point, measured 2026-12-12 (revenue-0230). `build` in
+      # status.json is checked against `build` in proof.json, and proof.json's build
+      # is the commit that last touched a served file. Running build-status.py FIRST
+      # therefore baked in the previous commit's build id, and the proof.py re-stamp
+      # that followed guaranteed the mismatch: run 48905256947 died here on every
+      # push, below the deploy step, so nothing shipped. Two other faults sat behind
+      # it: build-status.py refused on a runner because ~/OL-Virgin/state/roadmap.json
+      # cannot exist there (it now carries the ledger's counters forward, untouched,
+      # with roadmap_updated and carried:true -- nothing is fabricated), and proof.py
+      # must run again after status.json, because status.json is itself a served file.
       - name: Rebuild and verify the live status snapshot
         run: |
+          python3 proof.py
           python3 tools/build-status.py
           python3 proof.py
           python3 proof.py --check
