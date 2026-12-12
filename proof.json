@@ -1,7 +1,7 @@
 {
  "schema": "ol.control.proof/1",
- "build": "fc4af34653ae",
- "generated": "2026-12-12T05:18:55Z",
+ "build": "6408aeb74d36",
+ "generated": "2026-12-12T05:22:58Z",
  "algorithm": "sha256",
  "note": "Recomputed in the visitor's browser and in CI. A mismatch is a refusal, not a warning.",
  "files": [
@@ -857,8 +857,8 @@
   },
   {
    "path": "tools/structured-data-audit.py",
-   "sha256": "0d7ac309e7faeabca5156e170b032a538b05afc4673a0bcdea54ec7bebb646f8",
-   "bytes": 21185
+   "sha256": "50b29052f46d394cc9731e36aa85e68ea5e29e89178ac2d6b3bfe6ce52170262",
+   "bytes": 21296
   },
   {
    "path": "tools/wire-analytics.py",

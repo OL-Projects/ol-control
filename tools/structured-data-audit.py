@@ -454,17 +454,19 @@ def main(argv: list[str]) -> int:
         key = json.dumps(node, sort_keys=True, ensure_ascii=False)
         variants.setdefault(key, []).append(r["path"])
     if len(variants) > 1:
-        biggest = max(variants, key=lambda k: len(variants[k]))
-        canon = json.loads(biggest)
+        # `checked`, not len(rows): rows also carries a synthetic (coverage) row,
+        # and a gate that misstates its own population is a gate people distrust.
+        checked = sum(len(v) for v in variants.values())
+        ranked = sorted(variants.items(), key=lambda kv: -len(kv[1]))
+        canon = json.loads(ranked[0][0])
         detail = []
-        for key, paths in sorted(variants.items(), key=lambda kv: -len(kv[1])):
+        for key, paths in ranked:
             node = json.loads(key)
-            diff = [f for f in sorted(set(canon) | set(node)) if canon.get(f) != node.get(f)]
-            detail.append(f"{len(paths)} page(s) eg {paths[0]}: fields differing "
-                          f"from the {len(variants[biggest])}-page majority {diff}")
+            diff = sorted(f for f in set(canon) | set(node) if canon.get(f) != node.get(f))
+            detail.append(f"{len(paths)} page(s) eg {paths[0]}: differing {diff}")
         failing.append({"path": "(entity-consistency)", "fails": [
             f"Organization {ORG_ID} appears in {len(variants)} different shapes across "
-            f"{len(rows)} pages; one @id must name one entity"] + detail})
+            f"{checked} pages that carry it; one @id must name one entity"] + detail})
 
     unavailable = [r for r in rows if r.get("validator") == "unavailable"]
     total_blocks = sum(r.get("blocks") or 0 for r in rows)
