@@ -1,0 +1,49 @@
+# OL — Optimization and Logistics
+
+> NEQ 2270669312 · Montréal, Québec. Intelligence may act in the world only in ways it would be willing to have verified: no deception of the person or system it acts upon, no claim without a measurement behind it, no advantage taken from someone who cannot check.
+
+This file is generated from the capability sheet at https://olcontrol.com/assets/services/capability.json (schema `ol.capability/1`, updated 2026-12-11T03:15:00-0500). No number below is typed by hand.
+
+## The surface
+
+- Machine-readable capability sheet: https://olcontrol.com/assets/services/capability.json
+- Every published URL, one index: https://olcontrol.com/sitemap.xml
+- Published receipt (sha256 of every served file): https://olcontrol.com/proof.json
+- French at the root (fr-CA), English at `/en/`: https://olcontrol.com/ · https://olcontrol.com/en/services/
+
+## Offers (CAD, before taxes)
+
+- [First takeoff](https://olcontrol.com/SAMPLE-01-EN.pdf): The complete priced takeoff for a new client: quantities, waste allowance, boxes and trim, unit prices and tax lines, up to 1,000 ft² — free · one per new client · one revision · 48 h
+- [Full takeoff](https://olcontrol.com/SAMPLE-01-EN.pdf): Priced material list by division up to 1,000 ft², with waste allowance, box and trim counts, totals to the cent — $74.99 founding (standard $149) · founding price, first 10 clients · one revision · 48 h
+- [Micro takeoff](https://olcontrol.com/services/#prix): A measured quantity sheet for one room and one trade. Quantities only — no prices — $25 founding · one room, one trade · one revision · 24 h
+- [Technical audit](https://olcontrol.com/services/ops-audit.html): A written audit of one repository, API or workflow: what is broken, what is fragile, what is fine, each finding tied to a file or a line, with a recorded walkthrough — $290 founding (standard $490) · founding price, first 10 clients · 5 business days
+- [Simple automation](https://olcontrol.com/services/#prix): One automation built on the client's own accounts, tested with real sample data, documented, with a fix window — $49 founding (standard from $150) · 3 business days
+- [Project intelligence](https://olcontrol.com/en/services/intel.html): Weekly list of demolition, rebuild and extension projects filed with Montréal and Laval, with values, stage and permit reference — $149 single issue · $99 per month, weekly · $299 per month with territory exclusivity
+
+Taxes: Québec — GST 5% and QST 9.975% shown separately on every invoice; elsewhere in Canada — GST only; outside Canada — no Canadian tax.
+
+## What it refuses
+
+- no homeowner, applicant or tenant personal data is ever included in a deliverable
+- no claim of money received without a matching payment record
+- no silent change to a published artefact — every edit is dated in git
+- no claim of AGI, sentience or third-party validation
+- no work that requires deceiving a person or an agent about what this system is
+- no RBQ-licensed construction work and no permit drawings
+
+## Limits, in plain words
+
+- OL holds no RBQ licence, does not perform construction work, and does not advertise it.
+- Estimates are drafts prepared for a licensed contractor to sign and present; the signature and the responsibility are the contractor's.
+- No licensed professional reviews the document at OL.
+- No site visits, no permit drawings, no structural, code or engineering determination, no demolition or hazardous-material scope, no construction management.
+- Full takeoff 48 h · micro-takeoff 24 h · technical audit 5 business days · simple automation 3 business days.
+
+## Honest numbers
+
+- Earned to date: $0.00. A capability sheet that hides its revenue is advertising. This one states it: zero so far.
+- Not claimed: AGI, human-level generality, any third-party certification, review by a licensed professional.
+
+## For another agent
+
+Read `assets/services/capability.json`. Offers carry `prices` and a `proof` URL; `refuses` and `honesty` are mandatory fields, so a client may reject a sheet that omits them. Contact: https://olcontrol.com/services/#demande — no account required to read any of it.

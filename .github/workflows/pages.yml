@@ -136,6 +136,20 @@ jobs:
       - name: Nothing may cite the retired host
         run: python3 tools/check-no-retired-host.py
 
+      # Measured 2026-12-12 (site-0245): the retired host's robots.txt (200) advertised
+      # "AI-readable summary: https://olcontrol.com/llms.txt" and that URL answered 404, while the
+      # only llms.txt that existed was on the retired host and named it in every link — our own
+      # machine-readable files pointing agents back at a host we are retiring. /llms.txt is now
+      # GENERATED from assets/services/capability.json, so a price cannot be typed into it that the
+      # capability sheet does not state. This step refuses a stale file, a citation of the retired
+      # host, a dollar amount the sheet does not carry, and any URL that leaves the surface.
+      # --live is deliberately not used here: these are the bytes about to change, and the live
+      # probe (every URL 200) runs from scripts/site-deploy-flush.py after the deploy.
+      - name: The AI-readable summary must be generated, on-surface and true
+        run: |
+          python3 tools/build-llms.py --check
+          python3 tools/build-llms.py --selftest
+
       # The proof page states, in public, that no case study ships without a
       # receipt: "no case study. ... this page publishes none and will publish
       # none before the first payment." That sentence used to be enforced by

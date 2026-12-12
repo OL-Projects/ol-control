@@ -1,7 +1,7 @@
 {
  "schema": "ol.control.proof/1",
- "build": "6408aeb74d36",
- "generated": "2026-12-12T05:22:58Z",
+ "build": "9ca96a041f14",
+ "generated": "2026-12-12T08:12:26Z",
  "algorithm": "sha256",
  "note": "Recomputed in the visitor's browser and in CI. A mismatch is a refusal, not a warning.",
  "files": [
@@ -516,6 +516,11 @@
    "bytes": 18943
   },
   {
+   "path": "llms.txt",
+   "sha256": "f31b22bd969c8304eb49de14a50d38bb19ec75f57d04f1d85cea690933ca3982",
+   "bytes": 4182
+  },
+  {
    "path": "og.png",
    "sha256": "289b913f2c0d17ff84fd20d72f46e2f8e5b83accd2b01bc8d26e7cdcc2128d91",
    "bytes": 51308
@@ -739,6 +744,11 @@
    "path": "tools/build-guides.py",
    "sha256": "e4886378061b284f31b98f7f2261fecf9c7c138652c2c9ee1da083b7bfe89787",
    "bytes": 37112
+  },
+  {
+   "path": "tools/build-llms.py",
+   "sha256": "422c1518063a09b4af2c782ac375e0ccdd4ef122c60f646e68ad7e5a1e0f924b",
+   "bytes": 11117
   },
   {
    "path": "tools/build-proof-pages.py",
