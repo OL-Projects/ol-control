@@ -1,7 +1,7 @@
 {
  "schema": "ol.control.proof/1",
- "build": "49b2dc24d7b6",
- "generated": "2026-12-12T18:22:55Z",
+ "build": "a0d9f7db5b11",
+ "generated": "2026-12-12T19:53:24Z",
  "algorithm": "sha256",
  "note": "Recomputed in the visitor's browser and in CI. A mismatch is a refusal, not a warning.",
  "files": [
@@ -307,8 +307,8 @@
   },
   {
    "path": "data/index.html",
-   "sha256": "bc46a937861cd487041eec81f61641ea857162d24595d8efed82c1696b3495b7",
-   "bytes": 17274
+   "sha256": "d1344dd1442f5a4a9fe44b490ca2870e4bc12de6ed2221898aa2b3894275670e",
+   "bytes": 17324
   },
   {
    "path": "download.html",
@@ -322,8 +322,8 @@
   },
   {
    "path": "en/data/index.html",
-   "sha256": "a318fd80837dec3e1e5cd537bd0f1f47eb858620dd410fa5daaee555ed29270d",
-   "bytes": 16894
+   "sha256": "5a5865f082c07703b5d76b6c4d943974d03c4c34dceb7593c86574af4db6088c",
+   "bytes": 16939
   },
   {
    "path": "en/download.html",
@@ -372,8 +372,8 @@
   },
   {
    "path": "en/proof.html",
-   "sha256": "891d7523a82a60c16cfc68886ecb3825fd7bc38d703d7ad240b92cdd4a39eaea",
-   "bytes": 41265
+   "sha256": "7e1d04d49b1b20277626c8e1738860fd1860b8278aad7d35c7389ab5e5557a9c",
+   "bytes": 43052
   },
   {
    "path": "en/services/a11y-remediate.html",
@@ -412,8 +412,8 @@
   },
   {
    "path": "en/services/index.html",
-   "sha256": "d802fcb3a081874b483d5a14ab60b5ff9efdaaa51f3a7c5fbca5b91689af0809",
-   "bytes": 40763
+   "sha256": "3f1523adf3d07127633da5b4f5f48a0f90b0c5e70766817f5f3bea6f71d63963",
+   "bytes": 40766
   },
   {
    "path": "en/services/intel.html",
@@ -562,8 +562,8 @@
   },
   {
    "path": "preuves.html",
-   "sha256": "9ebf40b2819e21d420fb8e78967c274d83187e5570d45e7502ff6492d6a6e1cf",
-   "bytes": 42203
+   "sha256": "f0e7fac397a81e627895fda5589d6a94de610ecb8160d2d2aa74e33a8841d8d5",
+   "bytes": 43987
   },
   {
    "path": "privacy.html",
@@ -577,8 +577,8 @@
   },
   {
    "path": "receipts.json",
-   "sha256": "85f29e7fc1f70aca2a8e22d8e94349dde156c23b974deb8e8fb9d95e5ffc6716",
-   "bytes": 12430
+   "sha256": "03c9c3eee58ffcbef4324b36119764cc77258a1ef0226649839ba900c0e071f0",
+   "bytes": 13656
   },
   {
    "path": "robots.txt",
@@ -632,8 +632,8 @@
   },
   {
    "path": "services/index.html",
-   "sha256": "daa49c4d21c2c1cb946f8b7fb31ede1c950a5c07948afbd05799766c3ae0d5dd",
-   "bytes": 41505
+   "sha256": "a2e6f681bba933231b943852d2446b98345aef7eee9966612b8ca1fc118f749a",
+   "bytes": 41508
   },
   {
    "path": "services/intel.html",
@@ -767,8 +767,8 @@
   },
   {
    "path": "tools/build-proof-pages.py",
-   "sha256": "c70472f33a2dee2ab876c3baaab9d5ec5ee4d8c481a7bc5d5d5c549304ae9da3",
-   "bytes": 42115
+   "sha256": "0350b731dfc94a84adc82c1f3c28886c67fbce8eb41f5c6f748e00effd21b1e0",
+   "bytes": 44662
   },
   {
    "path": "tools/build-specimen-diptera.py",
@@ -887,8 +887,8 @@
   },
   {
    "path": "tools/receipts.py",
-   "sha256": "295f22f27edf76dc0a8f647a8a26c029472f70903c95055f5ba347a7cdab3057",
-   "bytes": 25580
+   "sha256": "d3ab5114a65ea650e93fa01811f4707468629c2e36745bb1a02ac8226c02225b",
+   "bytes": 27238
   },
   {
    "path": "tools/specimens/chambly-roof-takeoff.json",
@@ -917,8 +917,8 @@
   },
   {
    "path": "tools/wire-offer-catalog.py",
-   "sha256": "77a835403e6c1d66b231303c848169a0dad3fb8ef3b546466fde8e78fe003cc1",
-   "bytes": 11396
+   "sha256": "d3df25242210275e06709e2bca472268d5162190c8b2b3037966b46f3efd24b0",
+   "bytes": 11906
   },
   {
    "path": "tools/wire-og-cards.py",

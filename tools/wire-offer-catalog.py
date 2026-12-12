@@ -234,11 +234,18 @@ def merged(page_rel: str) -> tuple[str, str, dict]:
     else:
         graph.append(node)
         changed = True
-    # How the page node points at this node: a Service it sells is the page's
-    # mainEntity; an ItemList of its own catalogue is a part of the page. Never
-    # overwrite a mainEntity that already names something real (e.g. the
-    # OfferCatalog on /services/, which is what that page actually sells).
-    key = "mainEntity" if node["@type"] == "Service" else "hasPart"
+    # How the page node points at this node: a Service it sells, or the list of its
+    # own services, is the page's mainEntity. Never overwrite a mainEntity that
+    # already names something real (e.g. the OfferCatalog on /services/, which is
+    # what that page actually sells).
+    #
+    # It used to use `hasPart` for the ItemList. hasPart's range is CreativeWork and
+    # an ItemList is an Intangible, so Google's own validator refused it -- measured
+    # 2026-12-12: INVALID_OBJECT {args:[hasPart, ItemList, CreativeWork]} on
+    # /services/ and /en/services/, the only two pages that carried the shape.
+    # mainEntity's range is Thing, which accepts both. The stale hasPart is removed
+    # in the same pass, or the page would carry both pointers.
+    key = "mainEntity"
     for n in graph:
         if n.get("@id", "").endswith("#webpage"):
             cur = (n.get(key) or {}).get("@id")
@@ -247,6 +254,8 @@ def merged(page_rel: str) -> tuple[str, str, dict]:
             if key == "mainEntity" and cur:
                 print(f"  keep    {page_rel}: WebPage.mainEntity already points at {cur}")
                 continue
+            if (n.get("hasPart") or {}).get("@id") == nid:
+                n.pop("hasPart", None)
             n[key] = {"@id": nid}
             changed = True
     if not changed:

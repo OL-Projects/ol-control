@@ -1,6 +1,6 @@
 {
  "schema": "ol.control.receipts/1",
- "generated": "2026-12-11T04:01:08Z",
+ "generated": "2026-12-12T19:47:56Z",
  "generator": "tools/receipts.py",
  "how_to_verify": {
   "fr": "Ouvrez l'URL de la source, ou lancez la même commande que le script : chaque ligne porte le statut obtenu et l'empreinte SHA-256 des octets lus. Un 403 ou un nom de domaine qui ne résout pas est publié tel quel.",
@@ -8,9 +8,9 @@
  },
  "summary": {
   "checks": 10,
-  "verified": 6,
+  "verified": 7,
   "refused": 3,
-  "unreachable": 1,
+  "unreachable": 0,
   "mismatch": 0
  },
  "checks": [
@@ -29,7 +29,7 @@
    "sha256": "1a118cff0bcddd6071689af55062f28e087f198aa5d8a787804822e2acbc4222",
    "etag": null,
    "last_modified": null,
-   "ms": 461,
+   "ms": 518,
    "error": null,
    "detail": {
     "dataset_title": "Permis de construction, transformation et démolition",
@@ -45,6 +45,7 @@
     "raw_file": {
      "name": "Permis de construction, transformation et démolition",
      "url": "https://donnees.montreal.ca/dataset/d90eaf1b-2de8-43f0-923a-27a620ecdf41/resource/5232a72d-235a-48eb-ae20-bb9d501300ad/download/permis-construction.csv",
+     "format": "CSV",
      "http_status": 200,
      "bytes": 187640007,
      "etag": "\"b1609f05e5939bf98ec8154b4e7c426d\"",
@@ -70,7 +71,7 @@
    "sha256": "5abb51b36ac695bb511e4c710004bbd4ea27174eaa26ebca5f3ac327781f3b60",
    "etag": null,
    "last_modified": null,
-   "ms": 227,
+   "ms": 337,
    "error": null,
    "detail": {
     "dataset_title": "Permis de construction",
@@ -85,6 +86,7 @@
     "raw_file": {
      "name": "permis-de-construction.csv",
      "url": "https://www.donneesquebec.ca/recherche/dataset/c7808c42-e401-49f0-8049-df3c809d5982/resource/d4731ee2-b1e5-4a31-bc56-4e13115e74ef/download/permis-de-construction.csv",
+     "format": "CSV",
      "http_status": 200,
      "bytes": 40799763,
      "etag": "\"1774991171.5308173-40799763-1131156926\"",
@@ -97,22 +99,43 @@
   },
   {
    "id": "seao",
-   "source": "SEAO — système électronique d'appel d'offres du Québec",
-   "url": "https://www.seao.ca/",
-   "claim_fr": "Les appels d'offres publics du Québec viennent du SEAO.",
-   "claim_en": "Quebec public tenders come from SEAO.",
-   "method_fr": "GET de la page d'accueil du SEAO depuis le réseau qui construit le site.",
-   "method_en": "GET the SEAO home page from the network that builds the site.",
-   "state": "unreachable",
-   "http_status": null,
-   "final_url": "https://www.seao.ca/",
-   "bytes": 0,
-   "sha256": null,
+   "source": "SEAO — Secrétariat du Conseil du trésor (Données Québec)",
+   "url": "https://www.donneesquebec.ca/recherche/api/3/action/package_show?id=systeme-electronique-dappel-doffres-seao",
+   "claim_fr": "Les appels d'offres publics du Québec sont lus dans les fichiers hebdomadaires que le Secrétariat du Conseil du trésor publie sur Données Québec.",
+   "claim_en": "Quebec public tenders are read from the weekly files the Secrétariat du Conseil du trésor publishes on Données Québec.",
+   "method_fr": "GET de la fiche CKAN du SEAO sur Données Québec, puis HEAD sur le fichier hebdomadaire le plus récent qu'elle déclare.",
+   "method_en": "GET the SEAO dataset entry on Données Québec, then HEAD the newest weekly file it declares.",
+   "state": "verified",
+   "http_status": 200,
+   "final_url": "https://www.donneesquebec.ca/recherche/api/3/action/package_show?id=systeme-electronique-dappel-doffres-seao",
+   "bytes": 548808,
+   "sha256": "af9fdeeb78637dce454e16e8057a14a9aca84057bb4f7456d30734377e04abe2",
    "etag": null,
    "last_modified": null,
-   "ms": 5,
-   "error": "gaierror: [Errno 8] nodename nor servname provided, or not known",
-   "detail": {}
+   "ms": 1188,
+   "error": null,
+   "detail": {
+    "dataset_title": "Système électronique d'appel d'offres (SEAO)",
+    "organization": "Secrétariat du Conseil du trésor",
+    "metadata_modified": "2026-12-07T07:05:31.435803",
+    "resources": 447,
+    "formats": [
+     "JSON",
+     "PDF",
+     "XML",
+     "ZIP"
+    ],
+    "raw_file": {
+     "name": "hebdo_20261130_20261206.json",
+     "url": "https://www.donneesquebec.ca/recherche/dataset/d23b2e02-085d-43e5-9e6e-e1d558ebfdd5/resource/de7f15ee-d877-40ad-848f-ce197bba0d78/download/hebdo_20261130_20261206.json",
+     "format": "JSON",
+     "http_status": 200,
+     "bytes": 19050277,
+     "etag": "\"1796627119.7284758-19050277-1391466094\"",
+     "last_modified": "Mon, 07 Dec 2026 07:05:19 GMT",
+     "error": null
+    }
+   }
   },
   {
    "id": "registre-entreprises",
@@ -129,7 +152,7 @@
    "sha256": null,
    "etag": null,
    "last_modified": null,
-   "ms": 178,
+   "ms": 262,
    "error": "HTTP 403 Forbidden",
    "detail": {}
   },
@@ -144,11 +167,11 @@
    "state": "verified",
    "http_status": 200,
    "final_url": "https://canadabuys.canada.ca/en",
-   "bytes": 11390,
-   "sha256": "e8b9f7dd7a94111f5e3a2c7c637f4a32c851f44b0644be3e18468d39565dcabd",
-   "etag": "\"1796956537-gzip\"",
-   "last_modified": "Fri, 11 Dec 2026 02:35:37 GMT",
-   "ms": 426,
+   "bytes": 11641,
+   "sha256": "4c5631d461d70990b7beb6744822d699cda5aa4afd7f2d66ced809b2131c3d29",
+   "etag": "\"1797104742-gzip\"",
+   "last_modified": "Sat, 12 Dec 2026 19:45:42 GMT",
+   "ms": 413,
    "error": null,
    "detail": {
     "title": null
@@ -165,11 +188,11 @@
    "state": "verified",
    "http_status": 200,
    "final_url": "https://buy.stripe.com/bJeeVf3QJ24Vdws4Q00Fi00?prefilled_amount=7499",
-   "bytes": 667953,
-   "sha256": "9408177fd781307066ae299347c6cb7bcdabdfef05fcb0a3dac701fd4c082fb1",
-   "etag": "\"24b0785c209bcfcf89e35e641b5f1ffa\"",
-   "last_modified": "Thu, 10 Dec 2026 22:58:08 GMT",
-   "ms": 573,
+   "bytes": 671051,
+   "sha256": "bed5a4561e0031da6d91f66ef6ecd0bc1ed80d5c82ee3a18a95242bacaf00678",
+   "etag": "\"27283ea7f47c270295f417d3952fbfe4\"",
+   "last_modified": "Fri, 11 Dec 2026 22:13:26 GMT",
+   "ms": 360,
    "error": null,
    "detail": {
     "title": "Stripe Checkout"
@@ -186,11 +209,11 @@
    "state": "verified",
    "http_status": 200,
    "final_url": "https://api.github.com/repos/OL-Projects/ol-control/releases/latest",
-   "bytes": 3673,
-   "sha256": "b7656e4552ea70ab92516380b31212f25f2d73f1ca5ba5777e27ca18b0ad8c06",
-   "etag": "W/\"3d3d0acc011fe43e2eb258d24e1cb7aced6f849e20ca2cce4a77b0bb15f5605e\"",
+   "bytes": 3674,
+   "sha256": "16a1dacef8514c412402082278db66fe61a74e614ac37fcf3eeadb0f89762c5f",
+   "etag": "W/\"9815a1673c02e199f320ff14c68602e86dc5789636c7c956184a45333eb063cb\"",
    "last_modified": "Mon, 09 Nov 2026 05:47:06 GMT",
-   "ms": 322,
+   "ms": 358,
    "error": null,
    "detail": {
     "tag": "v0.17.1",
@@ -217,11 +240,11 @@
    "state": "verified",
    "http_status": 200,
    "final_url": "https://portal.us.bn.cloud.ariba.com/dashboard/public/appext/comsapsbncdiscoveryui",
-   "bytes": 23091,
-   "sha256": "2ecf37e851bd288739ab026b0f158cf98b02b94c03b705a2b2c3c6e1288ec985",
+   "bytes": 23090,
+   "sha256": "84dddd473609269b25b7e459c3437d04701747271d2caf5faf56ff7b94493e23",
    "etag": null,
    "last_modified": null,
-   "ms": 338,
+   "ms": 345,
    "error": null,
    "detail": {
     "title": "SAP Business Network"
@@ -242,7 +265,7 @@
    "sha256": null,
    "etag": null,
    "last_modified": null,
-   "ms": 229,
+   "ms": 222,
    "error": "HTTP 403 Forbidden",
    "detail": {}
   },
@@ -261,7 +284,7 @@
    "sha256": null,
    "etag": null,
    "last_modified": null,
-   "ms": 169,
+   "ms": 218,
    "error": "HTTP 403 Forbidden",
    "detail": {}
   }

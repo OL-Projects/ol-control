@@ -119,8 +119,7 @@ FR_BODY = r"""
       <p class="lede">Une page de preuves qui ne nomme que ses succès est une page de marketing. Voici ce qui manque, en date du relevé.</p>
       <ul class="pf-gaps">
         <li><b>Aucune étude de cas.</b> Aucun mandat payé n'a encore été encaissé : il n'y a ni facture ni reçu à publier. Une étude de cas sans reçu serait une histoire, pas une preuve — cette page n'en publie pas et n'en publiera pas avant le premier paiement.</li>
-        <li><b>Le SEAO ne répond pas depuis le réseau de build.</b> Le nom de domaine ne résout pas au moment du relevé ; le statut est publié tel quel et le lien reste fourni pour un lecteur dans un navigateur.</li>
-        <li><b>Le registre des entreprises refuse les robots.</b> Le NEQ imprimé sur chaque page se vérifie au navigateur, à la main, dans le registre — pas par script. C'est un refus de leur côté, pas une omission du nôtre.</li>
+        <li><b>Ce que le relevé n'a pas obtenu.</b> <span id="pf-gap-survey">—</span> Un refus, ou un nom qui ne résout pas, est publié tel quel : il n'est jamais présenté comme une preuve.</li>
         <li><b>Les prix affichés sont des prix de travail.</b> Ils sont fixes et écrits, mais une estimation reste un document à faire signer par un professionnel ; le montant débité par Stripe, lui, est vérifié séparément chaque jour par un contrôle dédié.</li>
       </ul>
     </div>
@@ -202,8 +201,7 @@ EN_BODY = r"""
       <p class="lede">A proof page that names only its successes is a marketing page. Here is what is missing, as of the survey.</p>
       <ul class="pf-gaps">
         <li><b>No case study.</b> No paid mandate has been collected yet: there is no invoice and no receipt to publish. A case study without a receipt is a story, not proof — this page publishes none and will publish none before the first payment.</li>
-        <li><b>SEAO does not answer from the build network.</b> The domain does not resolve at survey time; the status is published as-is and the link stays for a reader in a browser.</li>
-        <li><b>The enterprise registrar refuses robots.</b> The NEQ printed on every page is checked by hand, in a browser, in the registry — not by script. That is their refusal, not our omission.</li>
+        <li><b>What the survey did not obtain.</b> <span id="pf-gap-survey">—</span> A refusal, or a name that does not resolve, is published as-is: it is never dressed up as proof.</li>
         <li><b>The printed prices are working prices.</b> They are fixed and written, but an estimate remains a document for a professional to sign; the amount Stripe charges is checked separately every day by a dedicated control.</li>
       </ul>
     </div>
@@ -391,6 +389,35 @@ def static_card(c: dict, lang: str) -> str:
     )
 
 
+def gap_survey(doc: dict, lang: str) -> str:
+    """The survey's own list of what it did NOT obtain, rendered from the file.
+
+    Measured 2026-12-12: this section was typed prose. It said "SEAO does not answer
+    from the build network / the domain does not resolve" while the row above it had
+    been re-pointed at a working source and read `verified` -- the page contradicted
+    itself, and neither proof.py nor the page gate could see it, because one artifact
+    was measured and the other was hand-written. A sentence about the survey is part
+    of the survey: generate it, or it is a claim nobody re-measures.
+    """
+    t = T[lang]
+    bad = [c for c in doc["checks"] if (c.get("state") or "unreachable") != "verified"]
+    if not bad:
+        return (f"Les {num(len(doc['checks']), lang)} sources ont toutes répondu comme prévu."
+                if lang == "fr" else
+                f"All {num(len(doc['checks']), lang)} sources answered as expected.")
+    parts = []
+    for c in bad:
+        state = c.get("state") or "unreachable"
+        label = htmlmod.escape(str(c.get("source") or c.get("id") or ""))
+        bits = [t.get(state, state)]
+        if c.get("http_status") is not None:
+            bits.append(f"HTTP {c['http_status']}")
+        if c.get("error") and state == "unreachable":
+            bits.append(htmlmod.escape(str(c["error"])))
+        parts.append(f"<b>{label}</b> ({' · '.join(bits)})")
+    return " ; ".join(parts) + "."
+
+
 def static_receipts(lang: str) -> dict:
     """The build-time HTML for both pages, rendered from the measured file."""
     doc = load_receipts()
@@ -409,6 +436,7 @@ def static_receipts(lang: str) -> dict:
     return {
         "nums": nums,
         "lede": lede,
+        "gaps": gap_survey(doc, lang),
         "stamp": t["stamp"] % when + ". " + t["stale"],
         "cards": "".join(static_card(c, lang) for c in checks),
     }
@@ -424,6 +452,11 @@ def inject_static(body: str, lang: str) -> str:
                         f'<p class="pf-note" id="pf-stamp">{htmlmod.escape(r["stamp"])}</p>', 1)
     body = re.sub(r'(<p class="lede" id="pf-lede">).*?(</p>)',
                   lambda m: m.group(1) + htmlmod.escape(r["lede"]) + m.group(2), body, count=1, flags=re.S)
+    if '<span id="pf-gap-survey">—</span>' not in body:
+        raise SystemExit("gap-survey placeholder not found: the gaps list would stay hand-written "
+                         "while the cards are measured")
+    body = body.replace('<span id="pf-gap-survey">—</span>',
+                        f'<span id="pf-gap-survey">{r["gaps"]}</span>', 1)
     placeholder = re.search(r'\n\s*<p class="pf-note">(?:Chargement du relevé…|Loading the survey…)</p>\n', body)
     if not placeholder:
         raise SystemExit("cards placeholder not found: the body template changed and the static "
@@ -550,6 +583,27 @@ JS = r"""
     var box = el('pf-cards');
     box.textContent = '';
     checks.forEach(function (c) { box.appendChild(card(c)); });
+    // the "what the survey did not obtain" sentence is part of the survey: rebuild it
+    // from the same rows the cards were drawn from, or the page argues with itself.
+    var gaps = el('pf-gap-survey');
+    if (gaps) {
+      gaps.textContent = '';
+      var bad = checks.filter(function (c) { return (c.state || 'unreachable') !== 'verified'; });
+      if (!bad.length) {
+        gaps.textContent = (LANG === 'en'
+          ? 'All ' + num(checks.length) + ' sources answered as expected.'
+          : 'Les ' + num(checks.length) + ' sources ont toutes répondu comme prévu.');
+      }
+      bad.forEach(function (c, i) {
+        if (i) gaps.appendChild(d.createTextNode(' ; '));
+        var b = d.createElement('b'); b.textContent = c.source || c.id; gaps.appendChild(b);
+        var bits = [T[c.state] || c.state];
+        if (c.http_status !== null && c.http_status !== undefined) bits.push('HTTP ' + c.http_status);
+        if (c.error && c.state === 'unreachable') bits.push(c.error);
+        gaps.appendChild(d.createTextNode(' (' + bits.join(' · ') + ')'));
+      });
+      if (bad.length) gaps.appendChild(d.createTextNode('.'));
+    }
     // a mismatch is a defect on our side: it must never look like a green page
     if (s.mismatch) { lede.textContent += ' — ' + s.mismatch + ' ' + T.mismatch + '.'; }
   }).catch(function (e) { fail(e.message || String(e)); });

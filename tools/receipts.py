@@ -68,15 +68,22 @@ CHECKS = [
         "method_en": "GET the Données Québec CKAN catalogue entry, then HEAD the raw CSV it declares.",
     },
     {
+        # Re-measured 2026-12-12: the URL this row used to cite, https://www.seao.ca/,
+        # is NXDOMAIN at Google DNS and Cloudflare DNS (status 3) and at this host --
+        # a dead "Open the source" link on the one page whose value is that its links
+        # work. The real publication is the SEAO open-data feed the Conseil du trésor
+        # publishes every week on Données Québec (443 JSON/XML files when measured); the
+        # portal moved to seao.gouv.qc.ca. The row now verifies the publication itself.
         "id": "seao",
-        "kind": "http",
-        "source": "SEAO — système électronique d'appel d'offres du Québec",
-        "covers": ["seao.ca"],
-        "url": "https://www.seao.ca/",
-        "claim_fr": "Les appels d'offres publics du Québec viennent du SEAO.",
-        "claim_en": "Quebec public tenders come from SEAO.",
-        "method_fr": "GET de la page d'accueil du SEAO depuis le réseau qui construit le site.",
-        "method_en": "GET the SEAO home page from the network that builds the site.",
+        "kind": "ckan",
+        "source": "SEAO — Secrétariat du Conseil du trésor (Données Québec)",
+        "covers": ["seao.gouv.qc.ca"],
+        "url": f"{CKAN_QC}/package_show?id=systeme-electronique-dappel-doffres-seao",
+        "claim_fr": "Les appels d'offres publics du Québec sont lus dans les fichiers hebdomadaires que le Secrétariat du Conseil du trésor publie sur Données Québec.",
+        "claim_en": "Quebec public tenders are read from the weekly files the Secrétariat du Conseil du trésor publishes on Données Québec.",
+        "expect": {"title_contains": "appel d'offres", "org_contains": "Conseil du tr"},
+        "method_fr": "GET de la fiche CKAN du SEAO sur Données Québec, puis HEAD sur le fichier hebdomadaire le plus récent qu'elle déclare.",
+        "method_en": "GET the SEAO dataset entry on Données Québec, then HEAD the newest weekly file it declares.",
     },
     {
         "id": "registre-entreprises",
@@ -250,15 +257,26 @@ def run_ckan(check: dict) -> dict:
             ok = False
         if exp.get("org_contains") and exp["org_contains"].lower() not in org.lower():
             ok = False
-        # the raw CSV the dataset declares: HEAD it, so the page can state the exact
-        # byte size a reader can re-measure without downloading 187 MB
-        csv = next((r for r in resources
+        # the raw file the dataset declares: HEAD it, so the page can state the exact
+        # byte size a reader can re-measure without downloading it. Prefer CSV (the
+        # permit feeds); fall back to the newest JSON/XML resource, because a dataset
+        # published as weekly JSON/XML carries no CSV at all and a CSV-only rule would
+        # leave its row proving nothing but a dataset title (measured 2026-12-12: the
+        # SEAO publication is 443 JSON/XML files and zero CSV).
+        raw = next((r for r in resources
                     if (r.get("format") or "").upper() == "CSV" and r.get("url")), None)
-        if csv:
-            h = fetch(csv["url"], head=True)
+        if raw is None:
+            cand = [r for r in resources
+                    if (r.get("format") or "").upper() in ("JSON", "XML") and r.get("url")]
+            cand.sort(key=lambda r: str(r.get("last_modified") or r.get("created") or ""),
+                      reverse=True)
+            raw = cand[0] if cand else None
+        if raw:
+            h = fetch(raw["url"], head=True)
             detail["raw_file"] = {
-                "name": csv.get("name"),
-                "url": csv["url"],
+                "name": raw.get("name"),
+                "url": raw["url"],
+                "format": (raw.get("format") or "").upper(),
                 "http_status": h["http_status"],
                 "bytes": h["bytes"] or None,
                 "etag": h["etag"],
