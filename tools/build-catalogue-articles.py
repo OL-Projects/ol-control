@@ -325,9 +325,8 @@ one would read as a duplicate to a search engine and add nothing to a reader; th
         body=body,
         title="Two products, one name: 113 collisions in a 1,791-SKU catalogue · OL",
         desc=(f"{num(c['collision_groups'])} printed names in a {num(src['rows'])}-SKU Montréal plumbing "
-              f"catalogue cover two or more different products; {num(c['groups_with_spread'])} carry a "
-              f"price spread, up to {num(c['ratio_max'], 2)}×, with both products in stock. "
-              f"Dated capture, product ids, rerunnable arithmetic."),
+              f"catalogue cover 2+ products; {num(c['groups_with_spread'])} carry a price spread up to "
+              f"{num(c['ratio_max'], 2)}×, both in stock. Dated capture, rerunnable."),
         url=f"{BASE}/en/specimens/catalogue-name-collisions.html",
         og_image=f"{BASE}/assets/v2/brand/og/spec-collisions-en.png",
         og_alt="OL — specimen: two products, one name.",
@@ -488,10 +487,9 @@ would be a duplicate, not a translation.</p>
         body=body,
         title=(f"The longest package is the cheapest per foot in {L['longest_cheapest']} of "
                f"{L['groups_measured']} cases · OL"),
-        desc=(f"{num(L['groups'])} controlled length groups from a dated Montréal catalogue capture: "
+        desc=(f"{num(L['groups'])} controlled length groups from a dated Montréal catalogue: "
               f"median per-foot spread {num(L['ratio_median'], 3)}×, widest {num(L['ratio_max'], 3)}×, "
-              f"and the longest package dearest per foot in {L['longest_priciest']} of them. "
-              f"The basket that prices the job, not the shelf."),
+              f"and the longest package dearest per foot in {L['longest_priciest']} of them."),
         url=f"{BASE}/en/specimens/package-length-cost.html",
         og_image=f"{BASE}/assets/v2/brand/og/spec-package-en.png",
         og_alt="OL — specimen: the longest package is not always cheapest.",

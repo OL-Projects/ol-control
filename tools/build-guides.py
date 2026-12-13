@@ -140,8 +140,51 @@ def integrity(existing: str, rel: str) -> list[str]:
     return faults
 
 
+HEAD_OWNED = (
+    (r"<title>.*?</title>", "title"),
+    (r'<meta name="description" content="[^"]*">', "description"),
+    (r'<meta property="og:title" content="[^"]*">', "og:title"),
+    (r'<meta property="og:description" content="[^"]*">', "og:description"),
+)
+
+
+def sync_head(existing: str, rendered: str) -> tuple[str, list[str]]:
+    """Write the generator's title/description/og pairs and hreflang cluster into the head.
+
+    Measured 2026-12-12 (site-0304): `merge()` took the body and the JSON-LD from
+    the generator but carried the `<head>` from disk, so `build-guides.py`'s
+    declared `desc` reached only the structured data — the `<meta name="description">`
+    kept whatever text it had the day the page was first written.  A field the
+    generator computes and never publishes is a source of truth with no consumer.
+    """
+    changed: list[str] = []
+    for pat, label in HEAD_OWNED:
+        g = re.search(pat, rendered, re.S)
+        if not g:
+            raise SystemExit(f"rendered page lost its {label}")
+        new, n = re.subn(pat, lambda _m: g.group(0), existing, count=1, flags=re.S)
+        if n != 1:
+            raise SystemExit(f"existing page has no {label} slot")
+        if new != existing:
+            changed.append(label)
+        existing = new
+    alts = re.findall(r'<link rel="alternate"[^>]*>', rendered)
+    if len(alts) != 3:
+        raise SystemExit("rendered page lost its hreflang cluster")
+    if re.findall(r'<link rel="alternate"[^>]*>', existing) != alts:
+        existing = re.sub(r'[ \t]*<link rel="alternate"[^>]*>\n', "", existing)
+        anchor = re.search(r'<link rel="canonical"[^>]*>', existing)
+        if not anchor:
+            raise SystemExit("existing page has no canonical to anchor the cluster")
+        ins = "".join(a + "\n" for a in alts)
+        existing = existing[:anchor.end()] + "\n" + ins + existing[anchor.end():].lstrip("\n")
+        changed.append("hreflang")
+    return existing, changed
+
+
 def merge(existing: str, rendered: str) -> tuple[str, list[str]]:
-    """Body from the generator, og from disk, JSON-LD generator-nodes + disk extras."""
+    """Body from the generator, head title/desc/hreflang from the generator,
+    remaining og wiring from disk, JSON-LD generator-nodes + disk extras."""
     m_gen = re.search(BODY_RE, rendered, re.S)
     if not m_gen:
         raise SystemExit("rendered page lost its main body")
@@ -152,11 +195,12 @@ def merge(existing: str, rendered: str) -> tuple[str, list[str]]:
     m_genj = re.search(JSONLD_RE, rendered, re.S)
     if not m_genj:
         raise SystemExit("rendered page lost its JSON-LD block")
+    out, head_changed = sync_head(out, rendered)
     fixed_jsonld, carried = carry_jsonld(out, m_genj.group(2))
     out, n = re.subn(JSONLD_RE, lambda mm: fixed_jsonld, out, count=1, flags=re.S)
     if n != 1:
         raise SystemExit("existing page has no ol:seo-jsonld block")
-    return out, carried
+    return out, carried + [f"head:{c}" for c in head_changed]
 
 
 def fmt(n, lang: str, decimals: int = 0) -> str:
@@ -507,9 +551,9 @@ def pages(S: dict) -> list[dict]:
              alt_en=f"{BASE}/en/guides/takeoff.html",
              title="Prise de quantités : mesurer dans l'unité où l'on achète · OL",
              headline="Mesurer dans l'unité où l'on achète.",
-             desc=("Une prise de quantités mesurée sur 18 lignes réelles et des prix relevés chez un "
-                   "fournisseur de Montréal le 10 décembre 2026 : l'emballage de 10 pi coûte 36,1 % "
-                   "de plus au pied que le rouleau de 100 pi."),
+             desc=("18 lignes et des prix relevés chez un fournisseur de Montréal le 10 décembre "
+                   "2026 : l'emballage de 10 pi coûte 36,1 % de plus au pied que le rouleau de "
+                   "100 pi."),
              og_card="guides-takeoff-fr",
              og_alt="OL — guide : mesurer dans l'unité où l'on achète.",
              section="Prise de quantités", body=FR.fr_takeoff(S),
@@ -534,8 +578,8 @@ def pages(S: dict) -> list[dict]:
              title="Estimation : cinq lignes, une date, une fourchette · OL",
              headline="Cinq lignes, une date, une fourchette.",
              desc=("Cinq lignes, une source par ligne : deux raccords de même désignation coûtent "
-                   "2,39 $ et 44,99 $ (18,8 fois), et passer de 40 à 60 gallons coûte 10,3 % — "
-                   "mesuré le 10 décembre 2026."),
+                   "2,39 $ et 44,99 $ (18,8 fois); 40 → 60 gallons coûte 10,3 %. Mesuré "
+                   "2026-12-10."),
              og_card="guides-estimating-fr",
              og_alt="OL — guide : cinq lignes, une date, une fourchette.",
              section="Estimation", body=FR.fr_estimating(S),
@@ -547,8 +591,7 @@ def pages(S: dict) -> list[dict]:
              title="Estimating: five lines, one date, one range · OL",
              headline="Five lines, one date, one range.",
              desc=("Five lines, one source each: two identically described fittings cost $2.39 and "
-                   "$44.99 (18.8x), and going from 40 to 60 gallons costs 10.3% — measured "
-                   "10 December 2026."),
+                   "$44.99 (18.8x); 40 → 60 gallons costs 10.3%. Measured 2026-12-10."),
              og_card="guides-estimating-en",
              og_alt="OL — guide: five lines, one date, one range.",
              section="Estimating", body=EN.en_estimating(S),

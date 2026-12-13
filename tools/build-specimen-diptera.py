@@ -39,19 +39,19 @@ DATE = "2026-12-12"
 E = html.escape
 
 HEAD = """<!doctype html>
-<html lang="en">
+<html lang="en-CA">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Specimen — Diptera collections room takeoff, tender ESC-2627-143 (AAFC, Ottawa) | OL</title>
-<meta name="description" content="A measured quantity takeoff on a live federal tender (CanadaBuys ESC-2627-143, closes {closing}), published with the plan sheet numbers, the sheet byte hashes, and every open line named.">
+<title>Specimen: Diptera collections takeoff, ESC-2627-143 · OL</title>
+<meta name="description" content="A takeoff on a live federal tender (CanadaBuys ESC-2627-143, closes {closing}): plan sheet numbers, sheet byte hashes, every open line named.">
 <meta name="robots" content="index,follow">
 <link rel="canonical" href="{url}">
 <link rel="alternate" hreflang="en-CA" href="{url}">
 <link rel="alternate" hreflang="x-default" href="{url}">
 <meta property="og:type" content="article">
 <meta property="og:site_name" content="OL">
-<meta property="og:title" content="Specimen — Diptera collections room takeoff, tender ESC-2627-143 (AAFC, Ottawa) | OL">
+<meta property="og:title" content="Specimen: Diptera collections takeoff, ESC-2627-143 · OL">
 <meta property="og:description" content="{summary}">
 <meta property="og:url" content="{url}">
 <meta property="og:image" content="https://olcontrol.com/assets/v2/brand/og-1200x630.png">

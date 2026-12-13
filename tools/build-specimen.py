@@ -426,14 +426,14 @@ def pages(d: dict, gu) -> dict[str, str]:
     out = {}
     for lang, url, alt, body, title, desc, ogi, head, sect in [
         ("en", en_url, s["slug_fr"], body_en(d),
-         "Specimen takeoff: Chambly Canal workshop roof, tender 5P468-26-0300/A · OL",
-         "A 19-line roof takeoff measured from a live Parks Canada drawing set, published with its dimensions, its arithmetic, its sha256 file hashes and the five lines that stayed open.",
+         "Specimen: Chambly Canal roof takeoff, 5P468-26-0300/A · OL",
+         "A 19-line roof takeoff from a live Parks Canada drawing set, with its dimensions, its arithmetic, its sha256 hashes and the five lines that stayed open.",
          og,
          "A 19-line roof takeoff, published with the tender it belongs to.",
          "Specimens"),
         ("fr", fr_url, s["slug_en"], body_fr(d),
-         "Spécimen de prise de quantités : toiture de l'atelier du Canal-de-Chambly, 5P468-26-0300/A · OL",
-         "Une prise de quantités de 19 lignes mesurée sur un jeu de plans public de Parcs Canada, publiée avec ses cotes, son arithmétique, ses empreintes sha256 et les cinq lignes restées ouvertes.",
+         "Spécimen : toiture du Canal-de-Chambly, 5P468-26-0300/A · OL",
+         "Une prise de quantités de 19 lignes sur des plans publics de Parcs Canada, avec ses cotes, son arithmétique, ses empreintes sha256 et ses cinq lignes ouvertes.",
          og_fr,
          "Une prise de quantités de 19 lignes, publiée avec l'appel d'offres auquel elle appartient.",
          "Spécimens"),

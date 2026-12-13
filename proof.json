@@ -1,7 +1,7 @@
 {
  "schema": "ol.control.proof/1",
- "build": "3375f24f05eb",
- "generated": "2026-12-12T23:22:36Z",
+ "build": "4c2ff7950509",
+ "generated": "2026-12-13T01:53:02Z",
  "algorithm": "sha256",
  "note": "Recomputed in the visitor's browser and in CI. A mismatch is a refusal, not a warning.",
  "files": [
@@ -332,8 +332,8 @@
   },
   {
    "path": "en/guides/estimating.html",
-   "sha256": "009261a2f7f52a9c7b42bab21f3ceb193fb21f1dd3d7a06b2e70ca46b8b9de26",
-   "bytes": 21271
+   "sha256": "98bda7ba772b7c2d2929f7a4480efb85b59406a83939fae0d74799d96439e308",
+   "bytes": 21179
   },
   {
    "path": "en/guides/index.html",
@@ -372,8 +372,8 @@
   },
   {
    "path": "en/proof.html",
-   "sha256": "0ce96fb99a1374e386980e1650767c8575e99d6e897ce7dd8eb78964db98bfdf",
-   "bytes": 43052
+   "sha256": "3ae2f1c64d98bfe6ca2a7ef0b21e9848a9252eda28e511bfbdaec00d5d44e726",
+   "bytes": 42983
   },
   {
    "path": "en/services/a11y-remediate.html",
@@ -447,8 +447,8 @@
   },
   {
    "path": "en/services/rfi-100032851.html",
-   "sha256": "656325757374bb35e2f5fe1b123dd070101ca67c7d85ccc7158c9c4f641b7a9e",
-   "bytes": 36595
+   "sha256": "8f44ecf634c66ae852bb747eecc9c4fd6a79546b186c3bb8d0cc5371a9579b5f",
+   "bytes": 36592
   },
   {
    "path": "en/services/sample.html",
@@ -462,28 +462,28 @@
   },
   {
    "path": "en/specimens/catalogue-name-collisions.html",
-   "sha256": "d43491eec0d10cd9559d631f5b42ae7029c2da0ad4dea7c5e5664594f3c2464a",
-   "bytes": 22538
+   "sha256": "69e1282f7cde2a8e3f747bf55b85004de82e5d717c249375aa10d23d8cd2a877",
+   "bytes": 22306
   },
   {
    "path": "en/specimens/chambly-roof-takeoff.html",
-   "sha256": "5e68be39cba780a0ebe02c3587d2dcbbe25f6cfd2daaa93f96c660fd39e107ba",
-   "bytes": 27200
+   "sha256": "7f3996311103d13977a4c38010d6ab87db3bbf030e9037e40258e6d1ec08683a",
+   "bytes": 27056
   },
   {
    "path": "en/specimens/diptera-collections-takeoff-esc-2627-143.html",
-   "sha256": "e1d11de3b7ab8610f2c55e5b360303c8b46240a23f7ccbc4edd1b83059bf7562",
-   "bytes": 32838
+   "sha256": "6e9cb7d4b78dc13706f80709a80fa60092665faa99bcdef1b9748f3853050dd0",
+   "bytes": 32767
   },
   {
    "path": "en/specimens/ev-charger-takeoff-1000273230.html",
-   "sha256": "737107acc35972402d7601c7fc8579b93063453e04edc2e3b3c1cf5f44d8798b",
-   "bytes": 22082
+   "sha256": "1865f876aebce7588569163dfd871a71d838721981b94ad9d0b341289215a4db",
+   "bytes": 22002
   },
   {
    "path": "en/specimens/package-length-cost.html",
-   "sha256": "187ba4160ba82f5649f2d1f723c7196b810b1f97324aaa726e2c72bbb7c1e4f8",
-   "bytes": 23365
+   "sha256": "ffe4242ee585634d5f67975e4151a420406bdc58457f0b36b425a47e4cb842dd",
+   "bytes": 23145
   },
   {
    "path": "en/start.html",
@@ -502,8 +502,8 @@
   },
   {
    "path": "guides/estimation.html",
-   "sha256": "967644af0c05030287d5652affd7ce15dd1202e723bf4c9404a28b4a6b24347b",
-   "bytes": 22097
+   "sha256": "badec20581392306f644c60526558d745b8750ee2e660493b3d32bb858a36a25",
+   "bytes": 21997
   },
   {
    "path": "guides/index.html",
@@ -512,8 +512,8 @@
   },
   {
    "path": "guides/prise-de-quantites.html",
-   "sha256": "321669fcb9b33b9b9b4d7be9ed18091159385c5f39b33158ce7a449e8987f81c",
-   "bytes": 25522
+   "sha256": "cb7ebd5b3c73c9d7754c85fb5f8c4b1e74763307240718021dc45bd740806b9d",
+   "bytes": 25338
   },
   {
    "path": "index.html",
@@ -562,8 +562,8 @@
   },
   {
    "path": "preuves.html",
-   "sha256": "a57021ebdde2688ee3232e61e8ff421ea75469ed6406838e510640abe0eaabd1",
-   "bytes": 43987
+   "sha256": "c5ee8299bfd9106fbec49ecde18970fc74ea3020ad433caeab250efa82bba916",
+   "bytes": 43927
   },
   {
    "path": "privacy.html",
@@ -677,7 +677,7 @@
   },
   {
    "path": "sitemap.xml",
-   "sha256": "5432afac951b81637e8dc60ab811b3758c99c1ad06e57f320a7a6e193091382e",
+   "sha256": "4460799a4362ce41c6e3084ff57a8f404eb1edf398530591eceea3ec6e25e94b",
    "bytes": 10509
   },
   {
@@ -697,8 +697,8 @@
   },
   {
    "path": "specimens/prise-de-quantites-chambly-toiture.html",
-   "sha256": "f10c4782d0dd1bf0cca5578d3531ae195404cde50844de36dd3fbde8cd49456b",
-   "bytes": 28754
+   "sha256": "3abffbc8d5482a499cc3739392f6a5c6172521e2ef36d613fa02c38d8a630f56",
+   "bytes": 28518
   },
   {
    "path": "start.html",
@@ -752,13 +752,13 @@
   },
   {
    "path": "tools/build-catalogue-articles.py",
-   "sha256": "69f758141fac720aa4d9aa99a4ccc336e47acec47f0ebdce6870894739a9d638",
-   "bytes": 31357
+   "sha256": "c10407f4e6588b28a4528abe0427303326962a4850439ede00d82f12be11fce4",
+   "bytes": 31208
   },
   {
    "path": "tools/build-guides.py",
-   "sha256": "e4886378061b284f31b98f7f2261fecf9c7c138652c2c9ee1da083b7bfe89787",
-   "bytes": 37112
+   "sha256": "dd4515d69dbe7315fcc5420d422a73c81813a8565ac81822cadc205e81556c13",
+   "bytes": 39125
   },
   {
    "path": "tools/build-llms.py",
@@ -767,18 +767,18 @@
   },
   {
    "path": "tools/build-proof-pages.py",
-   "sha256": "0350b731dfc94a84adc82c1f3c28886c67fbce8eb41f5c6f748e00effd21b1e0",
-   "bytes": 44662
+   "sha256": "470739a511cdfbcbe5b50a072413ff892c52666bd500a87928716ea0d004a4f6",
+   "bytes": 44619
   },
   {
    "path": "tools/build-specimen-diptera.py",
-   "sha256": "961eaf8589f10c9e8134d08f3c44fc98e67bb7ccf5479cbb179714045721ec7b",
-   "bytes": 22342
+   "sha256": "13caa35e13f01e999720e0b50122f77f27f410ac08e959c023775682738dbf1c",
+   "bytes": 22242
   },
   {
    "path": "tools/build-specimen.py",
-   "sha256": "046926c795377848edf210c4a8d1ba674a06ee82fb5ed0081405990029ba0479",
-   "bytes": 30836
+   "sha256": "7ef224d26ee9d0fb860988875772ecc284fdd3e5594a868f770f5386e346e221",
+   "bytes": 30728
   },
   {
    "path": "tools/build-status.py",
@@ -829,6 +829,11 @@
    "path": "tools/guides-stats.py",
    "sha256": "3b7c96c5c01d646bb09020d94fac0595978986a9b79715dc6d3e0af831617e5d",
    "bytes": 18055
+  },
+  {
+   "path": "tools/hreflang-audit.py",
+   "sha256": "0e0e79a1078339ff294200bf5f6a4218f83f894d9c3dcef74a7d6a2ef5858a18",
+   "bytes": 19168
   },
   {
    "path": "tools/local-browser-pass.py",

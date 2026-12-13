@@ -30,8 +30,8 @@ PAGES = [
         "out": SITE / "preuves.html",
         "lang": "fr-CA",
         "title": "OL — Preuves : chaque source citée, vérifiée au déploiement",
-        "desc": ("Chaque source que ce site cite est contactée au moment du déploiement : statut HTTP, octets, "
-                 "empreinte SHA-256 et horodatage publiés dans /receipts.json — refus et pannes compris."),
+        "desc": ("Chaque source citée est contactée au déploiement : statut HTTP, octets, empreinte "
+                 "SHA-256 et horodatage publiés dans /receipts.json — refus et pannes compris."),
         "canonical": "https://olcontrol.com/preuves.html",
         "alt_fr": "https://olcontrol.com/preuves.html",
         "alt_en": "https://olcontrol.com/en/proof.html",
@@ -45,8 +45,8 @@ PAGES = [
         "out": SITE / "en" / "proof.html",
         "lang": "en-CA",
         "title": "OL — Proof: every source we cite, checked at deploy",
-        "desc": ("Every source this site cites is contacted at deploy time: HTTP status, bytes, SHA-256 "
-                 "fingerprint and timestamp published in /receipts.json — refusals and failures included."),
+        "desc": ("Every source we cite is contacted at deploy: HTTP status, bytes, SHA-256 "
+                 "fingerprint and timestamp in /receipts.json — refusals and failures included."),
         "canonical": "https://olcontrol.com/en/proof.html",
         "alt_fr": "https://olcontrol.com/preuves.html",
         "alt_en": "https://olcontrol.com/en/proof.html",

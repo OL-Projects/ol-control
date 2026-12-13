@@ -66,6 +66,22 @@ jobs:
           python3 tools/structured-data-audit.py --selftest
           python3 tools/structured-data-audit.py --local --no-validator
 
+      # An hreflang annotation is a promise between two documents, so no per-page
+      # gate can see one broken. Measured 2026-12-12 (site-0304) on 69 pages / 68
+      # sitemap URLs: the clusters were there (68/69; 404.html carries none and is
+      # not in the sitemap), but two specimens declared <html lang="en"> while
+      # their own cluster said en-CA, one x-default pointed at the English copy
+      # instead of the French default, 4 titles ran past 70 chars and 11
+      # descriptions past 165. This walks every page,
+      # follows every alternate to its target and requires the target to answer
+      # back, plus canonical/title/description/robots bounds. --selftest refuses a
+      # one-directional cluster, a www canonical, a sitemap page with no cluster,
+      # noindex inside the sitemap, duplicate titles and an x-default on EN.
+      - name: Every hreflang promise must be answered
+        run: |
+          python3 tools/hreflang-audit.py --selftest
+          python3 tools/hreflang-audit.py
+
       # A page that prints "then $74.99" and links only to a form collects nothing; a
       # button that prints 74,99 $ but pre-fills 7499 cents of something else charges the
       # buyer a number he did not click. Measured 2026-12-11 (site-0218): all three guides
