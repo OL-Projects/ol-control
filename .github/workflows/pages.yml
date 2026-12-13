@@ -21,7 +21,14 @@ jobs:
       name: github-pages
       url: ${{ steps.deploy.outputs.page_url }}
     steps:
+      # fetch-depth: 0 is load-bearing, not tidiness: tools/stamp-sitemap.py derives
+      # every <lastmod> from `git log -1 --format=%cs -- <page>`, and a depth-1 clone
+      # has no history for any page a deploy did not itself touch.  The tool refuses
+      # a page it cannot date (measured: 65 of 68 rows were hand-typed and stale), so
+      # a shallow checkout would turn every deploy red rather than publish a guess.
       - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
 
       # The site's own rule, applied to the site: the published receipt must match
       # the bytes about to be served. A stale proof.json fails the deploy rather
@@ -264,6 +271,19 @@ jobs:
           python3 tools/build-proof-pages.py --check
           python3 tools/proof-page-gate.py --selftest
           python3 tools/proof-page-gate.py --require-since "$(cat "$RUNNER_TEMP/run-started-at")"
+
+      # Measured 2026-12-13: all 68 sitemap URLs published `lastmod 2026-12-10`
+      # while 65 of those documents had been committed on 2026-12-12, including
+      # every page whose title and description this deploy rewrote.  No gate read
+      # `lastmod` -- the hreflang audit parses the sitemap for <loc> only -- so a
+      # freshness signal we publish for every URL had never been maintained.  The
+      # date is derived from history now, never typed, and a page whose date this
+      # clone cannot prove is a refusal rather than a guess.
+      - name: Every sitemap lastmod must be the commit that last changed its page
+        run: |
+          python3 tools/stamp-sitemap.py --selftest
+          python3 tools/stamp-sitemap.py
+          python3 tools/stamp-sitemap.py --check
 
       # The check above compares file hashes but never reads `build`, so a receipt
       # written just before its own commit names the PARENT commit and still passes

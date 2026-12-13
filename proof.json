@@ -1,7 +1,7 @@
 {
  "schema": "ol.control.proof/1",
- "build": "4c2ff7950509",
- "generated": "2026-12-13T01:53:02Z",
+ "build": "6f6cfb8e110b",
+ "generated": "2026-12-13T04:23:21Z",
  "algorithm": "sha256",
  "note": "Recomputed in the visitor's browser and in CI. A mismatch is a refusal, not a warning.",
  "files": [
@@ -677,7 +677,7 @@
   },
   {
    "path": "sitemap.xml",
-   "sha256": "4460799a4362ce41c6e3084ff57a8f404eb1edf398530591eceea3ec6e25e94b",
+   "sha256": "0a213b7ca3398392e2a2e36439478803dfdf10b46a9b069efc983ee20733ab02",
    "bytes": 10509
   },
   {
@@ -904,6 +904,11 @@
    "path": "tools/specimens/chambly-roof-takeoff.json",
    "sha256": "9ba78f8b93d89429ae75fc315a8802abd7014e08300b53f0777bc9b6ff7685aa",
    "bytes": 9379
+  },
+  {
+   "path": "tools/stamp-sitemap.py",
+   "sha256": "19a5cd9e46d8b25c2d14dbac58791164b5afdbdf3345ee6e43d0fa3d8c96e029",
+   "bytes": 12690
   },
   {
    "path": "tools/status-static.py",
