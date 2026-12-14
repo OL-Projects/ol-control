@@ -1,7 +1,7 @@
 {
  "schema": "ol.control.proof/1",
- "build": "f470b9600159",
- "generated": "2026-12-14T12:16:57Z",
+ "build": "0fe11e717a18",
+ "generated": "2026-12-14T13:54:32Z",
  "algorithm": "sha256",
  "note": "Recomputed in the visitor's browser and in CI. A mismatch is a refusal, not a warning.",
  "files": [
@@ -332,7 +332,7 @@
   },
   {
    "path": "en/guides/estimating.html",
-   "sha256": "d49fb20e1e68c0b523c78819cd2940cd1165d87275f126c3cb98386da28fafed",
+   "sha256": "ff15d45caf2fac8f5d0c476e0d8fb30f56f52f44e793562d547236af64c8ffcd",
    "bytes": 21205
   },
   {
@@ -342,12 +342,12 @@
   },
   {
    "path": "en/guides/price-data.html",
-   "sha256": "b03c5bde0aa06169583d9a2fb2b4c7045c3ad05dba7cc8bd864d490c1a7e1d3b",
+   "sha256": "09846b6124ff7604f0419e66ed9f62076e1c92ee6913f3b692ad2cffd70fe3b0",
    "bytes": 23815
   },
   {
    "path": "en/guides/takeoff.html",
-   "sha256": "743f9310fa307e6973cce9d86e62c18e932c7050fb099c4809087ef8589cafcb",
+   "sha256": "772c13a418dc2edef525588e615f7cdc8a85419cec525b20c162d9c1d37052d9",
    "bytes": 24678
   },
   {
@@ -497,17 +497,17 @@
   },
   {
    "path": "en/status.html",
-   "sha256": "219a73da7eceed03ec40407c086e98747f3f9d4a900f53f6152e16d1c603ccc3",
+   "sha256": "3b1567792fc81a72bc16122ef0bad4546190e3d22ac348a6496cf1446c760ff3",
    "bytes": 23513
   },
   {
    "path": "guides/donnees-de-prix.html",
-   "sha256": "4660dd9b910d20697a6e7938f86367d7da2d73c853c7d5a63b5ccd6e7a96f66e",
+   "sha256": "d283f4e4d59daa335e2e414948243079d696ca004c4cdf0dc1b4e8632f6bb9c8",
    "bytes": 25264
   },
   {
    "path": "guides/estimation.html",
-   "sha256": "bb17aa1b94b05a6939dacf4f28de76f3348ee2af743c4b12e72f695ef40855d5",
+   "sha256": "aa66f79a6279f48d62986f89f599140a8efd220ea14a3f6820887cc3476d4d41",
    "bytes": 22023
   },
   {
@@ -517,7 +517,7 @@
   },
   {
    "path": "guides/prise-de-quantites.html",
-   "sha256": "68de7257bae5c48b634e69f4d116a690b8d728e6e36d2bfddc081a0a20fb3450",
+   "sha256": "ac4d6e53690c050b563c7e4420e283d9451e8889876288f15834b69a361bcf0f",
    "bytes": 25364
   },
   {
@@ -682,7 +682,7 @@
   },
   {
    "path": "sitemap.xml",
-   "sha256": "651b644cd4b3b71c860a9165acf2ae89ccbbe8ea19280cefb5dbd10aa3b77648",
+   "sha256": "eb69efa6fbc1464e4c54e5cdaebb7d1bf8d1273eb456d1eda91a1c17508ee8c5",
    "bytes": 10884
   },
   {
@@ -722,12 +722,12 @@
   },
   {
    "path": "status.html",
-   "sha256": "0bc7439f3ce79144d9878338549b2784856ae94afdb460619e598a5ca0fc8b01",
+   "sha256": "8e037a6ccb947552556c7fb1e361c2b0d84cb5ef2b4bda93a180efc78f28f0d2",
    "bytes": 24207
   },
   {
    "path": "status.json",
-   "sha256": "a703c372d57bbc71a2adce72a46d267063577a256cee6e0f6e4c58c727dfde6c",
+   "sha256": "ca13fd5fd4ef0c1261a9e3140386b91b89875177a4147bf0abbe72b1d2d23d4a",
    "bytes": 1696
   },
   {
@@ -772,8 +772,8 @@
   },
   {
    "path": "tools/build-guides.py",
-   "sha256": "57c8dad96a5b859bd97bc09e7a037b971ed04aaf0c264eb5eddfeaba68969f6b",
-   "bytes": 39151
+   "sha256": "b844cbdcc8c245166a6911a2906bc098fe5e62202e0a285b52d833afd40a0562",
+   "bytes": 41310
   },
   {
    "path": "tools/build-llms.py",
@@ -929,6 +929,11 @@
    "path": "tools/specimens/chambly-roof-takeoff.json",
    "sha256": "9ba78f8b93d89429ae75fc315a8802abd7014e08300b53f0777bc9b6ff7685aa",
    "bytes": 9379
+  },
+  {
+   "path": "tools/stamp-guide-dates.py",
+   "sha256": "3e6ba2d5abdfdd8419cc7e3f84890b5f9f62e1cd1c907665fb3959929ece66ed",
+   "bytes": 18677
   },
   {
    "path": "tools/stamp-sitemap.py",

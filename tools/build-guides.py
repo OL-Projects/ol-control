@@ -448,8 +448,12 @@ def jsonld(page: dict) -> str:
     article = {
         "@type": "Article", "@id": f"{page['url']}#article",
         "headline": page["headline"], "description": page["desc"],
-        "inLanguage": page["lang_tag"], "datePublished": "2026-12-10",
-        "dateModified": "2026-12-10",
+        "inLanguage": page["lang_tag"],
+        # Deriving these is tools/stamp-guide-dates.py's job (site-0362): typed
+        # here they read 2026-12-10 on pages last changed 2026-12-13.  The
+        # generator carries the stamped pair from disk, never types it.
+        "datePublished": page.get("date_published", "2026-12-10"),
+        "dateModified": page.get("date_modified", page.get("date_published", "2026-12-10")),
         "author": {"@id": "https://olcontrol.com/#org"},
         "publisher": {"@id": "https://olcontrol.com/#org"},
         "image": [page["og_image"]],
@@ -733,13 +737,49 @@ SITEMAP_ENTRIES = [
 
 def update_sitemap(text: str) -> str:
     import re
-    for url, prio, freq in SITEMAP_ENTRIES:
+    # Preserve the derived <lastmod> each row already carries.  Typing 2026-12-10
+    # here undid tools/stamp-sitemap.py every time the generator ran in write
+    # mode (site-0304 / site-0362): a row with no lastmod is left without one
+    # for the stamper to fill, never given a date the generator invented.
+    kept: dict[str, str] = {}
+    for url, _prio, _freq in SITEMAP_ENTRIES:
+        m = re.search(r"<url><loc>" + re.escape(url) + r"</loc>(.*?)</url>", text, re.S)
+        if m:
+            lm = re.search(r"<lastmod>([^<]+)</lastmod>", m.group(1))
+            if lm:
+                kept[url] = lm.group(1).strip()
         text = re.sub(r"\n *<url><loc>" + re.escape(url) + r"</loc>.*?</url>", "", text)
     block = "".join(
-        f'  <url><loc>{u}</loc><lastmod>2026-12-10</lastmod>'
-        f'<changefreq>{f}</changefreq><priority>{p}</priority></url>\n'
+        f'  <url><loc>{u}</loc>'
+        + (f'<lastmod>{kept[u]}</lastmod>' if u in kept else "")
+        + f'<changefreq>{f}</changefreq><priority>{p}</priority></url>\n'
         for u, p, f in SITEMAP_ENTRIES)
     return text.replace("</urlset>", block + "</urlset>")
+
+
+DATE_PUB = re.compile(r'"datePublished":\s*"([0-9]{4}-[0-9]{2}-[0-9]{2})"')
+DATE_MOD = re.compile(r'"dateModified":\s*"([0-9]{4}-[0-9]{2}-[0-9]{2})"')
+
+
+def disk_dates(rel: str) -> tuple[str, str] | None:
+    """The stamped (datePublished, dateModified) on disk, or None if absent.
+
+    Owned by tools/stamp-guide-dates.py, which derives them from git history.
+    The generator carries the pair; typing it here is how six pages came to
+    publish dateModified 2026-12-10 after their last content change on
+    2026-12-13 (site-0362).
+    """
+    p = SITE / rel
+    if not p.exists():
+        return None
+    text = p.read_text(encoding="utf-8")
+    m = re.search(JSONLD_RE, text, re.S)
+    if not m:
+        return None
+    pub, mod = DATE_PUB.search(m.group(2)), DATE_MOD.search(m.group(2))
+    if not pub or not mod:
+        return None
+    return pub.group(1), mod.group(1)
 
 
 def build() -> dict[str, str]:
@@ -747,13 +787,20 @@ def build() -> dict[str, str]:
     out: dict[str, str] = {}
     for p in pages(S):
         url = f"{BASE}/{p['dir']}/{p['slug']}.html"
+        rel = f"{p['dir']}/{p['slug']}.html"
         page = dict(p)
         page["url"] = url
         page["alt_href"] = p["alt_en"] if p["lang"] == "fr" else p["alt_fr"]
         page["og_image"] = f"{BASE}/assets/v2/brand/og/{p['og_card']}.png"
         text = p["body"]
+        if p.get("kind") == "article":
+            d = disk_dates(rel)
+            if d is None:
+                raise SystemExit(f"{rel}: no datePublished/dateModified on disk — "
+                                 "run python3 tools/stamp-guide-dates.py")
+            page["date_published"], page["date_modified"] = d
         page["word_count"] = len(re.sub(r"<[^>]+>", " ", text).split())
-        out[f"{p['dir']}/{p['slug']}.html"] = render(page)
+        out[rel] = render(page)
 
     for lang, d, url, altf, alte, alt_href in (
             ("fr", "guides", f"{BASE}/guides/", f"{BASE}/guides/", f"{BASE}/en/guides/",

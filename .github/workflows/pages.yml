@@ -155,6 +155,17 @@ jobs:
       - name: Guides are built, intact and current
         run: python3 tools/build-guides.py --check
 
+      # site-0362: all six guide articles published `"dateModified": "2026-12-10"`,
+      # typed in tools/build-guides.py, while their last content change was 2026-12-13.
+      # datePublished and dateModified are DERIVED from git history (a date-only commit
+      # is invisible to the derivation, so stamping is idempotent); a shallow clone is
+      # refused by name; a future or absent date is refused; the generator carries the
+      # stamped pair from disk and no longer types it.
+      - name: Every guide date must be the commit that last changed it
+        run: |
+          python3 tools/stamp-guide-dates.py --selftest
+          python3 tools/stamp-guide-dates.py --check
+
       # The proof page (/preuves.html, /en/proof.html) says every source it cites
       # was contacted. This is what makes that true of *this* deploy rather than of
       # whatever day the file was last edited: re-survey the sources now, so the page
