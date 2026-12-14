@@ -99,6 +99,11 @@ ARTICLES = {
     # an article that carries the takeoff card its guide sibling carries.
     "en/specimens/prince-albert-washroom-floor-takeoff.html": "guides-takeoff-en",
     "specimens/prise-de-quantites-prince-albert-planchers.html": "guides-takeoff-fr",
+    # revenue-0389: Halifax carpet-replacement specimen (W0100-19174579), DND tender
+    # that refused a room-by-room breakdown in writing. Same card family as the
+    # other tender specimens above.
+    "en/specimens/halifax-carpet-takeoff-w0100-19174579.html": "guides-takeoff-en",
+    "specimens/prise-de-quantites-halifax-tapis.html": "guides-takeoff-fr",
 }
 
 

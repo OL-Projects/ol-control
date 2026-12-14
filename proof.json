@@ -1,7 +1,7 @@
 {
  "schema": "ol.control.proof/1",
- "build": "dd6ea7eb76c5",
- "generated": "2026-12-14T16:17:48Z",
+ "build": "469536d95d72",
+ "generated": "2026-12-14T16:27:23Z",
  "algorithm": "sha256",
  "note": "Recomputed in the visitor's browser and in CI. A mismatch is a refusal, not a warning.",
  "files": [
@@ -412,8 +412,8 @@
   },
   {
    "path": "en/services/index.html",
-   "sha256": "8345c1c3df92c57400da375d1e506f07a33f0cf1a30cfc284aade8283965d77e",
-   "bytes": 41055
+   "sha256": "97587f1d5f78ac59dd48d5d73ec74d8a9b73cb5a3f5ae85a1f8050f4fca85521",
+   "bytes": 41204
   },
   {
    "path": "en/services/intel.html",
@@ -481,6 +481,11 @@
    "bytes": 22115
   },
   {
+   "path": "en/specimens/halifax-carpet-takeoff-w0100-19174579.html",
+   "sha256": "e094b512944a60e089c05a0488a6da3d161d7ce7eccc5b85e310e81e92540331",
+   "bytes": 28644
+  },
+  {
    "path": "en/specimens/package-length-cost.html",
    "sha256": "de99625dd423053fe1ff940b78c6966b8010a81ee57a41ed4b83aa1959993767",
    "bytes": 23297
@@ -497,7 +502,7 @@
   },
   {
    "path": "en/status.html",
-   "sha256": "5810e550218124117c79a4e4a13370bd0faa2d3b1e7c0788d7b099cc8e3c4e31",
+   "sha256": "e340f4a48bc5293fcbbd2655bea33bc06d6ae822a5b7778f67c95f3d89ea99d7",
    "bytes": 23626
   },
   {
@@ -637,8 +642,8 @@
   },
   {
    "path": "services/index.html",
-   "sha256": "076fdc3f52195f3a7ea644b83d34444bd45a5a02c53f3259c09e6583beae7cf4",
-   "bytes": 41803
+   "sha256": "edbf67428a6a866b94b3e4d2cc24b6b07ccabf2fc49249b4bcd379dfa9e2b01b",
+   "bytes": 41958
   },
   {
    "path": "services/intel.html",
@@ -682,8 +687,8 @@
   },
   {
    "path": "sitemap.xml",
-   "sha256": "8b829dc2dd69c52a8fad4e43f8794da885068ed886014a6fc1eaa7a31999022f",
-   "bytes": 10884
+   "sha256": "fcb17bbc4ba2d815fca0ee0fa59f324368bbbc6c5c3b874a49613341baf6f1db",
+   "bytes": 11250
   },
   {
    "path": "specimens/chambly-roof-takeoff.csv",
@@ -701,6 +706,11 @@
    "bytes": 4043
   },
   {
+   "path": "specimens/halifax-carpet-takeoff-w0100-19174579.csv",
+   "sha256": "9c2dfd16f78158776ea4dbde0b07952c75722cca478725108e14a248b2244b3c",
+   "bytes": 3278
+  },
+  {
    "path": "specimens/prince-albert-washroom-floor-takeoff-5p468-26-0291.csv",
    "sha256": "037a9ada117ce8729f33c365c48d8ff7c60d548c8ac37978ac19de07e3482c16",
    "bytes": 6518
@@ -709,6 +719,11 @@
    "path": "specimens/prise-de-quantites-chambly-toiture.html",
    "sha256": "edd705fafc4b91ed619c6c3cc179551fb7040b0f58cf14b559d222fb6f05a683",
    "bytes": 28657
+  },
+  {
+   "path": "specimens/prise-de-quantites-halifax-tapis.html",
+   "sha256": "bfc80fb1ecf53310043f320dfe47426dbea6ac69a7d3b790b04ab251122ac3ea",
+   "bytes": 30642
   },
   {
    "path": "specimens/prise-de-quantites-prince-albert-planchers.html",
@@ -722,12 +737,12 @@
   },
   {
    "path": "status.html",
-   "sha256": "9bba7422fa46850e872fa35b1f776a475b5d711b45e66a590974764e27502ea9",
+   "sha256": "c7d35c5fac0e3c6a01c47895054954f305045e1361d6246734582ab549124130",
    "bytes": 24320
   },
   {
    "path": "status.json",
-   "sha256": "edc3f42563c90ffc9441de088358ae8f6a6b767be2974b6d32380dc96890d9a8",
+   "sha256": "d971f11e77522f3de0cfc3196787473818b73d9774c050dbb322cb122e19e264",
    "bytes": 1696
   },
   {
@@ -872,8 +887,8 @@
   },
   {
    "path": "tools/og-audit.py",
-   "sha256": "37331093c2e7fe17fee0fa2ff1103c01cf00f4550e623c79a8030bc4101d9d69",
-   "bytes": 12597
+   "sha256": "d0d0bedd0474d1d53bb013f4caf9f105cb3245b6ff026c0a7643ddf6149ae35f",
+   "bytes": 12958
   },
   {
    "path": "tools/og-cards.py",

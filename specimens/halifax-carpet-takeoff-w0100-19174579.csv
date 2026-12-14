@@ -1,0 +1,16 @@
+line,work,qty,unit,basis,source,status
+"D-01","Remove existing carpet across the entire 3rd floor (32 rooms + hallway)",1926,sq yd,"Printed total, identical across NPP paragraph 1, SOR section 1.1, and Basis of Payment Table A item 1.","SOR S1.1; NPP P1",printed
+"D-02","Remove adhesive residue, damaged flooring material and contaminants as required",,sq yd,"SOR S5.1.0 says 'as required' with no area, depth or condition published.","SOR S5.1.0",open
+"D-03","Remove and dispose of all waste, packaging, tools and debris from the work area",,,"No weight or volume figure published anywhere in the twelve documents.","SOR S5.1.1",open
+"D-04","Per-room breakdown of the 1,926 sq yd total",,sq yd/room,"Explicitly requested by a bidder and refused in writing: 'Floor plans, architectural drawings, room dimensions, flooring finish schedules, and room-by-room quantity breakdowns are not available.'","Q&A round 5 (Questions 5 FR-EN.pdf)",refused_in_writing
+"F-01","Supply new commercial-grade carpet tile: min 18x18in square, min 128 tufts/sq in, gauge >=5/64, 100% solution-dyed nylon, patterned loop, predominantly grey, ASTM D5848",1926,sq yd,"Printed total carried into Basis of Payment Table A item 1; spec amended from 24x24in fixed to 18x18in minimum square (Amendment to Specifications).","Basis of Payment Table A item 1; SOR S3.1 as amended",printed
+"F-02","Install new carpet tile with low-odor adhesive per manufacturer specification",1926,sq yd,"Same footprint as F-01; installation covers the same area that was removed and resupplied.","Basis of Payment Table A item 3; SOR S5.1.3",derived
+"F-03","Prepare exposed sub-floor per carpet manufacturer's installation requirements",,sq yd,"SOR S5.1.0 conditional 'as required', no area stated.","SOR S5.1.0",open
+"F-04","Move and replace workstations and furniture as required for installation",,no,"SOR S5.1.4 requires it 'as required' with no count published.","SOR S5.1.4",open
+"L-01","Freight: delivery of carpet material to the Halifax site",,,"Basis of Payment Table A item 4 leaves quantity blank; no weight, volume or distance published anywhere.","Basis of Payment Table A item 4",open
+"L-02","Contractor-supplied waste disposal bin and waste removal service (DND provides the location only)",,,"Q&A round 4: DND will identify and provide a location but never states a bin size.","Q&A round 4 (Questions 4 FR-EN.pdf)",open
+"S-01","Field-verification of dimensions and site conditions, bidder's own responsibility",1,clause,"Printed requirement, re-confirmed when a bidder asked DND to revise it.","SOR S5.1.5; Q&A round 4",printed
+"S-02","All work confined to standard working hours, Monday-Friday 0700-1500 ADT",1,constraint,"Printed constraint on execution timing.","SOR S10.1.1",printed
+"T-01","Delivery and installation complete no later than 2027-03-31",1,deadline,"Printed completion date.","SOR S10.1.0",printed
+"W-01","Minimum 1-year warranty on materials and workmanship (lifting tiles, adhesive failure, seam separation, delamination)",1,yr minimum,"Printed warranty requirement.","SOR S7.1.0-7.1.1",printed
+"Q-01","HST (14%) applied as a separate line on any invoice, not included in unit prices",14,% rate,"Printed tax instruction in the Basis of Payment.","Basis of Payment Table A item 7",printed
