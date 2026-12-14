@@ -1,7 +1,7 @@
 {
  "schema": "ol.control.proof/1",
- "build": "67796dad6a9c",
- "generated": "2026-12-14T11:03:10Z",
+ "build": "f33d9ef267be",
+ "generated": "2026-12-14T11:07:28Z",
  "algorithm": "sha256",
  "note": "Recomputed in the visitor's browser and in CI. A mismatch is a refusal, not a warning.",
  "files": [
@@ -932,8 +932,8 @@
   },
   {
    "path": "tools/stamp-sitemap.py",
-   "sha256": "19a5cd9e46d8b25c2d14dbac58791164b5afdbdf3345ee6e43d0fa3d8c96e029",
-   "bytes": 12690
+   "sha256": "f46b0ede3a529cabe9ecb2c99764eb696c7344189a9efe6bb3605db251ff5946",
+   "bytes": 16928
   },
   {
    "path": "tools/status-static.py",
