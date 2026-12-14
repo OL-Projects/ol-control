@@ -1,7 +1,7 @@
 {
  "schema": "ol.control.proof/1",
- "build": "1ba96acb2d5b",
- "generated": "2026-12-14T18:57:21Z",
+ "build": "35598b68516a",
+ "generated": "2026-12-14T19:26:12Z",
  "algorithm": "sha256",
  "note": "Recomputed in the visitor's browser and in CI. A mismatch is a refusal, not a warning.",
  "files": [
@@ -502,7 +502,7 @@
   },
   {
    "path": "en/status.html",
-   "sha256": "9d8930d379627565f13e8ea8eccf01935da23397aecf4856823faa21e3303b62",
+   "sha256": "4eee121c6418a0d24d50cb2d5ea1e255ceb452f7885fead71ff8b57cf93ca4d1",
    "bytes": 23626
   },
   {
@@ -722,8 +722,8 @@
   },
   {
    "path": "specimens/prise-de-quantites-halifax-tapis.html",
-   "sha256": "34d683031d374719d0135ce7e94460f68e1f869a402212cf36cd9c1be6243a32",
-   "bytes": 33725
+   "sha256": "5a0d6530c5cec9f112593fa86cb45713c88d417e64a6e799ca62f4722f0ad07d",
+   "bytes": 33719
   },
   {
    "path": "specimens/prise-de-quantites-prince-albert-planchers.html",
@@ -737,12 +737,12 @@
   },
   {
    "path": "status.html",
-   "sha256": "e999455b036ea27be9d3490b388a9cd769aa75d09a82e3b4a08a95339835d1e7",
+   "sha256": "24165096fa1b1d639fd7b28b074921b82f11c4a1abacc1e2abeece1919d81ade",
    "bytes": 24320
   },
   {
    "path": "status.json",
-   "sha256": "ecc2f26d86b1e30efd93424f78daa9d637900cf92d15c0c776644a699f1b7cf4",
+   "sha256": "ef66276433be7f842e00d720549dcedb8f3562afc003063a68e7eb27421cfc8e",
    "bytes": 1696
   },
   {
@@ -779,6 +779,11 @@
    "path": "tools/analytics-pin.json",
    "sha256": "92005ef39b6796bfce1c7ac97e307e6bcf1d747beb334a8ba379fad16abc2cb7",
    "bytes": 3315
+  },
+  {
+   "path": "tools/anchor-gate.py",
+   "sha256": "c0796d18e90da147dbb282551c08fc979cb65cb0955d1948e72722a03419b1f9",
+   "bytes": 9456
   },
   {
    "path": "tools/build-catalogue-articles.py",

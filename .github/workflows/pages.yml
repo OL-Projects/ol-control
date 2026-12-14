@@ -88,6 +88,18 @@ jobs:
           python3 tools/jsonld-link-gate.py --selftest
           python3 tools/jsonld-link-gate.py
 
+      # The sibling of the JSON-LD pointer, one layer up in the HTML: a visible
+      # link whose #fragment does not exist on its target page. Measured
+      # 2026-12-14 (site-0392): the FR Halifax specimen linked /#method and
+      # /#pricing (the ENGLISH home anchors) while the FR home page defines
+      # id="methode" / id="prix" — 6 links landing at the top. Every CI gate
+      # passed because local-browser-pass.py strips the fragment before the
+      # request; only the live daily monitor saw it, a day after deploy.
+      - name: Every anchor link must exist on its page
+        run: |
+          python3 tools/anchor-gate.py --selftest
+          python3 tools/anchor-gate.py
+
       # An hreflang annotation is a promise between two documents, so no per-page
       # gate can see one broken. Measured 2026-12-12 (site-0304) on 69 pages / 68
       # sitemap URLs: the clusters were there (68/69; 404.html carries none and is
