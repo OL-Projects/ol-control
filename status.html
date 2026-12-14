@@ -254,9 +254,9 @@
       <p class="lede">Chaque fichier servi par olcontrol.com a une empreinte SHA-256 publiée dans <a href="/proof.json">/proof.json</a>. Le bouton ci-dessous retélécharge chaque fichier et recalcule son empreinte <em>dans ce navigateur</em> — la vérification ne passe pas par notre serveur une seconde fois.</p>
       <div class="sv-panel">
         <div class="sv-panel-h">
-          <span>Build <b id="sv-build">08f55ca9fae0</b></span>
-          <span>Généré <b id="sv-gen">2026-12-14T04:57:18Z</b></span>
-          <span><b id="sv-count">192 fichiers</b></span>
+          <span>Build <b id="sv-build">06d55f59695a</b></span>
+          <span>Généré <b id="sv-gen">2026-12-14T08:49:14Z</b></span>
+          <span><b id="sv-count">195 fichiers</b></span>
         </div>
         <div class="sv-list" id="sv-body"></div>
         <div class="sv-foot">
@@ -277,9 +277,9 @@
       <div class="sv-grid" id="sv-grid">
         <div class="sv-cell"><b id="sv-legs">165</b><span>legs de la feuille de route</span></div>
         <div class="sv-cell"><b id="sv-done">120</b><span>fermés (<span id="sv-pct">72.7</span> %)</span></div>
-        <div class="sv-cell"><b id="sv-checks">191</b><span><span id="sv-pass">191</span> vérifications passantes</span></div>
+        <div class="sv-cell"><b id="sv-checks">194</b><span><span id="sv-pass">194</span> vérifications passantes</span></div>
       </div>
-      <p class="sv-note" id="sv-status-note">120 of 165 roadmap legs closed. Instantané pris le 2026-12-14T04:57:46Z. Feuille de route arrêtée au 2026-11-26 ; elle avait 17.7 jours au moment de cette mesure. Vérifications exécutées le 2026-12-14. <span class="sv-stale">ce n'est pas une mesure du jour — la page le dit au lieu de le masquer</span></p>
+      <p class="sv-note" id="sv-status-note">120 des 165 legs de la feuille de route sont fermés. Instantané pris le 2026-12-14T08:49:15Z. Feuille de route arrêtée au 2026-11-26 ; elle avait 17.8 jours au moment de cette mesure. Vérifications exécutées le 2026-12-14. <span class="sv-stale">ce n'est pas une mesure du jour — la page le dit au lieu de le masquer</span></p>
     </div>
   </section>
 
@@ -411,7 +411,12 @@
     var genDate = s.generated ? new Date(s.generated) : null;
     var staleDays = genDate ? Math.floor((Date.now() - genDate.getTime()) / 86400000) : null;
     var parts = [];
-    if (s.headline) parts.push(s.headline);
+    // the sentence is composed from the counts in this page's language: measured
+    // 2026-12-14 (site-0357) the French page printed status.json's English headline
+    // "120 of 165 roadmap legs closed." both baked and after this refresh.
+    if (s.legs_done != null && s.legs_total != null) parts.push(s.legs_done + ' des ' + s.legs_total + ' legs de la feuille de route sont fermés.');
+    else if (s.headline_fr) parts.push(s.headline_fr);
+    else if (s.headline) parts.push(s.headline);
     if (staleDays !== null) parts.push('Instantané pris il y a ' + staleDays + ' jour' + (staleDays === 1 ? '' : 's') + '.');
     if (s.roadmap_updated) parts.push('Feuille de route arrêtée au ' + String(s.roadmap_updated).slice(0, 10) + (s.roadmap_age_days != null ? ' (il y a ' + s.roadmap_age_days + ' jours)' : '') + '.');
     if (s.checks_at) parts.push('Vérifications exécutées le ' + String(s.checks_at).slice(0, 10) + '.');

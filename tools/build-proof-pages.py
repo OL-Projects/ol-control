@@ -607,6 +607,28 @@ JS = r"""
     // a mismatch is a defect on our side: it must never look like a green page
     if (s.mismatch) { lede.textContent += ' — ' + s.mismatch + ' ' + T.mismatch + '.'; }
   }).catch(function (e) { fail(e.message || String(e)); });
+
+  // Theme toggle: this page is composed from status.html's shell and carries its own
+  // script. Measured 2026-12-14 (site-0357): the toggle was only wired inside the
+  // status widget script that build() failed to drop, so on these two pages the
+  // button did nothing. The wiring belongs to this page's script.
+  var btns = d.querySelectorAll('.theme-toggle');
+  function paint() {
+    var dark = d.documentElement.dataset.theme === 'dark';
+    btns.forEach(function (b) {
+      b.setAttribute('aria-pressed', dark ? 'true' : 'false');
+      b.setAttribute('aria-label', dark ? b.dataset.labelLight : b.dataset.labelDark);
+    });
+  }
+  btns.forEach(function (b) {
+    b.addEventListener('click', function () {
+      var next = d.documentElement.dataset.theme === 'dark' ? 'light' : 'dark';
+      d.documentElement.dataset.theme = next;
+      try { localStorage.setItem('ol-theme', next); } catch (e) {}
+      paint();
+    });
+  });
+  paint();
 })();
 """
 
@@ -726,8 +748,20 @@ def build(page: dict) -> str:
     # the copied shell still points aria-current at status.html: on this page the
     # current page is the proof page, so drop it and let the footer wiring set it
     tail = tail.replace(' aria-current="page"', '')
-    # drop the receipt-widget script status.html carries: this page has its own
-    tail = re.sub(r"<script>\n\(function \(\) \{\n  var d = document;.*?</script>\s*$", "", tail, flags=re.S)
+    # drop the receipt-widget script status.html carries: this page has its own.
+    # Measured 2026-12-14 (site-0357): the previous pattern ended in `</script>\s*$`,
+    # anchored at the very end of the tail -- but the tail ends with `</body></html>`,
+    # so it could never match. Both proof pages therefore shipped a verbatim copy of
+    # the status page's widget script, whose 10 element ids do not exist on these
+    # pages: it threw "Uncaught TypeError: ... null (reading 'addEventListener')" at
+    # load, and that throw aborted the theme-toggle wiring that followed it, so the
+    # theme button on /preuves.html and /en/proof.html did nothing. The tail is now
+    # cut at the script's own opening line, and the build refuses if it is not found
+    # or if the result still carries a second </body>.
+    widget = re.search(r"<script>\n\(function \(\) \{\n  var d = document;", tail)
+    if not widget:
+        raise SystemExit("status widget script not found in the template tail of %s" % page["out"].name)
+    tail = tail[:widget.start()]
     js = "<script>" + JS + "</script>\n"
     doc = head + "</head>\n<body>\n" + src[src.index("<body>") + len("<body>"):body_start].strip("\n") \
         + "\n" + "<main id=\"main\">" + body + "\n</main>\n" + tail.rstrip() + "\n" + js + "</body>\n</html>\n"
@@ -743,6 +777,12 @@ def build(page: dict) -> str:
     # structured data: reuse the site's own generator so the graph is built from
     # this page's head, exactly as every other page's is -- no second source of truth
     doc = add_jsonld(doc)
+    # one document has one body. Measured 2026-12-14: the un-dropped widget script
+    # left the template's own </body></html> inside the tail, and the build appended
+    # a second pair -- both proof pages served two closes of <html>.
+    if doc.count("</body>") != 1 or doc.count("</html>") != 1:
+        raise SystemExit("built %s carries %d </body> and %d </html>"
+                         % (page["out"].name, doc.count("</body>"), doc.count("</html>")))
     return doc
 
 

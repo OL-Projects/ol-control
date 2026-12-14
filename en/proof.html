@@ -348,109 +348,6 @@
     </div>
   </div>
 </footer>
-
-<script>
-(function () {
-  var d = document;
-  function hex(buf) { var b = new Uint8Array(buf), s = '', i; for (i = 0; i < b.length; i++) { s += ('0' + b[i].toString(16)).slice(-2); } return s; }
-  function row(path, hash) {
-    var el = d.createElement('div'); el.className = 'sv-row'; el.setAttribute('data-v', 'checking');
-    var b = d.createElement('b'); b.textContent = path;
-    var h = d.createElement('span'); h.className = 'hg'; h.textContent = hash.slice(0, 16) + '…';
-    var v = d.createElement('span'); v.className = 'v'; v.textContent = '…';
-    el.appendChild(b); el.appendChild(h); el.appendChild(v);
-    return { el: el, v: v, h: h };
-  }
-  var runBtn = d.getElementById('sv-run'), body = d.getElementById('sv-body'), sum = d.getElementById('sv-sum');
-  runBtn.addEventListener('click', function () {
-    if (!(window.crypto && window.crypto.subtle)) { sum.textContent = 'This browser will not hash without a secure context.'; return; }
-    runBtn.disabled = true; body.innerHTML = ''; sum.textContent = 'Reading the receipt…';
-    fetch('/proof.json', { cache: 'no-store' }).then(function (r) {
-      if (!r.ok) throw new Error('proof.json answered ' + r.status);
-      return r.json();
-    }).then(function (p) {
-      var files = p.files || [];
-      d.getElementById('sv-build').textContent = String(p.build || '—').slice(0, 12);
-      d.getElementById('sv-gen').textContent = p.generated || '—';
-      d.getElementById('sv-count').textContent = files.length + ' files';
-      if (!files.length) throw new Error('the receipt lists no files');
-      var done = 0, ok = 0, bad = 0;
-      sum.textContent = 'Hashing ' + files.length + ' files in this browser…';
-      files.forEach(function (f) {
-        var r2 = row(f.path, f.sha256);
-        body.appendChild(r2.el);
-        fetch('/' + f.path, { cache: 'no-store' }).then(function (res) {
-          if (!res.ok) throw new Error(res.status);
-          return res.arrayBuffer();
-        }).then(function (ab) {
-          return window.crypto.subtle.digest('SHA-256', ab);
-        }).then(function (dg) {
-          var got = hex(dg);
-          if (got === f.sha256) { ok++; r2.el.setAttribute('data-v', 'verified'); r2.v.textContent = 'verified'; }
-          else { bad++; r2.el.setAttribute('data-v', 'refused'); r2.v.textContent = 'mismatch'; r2.h.textContent = got.slice(0, 16) + '…'; }
-        }).catch(function () {
-          bad++; r2.el.setAttribute('data-v', 'refused'); r2.v.textContent = 'unreadable';
-        }).then(function () {
-          done++;
-          if (done === files.length) {
-            sum.innerHTML = '<b>' + ok + '</b> of ' + files.length + ' files verified · ' + (bad ? '<span class="bad">' + bad + ' mismatched</span>' : '0 mismatched') + ' — recomputed in your browser, not ours.';
-            runBtn.disabled = false;
-          }
-        });
-      });
-    }).catch(function (e) {
-      sum.textContent = 'The receipt could not be read: ' + (e && e.message ? e.message : 'unknown reason') + '. That is a refusal, not a success.';
-      runBtn.disabled = false;
-    });
-  });
-
-  fetch('/status.json', { cache: 'no-store' }).then(function (r) { return r.ok ? r.json() : null; }).then(function (s) {
-    var lede = d.getElementById('sv-status-lede'), grid = d.getElementById('sv-grid'), note = d.getElementById('sv-status-note');
-    if (!s) { lede.textContent = 'status.json is unavailable right now — what is above (the receipt) remains true regardless.'; return; }
-    lede.textContent = 'Last roadmap measurement: ' + (s.generated_date || s.generated || '—') + '.';
-    d.getElementById('sv-legs').textContent = s.legs_total != null ? s.legs_total : '—';
-    d.getElementById('sv-done').textContent = s.legs_done != null ? s.legs_done : '—';
-    d.getElementById('sv-pct').textContent = s.legs_done_pct != null ? s.legs_done_pct : '—';
-    d.getElementById('sv-checks').textContent = s.checks != null ? s.checks : '—';
-    d.getElementById('sv-pass').textContent = s.checks_passing != null ? s.checks_passing : '—';
-    grid.hidden = false;
-    var genDate = s.generated ? new Date(s.generated) : null;
-    var staleDays = genDate ? Math.floor((Date.now() - genDate.getTime()) / 86400000) : null;
-    var parts = [];
-    if (s.headline) parts.push(s.headline);
-    if (staleDays !== null) parts.push('Snapshot taken ' + staleDays + ' day' + (staleDays === 1 ? '' : 's') + ' ago.');
-    if (s.roadmap_updated) parts.push('Roadmap ledger frozen at ' + String(s.roadmap_updated).slice(0, 10) + (s.roadmap_age_days != null ? ' (' + s.roadmap_age_days + ' days ago)' : '') + '.');
-    if (s.checks_at) parts.push('Checks executed ' + String(s.checks_at).slice(0, 10) + '.');
-    var staleLimit = s.max_age_days != null ? s.max_age_days : 7;
-    var ledgerLimit = s.roadmap_soft_age_days != null ? s.roadmap_soft_age_days : 7;
-    var warn = (staleDays !== null && staleDays > staleLimit) || (s.roadmap_age_days != null && s.roadmap_age_days > ledgerLimit);
-    note.innerHTML = parts.join(' ') + (warn ? ' <span class="sv-stale">this is not today\'s measurement — the page says so instead of hiding it</span>' : '');
-    note.hidden = false;
-  }).catch(function () {
-    d.getElementById('sv-status-lede').textContent = 'status.json could not be read — what is above (the receipt) remains true regardless.';
-  });
-
-  var btns = document.querySelectorAll('.theme-toggle');
-  function paint() {
-    var dark = document.documentElement.dataset.theme === 'dark';
-    btns.forEach(function (b) {
-      b.setAttribute('aria-pressed', dark ? 'true' : 'false');
-      b.setAttribute('aria-label', dark ? b.dataset.labelLight : b.dataset.labelDark);
-    });
-  }
-  btns.forEach(function (b) {
-    b.addEventListener('click', function () {
-      var next = document.documentElement.dataset.theme === 'dark' ? 'light' : 'dark';
-      document.documentElement.dataset.theme = next;
-      try { localStorage.setItem('ol-theme', next); } catch (e) {}
-      paint();
-    });
-  });
-  paint();
-})();
-</script>
-</body>
-</html>
 <script>
 (function () {
   var d = document;
@@ -593,6 +490,28 @@
     // a mismatch is a defect on our side: it must never look like a green page
     if (s.mismatch) { lede.textContent += ' — ' + s.mismatch + ' ' + T.mismatch + '.'; }
   }).catch(function (e) { fail(e.message || String(e)); });
+
+  // Theme toggle: this page is composed from status.html's shell and carries its own
+  // script. Measured 2026-12-14 (site-0357): the toggle was only wired inside the
+  // status widget script that build() failed to drop, so on these two pages the
+  // button did nothing. The wiring belongs to this page's script.
+  var btns = d.querySelectorAll('.theme-toggle');
+  function paint() {
+    var dark = d.documentElement.dataset.theme === 'dark';
+    btns.forEach(function (b) {
+      b.setAttribute('aria-pressed', dark ? 'true' : 'false');
+      b.setAttribute('aria-label', dark ? b.dataset.labelLight : b.dataset.labelDark);
+    });
+  }
+  btns.forEach(function (b) {
+    b.addEventListener('click', function () {
+      var next = d.documentElement.dataset.theme === 'dark' ? 'light' : 'dark';
+      d.documentElement.dataset.theme = next;
+      try { localStorage.setItem('ol-theme', next); } catch (e) {}
+      paint();
+    });
+  });
+  paint();
 })();
 </script>
 </body>

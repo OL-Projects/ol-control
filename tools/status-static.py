@@ -54,12 +54,14 @@ SITE = Path(__file__).resolve().parent.parent
 
 PAGES = {
     "fr": ("status.html", {"count": "fichiers", "lede": "Dernière mesure de la feuille de route : ",
+                           "headline": "{done} des {total} legs de la feuille de route sont fermés.",
                            "note_roadmap": "Feuille de route arrêtée au ", "note_roadmap_age": " ; elle avait ",
                            "note_roadmap_age_end": " jours au moment de cette mesure.",
                            "note_checks": "Vérifications exécutées le ",
                            "note_snapshot": "Instantané pris le ",
                            "stale": "ce n'est pas une mesure du jour — la page le dit au lieu de le masquer"}),
     "en": ("en/status.html", {"count": "files", "lede": "Roadmap last measured: ",
+                              "headline": "{done} of {total} roadmap legs closed.",
                               "note_roadmap": "Roadmap last updated ", "note_roadmap_age": "; it was ",
                               "note_roadmap_age_end": " days old when this measurement was taken.",
                               "note_checks": "Checks run ",
@@ -91,6 +93,23 @@ def parse_page(text: str) -> dict:
 
 
 # ---------------------------------------------------------------- what the page must say
+def headline_text(data: dict, lang: str) -> str:
+    """The opening sentence of the provenance note, in the page's own language.
+
+    Measured 2026-12-14 (site-0357): the note's first sentence came from
+    status.json's `headline`, a single English string, so the French page printed
+    "120 of 165 roadmap legs closed." -- and this tool enforced it, because the
+    expected note was built from the same English field on both languages. The
+    sentence is now derived from the counts in the language of the page; the
+    counts are the same two slots the page already prints.
+    """
+    w = PAGES[lang][1]
+    done, total = data.get("legs_done"), data.get("legs_total")
+    if done is None or total is None:
+        return str(data.get("headline") or "")
+    return w["headline"].format(done=done, total=total)
+
+
 def expected(data: dict, proof: dict, lang: str) -> dict:
     w = PAGES[lang][1]
     build = str(data.get("build") or "")
@@ -105,7 +124,7 @@ def expected(data: dict, proof: dict, lang: str) -> dict:
         "sv-pass": str(data.get("checks_passing")),
         "_lede": w["lede"] + str(data.get("generated_date") or "") + ".",
         "_note_parts": [
-            str(data.get("headline") or ""),
+            headline_text(data, lang),
             w["note_snapshot"] + str(data.get("generated") or "") + ".",
             w["note_roadmap"] + str(data.get("roadmap_updated") or "")[:10] + w["note_roadmap_age"]
             + str(data.get("roadmap_age_days")) + w["note_roadmap_age_end"],
@@ -144,6 +163,17 @@ def verify(text: str, data: dict, proof: dict, lang: str) -> list[str]:
         for part in exp["_note_parts"]:
             if part and part not in got["note"]:
                 bad.append("%s: note does not carry %r" % (name, part[:70]))
+        # a note in the wrong language is a defect on a bilingual shell: measured
+        # 2026-12-14 (site-0357) the FR page printed "120 of 165 roadmap legs
+        # closed." and every check passed, because both languages expected the same
+        # English string out of status.json.
+        for other in PAGES:
+            if other == lang:
+                continue
+            foreign = headline_text(data, other)
+            if foreign and foreign != exp["_note_parts"][0] and foreign in got["note"]:
+                bad.append("%s: the note carries the %s sentence %r — language leak"
+                           % (name, other, foreign[:70]))
         if got["note_attr"] and "hidden" in got["note_attr"].split():
             bad.append("%s: sv-status-note is hidden, so its provenance is not read" % name)
     return bad
@@ -302,6 +332,14 @@ def selftest() -> int:
     cases.append(("grid hidden again", verify(regressed, data, {}, "en"), 1))
     lying = baked.replace(">186<", ">240<", 1)
     cases.append(("checks disagree", verify(lying, data, {}, "en"), 1))
+
+    # the FR page must be French: rendered from the same snapshot, it must pass, and
+    # the English sentence in its note must be refused (measured defect 2026-12-14)
+    baked_fr = render(SAMPLE, data, {}, "fr")
+    cases.append(("fr render passes", verify(baked_fr, data, {}, "fr"), 0))
+    en_sentence = "120 of 165 roadmap legs closed."
+    leaked = baked_fr.replace(headline_text(data, "fr"), en_sentence, 1)
+    cases.append(("fr page carries EN sentence", verify(leaked, data, {}, "fr"), 1))
 
     ok = 0
     for name, problems, want_fail in cases:

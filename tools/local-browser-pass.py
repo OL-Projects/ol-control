@@ -70,10 +70,24 @@ WRAPPER = """<!doctype html><html><head><meta charset="utf-8"><title>pass</title
 })();
 </script></body></html>"""
 
+# Measured 2026-12-14 (site-0357): the probe below is appended at the end of <body>,
+# so its listeners attach AFTER the page's own scripts have already run -- an
+# exception thrown during parse (preuves.html: "Uncaught TypeError: Cannot read
+# properties of null (reading 'addEventListener')", line 365) was never pushed into
+# rep.errors and this pass reported `runs=4 fails=0` on a page that throws on load.
+# The collector is therefore injected at the top of <head>, before any page script
+# can run, and the probe reads what it already holds.
+EARLY = r"""
+<script>
+window.__olEarlyErrors = [];
+window.addEventListener('error', function (e) { window.__olEarlyErrors.push(String(e.message)); });
+window.addEventListener('unhandledrejection', function (e) { window.__olEarlyErrors.push('rejection:' + String(e.reason)); });
+</script>"""
+
 PROBE = r"""
 <script>
 (function () {
-  var errs = [];
+  var errs = (window.__olEarlyErrors || []).slice();
   window.addEventListener('error', function (e) { errs.push(String(e.message)); });
   window.addEventListener('unhandledrejection', function (e) { errs.push('rejection:' + String(e.reason)); });
   function meta(sel) { var m = document.querySelector(sel); return m ? m.getAttribute('content') : null; }
@@ -165,6 +179,7 @@ class Handler(SimpleHTTPRequestHandler):
             fs = SITE / (path.lstrip("/") + "index.html")
         if fs.is_file() and fs.suffix == ".html":
             body = fs.read_text(encoding="utf-8")
+            body = re.sub(r"(<head[^>]*>)", lambda m: m.group(1) + EARLY, body, count=1)
             body = body.replace("</body>", PROBE + "</body>", 1)
             data = body.encode("utf-8")
             self.send_response(200)

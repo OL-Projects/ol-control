@@ -1,7 +1,7 @@
 {
  "schema": "ol.control.proof/1",
- "build": "85d54d8df929",
- "generated": "2026-12-14T07:52:50Z",
+ "build": "06d55f59695a",
+ "generated": "2026-12-14T08:59:40Z",
  "algorithm": "sha256",
  "note": "Recomputed in the visitor's browser and in CI. A mismatch is a refusal, not a warning.",
  "files": [
@@ -372,8 +372,8 @@
   },
   {
    "path": "en/proof.html",
-   "sha256": "370fb7bccd145c36812fa70c6f500692fed238a4ac4290982ab353193c1404d7",
-   "bytes": 43009
+   "sha256": "0b072212c4399e30a9f1b11504c8915086726c88385c0a4167ad4875087a605d",
+   "bytes": 37921
   },
   {
    "path": "en/services/a11y-remediate.html",
@@ -497,8 +497,8 @@
   },
   {
    "path": "en/status.html",
-   "sha256": "7d75e5e1560a9f2cc2e27f196233a334c399ee20be72ba614e1d1d01b480f003",
-   "bytes": 23380
+   "sha256": "30097dd43fb49ce9e59663dc49a2131618a96b7d5b405fdc5ff45fc3de941bba",
+   "bytes": 23513
   },
   {
    "path": "guides/donnees-de-prix.html",
@@ -567,8 +567,8 @@
   },
   {
    "path": "preuves.html",
-   "sha256": "50c32d22d9a235b57b0b4241b4142206813418bb6d2538e194c811513e3d55b6",
-   "bytes": 43953
+   "sha256": "9645c51da77a9e8b9e5966a644ec1828dead9fd37d0bd6b73caff56019b2a766",
+   "bytes": 38723
   },
   {
    "path": "privacy.html",
@@ -722,12 +722,12 @@
   },
   {
    "path": "status.html",
-   "sha256": "4251efcd37240692c714e203a2442dbfbd3cb1edcf1779f17c138b50a0aedf11",
-   "bytes": 23732
+   "sha256": "ab997c753f06a32d1f73648dcbc0995bdfe4815deb70c225b11119e3c4a65a25",
+   "bytes": 24207
   },
   {
    "path": "status.json",
-   "sha256": "2e2282a87f2f1267c54376f7c6c0272884e040bca39f19750c42e5d8cb462d02",
+   "sha256": "d72ea75c9cc45864a6fb0a327f169b20e4cf4984b2ef72ec6fadb9c9f3d0c632",
    "bytes": 1696
   },
   {
@@ -782,8 +782,8 @@
   },
   {
    "path": "tools/build-proof-pages.py",
-   "sha256": "470739a511cdfbcbe5b50a072413ff892c52666bd500a87928716ea0d004a4f6",
-   "bytes": 44619
+   "sha256": "2d79230d89568e509a53ad6a64ac20ce25df97c3f6a33228adaec5733a2d0d32",
+   "bytes": 46895
   },
   {
    "path": "tools/build-specimen-diptera.py",
@@ -862,8 +862,8 @@
   },
   {
    "path": "tools/local-browser-pass.py",
-   "sha256": "c9b3a31b6dd7ffa441bf0c52eea9d851dea1223b4a8368badd7aabd300338d64",
-   "bytes": 12976
+   "sha256": "5c3cc9a1d2b0e57566d32987ac27edace7ae670ed15a2b0c6bddafd3bacaba51",
+   "bytes": 13941
   },
   {
    "path": "tools/mailto-gate.py",
@@ -937,8 +937,8 @@
   },
   {
    "path": "tools/status-static.py",
-   "sha256": "9122e68eea508ac4b72d9f4bc9efdaf24b2c91e519ebc5d351a770cdb24ae1d9",
-   "bytes": 16244
+   "sha256": "416de75d3d45739b2d4b2589fa33a5fadc21592aaeda6fd7a9c1826cc0218e8a",
+   "bytes": 18399
   },
   {
    "path": "tools/structured-data-audit.py",

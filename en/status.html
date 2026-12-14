@@ -254,9 +254,9 @@
       <p class="lede">Every file olcontrol.com serves has a SHA-256 fingerprint published in <a href="/proof.json">/proof.json</a>. The button below re-downloads each file and recomputes its fingerprint <em>in this browser</em> — verification does not go back through our server a second time.</p>
       <div class="sv-panel">
         <div class="sv-panel-h">
-          <span>Build <b id="sv-build">08f55ca9fae0</b></span>
-          <span>Generated <b id="sv-gen">2026-12-14T04:57:18Z</b></span>
-          <span><b id="sv-count">192 files</b></span>
+          <span>Build <b id="sv-build">06d55f59695a</b></span>
+          <span>Generated <b id="sv-gen">2026-12-14T08:49:14Z</b></span>
+          <span><b id="sv-count">195 files</b></span>
         </div>
         <div class="sv-list" id="sv-body"></div>
         <div class="sv-foot">
@@ -277,9 +277,9 @@
       <div class="sv-grid" id="sv-grid">
         <div class="sv-cell"><b id="sv-legs">165</b><span>roadmap legs</span></div>
         <div class="sv-cell"><b id="sv-done">120</b><span>closed (<span id="sv-pct">72.7</span>%)</span></div>
-        <div class="sv-cell"><b id="sv-checks">191</b><span><span id="sv-pass">191</span> checks passing</span></div>
+        <div class="sv-cell"><b id="sv-checks">194</b><span><span id="sv-pass">194</span> checks passing</span></div>
       </div>
-      <p class="sv-note" id="sv-status-note">120 of 165 roadmap legs closed. Snapshot taken 2026-12-14T04:57:46Z. Roadmap last updated 2026-11-26; it was 17.7 days old when this measurement was taken. Checks run 2026-12-14. <span class="sv-stale">this is not a measurement of today — the page says so instead of hiding it</span></p>
+      <p class="sv-note" id="sv-status-note">120 of 165 roadmap legs closed. Snapshot taken 2026-12-14T08:49:15Z. Roadmap last updated 2026-11-26; it was 17.8 days old when this measurement was taken. Checks run 2026-12-14. <span class="sv-stale">this is not a measurement of today — the page says so instead of hiding it</span></p>
     </div>
   </section>
 
@@ -411,7 +411,8 @@
     var genDate = s.generated ? new Date(s.generated) : null;
     var staleDays = genDate ? Math.floor((Date.now() - genDate.getTime()) / 86400000) : null;
     var parts = [];
-    if (s.headline) parts.push(s.headline);
+    if (s.legs_done != null && s.legs_total != null) parts.push(s.legs_done + ' of ' + s.legs_total + ' roadmap legs closed.');
+    else if (s.headline) parts.push(s.headline);
     if (staleDays !== null) parts.push('Snapshot taken ' + staleDays + ' day' + (staleDays === 1 ? '' : 's') + ' ago.');
     if (s.roadmap_updated) parts.push('Roadmap ledger frozen at ' + String(s.roadmap_updated).slice(0, 10) + (s.roadmap_age_days != null ? ' (' + s.roadmap_age_days + ' days ago)' : '') + '.');
     if (s.checks_at) parts.push('Checks executed ' + String(s.checks_at).slice(0, 10) + '.');
