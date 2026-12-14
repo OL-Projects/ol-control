@@ -1,7 +1,7 @@
 {
  "schema": "ol.control.proof/1",
  "build": "f010a08ae911",
- "generated": "2026-12-14T07:46:57Z",
+ "generated": "2026-12-14T07:47:10Z",
  "algorithm": "sha256",
  "note": "Recomputed in the visitor's browser and in CI. A mismatch is a refusal, not a warning.",
  "files": [
@@ -486,6 +486,11 @@
    "bytes": 23184
   },
   {
+   "path": "en/specimens/prince-albert-washroom-floor-takeoff.html",
+   "sha256": "a758d77eb648b9de5678e86c74cbc4106b8a42f71d6cc3280d7c491f480b2ac2",
+   "bytes": 28159
+  },
+  {
    "path": "en/start.html",
    "sha256": "e6522f2a9896d585a74a01fa27308711dd8c76c2a7bdfd37bd20c86b3535fb28",
    "bytes": 11381
@@ -696,9 +701,19 @@
    "bytes": 4043
   },
   {
+   "path": "specimens/prince-albert-washroom-floor-takeoff-5p468-26-0291.csv",
+   "sha256": "037a9ada117ce8729f33c365c48d8ff7c60d548c8ac37978ac19de07e3482c16",
+   "bytes": 6518
+  },
+  {
    "path": "specimens/prise-de-quantites-chambly-toiture.html",
    "sha256": "16b03d199e9dcba2089b5873ce20753522f0d125a218cb25c9d9be5c8c0c3b15",
    "bytes": 28544
+  },
+  {
+   "path": "specimens/prise-de-quantites-prince-albert-planchers.html",
+   "sha256": "8db642eafdd356c674085a7e997b93754acbd4ef7e9ccc3bc8016147633107ef",
+   "bytes": 29753
   },
   {
    "path": "start.html",
