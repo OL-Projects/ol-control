@@ -1,7 +1,7 @@
 {
  "schema": "ol.control.proof/1",
- "build": "560b4cb0bb75",
- "generated": "2026-12-14T05:55:01Z",
+ "build": "2c66140f2d16",
+ "generated": "2026-12-14T07:42:39Z",
  "algorithm": "sha256",
  "note": "Recomputed in the visitor's browser and in CI. A mismatch is a refusal, not a warning.",
  "files": [
@@ -677,7 +677,7 @@
   },
   {
    "path": "sitemap.xml",
-   "sha256": "a8cf3d636163ce8c108a5d31f0ee20e6290fdd9580f5928ed6c6979fc5541894",
+   "sha256": "afcb62ac60d5c45857c96f09e870645f85ad36ebcb6c8bf67d47015a8ccc1d1a",
    "bytes": 10509
   },
   {
