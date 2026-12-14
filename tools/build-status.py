@@ -361,7 +361,7 @@ def check() -> int:
         if rc.get("build") and cur.get("build") and rc["build"] != cur["build"]:
             problems.append(
                 f"build {cur['build']} != proof.json build {rc['build']} "
-                f"(run tools/build-status.py, then proof.py, then both --check)"
+                f"(run proof.py, then tools/build-status.py, then proof.py, then both --check)"
             )
 
     # The snapshot is only published if the page PRINTS it. A status.json that agrees with
