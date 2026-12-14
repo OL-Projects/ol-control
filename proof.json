@@ -1,7 +1,7 @@
 {
  "schema": "ol.control.proof/1",
- "build": "469536d95d72",
- "generated": "2026-12-14T16:27:23Z",
+ "build": "bb4b517721e8",
+ "generated": "2026-12-14T18:46:34Z",
  "algorithm": "sha256",
  "note": "Recomputed in the visitor's browser and in CI. A mismatch is a refusal, not a warning.",
  "files": [
@@ -482,8 +482,8 @@
   },
   {
    "path": "en/specimens/halifax-carpet-takeoff-w0100-19174579.html",
-   "sha256": "e094b512944a60e089c05a0488a6da3d161d7ce7eccc5b85e310e81e92540331",
-   "bytes": 28644
+   "sha256": "75a9ffb147540b9d13a9b758c79abe0ef9ba9fe7a3ceca475ce031de0d19f44e",
+   "bytes": 31527
   },
   {
    "path": "en/specimens/package-length-cost.html",
@@ -502,7 +502,7 @@
   },
   {
    "path": "en/status.html",
-   "sha256": "e340f4a48bc5293fcbbd2655bea33bc06d6ae822a5b7778f67c95f3d89ea99d7",
+   "sha256": "4e58fbf88cc7edf26e19bf6035182ecedd1bb4a3aaeb7295d7193e85f64dc770",
    "bytes": 23626
   },
   {
@@ -707,8 +707,8 @@
   },
   {
    "path": "specimens/halifax-carpet-takeoff-w0100-19174579.csv",
-   "sha256": "9c2dfd16f78158776ea4dbde0b07952c75722cca478725108e14a248b2244b3c",
-   "bytes": 3278
+   "sha256": "8bc1bf3609fe29c6cc3afe04fe4c45410e7fa7f0fe7848a61c3ed31bb942dd89",
+   "bytes": 4021
   },
   {
    "path": "specimens/prince-albert-washroom-floor-takeoff-5p468-26-0291.csv",
@@ -722,8 +722,8 @@
   },
   {
    "path": "specimens/prise-de-quantites-halifax-tapis.html",
-   "sha256": "bfc80fb1ecf53310043f320dfe47426dbea6ac69a7d3b790b04ab251122ac3ea",
-   "bytes": 30642
+   "sha256": "34d683031d374719d0135ce7e94460f68e1f869a402212cf36cd9c1be6243a32",
+   "bytes": 33725
   },
   {
    "path": "specimens/prise-de-quantites-prince-albert-planchers.html",
@@ -737,12 +737,12 @@
   },
   {
    "path": "status.html",
-   "sha256": "c7d35c5fac0e3c6a01c47895054954f305045e1361d6246734582ab549124130",
+   "sha256": "21766292063c7a58c763216a2ea2e8c9cf973903794931cde552ec5b5e01ac98",
    "bytes": 24320
   },
   {
    "path": "status.json",
-   "sha256": "d971f11e77522f3de0cfc3196787473818b73d9774c050dbb322cb122e19e264",
+   "sha256": "b797ef0b9adb16f8c6cb2747f34f8084b78eb8f46eb7e5db4bdaf2d2d75e6580",
    "bytes": 1696
   },
   {
