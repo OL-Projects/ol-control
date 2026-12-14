@@ -96,6 +96,10 @@ body.division .lg-sec h2 {
 }
 .lg-body tbody th { font-weight: 600; }
 .lg-num, .lg-time, .lg-amt { text-align: right; font-family: var(--font-mono); font-size: 12px; white-space: nowrap; }
+/* An open line is not a zero: specimen pages mark it with an em dash in .lg-open — a class used since
+   the Chambly specimen (2026-12-12) but defined in no stylesheet, so "—" and a blank cell looked alike.
+   Muted, never hidden. revenue-0349, 2026-12-14. */
+.lg-num.lg-open { color: var(--slate); }
 .lg-tw-flag {
   display: inline-block; font-family: var(--font-mono); font-size: 10px;
   padding: 1px 5px; background: var(--signal); color: var(--signal-ink); border-radius: 3px;

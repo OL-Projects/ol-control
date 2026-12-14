@@ -1,7 +1,7 @@
 {
  "schema": "ol.control.proof/1",
  "build": "85d54d8df929",
- "generated": "2026-12-14T07:48:27Z",
+ "generated": "2026-12-14T07:52:50Z",
  "algorithm": "sha256",
  "note": "Recomputed in the visitor's browser and in CI. A mismatch is a refusal, not a warning.",
  "files": [
@@ -262,8 +262,8 @@
   },
   {
    "path": "assets/v2/division.css",
-   "sha256": "7c96364ea8c8120e95852c09b975e96a2ebd0f1fb6e6c4065991d3135e4cd4a8",
-   "bytes": 7538
+   "sha256": "fa61bb04a994e035fec4d47c4fd524873d9944358903dce7b9108deccd80cb94",
+   "bytes": 7844
   },
   {
    "path": "assets/v2/fonts/instrument-sans-latin.woff2",
