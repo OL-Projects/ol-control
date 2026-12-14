@@ -7,6 +7,7 @@ on:
 
 permissions:
   contents: read
+  actions: read
   pages: write
   id-token: write
 
@@ -371,6 +372,27 @@ jobs:
       - uses: actions/upload-pages-artifact@v3
         with:
           path: .
+      # deploy-pages lists this run's artifacts by name and FAILS if it sees none. The artifact
+      # exists — measured 2026-12-14T14:08Z and 14:12Z: `upload-pages-artifact` succeeded and the
+      # REST API reports the artifact (`total_count: 1`) while deploy-pages printed `Found 0
+      # artifact(s)` one second later. That is a visibility lag, not a missing artifact, and it
+      # failed a green deploy twice (runs 49304944608, 49305708163). Wait until the listing call
+      # answers with the artifact before handing the run to deploy-pages.
+      - name: Wait until the uploaded artifact is listed by the API deploy-pages reads
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          for i in $(seq 1 24); do
+            n=$(gh api "repos/${{ github.repository }}/actions/runs/${{ github.run_id }}/artifacts" \
+                  --jq '[.artifacts[] | select(.name == "github-pages")] | length' 2>/dev/null || echo 0)
+            if [ "${n:-0}" -ge 1 ]; then
+              echo "github-pages artifact visible after ${i} attempt(s)"
+              exit 0
+            fi
+            sleep 5
+          done
+          echo "::error::upload-pages-artifact succeeded but the run's github-pages artifact was never listed by the API"
+          exit 1
       - id: deploy
         uses: actions/deploy-pages@v5
         with:
