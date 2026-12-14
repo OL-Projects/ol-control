@@ -1,7 +1,7 @@
 {
  "schema": "ol.control.proof/1",
- "build": "6f6cfb8e110b",
- "generated": "2026-12-13T04:23:21Z",
+ "build": "4df6ca37ceac",
+ "generated": "2026-12-14T02:57:07Z",
  "algorithm": "sha256",
  "note": "Recomputed in the visitor's browser and in CI. A mismatch is a refusal, not a warning.",
  "files": [
@@ -352,8 +352,8 @@
   },
   {
    "path": "en/index.html",
-   "sha256": "32fe26b7304985a9f900a81e0a2af339c7aebdc16e3d7f373c9ffb843ac1ee07",
-   "bytes": 23701
+   "sha256": "12299aecd83ddde1d4efdd79f61e55d74a3fd39a55ed6ae206af42bc1658a2c3",
+   "bytes": 23710
   },
   {
    "path": "en/leads/index.html",
@@ -362,8 +362,8 @@
   },
   {
    "path": "en/partners/index.html",
-   "sha256": "116ec9648b700fb772ecc999e28a1c135ad3112f3ca6e60b3451804462d1ea9a",
-   "bytes": 22957
+   "sha256": "10ae428d8c3e74e6f6cdd097ba946d500274d87e604eb619e42c2f51b2b19563",
+   "bytes": 22949
   },
   {
    "path": "en/privacy.html",
@@ -557,8 +557,8 @@
   },
   {
    "path": "partners/index.html",
-   "sha256": "c0adfb6403c0eb579ae73977f6878503b6c369f850faa4a961d7b65a275f6cc7",
-   "bytes": 23896
+   "sha256": "0858ff8da830839a4102a0f12a0bad46d8ea99b67813baadd3c08fc9ce423200",
+   "bytes": 23900
   },
   {
    "path": "preuves.html",
@@ -937,8 +937,8 @@
   },
   {
    "path": "tools/wire-offer-catalog.py",
-   "sha256": "d3df25242210275e06709e2bca472268d5162190c8b2b3037966b46f3efd24b0",
-   "bytes": 11906
+   "sha256": "f59c7d61fefd13236132b740f60ea2c678dc6a0db24afc55217a64b4f22552a7",
+   "bytes": 12233
   },
   {
    "path": "tools/wire-og-cards.py",

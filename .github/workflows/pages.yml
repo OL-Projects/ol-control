@@ -73,6 +73,20 @@ jobs:
           python3 tools/structured-data-audit.py --selftest
           python3 tools/structured-data-audit.py --local --no-validator
 
+      # A pointer a JSON-LD node publishes is a URL that must resolve. Measured
+      # 2026-12-13: 11 Offer urls named an anchor that does not exist on the page
+      # they agree with (/partners/ #tarif where the section is "tarifs",
+      # /en/partners/ #pricing where it is "rates", /en/ #prix where it is
+      # "pricing"), so a click on a price in a rich result landed at the top of
+      # the page. Every other gate passed on those bytes: the audit checks that a
+      # price exists and equals the printed one, og-audit reads meta tags, and
+      # proof.py hashes a file. @id is an RDF node identifier and is deliberately
+      # exempt -- only url/item/contentUrl/target are promises.
+      - name: Every JSON-LD pointer must resolve
+        run: |
+          python3 tools/jsonld-link-gate.py --selftest
+          python3 tools/jsonld-link-gate.py
+
       # An hreflang annotation is a promise between two documents, so no per-page
       # gate can see one broken. Measured 2026-12-12 (site-0304) on 69 pages / 68
       # sitemap URLs: the clusters were there (68/69; 404.html carries none and is

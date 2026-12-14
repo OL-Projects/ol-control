@@ -56,7 +56,11 @@ HOME_PAGES = {
         "lang": "en",
         "service_name": "Quantity takeoffs and estimates",
         "catalog_name": "OL rates — takeoffs and estimates",
-        "offer_url": "https://olcontrol.com/en/#prix",
+        # The pricing section on this page is id="pricing"; "#prix" is the FR id.
+        # Measured 2026-12-13: 3 Offers pointed at .../en/#prix, an anchor that
+        # does not exist, so a click landed at the top of the page instead of the
+        # rate table. tools/jsonld-link-gate.py is the check on this value now.
+        "offer_url": "https://olcontrol.com/en/#pricing",
     },
 }
 
