@@ -161,6 +161,52 @@ def check_page(name: str, text: str, pin: dict) -> list[str]:
     return defects
 
 
+def verify_html_payload(payload: dict, pin: dict) -> tuple[list[str], int]:
+    """Judge bytes captured from the served host with the SAME check_page the tree goes through.
+
+    Why this exists: the post-deploy step in pages.yml used to decide with four substrings
+    (`SITE in html`, `"ol:analytics:start" in html`, three attribute strings). Measured on live
+    /en/services/ bytes (evidence/site/site-0350/old-check-blind.py): a Google Analytics tag added
+    beside the pinned one, the tag re-pointed at another collector, the snippet duplicated, and the
+    src swapped for cloud.umami.is/script.js ALL passed that predicate 4/4, while check_page refused
+    all four and passed the healthy page. A deploy judge that is not this function is not a judge.
+    """
+    defects: list[str] = []
+    pages = payload.get("pages") or []
+    if not pages:
+        defects.append("(coverage) captured payload carries no pages")
+    checked = 0
+    for row in pages:
+        url = str(row.get("url") or "?")
+        status = row.get("status")
+        if status != 200:
+            defects.append(f"(live) {url} -> {status}")
+            continue
+        checked += 1
+        name = url.split("olcontrol.com/", 1)[-1] or "index.html"
+        if name.endswith("/"):
+            name += "index.html"
+        defects += [d.replace(name, url, 1) if name in d else d
+                    for d in check_page(name, row.get("html") or "", pin)]
+
+    vend = payload.get("vendor") or {}
+    if vend.get("status") != 200:
+        defects.append(f"(vendor-live) tracker -> {vend.get('status')}")
+    elif vend.get("sha256") != pin["vendor"]["sha256"]:
+        defects.append(f"(vendor-live) served script sha256 {str(vend.get('sha256'))[:12]} != pinned "
+                       f"{pin['vendor']['sha256'][:12]} — the browser runs bytes the receipt does not pin")
+    return defects, checked
+
+
+def run_verify_html(out: dict, path: str) -> int:
+    """--verify-html: a deploy runner fetched the pages (with its own retries) and hands them here."""
+    pin = load_pin()
+    payload = json.loads(Path(path).read_text(encoding="utf-8"))
+    defects, checked = verify_html_payload(payload, pin)
+    out.update(mode="verify-html", payload=path, checked=checked, failing=len(defects), defects=defects)
+    return report(out)
+
+
 def check_privacy(name: str, text: str, pin: dict) -> list[str]:
     spec = pin["privacy_pages"].get(name)
     if not spec:
@@ -396,6 +442,33 @@ def run_selftest(out: dict) -> int:
     ok &= bool(pdef)
     report_rows.append({"case": "privacy page drops the disclosure", "expected": "(privacy)",
                         "defects": pdef, "verdict": "PASS" if pdef else "FAIL"})
+
+    # --verify-html: the deploy judge must refuse the four mutations the old substring check accepted.
+    vend = {"status": 200, "sha256": pin["vendor"]["sha256"]}
+    base = {"pages": [{"url": "https://olcontrol.com/en/services/", "status": 200, "html": good}],
+            "vendor": dict(vend)}
+    vh_cases = [
+        ("verify-html: captured healthy page", base, None),
+        ("verify-html: second tracker in the capture",
+         {**base, "pages": [{**base["pages"][0],
+                             "html": good.replace("<head>", '<head><script src="https://www.googletagmanager.com/gtag/js?id=G-1"></script>')}]},
+         "(ad-tracker)"),
+        ("verify-html: tag re-pointed at another collector",
+         {**base, "pages": [{**base["pages"][0],
+                             "html": good.replace("https://gateway.umami.is", "https://analytics.example.net")}]},
+         "(tag)"),
+        ("verify-html: served script hash differs from the pin",
+         {**base, "vendor": {"status": 200, "sha256": "0" * 64}}, "(vendor-live)"),
+        ("verify-html: a captured page answered 500",
+         {**base, "pages": [{**base["pages"][0], "status": 500}]}, "(live)"),
+    ]
+    for label, payload, must in vh_cases:
+        vdefects, _ = verify_html_payload(payload, pin)
+        passed = (not vdefects) if must is None else any(d.startswith(must) for d in vdefects)
+        ok &= passed
+        report_rows.append({"case": label, "expected": must or "pass", "defects": vdefects,
+                            "verdict": "PASS" if passed else "FAIL"})
+
     out.update(mode="selftest", cases=report_rows, failing=sum(r["verdict"] == "FAIL" for r in report_rows))
     return report(out, ok=ok)
 
@@ -448,12 +521,16 @@ def main() -> int:
     g.add_argument("--live", action="store_true", help="served bytes from olcontrol.com")
     g.add_argument("--browser", action="store_true", help="real browser: cookies/storage/hosts/DNT")
     g.add_argument("--selftest", action="store_true", help="negative controls")
+    g.add_argument("--verify-html", metavar="PAYLOAD",
+                   help="judge bytes a deploy runner captured from the served host (pages.yml)")
     ap.add_argument("--limit", type=int, default=None, help="live: check only the first N URLs")
     ap.add_argument("--out", default=None)
     a = ap.parse_args()
     out: dict = {}
     if a.selftest:
         code = run_selftest(out)
+    elif a.verify_html:
+        code = run_verify_html(out, a.verify_html)
     elif a.live:
         code = run_live(out, a.limit)
     elif a.browser:

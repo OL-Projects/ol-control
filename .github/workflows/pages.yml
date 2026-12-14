@@ -137,8 +137,13 @@ jobs:
       # fetched from a host outside the first-party allowlist, the vendored script's own
       # bytes equal to the upstream release it claims to be, one website-id on the whole
       # surface, and both privacy pages still describing the code as it is.
+      # The gate's own fixtures are part of the gate: the tree can be clean while the judge has
+      # rotted. Every other fatal checker in this workflow runs --selftest first; this one did not
+      # until site-0350, so 8 negative controls existed and nothing ran them at deploy.
       - name: Analytics must stay first-party, cookieless and on every page
-        run: python3 tools/analytics-audit.py --static
+        run: |
+          python3 tools/analytics-audit.py --selftest
+          python3 tools/analytics-audit.py --static
 
       # The three guides are built from measured stats, but the page on disk also
       # carries work another pass owns: the complete OG block and the Organization
@@ -364,15 +369,19 @@ jobs:
       # The rail that tells us whether any of this works can die silently: the tracker 404s, a page
       # loses the snippet, or the collector stops discriminating and 200s everything. None of those
       # show up as a broken page. So every deploy proves the rail from outside, where a visitor is.
+      #
+      # The fetch keeps its retries (a CDN warms for a few seconds after deploy-pages returns), but
+      # the VERDICT belongs to tools/analytics-audit.py --verify-html, which runs the same
+      # check_page the tree goes through. It used to be four substrings here, and measured on live
+      # /en/services/ bytes that predicate passed 4/4 defects — a Google Analytics tag beside the
+      # pinned one, a re-pointed collector, a duplicated snippet, a swapped src (site-0350).
       - name: Verify the analytics rail from outside
         run: |
           python3 - <<'PY'
-          import hashlib, json, re, sys, time, urllib.request, urllib.error, uuid
+          import hashlib, json, os, time, urllib.request
 
           BASE = "https://olcontrol.com"
-          SITE = "abf15bb5-8ba9-4ad2-ba9d-3d8fd84a213e"
           PAGES = ["/", "/en/", "/privacy.html", "/en/privacy.html", "/services/", "/en/services/"]
-          ATTRS = ['data-exclude-search="true"', 'data-exclude-hash="true"', 'data-do-not-track="true"']
 
           def fetch(u, tries=6):
               last = None
@@ -387,22 +396,25 @@ jobs:
                       time.sleep(10)
               raise last
 
-          fails = []
-          proof = json.load(open("proof.json"))
-          want = next((f["sha256"] for f in proof["files"] if f["path"] == "assets/v2/vendor/umami.js"), None)
-          st, js = fetch(BASE + "/assets/v2/vendor/umami.js")
-          got = hashlib.sha256(js).hexdigest()
-          print(f"tracker HTTP {st} sha256 {got[:16]} (receipt {str(want)[:16]})")
-          if st != 200 or got != want:
-              fails.append(f"tracker bytes do not match the receipt ({got[:12]} vs {str(want)[:12]})")
-
+          payload = {"pages": [], "vendor": None}
+          s, rows = fetch(BASE + "/assets/v2/vendor/umami.js")
+          payload["vendor"] = {"status": s, "sha256": hashlib.sha256(rows).hexdigest()}
+          print(f"tracker HTTP {s} sha256 {payload['vendor']['sha256'][:16]}")
           for p in PAGES:
-              s, body = fetch(BASE + p)
-              html = body.decode("utf-8", "replace")
-              lost = [a for a in ATTRS if a not in html]
-              if s != 200 or SITE not in html or "ol:analytics:start" not in html or lost:
-                  fails.append(f"{p}: status {s}, snippet={'ok' if SITE in html else 'MISSING'}, lost {lost}")
-          print(f"snippet + privacy attributes on {len(PAGES)} live pages checked")
+              st, body = fetch(BASE + p)
+              payload["pages"].append({"url": BASE + p, "status": st,
+                                       "html": body.decode("utf-8", "replace")})
+          out = os.path.join(os.environ["RUNNER_TEMP"], "analytics-live.json")
+          with open(out, "w", encoding="utf-8") as fh:
+              json.dump(payload, fh)
+          print(f"captured {len(payload['pages'])} live pages -> {out}")
+          PY
+          python3 tools/analytics-audit.py --verify-html "$RUNNER_TEMP/analytics-live.json"
+
+          python3 - <<'PY'
+          import json, sys, urllib.request, urllib.error, uuid
+
+          SITE = "abf15bb5-8ba9-4ad2-ba9d-3d8fd84a213e"
 
           def post(site):
               req = urllib.request.Request("https://gateway.umami.is/api/send", method="POST",
@@ -421,13 +433,13 @@ jobs:
 
           neg, pos = post(str(uuid.uuid4())), post(SITE)
           print(f"collector: bogus id -> {neg}, real id -> {pos}")
+          fails = []
           if neg not in (400, 403, 404):
               fails.append(f"collector accepted a non-existent website id (HTTP {neg}) - it is no longer a gate")
           if pos != 200:
               fails.append(f"collector refused the real website id (HTTP {pos})")
-
           if fails:
-              print("ANALYTICS RAIL: FAIL")
+              print("COLLECTOR: FAIL")
               for f in fails:
                   print(" -", f)
               sys.exit(1)

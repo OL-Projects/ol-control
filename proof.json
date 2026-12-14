@@ -1,7 +1,7 @@
 {
  "schema": "ol.control.proof/1",
- "build": "08f55ca9fae0",
- "generated": "2026-12-14T04:57:48Z",
+ "build": "560b4cb0bb75",
+ "generated": "2026-12-14T05:55:01Z",
  "algorithm": "sha256",
  "note": "Recomputed in the visitor's browser and in CI. A mismatch is a refusal, not a warning.",
  "files": [
@@ -742,8 +742,8 @@
   },
   {
    "path": "tools/analytics-audit.py",
-   "sha256": "89b1b25880a8880684f88541b77f51a1c3a0d8c26e799739c109392521997320",
-   "bytes": 22424
+   "sha256": "269182019dcb3669b4c2d719e2303b472d5052bf3839337a6e07eed0b332d807",
+   "bytes": 26513
   },
   {
    "path": "tools/analytics-pin.json",
