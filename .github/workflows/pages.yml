@@ -408,6 +408,28 @@ jobs:
       # check_page the tree goes through. It used to be four substrings here, and measured on live
       # /en/services/ bytes that predicate passed 4/4 defects — a Google Analytics tag beside the
       # pinned one, a re-pointed collector, a duplicated snippet, a swapped src (site-0350).
+      # WCAG AA on the division pages and their published sub-pages: axe-core
+      # (pinned, vendored in tools/vendor/, sha256-verified so a swapped file
+      # is refused rather than silently audited) over a real keyboard Tab
+      # traversal at both themes and both the mobile and desktop CSS
+      # viewports. Measured 2026-12-14 (site-0391): the previous harness
+      # capped the traversal at 70 Tab stops and /services/ needs 71 (/en/
+      # needs 73) -- the two pages that hold the only form fields on the
+      # site, so a truncated run printed a clean focus-indicator verdict
+      # without ever reaching the fields. The harness now fails a route it
+      # could not finish instead of reporting it clean.
+      - name: Accessibility audit (WCAG AA) - contrast, focus order, labels
+        run: |
+          sudo apt-get update -qq
+          sudo apt-get install -y -qq google-chrome-stable || sudo apt-get install -y -qq chromium-browser || true
+          pip install --quiet websocket-client
+          python3 tools/a11y-audit.py --selftest
+          python3 tools/a11y-audit.py \
+            --routes / /en/ /services/ /en/services/ /leads/ /en/leads/ \
+                     /data/ /en/data/ /partners/ /en/partners/ \
+            --theme light dark --viewports 390x844 1440x900 --tab-limit 200 \
+            --out /tmp/a11y-live.jsonl --summary /tmp/a11y-live.summary.json
+
       - name: Verify the analytics rail from outside
         run: |
           python3 - <<'PY'

@@ -1,7 +1,7 @@
 {
  "schema": "ol.control.proof/1",
- "build": "bb4b517721e8",
- "generated": "2026-12-14T18:46:34Z",
+ "build": "1ba96acb2d5b",
+ "generated": "2026-12-14T18:57:21Z",
  "algorithm": "sha256",
  "note": "Recomputed in the visitor's browser and in CI. A mismatch is a refusal, not a warning.",
  "files": [
@@ -502,7 +502,7 @@
   },
   {
    "path": "en/status.html",
-   "sha256": "4e58fbf88cc7edf26e19bf6035182ecedd1bb4a3aaeb7295d7193e85f64dc770",
+   "sha256": "9d8930d379627565f13e8ea8eccf01935da23397aecf4856823faa21e3303b62",
    "bytes": 23626
   },
   {
@@ -737,12 +737,12 @@
   },
   {
    "path": "status.html",
-   "sha256": "21766292063c7a58c763216a2ea2e8c9cf973903794931cde552ec5b5e01ac98",
+   "sha256": "e999455b036ea27be9d3490b388a9cd769aa75d09a82e3b4a08a95339835d1e7",
    "bytes": 24320
   },
   {
    "path": "status.json",
-   "sha256": "b797ef0b9adb16f8c6cb2747f34f8084b78eb8f46eb7e5db4bdaf2d2d75e6580",
+   "sha256": "ecc2f26d86b1e30efd93424f78daa9d637900cf92d15c0c776644a699f1b7cf4",
    "bytes": 1696
   },
   {
@@ -757,8 +757,8 @@
   },
   {
    "path": "tools/a11y-audit.py",
-   "sha256": "eb9127ac15c9621c28888e1f7f93135f172466a5e7368875ccd4f2f77472fbf0",
-   "bytes": 17348
+   "sha256": "a85907e4dee228fda51e676bca1f2ea7e834ad2d460d93befefcd59fd3a6b126",
+   "bytes": 20534
   },
   {
    "path": "tools/a11y-focus-pixels.py",
@@ -964,6 +964,11 @@
    "path": "tools/structured-data-audit.py",
    "sha256": "f5b4a14049b808ef99ff5cda4d48552b30ed55cdab23ae5049be48df9fe92a20",
    "bytes": 26379
+  },
+  {
+   "path": "tools/vendor/axe-4.11.4.min.js",
+   "sha256": "fb83a4378d978ecb7d2dae48a3a3778a84c971ac692f3afd45d714fba89c0f0d",
+   "bytes": 564211
   },
   {
    "path": "tools/wire-analytics.py",

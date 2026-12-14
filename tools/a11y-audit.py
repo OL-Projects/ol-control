@@ -37,8 +37,14 @@ except Exception as exc:  # pragma: no cover
     print(f"harness: websocket-client missing: {exc}", file=sys.stderr)
     sys.exit(2)
 
+AXE_SHA256 = "fb83a4378d978ecb7d2dae48a3a3778a84c971ac692f3afd45d714fba89c0f0d"
 AXE_CANDIDATES = [
     os.environ.get("AXE_PATH") or "",
+    # vendored into the repo so CI (no local Mac, no state/tools) can run this
+    # gate; verified identical (same sha256) across cdnjs, unpkg and the local
+    # copy on 2026-12-14, so vendoring introduces no new supply-chain trust.
+    os.path.join(os.path.dirname(os.path.dirname(os.path.abspath(__file__))),
+                "tools", "vendor", "axe-4.11.4.min.js"),
     "/Users/spiro/OL-Virgin/state/tools/axe-4.11.4.min.js",
     "/Users/spiro/Documents/OL Website:/node_modules/axe-core/axe.min.js",
 ]
@@ -46,6 +52,12 @@ CHROME_CANDIDATES = [
     "/Applications/Google Chrome.app/Contents/MacOS/Google Chrome",
     "/Applications/Chromium.app/Contents/MacOS/Chromium",
     "/Applications/Microsoft Edge.app/Contents/MacOS/Microsoft Edge",
+    # the deploy runner is Linux; without these the gate can only ever run here
+    "/usr/bin/google-chrome",
+    "/usr/bin/google-chrome-stable",
+    "/usr/bin/chromium",
+    "/usr/bin/chromium-browser",
+    "/snap/bin/chromium",
 ]
 WCAG_TAGS = ["wcag2a", "wcag2aa", "wcag21a", "wcag21aa", "wcag22aa"]
 SERIOUS = {"serious", "critical"}
@@ -53,9 +65,17 @@ SERIOUS = {"serious", "critical"}
 
 def find_axe():
     for p in AXE_CANDIDATES:
-        if p and os.path.isfile(p):
-            return p
-    raise SystemExit("harness: no axe-core file found (set AXE_PATH)")
+        if not p or not os.path.isfile(p):
+            continue
+        got = hashlib.sha256(open(p, "rb").read()).hexdigest()
+        if got != AXE_SHA256:
+            # refuse a mismatch rather than silently auditing with an
+            # unverified ruleset -- the next candidate may be the pinned one.
+            print(f"harness: {p} sha256={got} != pinned {AXE_SHA256}, skipping",
+                  file=sys.stderr)
+            continue
+        return p
+    raise SystemExit("harness: no axe-core file matched the pinned sha256 (set AXE_PATH)")
 
 
 def find_chrome():
@@ -215,14 +235,19 @@ FOCUS_STEP_JS = r"""
 """
 
 
-def audit_route(cdp, base, route, axe_src, tab_limit=90, theme="light"):
+def audit_route(cdp, base, route, axe_src, tab_limit=90, theme="light",
+                viewport=(1440, 900)):
     target = cdp.send("Target.createTarget", {"url": "about:blank"})["targetId"]
     sess = cdp.send("Target.attachToTarget", {"targetId": target, "flatten": True})["sessionId"]
     try:
         cdp.send("Page.enable", {}, session=sess)
         cdp.send("Runtime.enable", {}, session=sess)
+        # CDP emulation sets the real CSS viewport (a --window-size flag cannot go
+        # below 500 px on this Mac); mobile=True applies the media queries a
+        # 390 px device would get, which is what WCAG 2.2 target-size is judged at.
+        w, h = viewport
         cdp.send("Emulation.setDeviceMetricsOverride",
-                 {"width": 1440, "height": 900, "deviceScaleFactor": 1, "mobile": False},
+                 {"width": w, "height": h, "deviceScaleFactor": 1, "mobile": w <= 500},
                  session=sess)
         cdp.send("Page.navigate", {"url": base + route}, session=sess)
         # wait for load
@@ -264,6 +289,12 @@ def audit_route(cdp, base, route, axe_src, tab_limit=90, theme="light"):
                           + FOCUS_PROBE_JS, "returnByValue": True}, session=sess)["result"]["value"]
         focus_bad, focus_weak = [], []
         visited = 0
+        # An incomplete traversal is not a clean one: if the cap is hit the route
+        # was only partly measured (measured 2026-12-14: /services/ needs 71 Tab
+        # stops and /en/services/ 73, so a 70-stop run printed 0 failures on the
+        # two pages that hold the only form fields — the focus check never
+        # reached them).
+        truncated = True
         for i in range(tab_limit):
             cdp.send("Input.dispatchKeyEvent", {"type": "rawKeyDown", "key": "Tab", "code": "Tab",
                                                 "windowsVirtualKeyCode": 9, "nativeVirtualKeyCode": 9,
@@ -276,6 +307,7 @@ def audit_route(cdp, base, route, axe_src, tab_limit=90, theme="light"):
                                                 "returnByValue": True}, session=sess)["result"]["value"]
             row = json.loads(res)
             if row.get("end"):
+                truncated = False
                 break
             visited += 1
             rec = row["rec"]
@@ -286,6 +318,7 @@ def audit_route(cdp, base, route, axe_src, tab_limit=90, theme="light"):
         return {
             "route": route,
             "theme": theme,
+            "viewport": "%dx%d" % (w, h),
             "theme_measured": json.loads(theme_measured),
             "http_note": "served from local http.server",
             "title": axe_res.get("title", ""),
@@ -297,6 +330,7 @@ def audit_route(cdp, base, route, axe_src, tab_limit=90, theme="light"):
             "serious": [v["id"] for v in axe_res.get("violations", []) if v.get("impact") in SERIOUS],
             "tab_stops": visited,
             "baselines": base_info,
+            "truncated": truncated,
             "no_focus_indicator": focus_bad,
             "weak_focus_indicator": focus_weak,
         }
@@ -313,7 +347,9 @@ def main():
     ap.add_argument("--routes", nargs="*", default=["/"])
     ap.add_argument("--out", default="")
     ap.add_argument("--summary", default="")
-    ap.add_argument("--tab-limit", type=int, default=90)
+    ap.add_argument("--tab-limit", type=int, default=200)
+    ap.add_argument("--viewports", nargs="*", default=["1440x900"],
+                    help="CSS viewports to emulate via CDP, WxH (390x844 and 1440x900)")
     ap.add_argument("--theme", nargs="*", default=["light", "dark"],
                     choices=["light", "dark"],
                     help="themes to force via data-theme before each run")
@@ -333,8 +369,19 @@ def main():
 </body></html>""")
         args.repo = tmpd
         args.routes = ["/broken.html"]
+        # 3 focusable elements on that page (link, input, outline:none button):
+        # a cap of 3 stops one short of the end, which is exactly the condition
+        # that must be reported as truncated instead of read as a clean pass.
+        args.tab_limit = 3
 
     repo = os.path.abspath(args.repo)
+    viewports = []
+    for v in args.viewports:
+        try:
+            w, h = v.lower().split("x")
+            viewports.append((int(w), int(h)))
+        except Exception:
+            ap.error(f"--viewports entry not WxH: {v!r}")
     port = free_port()
     srv = subprocess.Popen([sys.executable, "-m", "http.server", str(port), "--bind", "127.0.0.1"],
                            cwd=repo, stdout=subprocess.DEVNULL, stderr=subprocess.DEVNULL,
@@ -356,8 +403,10 @@ def main():
         axe_sha = hashlib.sha256(axe_src.encode()).hexdigest()
         base = f"http://127.0.0.1:{port}"
         for theme in args.theme:
-            for route in args.routes:
-                rows.append(audit_route(cdp, base, route, axe_src, args.tab_limit, theme))
+            for vp in viewports:
+                for route in args.routes:
+                    rows.append(audit_route(cdp, base, route, axe_src, args.tab_limit,
+                                            theme, vp))
         cdp.close()
     finally:
         chrome.terminate()
@@ -368,12 +417,14 @@ def main():
     nodes_total = sum(r["node_count"] for r in rows)
     focus_bad = sum(len(r["no_focus_indicator"]) for r in rows)
     focus_weak = sum(len(r["weak_focus_indicator"]) for r in rows)
+    truncated_total = sum(1 for r in rows if r.get("truncated"))
     summary = {
         "generated": time.strftime("%Y-%m-%dT%H:%M:%SZ", time.gmtime()),
         "axe": axe_path,
         "axe_sha256": axe_sha,
         "wcag_tags": WCAG_TAGS,
-        "viewport": "1440x900",
+        "viewports": ["%dx%d" % v for v in viewports],
+        "tab_limit": args.tab_limit,
         "themes": args.theme,
         "routes": len(rows),
         "violation_types_total": sum(r["violation_count"] for r in rows),
@@ -381,10 +432,12 @@ def main():
         "routes_with_serious_or_critical": serious_total,
         "elements_without_focus_indicator": focus_bad,
         "elements_with_weak_focus_indicator": focus_weak,
-        "per_route": [{"route": r["route"], "theme": r["theme"],
+        "routes_truncated": truncated_total,
+        "per_route": [{"route": r["route"], "theme": r["theme"], "viewport": r["viewport"],
                        "violations": r["violation_count"],
                        "nodes": r["node_count"], "serious": r["serious"],
                        "tab_stops": r["tab_stops"],
+                       "truncated": r.get("truncated", False),
                        "no_focus_indicator": len(r["no_focus_indicator"]),
                        "weak_focus_indicator": len(r["weak_focus_indicator"])} for r in rows],
         "ids": sorted({v["id"] for r in rows for v in r["violations"]}),
@@ -402,11 +455,16 @@ def main():
         got = set(summary["ids"])
         want = {"color-contrast", "html-has-lang", "image-alt"}
         missing = want - got
-        ok = not missing and focus_bad > 0
+        # A cap that stops the traversal must be reported, not read as clean:
+        # the selftest cap is 3 stops, so the traversal ends at the cap.
+        trunc_seen = truncated_total > 0
+        ok = not missing and focus_bad > 0 and trunc_seen
         print(f"selftest: detected={sorted(got)} missing={sorted(missing)} "
-              f"focus_failures={focus_bad} -> {'PASS' if ok else 'FAIL'}")
+              f"focus_failures={focus_bad} truncated_flagged={trunc_seen} "
+              f"-> {'PASS' if ok else 'FAIL'}")
         sys.exit(0 if ok else 3)
-    bad = serious_total > 0 or focus_bad > 0 or focus_weak > 0
+    bad = (serious_total > 0 or focus_bad > 0 or focus_weak > 0
+           or truncated_total > 0)
     sys.exit(1 if bad else 0)
 
 
