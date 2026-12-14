@@ -1,7 +1,7 @@
 {
  "schema": "ol.control.proof/1",
- "build": "6d9dc4c78158",
- "generated": "2026-12-14T03:51:19Z",
+ "build": "08f55ca9fae0",
+ "generated": "2026-12-14T04:57:48Z",
  "algorithm": "sha256",
  "note": "Recomputed in the visitor's browser and in CI. A mismatch is a refusal, not a warning.",
  "files": [
@@ -492,7 +492,7 @@
   },
   {
    "path": "en/status.html",
-   "sha256": "b83c66857bc51a71b615acdd596e583ac92be7d18ccbd8380c66fe4d6f8d9710",
+   "sha256": "7d75e5e1560a9f2cc2e27f196233a334c399ee20be72ba614e1d1d01b480f003",
    "bytes": 23380
   },
   {
@@ -707,12 +707,12 @@
   },
   {
    "path": "status.html",
-   "sha256": "914bc2d922e19341a1bc771a7eb9785b4000c144d7b4e9f02edf84c540f88671",
+   "sha256": "4251efcd37240692c714e203a2442dbfbd3cb1edcf1779f17c138b50a0aedf11",
    "bytes": 23732
   },
   {
    "path": "status.json",
-   "sha256": "d44de1b25a6548e676d79e7156445a8810a967f0211a46904526b17e692024da",
+   "sha256": "2e2282a87f2f1267c54376f7c6c0272884e040bca39f19750c42e5d8cb462d02",
    "bytes": 1696
   },
   {
