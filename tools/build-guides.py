@@ -246,7 +246,7 @@ def header(lang: str, alt_href: str) -> str:
     nav = "".join(f'<a href="{h}">{t}</a>\n          ' for h, t in NAV[lang])
     if lang == "fr":
         skip, menu, langlabel = "Aller au contenu", "Menu", (
-            '<div class="lang" aria-label="Langue"><b>FR</b><span>/</span>'
+            '<div class="lang" role="group" aria-label="Langue"><b>FR</b><span>/</span>'
             f'<a href="{alt_href}" hreflang="en" lang="en">EN</a></div>')
         toggler = ('data-label-dark="Passer au thème sombre" '
                    'data-label-light="Passer au thème clair" aria-label="Passer au thème sombre"')
@@ -254,7 +254,7 @@ def header(lang: str, alt_href: str) -> str:
         brand_href = "/"
     else:
         skip, menu, langlabel = "Skip to content", "Menu", (
-            '<div class="lang" aria-label="Language">'
+            '<div class="lang" role="group" aria-label="Language">'
             f'<a href="{alt_href}" hreflang="fr" lang="fr">FR</a><span>/</span><b>EN</b></div>')
         toggler = ('data-label-dark="Switch to dark theme" '
                    'data-label-light="Switch to light theme" aria-label="Switch to dark theme"')
