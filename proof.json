@@ -1,7 +1,7 @@
 {
  "schema": "ol.control.proof/1",
- "build": "4df6ca37ceac",
- "generated": "2026-12-14T02:57:07Z",
+ "build": "6d9dc4c78158",
+ "generated": "2026-12-14T03:01:06Z",
  "algorithm": "sha256",
  "note": "Recomputed in the visitor's browser and in CI. A mismatch is a refusal, not a warning.",
  "files": [
@@ -834,6 +834,11 @@
    "path": "tools/hreflang-audit.py",
    "sha256": "0e0e79a1078339ff294200bf5f6a4218f83f894d9c3dcef74a7d6a2ef5858a18",
    "bytes": 19168
+  },
+  {
+   "path": "tools/jsonld-link-gate.py",
+   "sha256": "0a136f6344c61ddcb4cbb5126b9a12277a49e59acedb34db966fc4141d7ed586",
+   "bytes": 10093
   },
   {
    "path": "tools/local-browser-pass.py",
