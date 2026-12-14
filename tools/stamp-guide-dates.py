@@ -57,6 +57,19 @@ GUIDES = [
 DATE_RE = re.compile(r'("date(Published|Modified)":\s*")([0-9]{4}-[0-9]{2}-[0-9]{2})(")')
 PUB_RE = re.compile(r'"datePublished":\s*"([0-9]{4}-[0-9]{2}-[0-9]{2})"')
 MOD_RE = re.compile(r'"dateModified":\s*"([0-9]{4}-[0-9]{2}-[0-9]{2})"')
+# site-0417: the same two dates are also published as Open Graph article:*
+# metas (tools/og-type-gate.py requires them to equal this JSON-LD pair).  They
+# must be normalised and restamped HERE, or a date-only commit would change
+# article:modified_time, which normalize() does not blank, and the stamp would
+# chase itself; and a stamp that moved JSON-LD without the metas would leave
+# og-type-gate failing on the very page this tool just dated.
+ARTDATE_RE = re.compile(
+    r'(<meta\s+property="article:(?:published|modified)_time"\s+content=")'
+    r'([0-9]{4}-[0-9]{2}-[0-9]{2})(")')
+ARTPUB_RE = re.compile(
+    r'<meta\s+property="article:published_time"\s+content="([0-9]{4}-[0-9]{2}-[0-9]{2})"')
+ARTMOD_RE = re.compile(
+    r'<meta\s+property="article:modified_time"\s+content="([0-9]{4}-[0-9]{2}-[0-9]{2})"')
 
 
 # --------------------------------------------------------------------- git
@@ -105,8 +118,13 @@ def head_blob(root: Path, rel: str) -> str | None:
 
 # ------------------------------------------------------------- derivation
 def normalize(text: str) -> str:
-    """Blank the two published dates so a re-stamp is not an edit."""
-    return DATE_RE.sub(lambda m: m.group(1) + "0000-00-00" + m.group(4), text)
+    """Blank the published dates so a re-stamp is not an edit.
+
+    Both representations are blanked: the JSON-LD `"datePublished"` /
+    `"dateModified"` fields and the `article:*_time` metas that mirror them.
+    """
+    text = DATE_RE.sub(lambda m: m.group(1) + "0000-00-00" + m.group(4), text)
+    return ARTDATE_RE.sub(lambda m: m.group(1) + "0000-00-00" + m.group(3), text)
 
 
 def derive(root: Path, rel: str) -> dict | None:
@@ -175,7 +193,12 @@ def _dated_text(text: str, d: dict) -> str:
         if m.group(2) == "Published":
             return m.group(1) + d["published"] + m.group(4)
         return m.group(1) + d["modified"] + m.group(4)
-    return DATE_RE.sub(fix, text)
+    text = DATE_RE.sub(fix, text)
+
+    def fix_art(m: re.Match) -> str:
+        key = "published" if "published_time" in m.group(0) else "modified"
+        return m.group(1) + d[key] + m.group(3)
+    return ARTDATE_RE.sub(fix_art, text)
 
 
 def check_text(root: Path, rel: str, text: str, d: dict | None = None,
@@ -202,6 +225,13 @@ def check_text(root: Path, rel: str, text: str, d: dict | None = None,
             fails.append(f"[dateModified] {rel}: {got} is in the future")
         elif got != d["modified"]:
             fails.append(f"[dateModified] {rel}: published {got}, last content change {d['modified']}")
+    # The Open Graph mirrors of the same pair, when the page prints them.
+    ap = ARTPUB_RE.search(text)
+    if ap and mp and ap.group(1) != mp.group(1):
+        fails.append(f"[article:published_time] {rel}: {ap.group(1)}, datePublished {mp.group(1)}")
+    am = ARTMOD_RE.search(text)
+    if am and mm and am.group(1) != mm.group(1):
+        fails.append(f"[article:modified_time] {rel}: {am.group(1)}, dateModified {mm.group(1)}")
     return fails
 
 
@@ -357,6 +387,36 @@ def selftest() -> int:
         report("stamping is idempotent across its own commit",
                changed == 0 and (root / rel).read_text("utf-8") == before,
                f"changed={changed}")
+
+    # 3b. the Open Graph article:* mirrors carry the same pair (site-0417): a
+    #     date-only commit that moves JSON-LD AND the metas is still not a
+    #     content edit, the stamp moves both, and a disagreeing mirror is refused.
+    page_am = PAGE + ('<meta property="article:published_time" content="__PUB__">\n'
+                      '<meta property="article:modified_time" content="__MOD__">\n')
+
+    def _page_am(i: int, pub: str = "2026-12-10", mod: str = "2026-12-10") -> str:
+        return page_am.replace("__PUB__", pub).replace("__MOD__", mod).replace("__I__", str(i))
+
+    with tempfile.TemporaryDirectory() as td:
+        root = Path(td)
+        _repo(root)
+        _git(root, rel, _page_am(1), "2026-12-10T12:00:00-05:00", "one")
+        _git(root, rel, _page_am(2), "2026-12-13T09:00:00-05:00", "content")
+        _git(root, rel, _page_am(2, mod="2026-12-13"), "2026-12-14T09:00:00-05:00", "stamp")
+        d = derive(root, rel)
+        report("article:* date-only commit is not a content edit",
+               d == {"published": "2026-12-10", "modified": "2026-12-13"}, str(d))
+        stamped = _dated_text(_page_am(2, mod="2026-12-10"),
+                              {"published": "2026-12-10", "modified": "2026-12-13"})
+        report("article:* mirrors follow the stamp",
+               'article:modified_time" content="2026-12-13"' in stamped
+               and '"dateModified": "2026-12-13"' in stamped, stamped[:120])
+        bad_mirror = _page_am(2, mod="2026-12-13").replace(
+            'article:modified_time" content="2026-12-13"',
+            'article:modified_time" content="2026-12-10"')
+        f = check_text(root, rel, bad_mirror, d=d, today=date(2026, 12, 31))
+        report("a mismatched article:modified_time mirror is refused",
+               any("article:modified_time" in x for x in f), "; ".join(f))
 
     # 4. absences and the future are refused
     with tempfile.TemporaryDirectory() as td:

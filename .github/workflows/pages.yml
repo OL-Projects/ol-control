@@ -47,6 +47,19 @@ jobs:
       - name: Social cards must be complete and match their division
         run: python3 tools/og-audit.py
 
+      # site-0417: og-audit proves the card is wired; it never compared og:type
+      # with the page's own schema.org type.  Measured 2026-12-14: 36 pages
+      # (28 /services/ sub-pages, both indexes, both start pages) declared
+      # og:type=article with no Article node in JSON-LD, and the 16 real Article
+      # pages carried none of the article:published_time / article:modified_time
+      # / article:section properties their own JSON-LD already states.  This gate
+      # reads both representations of the same fact and refuses a disagreement;
+      # --selftest runs first so its fixtures are exercised at every deploy.
+      - name: The social type and article dates must be the page's own structured data
+        run: |
+          python3 tools/og-type-gate.py --selftest
+          python3 tools/og-type-gate.py
+
       # og-audit proves the card is wired and the declared dimensions are real.
       # It cannot tell you what the card SAYS: those three pixel tests (size, ink
       # ratio, clean 24px frame) all pass on a card whose webfonts failed, because

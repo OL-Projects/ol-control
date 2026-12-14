@@ -483,7 +483,12 @@ def jsonld(page: dict) -> str:
 
 
 def render(page: dict) -> str:
-    og_block = f"""<meta property="og:type" content="article">
+    # site-0417: og:type is the page's schema.org type, not a constant.  Both
+    # guides indexes (CollectionPage) shipped og:type=article because this
+    # template typed `article` for every page of the family; tools/og-type-gate.py
+    # now refuses that disagreement.
+    og_type = "article" if page.get("kind") == "article" else "website"
+    og_block = f"""<meta property="og:type" content="{og_type}">
 <meta property="og:site_name" content="OL">
 <meta property="og:title" content="{page['title']}">
 <meta property="og:description" content="{page['desc']}">

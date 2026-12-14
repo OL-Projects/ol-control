@@ -1,7 +1,7 @@
 {
  "schema": "ol.control.proof/1",
- "build": "35598b68516a",
- "generated": "2026-12-14T19:26:12Z",
+ "build": "177989d82da7",
+ "generated": "2026-12-14T23:36:57Z",
  "algorithm": "sha256",
  "note": "Recomputed in the visitor's browser and in CI. A mismatch is a refusal, not a warning.",
  "files": [
@@ -332,23 +332,23 @@
   },
   {
    "path": "en/guides/estimating.html",
-   "sha256": "506428e3479ecde2efa175078ae0929d83deeb2ada7ee1c5dbe6af00512c65c6",
-   "bytes": 21318
+   "sha256": "13e1378b16fea771739601ff6791b186386549f0cb9c8b3dde9a4ee616f71c77",
+   "bytes": 21496
   },
   {
    "path": "en/guides/index.html",
-   "sha256": "280cf61f97d4bcc5021bda3b9953b80d9260f9a765671f6185e4d089502d3f70",
+   "sha256": "8b4c68f6d2c145a33465b43e1d3aac29733b8f320681b7e15f324f6dbe52adb3",
    "bytes": 13304
   },
   {
    "path": "en/guides/price-data.html",
-   "sha256": "a112f649bbf5575abb48ee897046dc8ae719aef2aea486218153a9f7b0670d2e",
-   "bytes": 23928
+   "sha256": "aadab0887d76a6c80bf942063a074ccfae30fd3ad92d00b0efe9558a2ddcc4f7",
+   "bytes": 24106
   },
   {
    "path": "en/guides/takeoff.html",
-   "sha256": "d4946a5b7bbaab64cb71b21d61abd913a64510bffbc92ffb4ce6173572811643",
-   "bytes": 24791
+   "sha256": "efba444551c4204d3d9c06c88f0c7c740c73e642f8242575b959efc4fd63cde4",
+   "bytes": 24975
   },
   {
    "path": "en/index.html",
@@ -377,37 +377,37 @@
   },
   {
    "path": "en/services/a11y-remediate.html",
-   "sha256": "e56a98c9b4626c60dd22b2821c33075b086c50e040e9041aa93a271f4518529a",
+   "sha256": "daae0a6d7f0245a03b582b79fe4ea0ac4f5e88fd49fa9087794249e6934e73aa",
    "bytes": 18969
   },
   {
    "path": "en/services/a11y-screen.html",
-   "sha256": "d6111dda171beefb072a6e4de597e7abd702664cdd182d2174ee506c3faef5a6",
+   "sha256": "9c77526d17be74d65326f9c0a5399609185b9054f120fbb3a7de2fb64ae87c14",
    "bytes": 42480
   },
   {
    "path": "en/services/agent.html",
-   "sha256": "23412eef0edfaf81064a7f4b9329e298913fb9f08f69e44f71f345c0ea346642",
+   "sha256": "246cccd4a6b2bb7e8a3610b8aaf17d4da4b6bed604909383a8786597bb9f834a",
    "bytes": 17683
   },
   {
    "path": "en/services/carnet.html",
-   "sha256": "b1a0d25725fb9b4198dcceac3d911814bdeda249d5e50ce68fcd0561a29603d2",
+   "sha256": "cec08d5712251d9fb2552bd080cdc5483348cffb88317b541d6745107a2e91e0",
    "bytes": 17969
   },
   {
    "path": "en/services/dental.html",
-   "sha256": "c0a5ae21c63eaed249da81773993a411e8c3f4382a1f74f0dfa72b0062360de3",
+   "sha256": "004679c689c21211cbeae2ede4c1ed4d4cea0341f9e76093a20171d7fe0aca34",
    "bytes": 15789
   },
   {
    "path": "en/services/estimate.html",
-   "sha256": "5a9231fba830eaec0522f26f9ab9116514c4b0dd429ac84e2c13b447fad07e0b",
+   "sha256": "01a368d119e5564c9a14a1d47d8cd5a5352123441deae039e7b3205694b270e1",
    "bytes": 16332
   },
   {
    "path": "en/services/fix-pdf.html",
-   "sha256": "355b8911246326c490b11702673cb450188b5010a191b7dc161e6e62cc7b3bb8",
+   "sha256": "053be897c3b361d87b95bf58f4b69f2d26a3b95e7e4a03ae7c299d775e1396e9",
    "bytes": 16954
   },
   {
@@ -417,113 +417,113 @@
   },
   {
    "path": "en/services/intel.html",
-   "sha256": "dd0d3dfc6395a6e2ba4df78ec0437cecdc1653cf63de3c0a77d04ef372bcaf49",
+   "sha256": "41672083c762880c0beb9c531af3b1b2e0c23c563eba7089e93a59f9625c5d76",
    "bytes": 23596
   },
   {
    "path": "en/services/loi96-website.html",
-   "sha256": "104d7c42f20e86f716fad51bb643672259e1d5d33a614729c4b4b5a3edffc2d3",
+   "sha256": "6d54d64367eae3e68d7d8f207f5bbc25aa210753aebaf859b1a063ca5761d532",
    "bytes": 19976
   },
   {
    "path": "en/services/market-prices.html",
-   "sha256": "8d64f88f5974f8369481d99a096393182608e9951343847a34d59c34244b60a6",
+   "sha256": "7eadeeec5ae2f7c14b8be14cfa38b52b72008c8c1753b86daa9fef9c1201cd90",
    "bytes": 20836
   },
   {
    "path": "en/services/ops-audit.html",
-   "sha256": "7e7eb2e391790050885a40ca175ea2981c03839c4e4fa5bb0ba8a769ca834f98",
+   "sha256": "f46fad970b0c16f30da89a6ea01a3deefc5412cdfb47e0292f4f149a32c24d92",
    "bytes": 18264
   },
   {
    "path": "en/services/pay.html",
-   "sha256": "30955b3ee4adc2f24a3055e73d6c8644a966df678a59ac699d81b7f833b65813",
+   "sha256": "3fa36ea0ed9044991609eb2b635d7e1d846e8fd4f5e141b1b5c14316bf8b6d05",
    "bytes": 19734
   },
   {
    "path": "en/services/privacy.html",
-   "sha256": "23e5e798f8d53a1f23c1ec92e482df5e2dbd8de4d2bfff4bcc1aba94dd450197",
+   "sha256": "a9eac5d585a56427310bc8273d0a0f19e4a6f9bff61f0261b0f704441ca8118f",
    "bytes": 14872
   },
   {
    "path": "en/services/rfi-100032851.html",
-   "sha256": "30e97e0c0d7e2dbc40e846a9443a392fee101daebdecab57d91bc5e1b9904b12",
+   "sha256": "5cc3dfe2a5e60c448c1d065b3c81852f042b3e87bf556351ffa75f89f7af0c97",
    "bytes": 36731
   },
   {
    "path": "en/services/sample.html",
-   "sha256": "7a7a2d78547afff83068dc490e0ed5418cfa1f1bd1b18ef85f6083de8ad96f47",
+   "sha256": "eb835c8634cdc036f6497e7869aa4447f07982aeb0ea5cf9b9f7859dc36707e3",
    "bytes": 28766
   },
   {
    "path": "en/services/tender-watch.html",
-   "sha256": "bd574197ccf5aa1ddfabfb8e855e5650befb90e654e634e3f5d1c9168b22f345",
+   "sha256": "5961a263d78f2cd71ccd77e27c20b9c116b9392c71167f817c67bb777ae9b7ea",
    "bytes": 23837
   },
   {
    "path": "en/specimens/catalogue-name-collisions.html",
-   "sha256": "15d7d1b9395967f5a2a531e0ae12a365f4840d38dae8aa4d76f14217c9262cd3",
-   "bytes": 22458
+   "sha256": "e56f5458d309f25d5a003749bc88246f6caca594611ceda970c7b61cadfe1dae",
+   "bytes": 22636
   },
   {
    "path": "en/specimens/chambly-roof-takeoff.html",
-   "sha256": "17b4663ce667c3fad664d832d293336f15b102c59338d0991968955b23574e47",
-   "bytes": 27195
+   "sha256": "384ab60e856bcf9123d5e1e384d9a5b2ca30502de1daed84d3285fb5779d2c81",
+   "bytes": 27372
   },
   {
    "path": "en/specimens/diptera-collections-takeoff-esc-2627-143.html",
-   "sha256": "c4566fdd1a53a2185aef7e75d1debf00ee817bcebc84dc95b488952f95075e5c",
-   "bytes": 32880
+   "sha256": "79df008191b48f7bed44e6d4fb8f86fa1af677737a8f04ee432d54dd77f71338",
+   "bytes": 33056
   },
   {
    "path": "en/specimens/ev-charger-takeoff-1000273230.html",
-   "sha256": "40b1800681869812545701ec44fb7a01522e6ef0dc99b88350d1b5bf8265d916",
-   "bytes": 22115
+   "sha256": "bc53b361d5b6d6a2d85229a0010032342056060a9ea8c4057ad0106a42fd1c16",
+   "bytes": 22291
   },
   {
    "path": "en/specimens/halifax-carpet-takeoff-w0100-19174579.html",
-   "sha256": "75a9ffb147540b9d13a9b758c79abe0ef9ba9fe7a3ceca475ce031de0d19f44e",
-   "bytes": 31527
+   "sha256": "6c84e38427f40c5360e46ea738b6913c4b5190a208fef3fdf84d7902c6048766",
+   "bytes": 31704
   },
   {
    "path": "en/specimens/package-length-cost.html",
-   "sha256": "de99625dd423053fe1ff940b78c6966b8010a81ee57a41ed4b83aa1959993767",
-   "bytes": 23297
+   "sha256": "572b8d2879719a675be82b315a9e0dab5a81679fb1832dbf95c04fe4204c2387",
+   "bytes": 23475
   },
   {
    "path": "en/specimens/prince-albert-washroom-floor-takeoff.html",
-   "sha256": "6b0e8933aa76a404f01e139df4ff33c7fa5c71c932208ffca476085df576c7ef",
-   "bytes": 28272
+   "sha256": "19863b9bd8423d5c903edfc5dccdc3db5b5dadf8adf90031874cd20e10fb5625",
+   "bytes": 28449
   },
   {
    "path": "en/start.html",
-   "sha256": "8191f812f74776a88eb0b3e8d7d5508095f515be5b9ef0075f145f4f2a49cf23",
+   "sha256": "00b8689e9004127f7f10be777f93a40221352363299cf539818e825c4f6b7f42",
    "bytes": 11494
   },
   {
    "path": "en/status.html",
-   "sha256": "4eee121c6418a0d24d50cb2d5ea1e255ceb452f7885fead71ff8b57cf93ca4d1",
+   "sha256": "c516d8db86cd93402dbb7555c4a68eeb1878fc71c1b569992450289c8ae06cda",
    "bytes": 23626
   },
   {
    "path": "guides/donnees-de-prix.html",
-   "sha256": "3b544885a39783a934550f30dd8b6a35b5b28e85359e8d23a39af7b3d269a8bb",
-   "bytes": 25377
+   "sha256": "56e74663b2af562c01cc403e7d9eedb7bf5fd8890e3e9dd912b9e2b55886e770",
+   "bytes": 25561
   },
   {
    "path": "guides/estimation.html",
-   "sha256": "81d08df809fd62a746021d581bb064db5038267e16886208459e4cc3526ea7f8",
-   "bytes": 22136
+   "sha256": "c2147b75a08eae04310bc60e859f9a4bc42a79703459c84a719cb728c7df75a1",
+   "bytes": 22314
   },
   {
    "path": "guides/index.html",
-   "sha256": "38f33dbc338726c1342afbff2a2b7ade796ef37e63c024271217e737f8859845",
+   "sha256": "e688967303eaf9428f46af74091bf9ab7781289c4d4d58218c0c6e46093e741f",
    "bytes": 13588
   },
   {
    "path": "guides/prise-de-quantites.html",
-   "sha256": "1bb8028d585495ba6d510601697787f2752a6fce1789dfb7951b318829619e1e",
-   "bytes": 25477
+   "sha256": "eb131f53b6e61f566ffe8c9ebf8c0041086777970e0ec84616a00cbe7634d624",
+   "bytes": 25664
   },
   {
    "path": "index.html",
@@ -602,42 +602,42 @@
   },
   {
    "path": "services/a11y-remediate.html",
-   "sha256": "33e63ee59179b84621ad7597e3129f1295eca69316ae89fe306ed223a6a7296a",
+   "sha256": "52c5c308857091abdad1975b766d3dcb0fc99054a991c276c41e11fb6a858be2",
    "bytes": 19568
   },
   {
    "path": "services/a11y-screen.html",
-   "sha256": "e2b8487eddfa0cd67b76de1b779559e91822e8c912f0488e088b8c4d67de75a3",
+   "sha256": "30ff05c075883c320bad684221b7d7e267fcc97c3cadefb366991ca3ede7b4f2",
    "bytes": 43148
   },
   {
    "path": "services/agent.html",
-   "sha256": "28642e27069aaca742a4d482fa756646e79d337994a9d6e94a782882850dcabf",
+   "sha256": "e0288fc248a5a16ec2ba634afdfcaad7e17b012c8bbf3313b2e5e1e259fa023e",
    "bytes": 18516
   },
   {
    "path": "services/carnet.html",
-   "sha256": "1ea4c5672f17664d8075b5d9822fe4310ecec7f75f8e48e0e44fc52e3190a6a2",
+   "sha256": "900ed90e038d44c6aa5599c278d1f30905623ed58f58efabf50a494e28afd7b3",
    "bytes": 18553
   },
   {
    "path": "services/dentaire.html",
-   "sha256": "04e63c9e604a9e3bbbbaae87d035e79aa8a39ef1b2f24a544fc79bd810c82671",
+   "sha256": "a426b380cc541abe0d44280b05a9907c44cc4ec05ed4d93855fce0d1b79c0e5e",
    "bytes": 16316
   },
   {
    "path": "services/estimate.html",
-   "sha256": "9571f6fb02e82b26c2355ce967d469883c97ced6151675218edaa489119425cd",
+   "sha256": "5c789358a934e31291726a085abec28ec8fdec2c2374585ba10de427e98607c4",
    "bytes": 16977
   },
   {
    "path": "services/exemple.html",
-   "sha256": "3da87e41c2727909ba9d195733c538ff4f3fd6e123f06e079e8eb9c1c6f28a56",
+   "sha256": "08add117d7cca61998603c6252f174aad4ef7ab9a853f366e943dda5a03cd63a",
    "bytes": 30151
   },
   {
    "path": "services/fix-pdf.html",
-   "sha256": "ee2a90db6d1d7f56f959f373ceb58be57f913b75d908e7f3b1bb9dc7560d1661",
+   "sha256": "af65065c8bbb186172ca72fe960ab48d1b5316de5bc4b50292f2a1a9e2aef2ef",
    "bytes": 17618
   },
   {
@@ -647,42 +647,42 @@
   },
   {
    "path": "services/intel.html",
-   "sha256": "a1449fe0be138df1582e0b4e29ba0963abe630585a719d214e7afbb7f7c0f466",
+   "sha256": "ad94bea73efce1365b35e5e94ece966a282fc3d2802637ea491b8d13184961a6",
    "bytes": 22610
   },
   {
    "path": "services/loi96-site-web.html",
-   "sha256": "17bed0f4db826437f189a974f183ac19ecfe76283d832d60831863011a28447b",
+   "sha256": "2bf4e93ce31c0c48bdea3720b99da2a5af69ee1abd1e56f0ba81143515fc2e8b",
    "bytes": 21027
   },
   {
    "path": "services/ops-audit.html",
-   "sha256": "b9e9aba6e82010567c6546b767f0eb6b8c9946930a2eaa1e38a9afeb38fcdc8e",
+   "sha256": "2d931c996a2ef28cf90928aeb4bd8dec9817b8121a27a1bc53703e31112c1f76",
    "bytes": 19273
   },
   {
    "path": "services/pay.html",
-   "sha256": "40727b670c9885bd26b8e1af0d9ae74f5fcf111db8c261c87291b2b3b5e43eb5",
+   "sha256": "98e2596c7c8526a6c3a4e97bef9cd8fef53af12e68c526c1f40bd244c3be3506",
    "bytes": 20702
   },
   {
    "path": "services/privacy.html",
-   "sha256": "d2ac1b3115e5913aa5c10bceaea51cc2c9c3839f6c3c3fd4e84fdc4296a5dd87",
+   "sha256": "8178abcf9ba8feb61849c4295812722a985b6b1443805ee2e0db7e05cdea5c27",
    "bytes": 15524
   },
   {
    "path": "services/prix-marche.html",
-   "sha256": "eabc4ed9adf717538b88ce8435a5a0e19a12c3f95127c914b57a214b5a1cde5a",
+   "sha256": "b312e8718a16951d2fe75cf13ab88933c968538cc1d49f54a63f2eeb8854dc03",
    "bytes": 21209
   },
   {
    "path": "services/rfi-100032851.html",
-   "sha256": "eb8c163af8eb8ae8afd70b1b707162d7991375369dec5c3aaca855144856f221",
+   "sha256": "0631935f02cbf916fa4531d66fc57bc9d89fda26d8c3e40464e26184cddf8a69",
    "bytes": 36759
   },
   {
    "path": "services/tender-watch.html",
-   "sha256": "a268867af41affb5d94d5661362a1b7853abf1d73dd5b8e5a9115ae37328ce79",
+   "sha256": "2190936f94d8144772cdbf3cb61e4a19a5348888c03dc829b456806815658829",
    "bytes": 24262
   },
   {
@@ -717,32 +717,32 @@
   },
   {
    "path": "specimens/prise-de-quantites-chambly-toiture.html",
-   "sha256": "edd705fafc4b91ed619c6c3cc179551fb7040b0f58cf14b559d222fb6f05a683",
-   "bytes": 28657
+   "sha256": "be25c6c35768129c357ac0a917f8d856bc0bd1056f8b5926a9ba4a05925024a1",
+   "bytes": 28835
   },
   {
    "path": "specimens/prise-de-quantites-halifax-tapis.html",
-   "sha256": "5a0d6530c5cec9f112593fa86cb45713c88d417e64a6e799ca62f4722f0ad07d",
-   "bytes": 33719
+   "sha256": "8ad50f527fb3eb6e19e0499dd0becc4e005e1cef2f0d6dd1f385b18de3a54990",
+   "bytes": 33897
   },
   {
    "path": "specimens/prise-de-quantites-prince-albert-planchers.html",
-   "sha256": "b3daf273921df4008a4045f52ed7ee20ef2ba1cbb57ee5a1749973dbdc3d5d82",
-   "bytes": 29866
+   "sha256": "2c6dabb7dc3b6eeaf090485ab4934b72ffc040ad57dd4d1a183defc14215be49",
+   "bytes": 30044
   },
   {
    "path": "start.html",
-   "sha256": "251d021c46b4f9fa3a3966ebbd88661ce571cf93660c570918d97f0f42345791",
+   "sha256": "6699a146e75c658c42ff0a872642507f830009a85a9385ea11b05550c9b36647",
    "bytes": 11950
   },
   {
    "path": "status.html",
-   "sha256": "24165096fa1b1d639fd7b28b074921b82f11c4a1abacc1e2abeece1919d81ade",
+   "sha256": "3085838ba2fbfe6bf78018c3e6076f0aa4d74b850bcf776db5aa6f0096d9f12c",
    "bytes": 24320
   },
   {
    "path": "status.json",
-   "sha256": "ef66276433be7f842e00d720549dcedb8f3562afc003063a68e7eb27421cfc8e",
+   "sha256": "be1be2e0e7a3ccbf3213fe7db60094baaec05ea8c647b896c5cdb1cd5eb08e53",
    "bytes": 1696
   },
   {
@@ -792,8 +792,8 @@
   },
   {
    "path": "tools/build-guides.py",
-   "sha256": "b844cbdcc8c245166a6911a2906bc098fe5e62202e0a285b52d833afd40a0562",
-   "bytes": 41310
+   "sha256": "a5f792787017b55f77398c058626dbf5b9e7f12cc8883a34fbf99e82beb5a7bc",
+   "bytes": 41657
   },
   {
    "path": "tools/build-llms.py",
@@ -906,6 +906,11 @@
    "bytes": 18149
   },
   {
+   "path": "tools/og-type-gate.py",
+   "sha256": "697c53e0d7a6aadf951be1ab3b13a2aa8d12629e90e48c2363cd71a3f67cd930",
+   "bytes": 17157
+  },
+  {
    "path": "tools/pay-page-truth.py",
    "sha256": "0b5accfd52fae5d593eafb7813065451e10a7d95713702deaf38d9e165b44c95",
    "bytes": 7418
@@ -952,8 +957,8 @@
   },
   {
    "path": "tools/stamp-guide-dates.py",
-   "sha256": "3e6ba2d5abdfdd8419cc7e3f84890b5f9f62e1cd1c907665fb3959929ece66ed",
-   "bytes": 18677
+   "sha256": "339ac36f11b30e43c772ae3ee7be8eb08b3f5afb1581c575738bab69c211d56d",
+   "bytes": 22214
   },
   {
    "path": "tools/stamp-sitemap.py",
@@ -992,8 +997,8 @@
   },
   {
    "path": "tools/wire-jsonld.py",
-   "sha256": "283f7bdf7318f50b9142519a8daf40f80f47f15e96140f29b11c4b3ed078a349",
-   "bytes": 13981
+   "sha256": "971a74a1746ee7962588eef0d7f9c710e45bfab0920f7e0ed995470e9e58e0fd",
+   "bytes": 14840
   },
   {
    "path": "tools/wire-offer-catalog.py",
