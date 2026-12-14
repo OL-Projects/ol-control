@@ -94,6 +94,11 @@ ARTICLES = {
     # audit's expected-card lookup would have fallen through to BRAND and
     # the page's own spec-diptera-en card would have refused the deploy.
     "en/specimens/diptera-collections-takeoff-esc-2627-143.html": "spec-diptera-en",
+    # revenue-0349: the Prince Albert washroom-floor specimen (5P468-26-0291/A), a
+    # tender published with no drawings. Same shape as the Chambly rows above: it is
+    # an article that carries the takeoff card its guide sibling carries.
+    "en/specimens/prince-albert-washroom-floor-takeoff.html": "guides-takeoff-en",
+    "specimens/prise-de-quantites-prince-albert-planchers.html": "guides-takeoff-fr",
 }
 
 
