@@ -100,7 +100,7 @@ separation is not tidiness. It is what lets one wrong line be fixed without redo
 <p>A plumber measures feet of pipe. He buys rolls. Between the two sits a choice that changes the
 price, and that choice belongs to the takeoff, not to the counter. Same product, same brand, same
 supplier, same day:</p>
-<div class="lg-scroll"><table>
+<div class="lg-scroll" tabindex="0"><table>
 <caption>1/2 in. SUPERPEX, three package lengths, effective prices captured 10 December 2026.</caption>
 <thead><tr><th scope="col">Package</th><th scope="col">Price</th><th scope="col">Price per foot</th></tr></thead>
 <tbody>
@@ -113,7 +113,7 @@ That is not a promotion; it is the supplier's price structure, and it is stable.
 at "140 ft of 1/2 in." has therefore not produced a buyable quantity. It has produced a
 measurement.</p>
 <p>The same measurement, bought three ways:</p>
-<div class="lg-scroll"><table>
+<div class="lg-scroll" tabindex="0"><table>
 <caption>140 ft of 1/2 in. SUPERPEX, three purchase baskets, effective prices of 10 December 2026.</caption>
 <thead><tr><th scope="col">Basket</th><th scope="col">Pieces</th><th scope="col">Cost</th><th scope="col">Feet delivered</th><th scope="col">Premium</th></tr></thead>
 <tbody>
@@ -134,7 +134,7 @@ down.</p>
 <p>A three-fixture bathroom group — WC, lavatory, tub-shower — drain, vent and supply included, in a
 residential building. The quantities are measured; every price is the supplier's effective price for
 the product id named, captured 10 December 2026 at 19:35:42 UTC.</p>
-<div class="lg-scroll"><table>
+<div class="lg-scroll" tabindex="0"><table>
 <caption>Three-fixture bathroom group — materials at effective prices of 10 December 2026, taxes extra.</caption>
 <thead><tr><th scope="col">Product id</th><th scope="col">Item</th><th scope="col">Qty</th><th scope="col">Unit</th><th scope="col">Extended</th></tr></thead>
 <tbody>
@@ -267,7 +267,7 @@ without a date is not a price. It is a memory.</p>
 <h2>The description trap</h2>
 <p>A catalogue is not a clean database. Four elbows from the same maker, all AQUA-DYNAMIC, whose
 descriptions differ only by a hyphen or a comma:</p>
-<div class="lg-scroll"><table>
+<div class="lg-scroll" tabindex="0"><table>
 <caption>Four 90° PEX elbows, same maker, captured 10 December 2026.</caption>
 <thead><tr><th scope="col">Product id</th><th scope="col">Exact description</th><th scope="col">Price</th><th scope="col">In stock</th></tr></thead>
 <tbody>
@@ -292,7 +292,7 @@ line verifiable.</p>
 <h2>A specification has a price</h2>
 <p>"Electric water heater, 40 gallons" is not a complete specification: the warranty is part of it,
 and the warranty costs money. Four configurations, same supplier, same day:</p>
-<div class="lg-scroll"><table>
+<div class="lg-scroll" tabindex="0"><table>
 <caption>Electric water heaters, top entry, 240 V, prices captured 10 December 2026.</caption>
 <thead><tr><th scope="col">Capacity</th><th scope="col">Warranty</th><th scope="col">Price</th></tr></thead>
 <tbody>
@@ -481,7 +481,7 @@ price — it is a dated observation, which is already more than a price with no 
 <p>No contractor bids all {_f(s["n"], "en")} awards. Bonding capacity, insurance limits and payroll set a
 ceiling, and that ceiling cuts this one file into two markets that share neither their count nor their
 dollars. The same amounts, sorted by size:</p>
-<div class="lg-scroll"><table>
+<div class="lg-scroll" tabindex="0"><table>
 <caption>Awarded amounts by band — {_f(s["n"], "en")} contracts, ${_f(s["sum"] / 1e9, "en", 2)}B total,
 published 31 August to 29 November 2026.</caption>
 <thead><tr><th scope="col">Band</th><th scope="col">Contracts</th><th scope="col">Share of contracts</th><th scope="col">Cumulative</th><th scope="col">Share of dollars</th></tr></thead>

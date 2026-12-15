@@ -72,6 +72,10 @@ body.division .lg-sec h2 {
   background: var(--wash); border: 1px solid var(--rule); border-left: 3px solid var(--signal);
   border-radius: var(--radius); padding: 13px 15px; font-size: 13.5px; line-height: 1.55;
   margin: 0 0 14px; max-width: 72ch;
+  /* site-0432: no colour of its own means it inherited whatever the context
+     said. Inside a `.division .num` cell (styles.css:398, colour --signal) it
+     read 4.39:1 on --wash -- WCAG AA needs 4.5:1. Ink = 14.38:1 / 14.03:1. */
+  color: var(--ink);
 }
 .lg-caveat { border-left-color: var(--slate); }
 

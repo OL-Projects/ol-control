@@ -101,11 +101,11 @@ FR_BODY = r"""
       <p class="lede">Trois commandes, aucune ne passe par nous comme intermédiaire. Elles font exactement ce que fait le relevé ci-dessus.</p>
       <div class="pf-code">
         <p class="pf-code-h">1 · Lire le relevé publié</p>
-        <pre><code>curl -s https://olcontrol.com/receipts.json | python3 -m json.tool | head -40</code></pre>
+        <pre tabindex="0"><code>curl -s https://olcontrol.com/receipts.json | python3 -m json.tool | head -40</code></pre>
         <p class="pf-code-h">2 · Interroger la source directement</p>
-        <pre><code>curl -s "https://donnees.montreal.ca/api/3/action/package_show?id=permis-construction" | head -c 400</code></pre>
+        <pre tabindex="0"><code>curl -s "https://donnees.montreal.ca/api/3/action/package_show?id=permis-construction" | head -c 400</code></pre>
         <p class="pf-code-h">3 · Recalculer l'empreinte du fichier brut, sans le télécharger</p>
-        <pre><code>curl -sI "https://www.donneesquebec.ca/recherche/dataset/c7808c42-e401-49f0-8049-df3c809d5982/resource/d4731ee2-b1e5-4a31-bc56-4e13115e74ef/download/permis-de-construction.csv" | grep -i "content-length\|etag"</code></pre>
+        <pre tabindex="0"><code>curl -sI "https://www.donneesquebec.ca/recherche/dataset/c7808c42-e401-49f0-8049-df3c809d5982/resource/d4731ee2-b1e5-4a31-bc56-4e13115e74ef/download/permis-de-construction.csv" | grep -i "content-length\|etag"</code></pre>
       </div>
       <p class="pf-note">Le site lui-même se vérifie de la même façon : chaque fichier servi a une empreinte publiée dans <a href="/proof.json">/proof.json</a>, recalculée dans votre navigateur sur <a href="/status.html">/status.html</a>.</p>
     </div>
@@ -183,11 +183,11 @@ EN_BODY = r"""
       <p class="lede">Three commands; none of them routes through us. They do exactly what the survey above does.</p>
       <div class="pf-code">
         <p class="pf-code-h">1 · Read the published survey</p>
-        <pre><code>curl -s https://olcontrol.com/receipts.json | python3 -m json.tool | head -40</code></pre>
+        <pre tabindex="0"><code>curl -s https://olcontrol.com/receipts.json | python3 -m json.tool | head -40</code></pre>
         <p class="pf-code-h">2 · Ask the source directly</p>
-        <pre><code>curl -s "https://donnees.montreal.ca/api/3/action/package_show?id=permis-construction" | head -c 400</code></pre>
+        <pre tabindex="0"><code>curl -s "https://donnees.montreal.ca/api/3/action/package_show?id=permis-construction" | head -c 400</code></pre>
         <p class="pf-code-h">3 · Re-measure the raw file without downloading it</p>
-        <pre><code>curl -sI "https://www.donneesquebec.ca/recherche/dataset/c7808c42-e401-49f0-8049-df3c809d5982/resource/d4731ee2-b1e5-4a31-bc56-4e13115e74ef/download/permis-de-construction.csv" | grep -i "content-length\|etag"</code></pre>
+        <pre tabindex="0"><code>curl -sI "https://www.donneesquebec.ca/recherche/dataset/c7808c42-e401-49f0-8049-df3c809d5982/resource/d4731ee2-b1e5-4a31-bc56-4e13115e74ef/download/permis-de-construction.csv" | grep -i "content-length\|etag"</code></pre>
       </div>
       <p class="pf-note">The site checks itself the same way: every served file has a fingerprint published in <a href="/proof.json">/proof.json</a>, recomputed in your browser on <a href="/en/status.html">/en/status.html</a>.</p>
     </div>
@@ -237,7 +237,7 @@ CSS = """
   .pf-meta { font: 400 11px/1.6 var(--font-mono); color: var(--slate); word-break: break-all; margin: 0; }
   .pf-meta a { color: inherit; text-decoration: underline; text-underline-offset: 2px; }
   .pf-state { font: 500 10px/1 var(--font-mono); letter-spacing: .08em; text-transform: uppercase; padding: 5px 8px; border: 1px solid currentColor; border-radius: 2px; white-space: nowrap; }
-  .pf-state[data-s="verified"] { color: #2f7d4f; }
+  .pf-state[data-s="verified"] { color: var(--ok); }
   .pf-state[data-s="refused"] { color: var(--signal); }
   .pf-state[data-s="unreachable"] { color: var(--slate); }
   .pf-state[data-s="mismatch"] { color: var(--signal); }

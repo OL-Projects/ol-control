@@ -46,6 +46,11 @@
   /* signal is tuned against --paper; an inverted card flips the surface to
      --ink, so it needs its own token. light card #10161a -> #e0784f = 6.05:1 */
   --signal-on-invert: #e0784f;
+  /* "verified"/"ok" green (site-0432). Measured: the old #2f7d4f passed on
+     --paper-2 light (4.79:1) but read 3.55:1 on --paper-2 dark -- WCAG AA
+     needs 4.5:1 for this 10px mono caption. #2a7448 = 5.04 on --paper,
+     5.41 on --paper-2. */
+  --ok: #2a7448;
 
   --font-sans: "Instrument Sans", -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif;
   --font-mono: "Plex Mono", "SF Mono", Menlo, monospace;
@@ -75,6 +80,8 @@
     --focus: #e0784f;
     /* dark theme inverts to a LIGHT card (#f0ebdd), so the signal must be dark */
     --signal-on-invert: #8f3418;
+    /* 3f9a63 = 5.43 on --paper, 5.13 on --paper-2 (WCAG AA 4.5:1) */
+    --ok: #3f9a63;
   }
 }
 
@@ -85,7 +92,7 @@
   /* rule-strong darkened 2026-12-10 for WCAG 1.4.11 (measured 1.91:1 -> 3.26:1 vs --paper) */
   --signal: #b34422; --signal-ink: #ffffff; --steel: #2f5c78; --wash: #eae4d6;
   --band-bg: #10161a; --band-fg: #f4f1e9; --band-rule: #636d73; --band-muted: #a9b2b8;
-  --focus: #c4512e; --signal-on-invert: #e0784f;
+  --focus: #c4512e; --signal-on-invert: #e0784f; --ok: #2a7448;
 }
 :root[data-theme="dark"] {
   --paper: #0c1115; --paper-2: #11181d; --ink: #f0ebdd; --ink-2: #e2dccd;
@@ -93,7 +100,7 @@
   /* rule-strong lightened 2026-12-10 for WCAG 1.4.11 (measured 2.10:1 -> 3.46:1 vs --paper) */
   --signal: #e0784f; --signal-ink: #10161a; --steel: #79a8c4; --wash: #161f25;
   --band-bg: #1a252d; --band-fg: #f4f1e9; --band-rule: #68757d; --band-muted: #a9b2b8;
-  --focus: #e0784f; --signal-on-invert: #8f3418;
+  --focus: #e0784f; --signal-on-invert: #8f3418; --ok: #3f9a63;
 }
 
 *, *::before, *::after { box-sizing: border-box; }

@@ -109,7 +109,7 @@ def tender_rows(d: dict, lang: str) -> str:
         cap = "L'appel d'offres auquel cette prise de quantités appartient, tel que publié sur CanadaBuys le 10 décembre 2026."
     body = "".join(
         f'<tr><th scope="row">{k}</th><td>{v}</td></tr>' for k, v in rows)
-    return f'<div class="lg-scroll"><table>\n<caption>{cap}</caption>\n<tbody>{body}</tbody></table></div>'
+    return f'<div class="lg-scroll" tabindex="0"><table>\n<caption>{cap}</caption>\n<tbody>{body}</tbody></table></div>'
 
 
 def geometry_block(d: dict, lang: str) -> str:
@@ -117,7 +117,7 @@ def geometry_block(d: dict, lang: str) -> str:
     if lang == "en":
         return f"""<p>The roof plan A101 is drawn at 1:100 and printed with a full dimension chain along the
 roof edge. That chain is the whole measurement:</p>
-<div class="lg-scroll"><table>
+<div class="lg-scroll" tabindex="0"><table>
 <caption>Sheet A101 — length chain along the roof, read from the vector dimension text.</caption>
 <thead><tr><th scope="col">Segment</th><th scope="col">Count</th><th scope="col">mm each</th><th scope="col">Total mm</th></tr></thead>
 <tbody>
@@ -130,7 +130,7 @@ roof edge. That chain is the whole measurement:</p>
 wall versus to the outside of the roof assembly — a real difference, not a drawing error. The roof area
 uses the outside line, <strong>{mm(g['roof_width_m']*1000)} mm</strong>, because that is the surface the
 membrane must cover.</p>
-<div class="lg-scroll"><table>
+<div class="lg-scroll" tabindex="0"><table>
 <caption>Arithmetic, sheet A101.</caption>
 <thead><tr><th scope="col">Quantity</th><th scope="col">Computation</th><th scope="col">Result</th></tr></thead>
 <tbody>
@@ -146,7 +146,7 @@ that quietly used 15 791 mm as the roof width would produce an area roughly twic
 on the page would look wrong.</p>"""
     return f"""<p>Le plan de toiture A101 est dessiné à 1:100 avec une chaîne de cotes complète le long du
 périmètre. Cette chaîne, c'est la mesure :</p>
-<div class="lg-scroll"><table>
+<div class="lg-scroll" tabindex="0"><table>
 <caption>Feuille A101 — chaîne de cotes le long de la toiture, lue dans le texte vectoriel.</caption>
 <thead><tr><th scope="col">Segment</th><th scope="col">Nombre</th><th scope="col">mm chacun</th><th scope="col">Total mm</th></tr></thead>
 <tbody>
@@ -159,7 +159,7 @@ périmètre. Cette chaîne, c'est la mesure :</p>
 extérieure de l'assemblage de toiture — une différence réelle, pas une erreur de dessin. La surface
 utilise la ligne extérieure, <strong>{mm(g['roof_width_m']*1000)} mm</strong>, parce que c'est la surface que
 la membrane doit couvrir.</p>
-<div class="lg-scroll"><table>
+<div class="lg-scroll" tabindex="0"><table>
 <caption>Arithmétique, feuille A101.</caption>
 <thead><tr><th scope="col">Quantité</th><th scope="col">Calcul</th><th scope="col">Résultat</th></tr></thead>
 <tbody>
@@ -197,7 +197,7 @@ def lines_table(d: dict, lang: str) -> str:
                 '<th scope="col">Feuille / devis</th></tr>')
         cap = ("Les 19 lignes. Un « — » est une ligne ouverte, pas un zéro : la feuille ne la porte pas "
                "sous une forme mesurable sans un œil humain sur le dessin.")
-    return (f'<div class="lg-scroll"><table>\n<caption>{cap}</caption>\n<thead>{head}</thead>\n<tbody>\n'
+    return (f'<div class="lg-scroll" tabindex="0"><table>\n<caption>{cap}</caption>\n<thead>{head}</thead>\n<tbody>\n'
             + "\n".join(rows) + "\n</tbody></table></div>")
 
 
@@ -248,7 +248,7 @@ def sources_block(lang: str) -> str:
                "l'empreinte : même empreinte, même jeu de plans.")
         intro = ("Chaque quantité ci-dessus vient de ces trois fichiers. Un chiffre n'est vérifiable que si le "
                  "lecteur peut prouver qu'il tient les mêmes octets que celui qui a mesuré :")
-    return (f'<p>{intro}</p><div class="lg-scroll"><table>\n<caption>{cap}</caption>\n'
+    return (f'<p>{intro}</p><div class="lg-scroll" tabindex="0"><table>\n<caption>{cap}</caption>\n'
             '<thead><tr><th scope="col">Document</th><th scope="col">File</th><th scope="col">sha256</th></tr></thead>\n'
             f'<tbody>{rows}</tbody></table></div>')
 

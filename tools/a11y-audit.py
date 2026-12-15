@@ -341,10 +341,133 @@ def audit_route(cdp, base, route, axe_src, tab_limit=90, theme="light",
             pass
 
 
+def sitemap_routes(repo: str) -> list[str]:
+    """Every URL the sitemap asks a crawler to index, plus /404.html.
+
+    Measured 2026-12-15 (site-0432): the deploy gate named 10 routes by hand
+    while the sitemap carried 72 -- the other 62 were never audited, and 28 of
+    them failed WCAG 2.1.1 at 390 px (scrollable-region-focusable). A route
+    list typed into the workflow is a second inventory of the surface that
+    nobody updates; the sitemap is the published one.
+    """
+    import re
+    sm = os.path.join(repo, "sitemap.xml")
+    txt = open(sm, encoding="utf-8").read()
+    routes = re.findall(r"<loc>https://olcontrol\.com([^<]*)</loc>", txt)
+    if not routes:
+        raise SystemExit("--sitemap: sitemap.xml named no https://olcontrol.com URL")
+    if os.path.isfile(os.path.join(repo, "404.html")) and "/404.html" not in routes:
+        routes.append("/404.html")
+    return routes
+
+
+def run_audit(repo, routes, themes, viewports, tab_limit, axe_path):
+    """Start one http.server + one headless Chrome and audit every route."""
+    port = free_port()
+    srv = subprocess.Popen([sys.executable, "-m", "http.server", str(port), "--bind", "127.0.0.1"],
+                           cwd=repo, stdout=subprocess.DEVNULL, stderr=subprocess.DEVNULL,
+                           env={**os.environ, "PYTHONUNBUFFERED": "1"})
+    prof = tempfile.mkdtemp(prefix="a11y-chrome-")
+    cdp_port = free_port()
+    chrome = subprocess.Popen([
+        find_chrome(), "--headless=new", f"--remote-debugging-port={cdp_port}",
+        f"--user-data-dir={prof}", "--no-first-run", "--no-default-browser-check",
+        "--disable-gpu", "--disable-extensions", "--hide-scrollbars",
+        "--window-size=1440,900", "about:blank",
+    ], stdout=subprocess.DEVNULL, stderr=subprocess.DEVNULL)
+    rows = []
+    try:
+        ver = json.loads(wait_http(f"http://127.0.0.1:{cdp_port}/json/version", what="chrome"))
+        cdp = CDP(ver["webSocketDebuggerUrl"])
+        axe_src = open(axe_path, "r", encoding="utf-8").read()
+        base = f"http://127.0.0.1:{port}"
+        for theme in themes:
+            for vp in viewports:
+                for route in routes:
+                    rows.append(audit_route(cdp, base, route, axe_src, tab_limit,
+                                            theme, vp))
+        cdp.close()
+    finally:
+        chrome.terminate()
+        srv.terminate()
+        shutil.rmtree(prof, ignore_errors=True)
+    return rows
+
+
+def summarize(rows, axe_path, axe_sha, themes, viewports, tab_limit):
+    serious_total = sum(1 for r in rows if r["serious"])
+    nodes_total = sum(r["node_count"] for r in rows)
+    focus_bad = sum(len(r["no_focus_indicator"]) for r in rows)
+    focus_weak = sum(len(r["weak_focus_indicator"]) for r in rows)
+    truncated_total = sum(1 for r in rows if r.get("truncated"))
+    return {
+        "generated": time.strftime("%Y-%m-%dT%H:%M:%SZ", time.gmtime()),
+        "axe": axe_path,
+        "axe_sha256": axe_sha,
+        "wcag_tags": WCAG_TAGS,
+        "viewports": ["%dx%d" % v for v in viewports],
+        "tab_limit": tab_limit,
+        "themes": themes,
+        "routes": len(rows),
+        "violation_types_total": sum(r["violation_count"] for r in rows),
+        "violation_nodes_total": nodes_total,
+        "routes_with_serious_or_critical": serious_total,
+        "elements_without_focus_indicator": focus_bad,
+        "elements_with_weak_focus_indicator": focus_weak,
+        "routes_truncated": truncated_total,
+        "per_route": [{"route": r["route"], "theme": r["theme"], "viewport": r["viewport"],
+                       "violations": r["violation_count"],
+                       "nodes": r["node_count"], "serious": r["serious"],
+                       "tab_stops": r["tab_stops"],
+                       "truncated": r.get("truncated", False),
+                       "no_focus_indicator": len(r["no_focus_indicator"]),
+                       "weak_focus_indicator": len(r["weak_focus_indicator"])} for r in rows],
+        "ids": sorted({v["id"] for r in rows for v in r["violations"]}),
+    }
+
+
+def run_parallel(repo, routes, themes, viewports, tab_limit, jobs, tmpdir):
+    """Split routes over N worker processes, each owning its own Chrome.
+
+    One route at 1440 x 2 themes takes ~9 s in CI; 73 routes x 2 themes x 2
+    viewports sequentially is ~45 minutes. The workers only sleep between key
+    presses, so N processes cost far less than N times one.
+    """
+    chunks = [routes[i::jobs] for i in range(jobs)]
+    procs = []
+    for i, chunk in enumerate(chunks):
+        if not chunk:
+            continue
+        out = os.path.join(tmpdir, f"rows-{i}.jsonl")
+        cmd = [sys.executable, os.path.abspath(__file__), "--repo", repo,
+               "--routes", *chunk, "--theme", *themes,
+               "--viewports", *["%dx%d" % v for v in viewports],
+               "--tab-limit", str(tab_limit), "--out", out,
+               "--summary", os.path.join(tmpdir, f"sum-{i}.json"), "--jobs", "1"]
+        procs.append((subprocess.Popen(cmd, stdout=subprocess.DEVNULL,
+                                       stderr=subprocess.PIPE), out))
+    rows = []
+    for p, out in procs:
+        err = p.communicate()[1]
+        if p.returncode not in (0, 1):
+            print(err.decode("utf-8", "replace")[-2000:], file=sys.stderr)
+            raise SystemExit(f"harness: worker exited {p.returncode}")
+        if os.path.exists(out):
+            with open(out, encoding="utf-8") as fh:
+                for line in fh:
+                    if line.strip():
+                        rows.append(json.loads(line))
+    return rows
+
+
 def main():
     ap = argparse.ArgumentParser()
     ap.add_argument("--repo", default=os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
     ap.add_argument("--routes", nargs="*", default=["/"])
+    ap.add_argument("--sitemap", action="store_true",
+                    help="audit every URL in sitemap.xml (and /404.html if present) instead of --routes")
+    ap.add_argument("--jobs", type=int, default=1,
+                    help="parallel worker processes (each its own http.server + Chrome)")
     ap.add_argument("--out", default="")
     ap.add_argument("--summary", default="")
     ap.add_argument("--tab-limit", type=int, default=200)
@@ -382,66 +505,20 @@ def main():
             viewports.append((int(w), int(h)))
         except Exception:
             ap.error(f"--viewports entry not WxH: {v!r}")
-    port = free_port()
-    srv = subprocess.Popen([sys.executable, "-m", "http.server", str(port), "--bind", "127.0.0.1"],
-                           cwd=repo, stdout=subprocess.DEVNULL, stderr=subprocess.DEVNULL,
-                           env={**os.environ, "PYTHONUNBUFFERED": "1"})
-    prof = tempfile.mkdtemp(prefix="a11y-chrome-")
-    cdp_port = free_port()
-    chrome = subprocess.Popen([
-        find_chrome(), "--headless=new", f"--remote-debugging-port={cdp_port}",
-        f"--user-data-dir={prof}", "--no-first-run", "--no-default-browser-check",
-        "--disable-gpu", "--disable-extensions", "--hide-scrollbars",
-        "--window-size=1440,900", "about:blank",
-    ], stdout=subprocess.DEVNULL, stderr=subprocess.DEVNULL)
-    rows = []
-    try:
-        ver = json.loads(wait_http(f"http://127.0.0.1:{cdp_port}/json/version", what="chrome"))
-        cdp = CDP(ver["webSocketDebuggerUrl"])
-        axe_path = find_axe()
-        axe_src = open(axe_path, "r", encoding="utf-8").read()
-        axe_sha = hashlib.sha256(axe_src.encode()).hexdigest()
-        base = f"http://127.0.0.1:{port}"
-        for theme in args.theme:
-            for vp in viewports:
-                for route in args.routes:
-                    rows.append(audit_route(cdp, base, route, axe_src, args.tab_limit,
-                                            theme, vp))
-        cdp.close()
-    finally:
-        chrome.terminate()
-        srv.terminate()
-        shutil.rmtree(prof, ignore_errors=True)
+    routes = sitemap_routes(repo) if args.sitemap else list(args.routes)
+    axe_path = find_axe()
+    axe_sha = hashlib.sha256(open(axe_path, "rb").read()).hexdigest()
+    if args.jobs > 1 and len(routes) > 1 and not args.selftest:
+        tmpdir = tempfile.mkdtemp(prefix="a11y-jobs-")
+        try:
+            rows = run_parallel(repo, routes, args.theme, viewports,
+                                args.tab_limit, args.jobs, tmpdir)
+        finally:
+            shutil.rmtree(tmpdir, ignore_errors=True)
+    else:
+        rows = run_audit(repo, routes, args.theme, viewports, args.tab_limit, axe_path)
 
-    serious_total = sum(1 for r in rows if r["serious"])
-    nodes_total = sum(r["node_count"] for r in rows)
-    focus_bad = sum(len(r["no_focus_indicator"]) for r in rows)
-    focus_weak = sum(len(r["weak_focus_indicator"]) for r in rows)
-    truncated_total = sum(1 for r in rows if r.get("truncated"))
-    summary = {
-        "generated": time.strftime("%Y-%m-%dT%H:%M:%SZ", time.gmtime()),
-        "axe": axe_path,
-        "axe_sha256": axe_sha,
-        "wcag_tags": WCAG_TAGS,
-        "viewports": ["%dx%d" % v for v in viewports],
-        "tab_limit": args.tab_limit,
-        "themes": args.theme,
-        "routes": len(rows),
-        "violation_types_total": sum(r["violation_count"] for r in rows),
-        "violation_nodes_total": nodes_total,
-        "routes_with_serious_or_critical": serious_total,
-        "elements_without_focus_indicator": focus_bad,
-        "elements_with_weak_focus_indicator": focus_weak,
-        "routes_truncated": truncated_total,
-        "per_route": [{"route": r["route"], "theme": r["theme"], "viewport": r["viewport"],
-                       "violations": r["violation_count"],
-                       "nodes": r["node_count"], "serious": r["serious"],
-                       "tab_stops": r["tab_stops"],
-                       "truncated": r.get("truncated", False),
-                       "no_focus_indicator": len(r["no_focus_indicator"]),
-                       "weak_focus_indicator": len(r["weak_focus_indicator"])} for r in rows],
-        "ids": sorted({v["id"] for r in rows for v in r["violations"]}),
-    }
+    summary = summarize(rows, axe_path, axe_sha, args.theme, viewports, args.tab_limit)
     if args.out:
         with open(args.out, "w", encoding="utf-8") as fh:
             for r in rows:
@@ -450,6 +527,10 @@ def main():
         with open(args.summary, "w", encoding="utf-8") as fh:
             json.dump(summary, fh, indent=2)
     print(json.dumps(summary, indent=2))
+    serious_total = summary["routes_with_serious_or_critical"]
+    focus_bad = summary["elements_without_focus_indicator"]
+    focus_weak = summary["elements_with_weak_focus_indicator"]
+    truncated_total = summary["routes_truncated"]
     if args.selftest:
         # the runner must NAME the defects; passing silently is the failure
         got = set(summary["ids"])

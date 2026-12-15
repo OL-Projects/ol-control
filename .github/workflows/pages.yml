@@ -470,9 +470,14 @@ jobs:
           sudo apt-get install -y -qq google-chrome-stable || sudo apt-get install -y -qq chromium-browser || true
           pip install --quiet websocket-client
           python3 tools/a11y-audit.py --selftest
+          # site-0432: the 10-route list below was a second inventory of the
+          # surface that nobody updated -- the sitemap carries 72+ URLs and 62
+          # of them had never been audited. The sitemap is the published list:
+          # audit every URL it names (plus /404.html) with --sitemap.
+          python3 tools/wire-scroll-tabindex.py --selftest
+          python3 tools/wire-scroll-tabindex.py --check
           python3 tools/a11y-audit.py \
-            --routes / /en/ /services/ /en/services/ /leads/ /en/leads/ \
-                     /data/ /en/data/ /partners/ /en/partners/ \
+            --sitemap --jobs 4 \
             --theme light dark --viewports 390x844 1440x900 --tab-limit 200 \
             --out /tmp/a11y-live.jsonl --summary /tmp/a11y-live.summary.json
 

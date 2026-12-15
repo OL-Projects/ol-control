@@ -109,7 +109,7 @@ travail.</p>
 <p>Un plombier mesure des pieds de tuyau. Il achète des rouleaux. Entre les deux, il y a un choix qui
 change le prix, et ce choix appartient à la prise de quantités, pas au comptoir. Voici le même
 produit, la même marque, le même fournisseur, le même jour :</p>
-<div class="lg-scroll"><table>
+<div class="lg-scroll" tabindex="0"><table>
 <caption>SUPERPEX 1/2 po, trois longueurs d'emballage, prix effectifs du 10 décembre 2026.</caption>
 <thead><tr><th scope="col">Emballage</th><th scope="col">Prix</th><th scope="col">Prix au pied</th></tr></thead>
 <tbody>
@@ -122,7 +122,7 @@ produit, la même marque, le même fournisseur, le même jour :</p>
 Une prise de quantités qui s'arrête à « 140 pi de 1/2 po » n'a donc pas produit une quantité
 achetable. Elle a produit une mesure.</p>
 <p>La même mesure, achetée de trois façons :</p>
-<div class="lg-scroll"><table>
+<div class="lg-scroll" tabindex="0"><table>
 <caption>140 pi de SUPERPEX 1/2 po, trois paniers d'achat, prix effectifs du 10 décembre 2026.</caption>
 <thead><tr><th scope="col">Panier</th><th scope="col">Morceaux</th><th scope="col">Coût</th><th scope="col">Pieds livrés</th><th scope="col">Prime</th></tr></thead>
 <tbody>
@@ -143,7 +143,7 @@ poser. La quantité d'achat est une décision, et une décision se documente.</p
 évacuation, ventilation et alimentation comprises, dans un bâtiment résidentiel. Les quantités sont
 mesurées ; chaque prix est le prix effectif du fournisseur pour l'identifiant de produit nommé,
 relevé le 10 décembre 2026 à 19:35:42 UTC.</p>
-<div class="lg-scroll"><table>
+<div class="lg-scroll" tabindex="0"><table>
 <caption>Groupe sanitaire de trois appareils — matériaux, prix effectifs du 10 décembre 2026, taxes en sus.</caption>
 <thead><tr><th scope="col">Identifiant</th><th scope="col">Désignation</th><th scope="col">Qté</th><th scope="col">Prix unit.</th><th scope="col">Total</th></tr></thead>
 <tbody>
@@ -280,7 +280,7 @@ Un prix sans date n'est pas un prix ; c'est un souvenir.</p>
 <h2>Le piège de la description</h2>
 <p>Un catalogue n'est pas une base de données propre. Quatre raccords du même fabricant, tous
 AQUA-DYNAMIC, dont les désignations ne diffèrent que par un trait d'union ou une virgule :</p>
-<div class="lg-scroll"><table>
+<div class="lg-scroll" tabindex="0"><table>
 <caption>Quatre raccords coude 90° PEX, même fabricant, relevé du 10 décembre 2026.</caption>
 <thead><tr><th scope="col">Identifiant</th><th scope="col">Désignation exacte</th><th scope="col">Prix</th><th scope="col">Inventaire</th></tr></thead>
 <tbody>
@@ -304,7 +304,7 @@ fournisseur avec le bon numéro, ce qui est la définition d'une ligne vérifiab
 <h2>Une spécification a un prix</h2>
 <p>« Chauffe-eau électrique, 40 gallons » n'est pas une spécification complète : la garantie en fait
 partie, et elle coûte. Quatre configurations, même fournisseur, même jour :</p>
-<div class="lg-scroll"><table>
+<div class="lg-scroll" tabindex="0"><table>
 <caption>Chauffe-eau électriques, entrée vers le haut, 240 V, prix relevés le 10 décembre 2026.</caption>
 <thead><tr><th scope="col">Capacité</th><th scope="col">Garantie</th><th scope="col">Prix</th></tr></thead>
 <tbody>
@@ -504,7 +504,7 @@ prix de décembre — c'est une observation datée, ce qui est déjà plus qu'un
 cautionnement, les limites d'assurance et la masse salariale fixent un plafond — et ce plafond coupe le
 même fichier en deux marchés qui ne partagent ni leur nombre ni leurs dollars. Les mêmes montants,
 triés par taille :</p>
-<div class="lg-scroll"><table>
+<div class="lg-scroll" tabindex="0"><table>
 <caption>Montants adjugés par bande — {_f(s["n"], "fr")} contrats, {_f(s["sum"] / 1e9, "fr", 2)}{NB}G$
 au total, publiés du 31 août au 29 novembre 2026.</caption>
 <thead><tr><th scope="col">Bande</th><th scope="col">Contrats</th><th scope="col">Part des contrats</th><th scope="col">Cumulatif</th><th scope="col">Part des dollars</th></tr></thead>

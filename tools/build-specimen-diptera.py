@@ -149,7 +149,7 @@ def fmt_qty(v):
 
 
 def lines_table(d):
-    out = ["<div class=\"scroll\">", "<table>",
+    out = ["<div class=\"scroll\" tabindex=\"0\">", "<table>",
            "<thead><tr><th scope=\"col\">Line</th><th scope=\"col\">Work</th>"
            "<th scope=\"col\">Qty</th><th scope=\"col\">Unit</th><th scope=\"col\">Basis</th>"
            "<th scope=\"col\">Sheet / spec</th><th scope=\"col\">Status</th></tr></thead>", "<tbody>"]
@@ -164,7 +164,7 @@ def lines_table(d):
 
 
 def doors_table(d):
-    rows = ["<div class=\"scroll\"><table><thead><tr><th scope=\"col\">Door</th><th scope=\"col\">Room</th>"
+    rows = ["<div class=\"scroll\" tabindex=\"0\"><table><thead><tr><th scope=\"col\">Door</th><th scope=\"col\">Room</th>"
             "<th scope=\"col\">W (mm)</th><th scope=\"col\">H (mm)</th><th scope=\"col\">Thk</th>"
             "<th scope=\"col\">Material / finish</th><th scope=\"col\">Schedule remark</th></tr></thead><tbody>"]
     for x in d["door_schedule"]:
@@ -178,7 +178,7 @@ def doors_table(d):
 
 def hw_table(d):
     tot = sum(h["qty"] for h in d["hardware_schedule"])
-    rows = ["<div class=\"scroll\"><table><thead><tr><th scope=\"col\">Item (as printed on A101)</th>"
+    rows = ["<div class=\"scroll\" tabindex=\"0\"><table><thead><tr><th scope=\"col\">Item (as printed on A101)</th>"
             "<th scope=\"col\">Qty</th></tr></thead><tbody>"]
     for h in d["hardware_schedule"]:
         rows.append("<tr><th scope='row'>%s</th><td class='num'>%d</td></tr>" % (E(h["item"]), h["qty"]))
@@ -188,7 +188,7 @@ def hw_table(d):
 
 
 def sheets_table(d):
-    rows = ["<div class=\"scroll\"><table><thead><tr><th scope=\"col\">File (as published)</th>"
+    rows = ["<div class=\"scroll\" tabindex=\"0\"><table><thead><tr><th scope=\"col\">File (as published)</th>"
             "<th scope=\"col\">SHA-256</th></tr></thead><tbody>"]
     for k, v in d["sources"].items():
         rows.append("<tr><th scope='row'>%s</th><td><code>%s</code></td></tr>"
@@ -216,7 +216,7 @@ def render(d):
             "named, never guessed.</p>" % (E(t["solicitation"]), E(t["public_notice_closing_field"]),
                                            s["lines"], s["quantified"], s["open"]),
 
-            "<h2>The tender</h2><div class=\"scroll\"><table>",
+            "<h2>The tender</h2><div class=\"scroll\" tabindex=\"0\"><table>",
             "<tr><th scope='row'>Solicitation</th><td>%s</td></tr>" % E(t["solicitation"]),
             "<tr><th scope='row'>Title</th><td>%s</td></tr>" % E(t["title"]),
             "<tr><th scope='row'>Buyer</th><td>%s</td></tr>" % E(t["buyer"]),
@@ -283,13 +283,13 @@ def render(d):
             "exposed-slab take-off, or a Q&A answer. None is filled with an assumption — an "
             "assumption in a takeoff is a number someone will bid on.</p>"
             % (len(open_lines), s["lines"]),
-            "<div class=\"scroll\"><table><thead><tr><th scope=\"col\">Line</th>"
+            "<div class=\"scroll\" tabindex=\"0\"><table><thead><tr><th scope=\"col\">Line</th>"
             "<th scope=\"col\">Why it is open</th></tr></thead><tbody>",
             "\n".join("<tr><th scope='row'>%s</th><td>%s</td></tr>" % (E(ln["id"]), E(ln["basis"]))
                       for ln in open_lines),
             "</tbody></table></div>",
 
-            "<h2>What the drawings print, as numbers</h2><div class=\"scroll\"><table>",
+            "<h2>What the drawings print, as numbers</h2><div class=\"scroll\" tabindex=\"0\"><table>",
             "<tr><th scope='row'>Room 4110 floor area</th><td>%s m&sup2; (printed on A100)</td></tr>"
             % d["geometry"]["room_4110_m2_printed"],
             "<tr><th scope='row'>Dry Lab 4110A floor area</th><td>%s m&sup2; (printed on A100)</td></tr>"

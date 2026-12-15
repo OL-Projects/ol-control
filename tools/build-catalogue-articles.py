@@ -227,7 +227,7 @@ description written by a person filling a template.</p>
 <p>Worst first, by the ratio between the dearest and the cheapest product under the same name.
 Every one of these pairs carries the same brand, and both products are buyable. The widest-collision
 brands in this capture: {brands}.</p>
-<div class="lg-scroll"><table>
+<div class="lg-scroll" tabindex="0"><table>
 <tr><th scope="col">Brand · printed name</th><th scope="col">Product ids, price, stock</th><th scope="col">Spread</th></tr>
 {rows}
 </table></div>
@@ -403,7 +403,7 @@ and the brand has to match too. What is left in the group is package size and no
 <section class="lg-sec">
 <h2>The per-foot spread</h2>
 <p>Widest first. Each row is one product, bought at different lengths on the same day.</p>
-<div class="lg-scroll"><table>
+<div class="lg-scroll" tabindex="0"><table>
 <tr><th scope="col">Brand · product</th><th scope="col">Lengths, price, price per foot</th><th scope="col">Spread</th></tr>
 {rows}
 </table></div>
@@ -425,7 +425,7 @@ pays for whole packages. Those are two different minimisations, and the second o
 invoice respects. Below, the same need is bought three ways: entirely in the smallest package, entirely
 in the largest, and in the cheapest basket the prices allow (unbounded integer search over delivered
 feet, at least the need, rounded up).</p>
-<div class="lg-scroll"><table>
+<div class="lg-scroll" tabindex="0"><table>
 <tr><th scope="col">Product</th><th scope="col">Packages available</th><th scope="col">Premium to buy only the smallest</th><th scope="col">Premium to buy only the largest</th><th scope="col">Cheapest basket</th></tr>
 {brows}
 </table></div>
