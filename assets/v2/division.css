@@ -65,6 +65,14 @@ body.division .lg-sec h2 {
 .lg-body code, .lg-idline {
   font-family: var(--font-mono); font-size: 12.5px; background: var(--wash);
   padding: 1px 5px; border-radius: 3px;
+  /* site-0465: a bare <code> in running prose (a Solana address, a memo
+     example, a cited source URL) has no natural break point, so at 320 CSS
+     px -- WCAG 1.4.10 Reflow -- it forced the whole document wider than the
+     viewport (measured: /services/pay.html scrollWidth 340 > 320,
+     /services/a11y-screen.html 388 > 320). Table-cell code (inside
+     .lg-scroll, which is the recognised two-dimensional-content exemption)
+     is unaffected because it already fits its scrolling container. */
+  overflow-wrap: anywhere;
 }
 .lg-muted, .lg-fine, .lg-sub { font-size: 12.5px; line-height: 1.5; color: var(--slate); }
 .lg-sub { display: block; }

@@ -480,6 +480,15 @@ jobs:
             --sitemap --jobs 4 \
             --theme light dark --viewports 390x844 1440x900 --tab-limit 200 \
             --out /tmp/a11y-live.jsonl --summary /tmp/a11y-live.summary.json
+          # site-0465: WCAG 1.4.10 Reflow at the literal 320 CSS px has NO
+          # axe-core rule at all (grepped the pinned vendor file: zero hits
+          # for "reflow"/"wcag1410") -- 390/1440 above never caught a bare
+          # <code> run (a Solana address, a cited URL) forcing the whole
+          # document wider than 320px on /services/pay.html (sw 340) and
+          # /services/a11y-screen.html (sw 388). This is that rule, run
+          # independently of axe, every sitemap URL, both themes.
+          python3 tools/reflow-gate.py --selftest
+          python3 tools/reflow-gate.py
 
       - name: Verify the analytics rail from outside
         run: |

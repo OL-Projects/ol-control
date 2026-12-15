@@ -1,7 +1,7 @@
 {
  "schema": "ol.control.proof/1",
- "build": "91c1ecf9bb99",
- "generated": "2026-12-15T18:40:21Z",
+ "build": "d8406347edff",
+ "generated": "2026-12-15T21:35:14Z",
  "algorithm": "sha256",
  "note": "Recomputed in the visitor's browser and in CI. A mismatch is a refusal, not a warning.",
  "files": [
@@ -302,8 +302,8 @@
   },
   {
    "path": "assets/v2/division.css",
-   "sha256": "1c2f12559214e6b91b49a9f8f5d05a12b6dd055da063e0de46c5ac24b2ae33d4",
-   "bytes": 8100
+   "sha256": "f78070427242d38f8ab6936afd50e03ee7615e2ce723e9f7d8d78e1423415a95",
+   "bytes": 8635
   },
   {
    "path": "assets/v2/fonts/instrument-sans-latin.woff2",
@@ -547,7 +547,7 @@
   },
   {
    "path": "en/status.html",
-   "sha256": "6c5c91092ada6216b9ee2c7336986969c1de7edebd6b27e5a1f93f814b70194f",
+   "sha256": "f7aa8aa5b9b7767eae9393adcab0bbe33f48b597166ac255df52ed822e03ba53",
    "bytes": 23630
   },
   {
@@ -792,12 +792,12 @@
   },
   {
    "path": "status.html",
-   "sha256": "f8f2361ca2953b0c74d09567d25807e82645040388ddddf80cb156165f8ded34",
+   "sha256": "d895e6cace2fe702d61b4142165ceb4740e445a31506230d8b120534beea0ff5",
    "bytes": 24324
   },
   {
    "path": "status.json",
-   "sha256": "83eab5bef0caea9ac8eb9245877a184f28c23a89a13226ec7ec37fb012c60424",
+   "sha256": "513f20b9da849431946c8fccb19ea249613217e056eea73fe9a39433baef4285",
    "bytes": 1696
   },
   {
@@ -1009,6 +1009,11 @@
    "path": "tools/receipts.py",
    "sha256": "8937b7e61d03f9344e68e9882fdfd1e2da48e69fcc95f720abbd86a0e0757ec3",
    "bytes": 38025
+  },
+  {
+   "path": "tools/reflow-gate.py",
+   "sha256": "1e02926de996df29683b2a579b9b11e4abb160c0bf60124b52e597e6cb9f5ba0",
+   "bytes": 14188
   },
   {
    "path": "tools/specimens/chambly-roof-takeoff.json",
