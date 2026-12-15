@@ -1,7 +1,7 @@
 {
  "schema": "ol.control.proof/1",
- "build": "ae7cf224214a",
- "generated": "2026-12-15T14:26:27Z",
+ "build": "852b45de9e0e",
+ "generated": "2026-12-15T18:28:09Z",
  "algorithm": "sha256",
  "note": "Recomputed in the visitor's browser and in CI. A mismatch is a refusal, not a warning.",
  "files": [
@@ -442,8 +442,8 @@
   },
   {
    "path": "en/services/index.html",
-   "sha256": "920fe1b013604a694343870a5fb97f10c063fce1c446c619913b6123f420d2aa",
-   "bytes": 41269
+   "sha256": "60703ad719b6fdcb35e1ff74986f94c094ffc390437f3b52ac064a3c0431ca5b",
+   "bytes": 41407
   },
   {
    "path": "en/services/intel.html",
@@ -516,6 +516,11 @@
    "bytes": 31761
   },
   {
+   "path": "en/specimens/jasper-cultural-use-area-takeoff-5p468-26-0343.html",
+   "sha256": "6d7c2253921b3b134f91bf833a17ceb6c82d69b650f468f90ec594869258ef60",
+   "bytes": 24311
+  },
+  {
    "path": "en/specimens/package-length-cost.html",
    "sha256": "6f33acb736748e0ea66818e7c0c5db0d622f485ba8f3f662de8c865b195f6fb7",
    "bytes": 23501
@@ -532,7 +537,7 @@
   },
   {
    "path": "en/status.html",
-   "sha256": "3e0780482a78f3b59f8277a100c2be61fb8167b13b76efeb824bd2bd30e3e63e",
+   "sha256": "0bc7373c74655762c385613432bce6595f7777148c0db45cf10625cfc929865e",
    "bytes": 23630
   },
   {
@@ -672,8 +677,8 @@
   },
   {
    "path": "services/index.html",
-   "sha256": "17096c7274fd3b07550ff90b021c8d860baa8244f0c279cee2ce1f2a1f642316",
-   "bytes": 42033
+   "sha256": "bbd35dc06f82867f52bed8fdb9f78ee0541f8574e978d31abebae1391edbb22f",
+   "bytes": 42162
   },
   {
    "path": "services/intel.html",
@@ -717,8 +722,8 @@
   },
   {
    "path": "sitemap.xml",
-   "sha256": "086ff90000c953faabb7a39d2f2907bca293143a0fb916192b1f2f7353c9196c",
-   "bytes": 11250
+   "sha256": "fbfb08843fee33514585b19c3473681395ed015b55b50555b130d30e0bf18f5c",
+   "bytes": 11623
   },
   {
    "path": "specimens/chambly-roof-takeoff.csv",
@@ -741,6 +746,11 @@
    "bytes": 4021
   },
   {
+   "path": "specimens/jasper-cultural-use-area-takeoff-5p468-26-0343.csv",
+   "sha256": "89305c923dfade2137cd56249f990e2afb7d8cb40c301b2c3a985ceb734cc5f9",
+   "bytes": 8835
+  },
+  {
    "path": "specimens/prince-albert-washroom-floor-takeoff-5p468-26-0291.csv",
    "sha256": "037a9ada117ce8729f33c365c48d8ff7c60d548c8ac37978ac19de07e3482c16",
    "bytes": 6518
@@ -756,6 +766,11 @@
    "bytes": 33954
   },
   {
+   "path": "specimens/prise-de-quantites-jasper-0433.html",
+   "sha256": "cec659cfe1e6cfcefd4b6bccef79a5eac7ee1d9055e144342f36b7c81e2352c9",
+   "bytes": 24962
+  },
+  {
    "path": "specimens/prise-de-quantites-prince-albert-planchers.html",
    "sha256": "a25951d8f8b3ba56f9b3c746ff41a790553f1b72f441343be9cdcb587c05df0f",
    "bytes": 30151
@@ -767,12 +782,12 @@
   },
   {
    "path": "status.html",
-   "sha256": "d768a9322225d4b56881fec9f655d0f379301b93166e8ee974307774ea99587e",
+   "sha256": "37d74766df34f693beabc7bd815964cc87ebae62b6ede34a1bbe574a1ebe82c3",
    "bytes": 24324
   },
   {
    "path": "status.json",
-   "sha256": "9789eaef7158d3f1158272ad1fbea69e816b33c52885beecbf2daf73d26b2456",
+   "sha256": "4c5689bf824035da8efbadd6a03608d05f8646e1ec0a691618fcd0e4b98cc211",
    "bytes": 1696
   },
   {
