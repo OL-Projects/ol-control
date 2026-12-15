@@ -94,16 +94,19 @@ ARTICLES = {
     # audit's expected-card lookup would have fallen through to BRAND and
     # the page's own spec-diptera-en card would have refused the deploy.
     "en/specimens/diptera-collections-takeoff-esc-2627-143.html": "spec-diptera-en",
-    # revenue-0349: the Prince Albert washroom-floor specimen (5P468-26-0291/A), a
-    # tender published with no drawings. Same shape as the Chambly rows above: it is
-    # an article that carries the takeoff card its guide sibling carries.
-    "en/specimens/prince-albert-washroom-floor-takeoff.html": "guides-takeoff-en",
-    "specimens/prise-de-quantites-prince-albert-planchers.html": "guides-takeoff-fr",
-    # revenue-0389: Halifax carpet-replacement specimen (W0100-19174579), DND tender
-    # that refused a room-by-room breakdown in writing. Same card family as the
-    # other tender specimens above.
-    "en/specimens/halifax-carpet-takeoff-w0100-19174579.html": "guides-takeoff-en",
-    "specimens/prise-de-quantites-halifax-tapis.html": "guides-takeoff-fr",
+    # site-0446: three specimens (Chambly roof, Prince Albert washroom floor,
+    # Halifax carpet) had their own card family added -- they had been on the
+    # shared guides-takeoff card. The ARTICLES map must name the page's own
+    # card, or og-audit falls back to guides-takeoff and refuses OG006.
+    "specimens/prise-de-quantites-chambly-toiture.html": "spec-chambly-fr",
+    "en/specimens/chambly-roof-takeoff.html": "spec-chambly-en",
+    "specimens/prise-de-quantites-prince-albert-planchers.html": "spec-prince-albert-fr",
+    "en/specimens/prince-albert-washroom-floor-takeoff.html": "spec-prince-albert-en",
+    "specimens/prise-de-quantites-halifax-tapis.html": "spec-halifax-fr",
+    "en/specimens/halifax-carpet-takeoff-w0100-19174579.html": "spec-halifax-en",
+    # revenue-0433: Jasper Cultural Use Area specimen (5P468-26-0343/A), a tender WITH drawings.
+    "en/specimens/jasper-cultural-use-area-takeoff-5p468-26-0343.html": "guides-takeoff-en",
+    "specimens/prise-de-quantites-jasper-0433.html": "guides-takeoff-fr",
 }
 
 

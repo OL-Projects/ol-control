@@ -1,7 +1,7 @@
 {
  "schema": "ol.control.proof/1",
- "build": "5a3c40cf1886",
- "generated": "2026-12-15T13:30:56Z",
+ "build": "ae7cf224214a",
+ "generated": "2026-12-15T14:26:27Z",
  "algorithm": "sha256",
  "note": "Recomputed in the visitor's browser and in CI. A mismatch is a refusal, not a warning.",
  "files": [
@@ -231,6 +231,16 @@
    "bytes": 38310
   },
   {
+   "path": "assets/v2/brand/og/spec-chambly-en.png",
+   "sha256": "4619e066e5e18038a208738a456722f3b26004bb6090139705cee637a549fe59",
+   "bytes": 53523
+  },
+  {
+   "path": "assets/v2/brand/og/spec-chambly-fr.png",
+   "sha256": "792e9a00f9a33543232c92186746f1dedf9c9ff68fe0a8eef14dcb5b08ace0ec",
+   "bytes": 51526
+  },
+  {
    "path": "assets/v2/brand/og/spec-collisions-en.png",
    "sha256": "0cce79a130a38ee69870ab0e46d3cdf4a3996b38b3c81a3a9274121fe056fa41",
    "bytes": 38378
@@ -246,9 +256,29 @@
    "bytes": 47367
   },
   {
+   "path": "assets/v2/brand/og/spec-halifax-en.png",
+   "sha256": "a51a16f409faaaa6f578f1b9583b228c8ea658fc88492763d1c8a040ac0d833e",
+   "bytes": 55305
+  },
+  {
+   "path": "assets/v2/brand/og/spec-halifax-fr.png",
+   "sha256": "209a9149290c11da60db65bb1b8aa49607571d64ed87bcb6bd22e7c724722757",
+   "bytes": 61721
+  },
+  {
    "path": "assets/v2/brand/og/spec-package-en.png",
    "sha256": "7e69ec612b10235f4bb4376cf1bfa53c7c440fcc2c953f37b3496e1a2646c7b9",
    "bytes": 56563
+  },
+  {
+   "path": "assets/v2/brand/og/spec-prince-albert-en.png",
+   "sha256": "44e5a4bd00ac9a940d0f4ee517cfd989c81691554d785624e7bc5d82b3fc3eec",
+   "bytes": 55437
+  },
+  {
+   "path": "assets/v2/brand/og/spec-prince-albert-fr.png",
+   "sha256": "ec469b68876ffc5f2b417a55f70dadbf26fa10488f395f96ea76b8500d236a96",
+   "bytes": 49004
   },
   {
    "path": "assets/v2/brand/og-1200x630.png",
@@ -467,8 +497,8 @@
   },
   {
    "path": "en/specimens/chambly-roof-takeoff.html",
-   "sha256": "ca7d2f5ce72f20dbb40cc43115f4ac73475b599c7461f8c4dbc13f347ea08e1a",
-   "bytes": 27437
+   "sha256": "1a40de6881420b1e428d31462c3d59f6c859fd2133b7fa0f97e13e84baa14daa",
+   "bytes": 27429
   },
   {
    "path": "en/specimens/diptera-collections-takeoff-esc-2627-143.html",
@@ -482,8 +512,8 @@
   },
   {
    "path": "en/specimens/halifax-carpet-takeoff-w0100-19174579.html",
-   "sha256": "f5b38231458e252a83f7b76ad7b278cb7188db336254226be7137a6d3dbf65cc",
-   "bytes": 31769
+   "sha256": "2b4f96e5621977c320a6921da3a24b2d8cc084917cc0d0e70ed705ffeeda1220",
+   "bytes": 31761
   },
   {
    "path": "en/specimens/package-length-cost.html",
@@ -492,8 +522,8 @@
   },
   {
    "path": "en/specimens/prince-albert-washroom-floor-takeoff.html",
-   "sha256": "34210c17e6c4d7fd3b97077c8f2c53332185b7d8d33d0372b3a65f866263e4df",
-   "bytes": 28540
+   "sha256": "670576e59da26405101af103f6c20080b2f5bac2422b2fcf8dc634b7b6828de4",
+   "bytes": 28556
   },
   {
    "path": "en/start.html",
@@ -502,7 +532,7 @@
   },
   {
    "path": "en/status.html",
-   "sha256": "6923c16c575aafb655c90f2398b57c999c2d960c31f15a8120fcb6dfb5b4b2bd",
+   "sha256": "3e0780482a78f3b59f8277a100c2be61fb8167b13b76efeb824bd2bd30e3e63e",
    "bytes": 23630
   },
   {
@@ -717,18 +747,18 @@
   },
   {
    "path": "specimens/prise-de-quantites-chambly-toiture.html",
-   "sha256": "295a1e57718dd82578f04230dfc126fea63d2fd8546502551634e28317365743",
-   "bytes": 28900
+   "sha256": "52bf865f5762060974848a389f21a51a80c90abbd398670ccbffe834915d89ab",
+   "bytes": 28892
   },
   {
    "path": "specimens/prise-de-quantites-halifax-tapis.html",
-   "sha256": "749909e5b40f2e0fcfc999bbfdc7d2e60f68648e97218c5e2bdb218957ee1523",
-   "bytes": 33962
+   "sha256": "586fdd8e73820903c90ddf961018dfdb99cf593221470f8ad56af4f1255f4cfa",
+   "bytes": 33954
   },
   {
    "path": "specimens/prise-de-quantites-prince-albert-planchers.html",
-   "sha256": "ee0c2eb7fa27fde27f7010a433e0d625681c3941503764aab5f32883ed9c9650",
-   "bytes": 30135
+   "sha256": "a25951d8f8b3ba56f9b3c746ff41a790553f1b72f441343be9cdcb587c05df0f",
+   "bytes": 30151
   },
   {
    "path": "start.html",
@@ -737,12 +767,12 @@
   },
   {
    "path": "status.html",
-   "sha256": "369fc081efe57f06be8aa4aaf5d2b7eac981012a3b00a9c17431f041bef4f733",
+   "sha256": "d768a9322225d4b56881fec9f655d0f379301b93166e8ee974307774ea99587e",
    "bytes": 24324
   },
   {
    "path": "status.json",
-   "sha256": "ad70fb222dde808f761cd09d91e9fe0c92b7687707757565be24a0cb8367e448",
+   "sha256": "9789eaef7158d3f1158272ad1fbea69e816b33c52885beecbf2daf73d26b2456",
    "bytes": 1696
   },
   {
@@ -892,13 +922,13 @@
   },
   {
    "path": "tools/og-audit.py",
-   "sha256": "d0d0bedd0474d1d53bb013f4caf9f105cb3245b6ff026c0a7643ddf6149ae35f",
-   "bytes": 12958
+   "sha256": "3c976a4b9f27ebc3ac9309c62cd6cf722921f901c390e7fa5dc474d6cef1714e",
+   "bytes": 13228
   },
   {
    "path": "tools/og-cards.py",
-   "sha256": "3a7fac328f1ef1e67d6dc9f5aac56af80fc78b7e058c0334e35d968ea7e2eddc",
-   "bytes": 21751
+   "sha256": "8fee1c37e0f88fa68874fc27242040d88cc67f3c218725f942be7e4a7c3d9b79",
+   "bytes": 24218
   },
   {
    "path": "tools/og-render-verify.py",

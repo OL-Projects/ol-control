@@ -1,11 +1,11 @@
 {
  "schema": "ol.control.status/2",
- "generated": "2026-12-15T13:30:53Z",
+ "generated": "2026-12-15T14:26:27Z",
  "generated_date": "2026-12-15",
  "max_age_days": 7,
- "build": "5a3c40cf1886",
- "receipt_generated": "2026-12-15T13:30:36Z",
- "receipt_files": 207,
+ "build": "ae7cf224214a",
+ "receipt_generated": "2026-12-15T14:26:27Z",
+ "receipt_files": 213,
  "legs_total": 165,
  "legs_done": 120,
  "legs_open": 45,
@@ -14,10 +14,10 @@
  "roadmap_updated": "2026-11-26T13:20Z",
  "roadmap_age_days": 19.0,
  "roadmap_soft_age_days": 7,
- "checks": 206,
- "checks_passing": 206,
+ "checks": 212,
+ "checks_passing": 212,
  "checks_failing": 0,
- "checks_at": "2026-12-15T13:30:53Z",
+ "checks_at": "2026-12-15T14:26:27Z",
  "headline": "120 of 165 roadmap legs closed.",
  "sources": [
   {
@@ -34,8 +34,8 @@
    "id": "receipt",
    "path": "proof.json",
    "exists": true,
-   "mtime": "2026-12-15T13:30:36Z",
-   "updated": "2026-12-15T13:30:36Z",
+   "mtime": "2026-12-15T14:26:27Z",
+   "updated": "2026-12-15T14:26:27Z",
    "feeds": "build, receipt_files"
   },
   {
@@ -44,7 +44,7 @@
    "excluded": [
     "status.json"
    ],
-   "at": "2026-12-15T13:30:53Z",
+   "at": "2026-12-15T14:26:27Z",
    "feeds": "checks, checks_passing, checks_failing"
   }
  ],

@@ -133,6 +133,35 @@ CARDS = [
          eyebrow="OL / SPECIMEN", lang="en-CA", locale="en_CA",
          title=["16 lines that", "refused to be", "measured."],
          foot="Tender ESC-2627-143 (AAFC) · 30 lines · 14 quantified · 16 open"),
+    # site-0446: three specimens (Chambly roof, Prince Albert washroom floor,
+    # Halifax carpet) each have a FR+EN page but no dedicated card -- og-audit's
+    # ARTICLES map fell back to the shared guides-takeoff-fr/en card, so all
+    # three advertised the takeoff GUIDE, not their own tender, in every social
+    # unfurl. Each gets its own card, same family as the other specimen cards.
+    dict(slug="spec-chambly-fr", division="specimen", url="olcontrol.com/specimens/prise-de-quantites-chambly-toiture.html",
+         eyebrow="OL / SPÉCIMEN", lang="fr-CA", locale="fr_CA",
+         title=["Une toiture.", "19 lignes.", "Zéro devinée."],
+         foot="Parcs Canada 5P468-26-0300/A · 19 lignes · 14 chiffrées · 5 ouvertes"),
+    dict(slug="spec-chambly-en", division="specimen", url="olcontrol.com/en/specimens/chambly-roof-takeoff.html",
+         eyebrow="OL / SPECIMEN", lang="en-CA", locale="en_CA",
+         title=["A roof takeoff.", "19 lines.", "None guessed."],
+         foot="Parks Canada 5P468-26-0300/A · 19 lines · 14 quantified · 5 open"),
+    dict(slug="spec-prince-albert-fr", division="specimen", url="olcontrol.com/specimens/prise-de-quantites-prince-albert-planchers.html",
+         eyebrow="OL / SPÉCIMEN", lang="fr-CA", locale="fr_CA",
+         title=["Zéro plan.", "21 lignes.", "Rien deviné."],
+         foot="Parcs Canada 5P468-26-0291/A · 21 lignes · 14 fermées · 7 ouvertes"),
+    dict(slug="spec-prince-albert-en", division="specimen", url="olcontrol.com/en/specimens/prince-albert-washroom-floor-takeoff.html",
+         eyebrow="OL / SPECIMEN", lang="en-CA", locale="en_CA",
+         title=["No drawings.", "21 lines.", "Nothing guessed."],
+         foot="Parks Canada 5P468-26-0291/A · 21 lines · 14 closed · 7 open"),
+    dict(slug="spec-halifax-fr", division="specimen", url="olcontrol.com/specimens/prise-de-quantites-halifax-tapis.html",
+         eyebrow="OL / SPÉCIMEN", lang="fr-CA", locale="fr_CA",
+         title=["Un total imprimé.", "16 lignes.", "Décomposées quand même."],
+         foot="MDN W0100-19174579 · 16 lignes · 10 fermées · 6 ouvertes"),
+    dict(slug="spec-halifax-en", division="specimen", url="olcontrol.com/en/specimens/halifax-carpet-takeoff-w0100-19174579.html",
+         eyebrow="OL / SPECIMEN", lang="en-CA", locale="en_CA",
+         title=["One printed total.", "16 lines.", "Broken out anyway."],
+         foot="DND W0100-19174579 · 16 lines · 10 closed · 6 open"),
 ]
 
 MARK = (
