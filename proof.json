@@ -1,7 +1,7 @@
 {
  "schema": "ol.control.proof/1",
- "build": "fd1e035848e4",
- "generated": "2026-12-15T09:22:59Z",
+ "build": "5a3c40cf1886",
+ "generated": "2026-12-15T13:30:56Z",
  "algorithm": "sha256",
  "note": "Recomputed in the visitor's browser and in CI. A mismatch is a refusal, not a warning.",
  "files": [
@@ -437,7 +437,7 @@
   },
   {
    "path": "en/services/pay.html",
-   "sha256": "5c78e0d54ab8c2126b2ff60c66e61775c058916dbb394c9262ce70258b45c43b",
+   "sha256": "93389ea635d3cc5d9b3f0519b925c6a2849f61830069a721697246c44da155df",
    "bytes": 19760
   },
   {
@@ -502,7 +502,7 @@
   },
   {
    "path": "en/status.html",
-   "sha256": "e654185eaca429fe30aa21bd3da43f09ac4bd572f5e9708dfcedd4583c2c968d",
+   "sha256": "6923c16c575aafb655c90f2398b57c999c2d960c31f15a8120fcb6dfb5b4b2bd",
    "bytes": 23630
   },
   {
@@ -662,7 +662,7 @@
   },
   {
    "path": "services/pay.html",
-   "sha256": "3d669c070d992c106accdbae211d702e5bde37764241657e71c82973d6420c1b",
+   "sha256": "afcb219492d4ba5e12485991d05d356b978bf60147858aafb7f02fd5d45c0ebd",
    "bytes": 20728
   },
   {
@@ -737,12 +737,12 @@
   },
   {
    "path": "status.html",
-   "sha256": "cf8be4de23b55f1df80a4bdb061aabfb690286ff5f743dbea5ebe8f8eba099c2",
+   "sha256": "369fc081efe57f06be8aa4aaf5d2b7eac981012a3b00a9c17431f041bef4f733",
    "bytes": 24324
   },
   {
    "path": "status.json",
-   "sha256": "eb1f6bc379b846b2861d0ccdef077ca04b0fa499dc634b40923ed18c95ac2eaa",
+   "sha256": "ad70fb222dde808f761cd09d91e9fe0c92b7687707757565be24a0cb8367e448",
    "bytes": 1696
   },
   {
@@ -912,8 +912,8 @@
   },
   {
    "path": "tools/pay-page-truth.py",
-   "sha256": "0b5accfd52fae5d593eafb7813065451e10a7d95713702deaf38d9e165b44c95",
-   "bytes": 7418
+   "sha256": "7c3873b6bd94d4e8022edc0a73cde20d56dffb3288be94275735fd04a034a1a8",
+   "bytes": 8187
   },
   {
    "path": "tools/paylink-consistency.py",
@@ -979,6 +979,16 @@
    "path": "tools/structured-data-audit.py",
    "sha256": "f5b4a14049b808ef99ff5cda4d48552b30ed55cdab23ae5049be48df9fe92a20",
    "bytes": 26379
+  },
+  {
+   "path": "tools/usdc-rate-refresh.py",
+   "sha256": "512fe6804fda2650872e776201d05b60121a2182a0f3b7ef016427d4566907ad",
+   "bytes": 8572
+  },
+  {
+   "path": "tools/usdc_rate_lib.py",
+   "sha256": "56a4bec23373687c7e7d2e26a5d8b6b9ca3ef3384718546d73a3871874d065ab",
+   "bytes": 2920
   },
   {
    "path": "tools/vendor/axe-4.11.4.min.js",

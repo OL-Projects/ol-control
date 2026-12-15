@@ -20,31 +20,36 @@ Checks, per language page (services/pay.html, en/services/pay.html):
     the TPS+TVQ contained in that total (tax-inclusive decomposition), always;
  3. the legacy tax-ADDED numbers (3,75 / 7,48 / 86,22 and 3.75 / 7.48 / 86.22) are absent.
 
+ROOT-CAUSE FIX (revenue-0439, 2026-12-15): this gate used to hardcode the FX rate it was first
+written against (`Decimal("1.4229")`, `re.search(r"1[,.]4229", html)`) as if a dated measurement
+were eternal truth. That is exactly backwards: the rate the page prints changes (Bank of Canada's
+FXUSDCAD moves daily), so a gate that demands yesterday's number forever either (a) fails every
+honest refresh or (b) teaches whoever hits the failure to re-hardcode a new snapshot, repeating
+the defect on a loop. This gate now READS the rate the page itself prints (`usdc_rate_lib.
+published_rate`) and checks the USDC math is internally self-consistent at THAT rate -- it never
+asserts what the rate ought to be. Whether the printed rate is still CURRENT vs the live Bank of
+Canada print is a different question with a different cadence (network-dependent, can't run in
+an offline CI step) and is owned by tools/usdc-rate-freshness-gate.py, run separately.
+
 Usage
   python3 tools/pay-page-truth.py            # check the working tree (default: local)
   python3 tools/pay-page-truth.py --live     # fetch the deployed pages over HTTPS and check those too
 Exit 0 = every check passed on every page checked; 1 = at least one defect (printed).
 """
 import argparse
-import math
 import re
 import sys
 import urllib.request
 from decimal import Decimal
 from pathlib import Path
 
+sys.path.insert(0, str(Path(__file__).resolve().parent))
+from usdc_rate_lib import tax_split, usdc_for, published_rate  # noqa: E402
+
 SITE = Path(__file__).resolve().parent.parent
 PAGES = [("fr", SITE / "services/pay.html", "https://olcontrol.com/services/pay.html"),
          ("en", SITE / "en/services/pay.html", "https://olcontrol.com/en/services/pay.html")]
 TPS, TVQ = Decimal("0.05"), Decimal("0.09975")
-
-
-def tax_split(total: Decimal):
-    sub = (total / (Decimal(1) + TPS + TVQ)).quantize(Decimal("0.01"), rounding="ROUND_HALF_UP")
-    tps = (sub * TPS).quantize(Decimal("0.01"), rounding="ROUND_HALF_UP")
-    tvq = (sub * TVQ).quantize(Decimal("0.01"), rounding="ROUND_HALF_UP")
-    tvq = total - sub - tps                      # residual cent to TVQ, exactly as invoice-document.py
-    return sub, tps, tvq
 
 
 def money(tok: str, lang: str) -> Decimal:
@@ -97,11 +102,10 @@ def check_page(lang: str, html: str, label: str, fails: list, oks: list):
                          f"page {line}/{tps}/{tvq} vs engine {sub}/{etps}/{etvq}")
 
     # ---- 2. USDC table ------------------------------------------------------
-    rate_m = re.search(r"1[,.]4229", html)
-    if not rate_m:
-        fails.append(f"[{label}/{lang}] conversion rate 1,4229 not found")
+    rate, rate_date = published_rate(html)
+    if rate is None:
+        fails.append(f"[{label}/{lang}] conversion rate sentence not found (fr: 'Conversion a N CAD par USD, taux du D' / en: 'Converted at N CAD per USD, the live rate on D')")
         return
-    rate = Decimal("1.4229")
     urows = rows_after(html, r"USDC sur Solana|USDC on Solana")
     if not urows or len(urows) < 3:
         fails.append(f"[{label}/{lang}] USDC table not found")
@@ -115,12 +119,12 @@ def check_page(lang: str, html: str, label: str, fails: list, oks: list):
         _, etps, etvq = tax_split(price)
         if tax_incl != etps + etvq:
             fails.append(f"[{label}/{lang}] USDC row {price}: tax column {tax_incl} != contained tax {etps+etvq}")
-        want = Decimal(math.ceil(price / rate))
+        want = usdc_for(price, rate)
         if usdc != want:
-            fails.append(f"[{label}/{lang}] USDC row {price}: asks {usdc} USDC, ceil(price/rate) = {want} "
+            fails.append(f"[{label}/{lang}] USDC row {price}: asks {usdc} USDC, ceil(price/rate@{rate}) = {want} "
                          f"(difference {usdc*rate-price:.2f} $ CAD)")
         else:
-            oks.append(f"[{label}/{lang}] USDC row {price} -> {usdc} USDC ({(usdc*rate):.2f} $ CAD)")
+            oks.append(f"[{label}/{lang}] USDC row {price} -> {usdc} USDC ({(usdc*rate):.2f} $ CAD @ rate {rate} dated {rate_date})")
 
     # ---- 3. legacy tax-ADDED numbers must be gone ---------------------------
     legacy = ["3,75", "7,48", "86,22"] if fr else ["3.75", "7.48", "86.22"]
