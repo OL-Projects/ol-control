@@ -86,15 +86,25 @@ CHECKS = [
         "method_en": "GET the SEAO dataset entry on Données Québec, then HEAD the newest weekly file it declares.",
     },
     {
+        # Re-measured 2026-12-15: the row used to contact the registrar's home page,
+        # which sits behind a Cloudflare challenge and answers 403 to every robot --
+        # so the one row whose claim is "the NEQ 2270669312 printed on every page is
+        # the one held by the Quebec registrar" printed `refused` and proved nothing
+        # about the NEQ. The registrar publishes its whole register as an open-data
+        # ZIP on the same host (541,475,847 bytes; entry Entreprise.csv, 2.x M rows,
+        # sorted by NEQ) and that file answers 200 with Accept-Ranges: bytes. The
+        # check now reads the file itself, streaming the member until the row whose
+        # first field is the NEQ, and publishes what the file says about it.
         "id": "registre-entreprises",
-        "kind": "http",
+        "kind": "neq",
         "source": "Registraire des entreprises du Québec",
-        "covers": ["registreentreprises.gouv.qc.ca"],
-        "url": "https://www.registreentreprises.gouv.qc.ca/",
+        "covers": ["donneesquebec.ca", "registreentreprises.gouv.qc.ca"],
+        "url": f"{CKAN_QC}/package_show?id=registre-des-entreprises",
+        "neq": "2270669312",
         "claim_fr": "Le NEQ 2270669312 imprimé sur chaque page est celui du registre des entreprises du Québec.",
         "claim_en": "The NEQ 2270669312 printed on every page is the one held by the Quebec enterprise registrar.",
-        "method_fr": "GET de la page d'accueil du registre. Le registre refuse les robots : la fiche se consulte au navigateur avec le NEQ.",
-        "method_en": "GET the registrar's home page. The registrar refuses robots; the record is read in a browser using the NEQ.",
+        "method_fr": "GET de la fiche CKAN du registre sur Données Québec, puis lecture en flux du fichier ouvert du registraire (JeuDonnees.zip) : l'entrée Entreprise.csv est décompressée jusqu'à la ligne dont le premier champ est le NEQ 2270669312. La page d'accueil du registraire est derrière un défi Cloudflare (403 aux robots) ; le fichier ouvert, lui, répond 200.",
+        "method_en": "GET the registry's CKAN entry on Données Québec, then a streaming read of the registrar's open-data file (JeuDonnees.zip): the Entreprise.csv member is decompressed until the row whose first field is NEQ 2270669312. The registrar's home page sits behind a Cloudflare challenge (403 to robots); the open file itself answers 200.",
     },
     {
         "id": "canadabuys",
@@ -301,6 +311,172 @@ def run_ckan(check: dict) -> dict:
     return {**m, "state": state_of(m, expect_ok=ok), "detail": detail}
 
 
+def run_neq(check: dict) -> dict:
+    """Does the registrar's open-data file carry the NEQ this site prints?
+
+    Measured 2026-12-15. The row this replaces contacted
+    https://www.registreentreprises.gouv.qc.ca/ and read `refused` (403, Cloudflare
+    challenge) on every deploy -- an honest state that proved nothing about the
+    claim it prints: "the NEQ 2270669312 printed on every page is the one held by
+    the Quebec registrar". A refused row is a row with no evidence behind it.
+
+    The same registrar publishes the whole register as an open dataset: the CKAN
+    entry `registre-des-entreprises` on Données Québec declares a ZIP resource on
+    the registrar's host (541,475,847 bytes on 2026-12-15, Content-Disposition
+    `JeuDonnees.zip`, Accept-Ranges: bytes). Its members are Entreprise.csv,
+    Nom.csv, Etablissements.csv, FusionScissions.csv,
+    ContinuationsTransformations.csv and DomaineValeur.csv -- entry 0,
+    Entreprise.csv, is the one with the NEQ in its first column, and the rows are
+    sorted by it.
+
+    So the check reads the file: takes the CKAN dataset entry, HEADs the ZIP
+    resource for the published byte size, reads the ZIP's own central directory
+    through HTTP range requests (no download of the 541 MB), locates the
+    Entreprise.csv member, streams its stored bytes and decompresses them with
+    raw inflate until the row whose first field is the NEQ. What it publishes is
+    what the file says: the row exists (state verified), and the facts it carries
+    the site can be held to -- the immatriculation date and the juridical form.
+
+    A file that does not contain the NEQ is a `mismatch`, not a refusal: the
+    claim printed on every page would be contradicted by the source it names.
+    """
+    from urllib.parse import urlparse
+    import urllib.request as _u
+    import zlib as _z
+    import struct as _s
+    import csv as _csv
+    import io as _io
+
+    neq = str(check.get("neq") or "").strip()
+    detail: dict = {}
+    if not neq:
+        return {**fetch(check["url"], head=True), "state": "mismatch",
+                "detail": {"why": "the check carries no NEQ to look for"}}
+    d = fetch(check["url"])
+    base = {"http_status": d["http_status"], "final_url": d["final_url"],
+            "bytes": d["bytes"], "sha256": d["sha256"], "etag": d["etag"],
+            "last_modified": d["last_modified"], "content_type": d["content_type"],
+            "ms": d["ms"], "error": d["error"], "body": b""}
+    if d["http_status"] != 200 or not d["body"]:
+        return {**base, "state": "unreachable", "detail": {"why": f"CKAN answered {d['http_status']}"}}
+    try:
+        res = json.loads(d["body"].decode("utf-8", "replace")).get("result") or {}
+    except Exception as e:
+        return {**base, "state": "mismatch", "detail": {"parse_error": str(e)}}
+    title = res.get("title") or ""
+    org_obj = res.get("organization")
+    org = ((org_obj or {}).get("title") or (org_obj or {}).get("name") or "") \
+        if isinstance(org_obj, dict) else ""
+    detail = {"dataset_title": title, "organization": org,
+              "metadata_modified": res.get("metadata_modified")}
+    zips = [r for r in (res.get("resources") or [])
+            if (r.get("format") or "").upper() == "ZIP" and r.get("url")]
+    if not zips:
+        return {**base, "state": "mismatch", "detail": {**detail, "why": "no ZIP resource in the dataset"}}
+    zurl = zips[0]["url"]
+    detail["zip_url"] = zurl
+
+    # HEAD the ZIP resource: the published size, and whether the host offers ranges
+    try:
+        req = _u.Request(zurl, method="HEAD", headers={"User-Agent": UA, "Accept": "*/*"})
+        with _u.urlopen(req, timeout=TIMEOUT) as r:
+            size = int(r.headers.get("content-length") or 0)
+            accept_ranges = r.headers.get("accept-ranges") or ""
+            detail["zip_bytes"] = size or None
+            detail["accept_ranges"] = accept_ranges or None
+            detail["zip_last_modified"] = r.headers.get("last-modified")
+        if size <= 0:
+            return {**base, "state": "mismatch", "detail": {**detail, "why": "ZIP HEAD carried no content-length"}}
+
+        def rng(a: int, b: int) -> bytes:
+            rq = _u.Request(zurl, headers={"User-Agent": UA,
+                                           "Range": f"bytes={a}-{b}", "Accept": "*/*"})
+            with _u.urlopen(rq, timeout=TIMEOUT) as rr:
+                return rr.read()
+
+        # central directory: end-of-central-directory is in the last 64 KB
+        tail = rng(size - 65536, size - 1)
+        eo = tail.rfind(b"PK\x05\x06")
+        if eo < 0:
+            return {**base, "state": "mismatch", "detail": {**detail, "why": "no end-of-central-directory record"}}
+        n_ent, cd_size, cd_off = _s.unpack("<HII", tail[eo + 10:eo + 20])
+        cd = rng(cd_off, cd_off + cd_size - 1)
+        p = 0
+        members = []
+        while p + 46 <= len(cd) and cd[p:p + 4] == b"PK\x01\x02":
+            (flag, method, ccrc, csize, usize, nlen, elen, clen, lhoff) = (
+                _s.unpack("<H", cd[p + 8:p + 10])[0],
+                _s.unpack("<H", cd[p + 10:p + 12])[0],
+                _s.unpack("<I", cd[p + 16:p + 20])[0],
+                _s.unpack("<I", cd[p + 20:p + 24])[0],
+                _s.unpack("<I", cd[p + 24:p + 28])[0],
+                _s.unpack("<H", cd[p + 28:p + 30])[0],
+                _s.unpack("<H", cd[p + 30:p + 32])[0],
+                _s.unpack("<H", cd[p + 32:p + 34])[0],
+                _s.unpack("<I", cd[p + 42:p + 46])[0],
+            )
+            name = cd[p + 46:p + 46 + nlen].decode("utf-8", "replace")
+            members.append({"name": name, "method": method, "csize": csize,
+                            "usize": usize, "off": lhoff})
+            p += 46 + nlen + elen + clen
+        detail["members"] = [m["name"] for m in members]
+        mem = next((m for m in members if m["name"].lower() == "entreprise.csv"), None)
+        if mem is None or mem["method"] != 8:
+            return {**base, "state": "mismatch",
+                    "detail": {**detail, "why": "no deflated Entreprise.csv member in the ZIP"}}
+
+        # local file header: skip its own name/extra (may differ from the central one)
+        lh = rng(mem["off"], mem["off"] + 30 + 512)
+        if lh[:4] != b"PK\x03\x04":
+            return {**base, "state": "mismatch", "detail": {**detail, "why": "bad local file header"}}
+        nlen, elen = _s.unpack("<HH", lh[26:30])
+        data_off = mem["off"] + 30 + nlen + elen
+
+        found = None
+        rows = 0
+        header = None
+        dec = _z.decompressobj(-15)
+        rest = b""
+        pos = data_off
+        end = data_off + mem["csize"] - 1
+        while pos <= end and found is None:
+            chunk = rng(pos, min(pos + (4 << 20) - 1, end))
+            if not chunk:
+                break
+            pos += len(chunk)
+            data = rest + dec.decompress(chunk)
+            lines = data.split(b"\n")
+            rest = lines.pop()
+            if header is None and lines:
+                header = lines[0].rstrip(b"\r").decode("utf-8-sig").split(",")
+                lines = lines[1:]
+            for line in lines:
+                line = line.rstrip(b"\r")
+                if not line:
+                    continue
+                rows += 1
+                first = line.split(b",", 1)[0]
+                if first == neq.encode():
+                    found = line.decode("utf-8", "replace")
+                    break
+        detail["rows_read"] = rows
+        detail["neq"] = neq
+        if found is None:
+            return {**base, "state": "mismatch",
+                    "detail": {**detail, "why": f"no row whose first field is {neq} in Entreprise.csv"}}
+        vals = next(_csv.reader(_io.StringIO(found)))
+        row = dict(zip(header or [], vals))
+        detail["row"] = {k: row.get(k) for k in
+                         ("NEQ", "COD_FORME_JURI", "DAT_IMMAT", "COD_STAT_IMMAT",
+                          "DAT_STAT_IMMAT", "DAT_DEPO_DECLR", "AN_DECL", "DAT_MAJ_INDEX_NOM")
+                         if k in row}
+        detail["row_found"] = True
+        return {**base, "state": "verified", "detail": detail}
+    except Exception as e:
+        return {**base, "state": "unreachable",
+                "detail": {**detail, "error": f"{type(e).__name__}: {e}"}}
+
+
 def run_head_ok(check: dict) -> dict:
     m = fetch(check["url"])
     detail = {}
@@ -423,6 +599,8 @@ def build() -> dict:
         try:
             if c["kind"] == "ckan":
                 r = run_ckan(c)
+            elif c["kind"] == "neq":
+                r = run_neq(c)
             elif c["kind"] == "head":
                 r = run_head_ok(c)
             elif c["kind"] == "release":
@@ -489,6 +667,22 @@ def check_file() -> int:
         if c.get("id") in ids:
             bad.append(f"duplicate id {c.get('id')}")
         ids.add(c.get("id"))
+    # A `verified` claim must have been actually read, not merely answered.
+    # Measured 2026-12-15: the registre-entreprises row printed `refused` (the
+    # registrar's home page sits behind a Cloudflare challenge) and so proved
+    # nothing about the NEQ printed on every page. The row now reads the
+    # registrar's open-data file; a verified row of that kind must carry the
+    # row it found -- an empty detail with state=verified is a claim with no
+    # evidence behind it and is refused here.
+    for c in d.get("checks", []):
+        if c.get("id") == "registre-entreprises" and c.get("state") == "verified":
+            row = (c.get("detail") or {}).get("row") or {}
+            if not row.get("NEQ"):
+                bad.append("registre-entreprises: state=verified but no NEQ row was read from the file")
+            elif str(row.get("NEQ")) != "2270669312":
+                bad.append(f"registre-entreprises: the file's NEQ is {row.get('NEQ')}, not the 2270669312 the page prints")
+            if not (c.get("detail") or {}).get("zip_bytes"):
+                bad.append("registre-entreprises: verified without the ZIP's published byte size")
         if c.get("state") not in {"verified", "refused", "unreachable", "mismatch"}:
             bad.append(f"{c.get('id')}:state={c.get('state')}")
     s = d.get("summary") or {}

@@ -1,6 +1,6 @@
 {
  "schema": "ol.control.receipts/1",
- "generated": "2026-12-12T20:38:01Z",
+ "generated": "2026-12-15T00:26:36Z",
  "generator": "tools/receipts.py",
  "how_to_verify": {
   "fr": "Ouvrez l'URL de la source, ou lancez la même commande que le script : chaque ligne porte le statut obtenu et l'empreinte SHA-256 des octets lus. Un 403 ou un nom de domaine qui ne résout pas est publié tel quel.",
@@ -8,8 +8,8 @@
  },
  "summary": {
   "checks": 10,
-  "verified": 7,
-  "refused": 3,
+  "verified": 8,
+  "refused": 2,
   "unreachable": 0,
   "mismatch": 0
  },
@@ -29,7 +29,7 @@
    "sha256": "1a118cff0bcddd6071689af55062f28e087f198aa5d8a787804822e2acbc4222",
    "etag": null,
    "last_modified": null,
-   "ms": 520,
+   "ms": 487,
    "error": null,
    "detail": {
     "dataset_title": "Permis de construction, transformation et démolition",
@@ -71,7 +71,7 @@
    "sha256": "5abb51b36ac695bb511e4c710004bbd4ea27174eaa26ebca5f3ac327781f3b60",
    "etag": null,
    "last_modified": null,
-   "ms": 335,
+   "ms": 366,
    "error": null,
    "detail": {
     "dataset_title": "Permis de construction",
@@ -108,17 +108,17 @@
    "state": "verified",
    "http_status": 200,
    "final_url": "https://www.donneesquebec.ca/recherche/api/3/action/package_show?id=systeme-electronique-dappel-doffres-seao",
-   "bytes": 548808,
-   "sha256": "af9fdeeb78637dce454e16e8057a14a9aca84057bb4f7456d30734377e04abe2",
+   "bytes": 550022,
+   "sha256": "b4ce39ae217f2765c40dbc69f04d5826beddb5a9b44354d4d08359b5efae6b13",
    "etag": null,
    "last_modified": null,
-   "ms": 1197,
+   "ms": 1644,
    "error": null,
    "detail": {
     "dataset_title": "Système électronique d'appel d'offres (SEAO)",
     "organization": "Secrétariat du Conseil du trésor",
-    "metadata_modified": "2026-12-07T07:05:31.435803",
-    "resources": 447,
+    "metadata_modified": "2026-12-14T07:13:31.335213",
+    "resources": 448,
     "formats": [
      "JSON",
      "PDF",
@@ -126,13 +126,13 @@
      "ZIP"
     ],
     "raw_file": {
-     "name": "hebdo_20261130_20261206.json",
-     "url": "https://www.donneesquebec.ca/recherche/dataset/d23b2e02-085d-43e5-9e6e-e1d558ebfdd5/resource/de7f15ee-d877-40ad-848f-ce197bba0d78/download/hebdo_20261130_20261206.json",
+     "name": "hebdo_20261207_20261213.json",
+     "url": "https://www.donneesquebec.ca/recherche/dataset/d23b2e02-085d-43e5-9e6e-e1d558ebfdd5/resource/46bb2d5e-9fbd-4916-932f-ba6ad6b04995/download/hebdo_20261207_20261213.json",
      "format": "JSON",
      "http_status": 200,
-     "bytes": 19050277,
-     "etag": "\"1796627119.7284758-19050277-1391466094\"",
-     "last_modified": "Mon, 07 Dec 2026 07:05:19 GMT",
+     "bytes": 21927863,
+     "etag": "\"1797232399.9949522-21927863-1289950726\"",
+     "last_modified": "Mon, 14 Dec 2026 07:13:19 GMT",
      "error": null
     }
    }
@@ -140,21 +140,50 @@
   {
    "id": "registre-entreprises",
    "source": "Registraire des entreprises du Québec",
-   "url": "https://www.registreentreprises.gouv.qc.ca/",
+   "url": "https://www.donneesquebec.ca/recherche/api/3/action/package_show?id=registre-des-entreprises",
    "claim_fr": "Le NEQ 2270669312 imprimé sur chaque page est celui du registre des entreprises du Québec.",
    "claim_en": "The NEQ 2270669312 printed on every page is the one held by the Quebec enterprise registrar.",
-   "method_fr": "GET de la page d'accueil du registre. Le registre refuse les robots : la fiche se consulte au navigateur avec le NEQ.",
-   "method_en": "GET the registrar's home page. The registrar refuses robots; the record is read in a browser using the NEQ.",
-   "state": "refused",
-   "http_status": 403,
-   "final_url": "https://www.registreentreprises.gouv.qc.ca/",
-   "bytes": 0,
-   "sha256": null,
+   "method_fr": "GET de la fiche CKAN du registre sur Données Québec, puis lecture en flux du fichier ouvert du registraire (JeuDonnees.zip) : l'entrée Entreprise.csv est décompressée jusqu'à la ligne dont le premier champ est le NEQ 2270669312. La page d'accueil du registraire est derrière un défi Cloudflare (403 aux robots) ; le fichier ouvert, lui, répond 200.",
+   "method_en": "GET the registry's CKAN entry on Données Québec, then a streaming read of the registrar's open-data file (JeuDonnees.zip): the Entreprise.csv member is decompressed until the row whose first field is NEQ 2270669312. The registrar's home page sits behind a Cloudflare challenge (403 to robots); the open file itself answers 200.",
+   "state": "verified",
+   "http_status": 200,
+   "final_url": "https://www.donneesquebec.ca/recherche/api/3/action/package_show?id=registre-des-entreprises",
+   "bytes": 11295,
+   "sha256": "6bf9206a41c5452b600e260a4b6fe2198deb50537b63cdde2ea740b8bd220ba3",
    "etag": null,
    "last_modified": null,
-   "ms": 192,
-   "error": "HTTP 403 Forbidden",
-   "detail": {}
+   "ms": 652,
+   "error": null,
+   "detail": {
+    "dataset_title": "Registre des entreprises",
+    "organization": "Registraire des entreprises",
+    "metadata_modified": "2026-12-10T19:21:20.783319",
+    "zip_url": "https://www.registreentreprises.gouv.qc.ca/RQAnonymeGR/GR/GR03/GR03A2_22A_PIU_RecupDonnPub_PC/FichierDonneesOuvertes.aspx",
+    "zip_bytes": 541475847,
+    "accept_ranges": "bytes",
+    "zip_last_modified": "Mon, 14 Dec 2026 23:46:44 GMT",
+    "members": [
+     "Entreprise.csv",
+     "Nom.csv",
+     "Etablissements.csv",
+     "FusionScissions.csv",
+     "ContinuationsTransformations.csv",
+     "DomaineValeur.csv"
+    ],
+    "rows_read": 1964956,
+    "neq": "2270669312",
+    "row": {
+     "NEQ": "2270669312",
+     "COD_FORME_JURI": "IND",
+     "DAT_IMMAT": "2015-01-23",
+     "COD_STAT_IMMAT": "IM",
+     "DAT_STAT_IMMAT": "2024-03-18",
+     "DAT_DEPO_DECLR": "2026-10-10",
+     "AN_DECL": "2026",
+     "DAT_MAJ_INDEX_NOM": "2025-10-17 08:32:56"
+    },
+    "row_found": true
+   }
   },
   {
    "id": "canadabuys",
@@ -167,14 +196,14 @@
    "state": "verified",
    "http_status": 200,
    "final_url": "https://canadabuys.canada.ca/en",
-   "bytes": 11641,
-   "sha256": "4c5631d461d70990b7beb6744822d699cda5aa4afd7f2d66ced809b2131c3d29",
-   "etag": "\"1797104742-gzip\"",
-   "last_modified": "Sat, 12 Dec 2026 19:45:42 GMT",
-   "ms": 429,
+   "bytes": 43449,
+   "sha256": "bfc865397a22b23901a923ada299b09acac6594b5511f23015ace59455e539b8",
+   "etag": "\"1797294324\"",
+   "last_modified": "Tue, 15 Dec 2026 00:25:24 GMT",
+   "ms": 462,
    "error": null,
    "detail": {
-    "title": null
+    "title": "Homepage | CanadaBuys"
    }
   },
   {
@@ -188,11 +217,11 @@
    "state": "verified",
    "http_status": 200,
    "final_url": "https://buy.stripe.com/bJeeVf3QJ24Vdws4Q00Fi00?prefilled_amount=7499",
-   "bytes": 671051,
-   "sha256": "bed5a4561e0031da6d91f66ef6ecd0bc1ed80d5c82ee3a18a95242bacaf00678",
-   "etag": "\"27283ea7f47c270295f417d3952fbfe4\"",
-   "last_modified": "Fri, 11 Dec 2026 21:58:30 GMT",
-   "ms": 285,
+   "bytes": 672630,
+   "sha256": "ca73e61a39faba08b883fa8a9829bf62593500facfea429e505143972e4d3aa6",
+   "etag": "\"3483ff2025689a3d52463a73696dd604\"",
+   "last_modified": "Mon, 14 Dec 2026 22:13:11 GMT",
+   "ms": 362,
    "error": null,
    "detail": {
     "title": "Stripe Checkout"
@@ -210,10 +239,10 @@
    "http_status": 200,
    "final_url": "https://api.github.com/repos/OL-Projects/ol-control/releases/latest",
    "bytes": 3674,
-   "sha256": "16a1dacef8514c412402082278db66fe61a74e614ac37fcf3eeadb0f89762c5f",
-   "etag": "W/\"9815a1673c02e199f320ff14c68602e86dc5789636c7c956184a45333eb063cb\"",
+   "sha256": "f2e7268641aa585414b4c1bc4f969a39a2eb36e5987ae8eb3fdd5690e2544719",
+   "etag": "W/\"b3a201a145caec0908a813c8a779aa01cddbeb5d575165abe0dce1755c38df11\"",
    "last_modified": "Mon, 09 Nov 2026 05:47:06 GMT",
-   "ms": 332,
+   "ms": 452,
    "error": null,
    "detail": {
     "tag": "v0.17.1",
@@ -241,10 +270,10 @@
    "http_status": 200,
    "final_url": "https://portal.us.bn.cloud.ariba.com/dashboard/public/appext/comsapsbncdiscoveryui",
    "bytes": 23090,
-   "sha256": "22d8da56a1a17e8687524a871a369ea68f1dddc83fd29fe9d5449cfa8cac5abc",
+   "sha256": "2ea4738c212a2aea337418a8cb4d42bac1aa229be24e4577facb0bcdb85e8a14",
    "etag": null,
    "last_modified": null,
-   "ms": 374,
+   "ms": 345,
    "error": null,
    "detail": {
     "title": "SAP Business Network"
@@ -265,7 +294,7 @@
    "sha256": null,
    "etag": null,
    "last_modified": null,
-   "ms": 207,
+   "ms": 219,
    "error": "HTTP 403 Forbidden",
    "detail": {}
   },
@@ -284,7 +313,7 @@
    "sha256": null,
    "etag": null,
    "last_modified": null,
-   "ms": 242,
+   "ms": 158,
    "error": "HTTP 403 Forbidden",
    "detail": {}
   }

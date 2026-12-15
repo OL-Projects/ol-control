@@ -280,6 +280,8 @@ T = {
         "lede": "%s des %s sources ont répondu comme prévu au dernier déploiement ; %s non, et elles sont listées comme telles.",
         "cards": "sources contactées", "sumv": "vérifiées", "sumr": "refusent les robots",
         "sumu": "injoignables",
+        "neq": "NEQ trouvé au fichier", "neq_form": "forme juridique", "neq_immat": "immatriculé le",
+        "neq_maj": "index des noms au",
     },
     "en": {
         "verified": "verified", "refused": "refused (robots)", "unreachable": "unreachable",
@@ -291,6 +293,8 @@ T = {
         "lede": "%s of %s sources answered as expected on the last deploy; %s did not, and are listed as such.",
         "cards": "sources contacted", "sumv": "verified", "sumr": "refuse robots",
         "sumu": "unreachable",
+        "neq": "NEQ found in the file", "neq_form": "juridical form", "neq_immat": "registered",
+        "neq_maj": "name index as of",
     },
 }
 
@@ -374,6 +378,16 @@ def static_card(c: dict, lang: str) -> str:
     if c.get("error"):
         facts.append(f'<div style="grid-column:1/-1"><span>{htmlmod.escape(t["http"])} </span>'
                      f'<b>{htmlmod.escape(str(c["error"]))}</b></div>')
+    # the registrar's open file: the facts the row found for the printed NEQ
+    row = d.get("row") or {}
+    if row.get("NEQ"):
+        if row.get("COD_FORME_JURI"):
+            facts.append(fact(t["neq_form"], row["COD_FORME_JURI"]))
+        if row.get("DAT_IMMAT"):
+            facts.append(fact(t["neq_immat"], str(row["DAT_IMMAT"])[:10]))
+        if row.get("DAT_MAJ_INDEX_NOM"):
+            facts.append(fact(t["neq_maj"], str(row["DAT_MAJ_INDEX_NOM"])[:10]))
+        facts.append(fact(t["neq"], str(row["NEQ"])))
     return (
         '<article class="pf-card">'
         '<div class="pf-card-h">'
@@ -478,7 +492,7 @@ JS = r"""
       verified: 'vérifié', refused: 'refusé (robots)', unreachable: 'injoignable', mismatch: 'écart',
       http: 'HTTP', bytes: 'octets', sha: 'SHA-256 du relevé', rows: 'lignes au fichier', dataset: 'jeu de données',
       org: 'organisme', modified: 'mis à jour', etag: 'ETag du fichier brut', rawbytes: 'fichier brut', method: 'méthode',
-      open: 'Ouvrir la source ↗', none: 'aucun',
+      open: 'Ouvrir la source ↗', none: 'aucun', neq: 'NEQ trouvé au fichier', neq_form: 'forme juridique', neq_immat: 'immatriculé le', neq_maj: 'index des noms au',
       offline: 'Le rafraîchissement en direct a échoué ; les chiffres ci-dessous sont ceux écrits au déploiement — '
     },
     en: {
@@ -489,7 +503,7 @@ JS = r"""
       verified: 'verified', refused: 'refused (robots)', unreachable: 'unreachable', mismatch: 'mismatch',
       http: 'HTTP', bytes: 'bytes', sha: 'SHA-256 of the survey', rows: 'datastore rows', dataset: 'dataset',
       org: 'agency', modified: 'updated', etag: 'raw file ETag', rawbytes: 'raw file', method: 'method',
-      open: 'Open the source ↗', none: 'none',
+      open: 'Open the source ↗', none: 'none', neq: 'NEQ found in the file', neq_form: 'juridical form', neq_immat: 'registered', neq_maj: 'name index as of',
       offline: 'The live refresh failed; the figures below are the ones written at deploy — '
     }
   }[LANG];
@@ -539,6 +553,13 @@ JS = r"""
     if (c.detail && c.detail.metadata_modified) facts.appendChild(line(T.modified, String(c.detail.metadata_modified).slice(0, 19).replace('T', ' ')));
     if (c.detail && c.detail.raw_file && c.detail.raw_file.bytes) facts.appendChild(line(T.rawbytes, num(c.detail.raw_file.bytes) + ' ' + T.bytes));
     if (c.detail && c.detail.raw_file && c.detail.raw_file.etag) facts.appendChild(line(T.etag, c.detail.raw_file.etag.replace(/"/g, '').slice(0, 16) + '…'));
+    var rrow = (c.detail && c.detail.row) || {};
+    if (rrow.NEQ) {
+      if (rrow.COD_FORME_JURI) facts.appendChild(line(T.neq_form, rrow.COD_FORME_JURI));
+      if (rrow.DAT_IMMAT) facts.appendChild(line(T.neq_immat, String(rrow.DAT_IMMAT).slice(0, 10)));
+      if (rrow.DAT_MAJ_INDEX_NOM) facts.appendChild(line(T.neq_maj, String(rrow.DAT_MAJ_INDEX_NOM).slice(0, 10)));
+      facts.appendChild(line(T.neq, String(rrow.NEQ)));
+    }
     if (c.error) { var e = line(T.http, c.error); e.style.gridColumn = '1 / -1'; facts.appendChild(e); }
 
     var m = d.createElement('p'); m.className = 'pf-meta';
