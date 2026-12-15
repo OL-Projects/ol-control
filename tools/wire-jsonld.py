@@ -20,6 +20,7 @@ Nothing here is invented:
 
   python3 tools/wire-jsonld.py            # write
   python3 tools/wire-jsonld.py --check    # exit 1 if any page would change
+  python3 tools/wire-jsonld.py --selftest # prove the <br> rule and the headline check
 """
 from __future__ import annotations
 
@@ -85,9 +86,22 @@ def head_facts(text: str) -> dict:
 
 
 def strip_tags(s: str | None) -> str | None:
+    """The text a tag carries, with a break tag read as a break.
+
+    Measured 2026-12-14: removing every tag with no replacement glued the two
+    halves of an H1 that uses `<br>` for its line break -- live JSON-LD read
+    `"Chaque source citée,vérifiée au déploiement."` and `"Every source we
+    cite,checked at deploy."` on /preuves.html and /en/proof.html. HTML renders
+    `<br>` as a line break, so the text it separates is two words; a stripper
+    that deletes it manufactures a misspelling that no page prints. A break
+    tag becomes a space; every other tag is still removed outright (`<em>`
+    inside the same H1 must NOT insert one: "être <em>mesuré</em>" is one
+    word, not two).
+    """
     if not s:
         return None
-    return re.sub(r"\s+", " ", re.sub(r"<[^>]+>", "", s)).strip()
+    spaced = re.sub(r"<br\s*/?>", " ", s, flags=re.I)
+    return re.sub(r"\s+", " ", re.sub(r"<[^>]+>", "", spaced)).strip()
 
 
 def org_and_site_nodes() -> tuple[dict, dict]:
@@ -258,7 +272,41 @@ def targets() -> list[Path]:
     return sorted(set(out))
 
 
+def selftest() -> int:
+    """Fixtures for the <br> rule (measured 2026-12-14 on the live proof pages).
+
+    A break tag separates two words and becomes one space; every other tag is
+    removed and must NOT insert one. Both directions are required: a gate that
+    only proves `<br>` -> space would pass a stripper that also spaced `<em>`.
+    """
+    cases: list[tuple[str | None, str | None]] = [
+        ("Chaque source citée,<br><em>vérifiée au déploiement.</em>",
+         "Chaque source citée, vérifiée au déploiement."),
+        ("Every source we cite,<br>checked at deploy.",
+         "Every source we cite, checked at deploy."),
+        ("être <em>mesuré</em>", "être mesuré"),
+        ("a<br>b", "a b"),
+        ("a<br/>b", "a b"),
+        ("a<br />b", "a b"),
+        ("a<BR>b", "a b"),
+        ("  a   b  ", "a b"),
+        ("", None),
+        (None, None),
+    ]
+    failed = 0
+    for src, want in cases:
+        got = strip_tags(src)
+        ok = got == want
+        failed += 0 if ok else 1
+        print(("ok   " if ok else "FAIL ") + f"{src!r} -> {got!r}"
+              + ("" if ok else f" (want {want!r})"))
+    print(f"selftest: {len(cases) - failed} passed, {failed} failed")
+    return 1 if failed else 0
+
+
 def main() -> int:
+    if "--selftest" in sys.argv:
+        return selftest()
     check = "--check" in sys.argv
     org, site = org_and_site_nodes()
     org_before = json.dumps(org, sort_keys=True)

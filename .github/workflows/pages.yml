@@ -321,8 +321,16 @@ jobs:
       # missing source, a language switch or a hreflang pair that disagrees.
       # --selftest is fatal too: a gate whose refusals are not demonstrated is a
       # gate nobody has seen work.
+      # site-0417 (recovery tick): build-proof-pages.py builds its JSON-LD through
+      # tools/wire-jsonld.py, whose strip_tags() glued both halves of an H1 that uses
+      # <br> for its line break. Live JSON-LD read "Chaque source citée,vérifiée au
+      # déploiement." and "Every source we cite,checked at deploy." on the two proof
+      # pages while the visible H1 printed the space. The strip now reads <br> as a
+      # space (and <em> as nothing), proof pages were rebuilt, and its fixtures run
+      # here at every deploy, first, like every other fatal checker's.
       - name: The proof pages must carry the survey this run measured
         run: |
+          python3 tools/wire-jsonld.py --selftest
           python3 tools/build-proof-pages.py
           python3 tools/build-proof-pages.py --check
           python3 tools/proof-page-gate.py --selftest
