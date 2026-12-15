@@ -162,6 +162,19 @@ CARDS = [
          eyebrow="OL / SPECIMEN", lang="en-CA", locale="en_CA",
          title=["One printed total.", "16 lines.", "Broken out anyway."],
          foot="DND W0100-19174579 · 16 lines · 10 closed · 6 open"),
+    # site-0475: the Jasper Cultural Use Area specimen (revenue-0433) shipped after
+    # site-0446 and carried the same defect og-audit exists to catch: no entry in
+    # this file or in og-audit.py's ARTICLES map, so the page fell through to the
+    # shared guides-takeoff-fr/en card and advertised the GUIDE, not this tender --
+    # measured live: both pages' og:image named guides-takeoff-{fr,en}.png.
+    dict(slug="spec-jasper-fr", division="specimen", url="olcontrol.com/specimens/prise-de-quantites-jasper-0433.html",
+         eyebrow="OL / SPÉCIMEN", lang="fr-CA", locale="fr_CA",
+         title=["Trois abris.", "36 lignes.", "27 fermées."],
+         foot="Parcs Canada 5P468-26-0343/A · 36 lignes · 27 fermées · 9 ouvertes"),
+    dict(slug="spec-jasper-en", division="specimen", url="olcontrol.com/en/specimens/jasper-cultural-use-area-takeoff-5p468-26-0343.html",
+         eyebrow="OL / SPECIMEN", lang="en-CA", locale="en_CA",
+         title=["Three shelters.", "36 lines.", "27 closed."],
+         foot="Parks Canada 5P468-26-0343/A · 36 lines · 27 closed · 9 open"),
 ]
 
 MARK = (

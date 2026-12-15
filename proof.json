@@ -1,7 +1,7 @@
 {
  "schema": "ol.control.proof/1",
- "build": "852b45de9e0e",
- "generated": "2026-12-15T18:28:09Z",
+ "build": "91c1ecf9bb99",
+ "generated": "2026-12-15T18:40:21Z",
  "algorithm": "sha256",
  "note": "Recomputed in the visitor's browser and in CI. A mismatch is a refusal, not a warning.",
  "files": [
@@ -266,6 +266,16 @@
    "bytes": 61721
   },
   {
+   "path": "assets/v2/brand/og/spec-jasper-en.png",
+   "sha256": "09a5db87ad8adf66cd6c29e49e965c6915cc7bd570cab3f97cd783fd837e9153",
+   "bytes": 51863
+  },
+  {
+   "path": "assets/v2/brand/og/spec-jasper-fr.png",
+   "sha256": "82ae55e436eafedf7cc8a2e942874fea671bad19f6bbbcb27db1f1a3790cded3",
+   "bytes": 52225
+  },
+  {
    "path": "assets/v2/brand/og/spec-package-en.png",
    "sha256": "7e69ec612b10235f4bb4376cf1bfa53c7c440fcc2c953f37b3496e1a2646c7b9",
    "bytes": 56563
@@ -517,8 +527,8 @@
   },
   {
    "path": "en/specimens/jasper-cultural-use-area-takeoff-5p468-26-0343.html",
-   "sha256": "6d7c2253921b3b134f91bf833a17ceb6c82d69b650f468f90ec594869258ef60",
-   "bytes": 24311
+   "sha256": "c533c4de9774e804c0519a14fdb2ad1ac698ce02dc1ce1e0a420fc838c1b1b92",
+   "bytes": 24302
   },
   {
    "path": "en/specimens/package-length-cost.html",
@@ -537,7 +547,7 @@
   },
   {
    "path": "en/status.html",
-   "sha256": "0bc7373c74655762c385613432bce6595f7777148c0db45cf10625cfc929865e",
+   "sha256": "6c5c91092ada6216b9ee2c7336986969c1de7edebd6b27e5a1f93f814b70194f",
    "bytes": 23630
   },
   {
@@ -767,8 +777,8 @@
   },
   {
    "path": "specimens/prise-de-quantites-jasper-0433.html",
-   "sha256": "cec659cfe1e6cfcefd4b6bccef79a5eac7ee1d9055e144342f36b7c81e2352c9",
-   "bytes": 24962
+   "sha256": "924a6172f5e3e33003079d22e9587bcd9dfc5085cb7479ad00727e0b3cc5dddf",
+   "bytes": 24953
   },
   {
    "path": "specimens/prise-de-quantites-prince-albert-planchers.html",
@@ -782,12 +792,12 @@
   },
   {
    "path": "status.html",
-   "sha256": "37d74766df34f693beabc7bd815964cc87ebae62b6ede34a1bbe574a1ebe82c3",
+   "sha256": "f8f2361ca2953b0c74d09567d25807e82645040388ddddf80cb156165f8ded34",
    "bytes": 24324
   },
   {
    "path": "status.json",
-   "sha256": "4c5689bf824035da8efbadd6a03608d05f8646e1ec0a691618fcd0e4b98cc211",
+   "sha256": "83eab5bef0caea9ac8eb9245877a184f28c23a89a13226ec7ec37fb012c60424",
    "bytes": 1696
   },
   {
@@ -937,13 +947,13 @@
   },
   {
    "path": "tools/og-audit.py",
-   "sha256": "3c976a4b9f27ebc3ac9309c62cd6cf722921f901c390e7fa5dc474d6cef1714e",
-   "bytes": 13228
+   "sha256": "09b0d47144fd04b1ca584de9f1cb4bc68d1693c15a87ce35c343540cf912346a",
+   "bytes": 13541
   },
   {
    "path": "tools/og-cards.py",
-   "sha256": "8fee1c37e0f88fa68874fc27242040d88cc67f3c218725f942be7e4a7c3d9b79",
-   "bytes": 24218
+   "sha256": "0a9b7cee2fe0b17abfe8dc27f61176318763cc99fc612f6fe091a44f4fe16d82",
+   "bytes": 25311
   },
   {
    "path": "tools/og-render-verify.py",

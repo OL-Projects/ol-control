@@ -105,8 +105,12 @@ ARTICLES = {
     "specimens/prise-de-quantites-halifax-tapis.html": "spec-halifax-fr",
     "en/specimens/halifax-carpet-takeoff-w0100-19174579.html": "spec-halifax-en",
     # revenue-0433: Jasper Cultural Use Area specimen (5P468-26-0343/A), a tender WITH drawings.
-    "en/specimens/jasper-cultural-use-area-takeoff-5p468-26-0343.html": "guides-takeoff-en",
-    "specimens/prise-de-quantites-jasper-0433.html": "guides-takeoff-fr",
+    # site-0475: it shipped with no card entry here and fell through to the shared
+    # guides-takeoff-{fr,en} card (og-audit's own fallback), so both pages
+    # advertised the GUIDE rather than this tender -- same defect site-0446 fixed
+    # for the three earlier specimens. Each specimen gets its own card family.
+    "en/specimens/jasper-cultural-use-area-takeoff-5p468-26-0343.html": "spec-jasper-en",
+    "specimens/prise-de-quantites-jasper-0433.html": "spec-jasper-fr",
 }
 
 
