@@ -1,7 +1,7 @@
 {
  "schema": "ol.control.proof/1",
- "build": "29f466940274",
- "generated": "2026-12-15T01:44:03Z",
+ "build": "e744e9f6c8aa",
+ "generated": "2026-12-15T06:38:31Z",
  "algorithm": "sha256",
  "note": "Recomputed in the visitor's browser and in CI. A mismatch is a refusal, not a warning.",
  "files": [
@@ -412,8 +412,8 @@
   },
   {
    "path": "en/services/index.html",
-   "sha256": "97587f1d5f78ac59dd48d5d73ec74d8a9b73cb5a3f5ae85a1f8050f4fca85521",
-   "bytes": 41204
+   "sha256": "920fe1b013604a694343870a5fb97f10c063fce1c446c619913b6123f420d2aa",
+   "bytes": 41269
   },
   {
    "path": "en/services/intel.html",
@@ -442,8 +442,8 @@
   },
   {
    "path": "en/services/privacy.html",
-   "sha256": "a9eac5d585a56427310bc8273d0a0f19e4a6f9bff61f0261b0f704441ca8118f",
-   "bytes": 14872
+   "sha256": "4511c9163767f466e3d18f91646f56cbaeca23afdb66355fa704ec0631a7b9a8",
+   "bytes": 15469
   },
   {
    "path": "en/services/rfi-100032851.html",
@@ -502,7 +502,7 @@
   },
   {
    "path": "en/status.html",
-   "sha256": "e0541be054a545f0d0a4e980cb6584b5964963e4f11f5d692bbdad96528e2c51",
+   "sha256": "468363ca6b75990fbb12b503ef4464f36d365ca0745383e23c5ef50987cdd639",
    "bytes": 23626
   },
   {
@@ -642,8 +642,8 @@
   },
   {
    "path": "services/index.html",
-   "sha256": "edbf67428a6a866b94b3e4d2cc24b6b07ccabf2fc49249b4bcd379dfa9e2b01b",
-   "bytes": 41958
+   "sha256": "17096c7274fd3b07550ff90b021c8d860baa8244f0c279cee2ce1f2a1f642316",
+   "bytes": 42033
   },
   {
    "path": "services/intel.html",
@@ -667,8 +667,8 @@
   },
   {
    "path": "services/privacy.html",
-   "sha256": "8178abcf9ba8feb61849c4295812722a985b6b1443805ee2e0db7e05cdea5c27",
-   "bytes": 15524
+   "sha256": "77708a7773769110f9f6043b9cb76c2c8cb3e99fa42d2cec50b36f27d22bb14f",
+   "bytes": 16081
   },
   {
    "path": "services/prix-marche.html",
@@ -687,7 +687,7 @@
   },
   {
    "path": "sitemap.xml",
-   "sha256": "fcb17bbc4ba2d815fca0ee0fa59f324368bbbc6c5c3b874a49613341baf6f1db",
+   "sha256": "8a3ec0e8b4a398b2f1db13ea8f74693d3253a566673c50ea8d1e34232c8da23b",
    "bytes": 11250
   },
   {
@@ -737,12 +737,12 @@
   },
   {
    "path": "status.html",
-   "sha256": "5b1d54910244f7360582b9a9ed3fcfe920519727db8111e2c7682415e4449c66",
+   "sha256": "eb2b95c5775d1569f73d9373dce5d365d69fdc817bc5b2b348c32164fb1c2df9",
    "bytes": 24320
   },
   {
    "path": "status.json",
-   "sha256": "d840336c0eb4b1accd29791215a835b3abbe0b649b17dc2ff9de5249b1312908",
+   "sha256": "e832bad4e30adfdb2058d028d6e20b15e010777ad8c21e5314fb462136bb8300",
    "bytes": 1696
   },
   {
@@ -934,6 +934,11 @@
    "path": "tools/perf-budget-check.py",
    "sha256": "50e728bed565529d25cd8d242deb8d2e29b31786f6a449433e7cf8f4a1dcd8d5",
    "bytes": 15383
+  },
+  {
+   "path": "tools/privacy-contradiction-gate.py",
+   "sha256": "a88d993c2aa43a8a6e3a0b1e02e0479ee3ae0003156977bebdb98b324ae4ba4f",
+   "bytes": 7190
   },
   {
    "path": "tools/proof-cards-check.py",

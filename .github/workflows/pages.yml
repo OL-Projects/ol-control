@@ -171,6 +171,19 @@ jobs:
           python3 tools/analytics-audit.py --selftest
           python3 tools/analytics-audit.py --static
 
+      # site-0422: analytics-audit pins the tag's attributes on the four privacy
+      # pages, but never reads their visible prose, so two sitemap URLs could say
+      # "Ce site ne recueille rien" / "This site collects nothing" while carrying
+      # the Umami tag (measured 2026-12-15: the 2026-11-13 text was still under
+      # services/privacy.html and en/services/privacy.html on the live host).
+      # A page that publishes a data policy must not contradict the tracker it
+      # carries: no nil-claim, and it must name the measurement. Fatal, selftest
+      # first like every other checker here.
+      - name: A privacy page must not contradict the tracker it carries
+        run: |
+          python3 tools/privacy-contradiction-gate.py --selftest
+          python3 tools/privacy-contradiction-gate.py --local
+
       # The three guides are built from measured stats, but the page on disk also
       # carries work another pass owns: the complete OG block and the Organization
       # identifiers. Re-running the generator reproduces whatever is on disk, so it
