@@ -38,8 +38,10 @@ MODES
   python3 tools/case-study-gate.py --chain        # add the on-chain source (network)
   python3 tools/case-study-gate.py --check        # exit 1 if a served page is a case
                                                  # study while DENY, or if it prints an
-                                                 # amount no receipt supports
-  python3 tools/case-study-gate.py --selftest     # four control cases, no network
+                                                 # amount no receipt supports, or if a
+                                                 # qualifying receipt exists while a proof
+                                                 # page still says "no case study"
+  python3 tools/case-study-gate.py --selftest     # eight control cases, no network
 
 DENY is the default and unmeasured is never ALLOW: a case study is a claim about a
 completed job, and the burden is the claim's, not the reader's.
@@ -84,6 +86,20 @@ MARKERS = (
     re.compile(r'<meta\s+name=["\']cs:case-study["\']\s+content=["\']([^"\']+)["\']', re.I),
     re.compile(r'data-case-study=["\']([^"\']+)["\']', re.I),
     re.compile(r'"@type"\s*:\s*"CaseStudy"', re.I),
+)
+
+# The other half of the promise. /en/proof.html and /preuves.html print, in
+# public, "No case study. No paid mandate has been collected yet ..." (FR:
+# "Aucune étude de cas. ..."). That sentence is a claim about the receipt census
+# below, so it is TRUE only while no qualifying receipt exists. Measured
+# 2026-12-16 (site-0510): build-proof-pages.py bakes the sentence unconditionally
+# and --check tested only "a case study with no receipt". The day the first
+# payment clears, the proof page would keep telling every reader "no paid
+# mandate has been collected yet" and CI would stay green. A claim that is true
+# is a promise with a trigger, and the trigger is machine-checkable.
+PROMISE = (
+    re.compile(r"No case study\.", re.I),
+    re.compile(r"Aucune\s+[eé]tude\s+de\s+cas\."),
 )
 
 UA = "OL-case-study-gate/1.0 (+https://olcontrol.com; contact support@olcontrol.com)"
@@ -338,6 +354,21 @@ def case_study_pages() -> list[tuple[Path, str]]:
     return found
 
 
+def promise_pages() -> list[Path]:
+    """Served pages that state, in public, that no case study exists yet."""
+    found = []
+    for p in sorted(SITE.rglob("*.html")):
+        if ".git" in p.parts:
+            continue
+        try:
+            txt = p.read_text(encoding="utf-8", errors="ignore")
+        except OSError:
+            continue
+        if any(pat.search(txt) for pat in PROMISE):
+            found.append(p)
+    return found
+
+
 def printed_money(txt: str) -> list[int]:
     """Dollar amounts printed on the page, in cents (>= $1 so seat numbers are not money)."""
     out = []
@@ -379,12 +410,24 @@ def check() -> int:
                 f"{p.relative_to(SITE)} prints {top/100:.2f} but no receipt cleared "
                 f"that amount (receipts: {[a/100 for a in paid_amounts] or 'none'})")
 
+    # The other direction: once a qualifying receipt exists, the proof page's
+    # "no case study / no paid mandate has been collected yet" is no longer true.
+    # A promise page left standing beside a receipt contradicts the census.
+    promises = promise_pages()
+    if qualifying and promises:
+        amounts_seen = ", ".join(sorted({str(q["amount_cents"]) for q in qualifying}))
+        for p in promises:
+            problems.append(
+                f"(promise) a qualifying receipt exists (amount_cents={amounts_seen}) "
+                f"but {p.relative_to(SITE)} still says no case study — the proof page "
+                f"contradicts the receipt census")
+
     for pr in problems:
         print(f"FAIL {pr}")
     if problems:
         return 1
     print(f"OK case_studies={len(pages)} qualifying_receipts={len(qualifying)} "
-          f"threshold_cents={minimum}")
+          f"promise_pages={len(promises)} threshold_cents={minimum}")
     return 0
 
 
@@ -437,6 +480,32 @@ def selftest() -> int:
     with tempfile.TemporaryDirectory() as d4:
         rc, out = _run_against(Path(d4), {}, [])
         cases.append(("no page, no receipt -> PASSED (nothing to refuse)", rc == 0, out))
+
+    # The other half of the promise: a proof page's "No case study." is true only
+    # while the census is DENY. Once a qualifying receipt exists it must go.
+    promise_en = ('<html><body><ul><li><b>No case study.</b> No paid mandate has been '
+                  'collected yet: there is no invoice and no receipt to publish.</li></ul></body></html>')
+    promise_fr = ('<html><body><ul><li><b>Aucune étude de cas.</b> Aucun mandat payé '
+                  'n\'a encore été encaissé : il n\'y a ni facture ni reçu à publier.</li></ul></body></html>')
+    updated_proof = ('<html><body><ul><li><b>Case study #1 is published.</b> '
+                     'One paid mandate, one receipt.</li></ul></body></html>')
+    with tempfile.TemporaryDirectory() as d5:
+        rc, out = _run_against(Path(d5), {"en/proof.html": promise_en}, paid)
+        cases.append(("receipt 7499 + proof page still says No case study -> REFUSED",
+                      rc == 1 and "(promise)" in out, out))
+    with tempfile.TemporaryDirectory() as d6:
+        rc, out = _run_against(Path(d6), {"preuves.html": promise_fr}, paid)
+        cases.append(("receipt 7499 + FR proof page still says Aucune étude de cas -> REFUSED",
+                      rc == 1 and "(promise)" in out, out))
+    with tempfile.TemporaryDirectory() as d7:
+        rc, out = _run_against(Path(d7), {"en/proof.html": promise_en}, [])
+        cases.append(("no receipt + proof page says No case study -> PASSED (true)",
+                      rc == 0, out))
+    with tempfile.TemporaryDirectory() as d8:
+        rc, out = _run_against(Path(d8), {"en/proof.html": updated_proof,
+                                         "case-studies/one.html": good}, paid)
+        cases.append(("receipt 7499 + proof page updated + matching page -> PASSED",
+                      rc == 0, out))
 
     ok = True
     for name, passed, out in cases:

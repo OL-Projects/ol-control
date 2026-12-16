@@ -287,6 +287,10 @@ jobs:
       # dollar figure no receipt cleared. CI has no OL state directory, so the
       # only source that can ever ALLOW here is a receipt committed in the repo
       # at case-studies/receipts.json -- see tools/case-study-gate.py.
+      # The reverse direction (site-0510, 2026-12-16): once a qualifying receipt
+      # exists, /en/proof.html + /preuves.html must not keep telling readers
+      # "No case study. No paid mandate has been collected yet." -- the same
+      # --check fails "(promise)" when the proof page contradicts the census.
       - name: Case study must carry a receipt
         run: python3 tools/case-study-gate.py --check
 
