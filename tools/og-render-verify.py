@@ -182,17 +182,30 @@ def ink_bands(img, thr: int = 28, gap: int = 10, minpx: int = 3):
 
 
 def ocr(img, psm: int) -> str:
-    with tempfile.NamedTemporaryFile(suffix=".png", delete=False) as f:
+    # site-0486: this gate wrote its crop to tempfile.NamedTemporaryFile(), i.e.
+    # into $TMPDIR, and on this host tesseract's bundled Leptonica could not read
+    # a file there ("Error in fopenReadStream ... failed to open locally with
+    # tail <name>.png"): 30/30 cards crashed with UnicodeDecodeError from the
+    # *stderr* decode, not a card defect. The same bytes read fine from a
+    # directory inside the repo. So the scratch crop is created beside the
+    # tool's own site root (tempfile default dir is $TMPDIR otherwise), and a
+    # failure is reported as a refusal, never as an exception trace.
+    scratch = SITE / ".ocr-tmp"
+    scratch.mkdir(exist_ok=True)
+    with tempfile.NamedTemporaryFile(suffix=".png", delete=False, dir=str(scratch)) as f:
         img.save(f.name)
         try:
             cp = subprocess.run(
                 ["tesseract", f.name, "-", "-l", "fra+eng", "--psm", str(psm)],
-                capture_output=True, text=True, timeout=120)
+                capture_output=True, timeout=120)
         finally:
             Path(f.name).unlink(missing_ok=True)
     if cp.returncode != 0:
-        raise RuntimeError(f"tesseract failed: {cp.stderr.strip()[:200]}")
-    return cp.stdout.strip()
+        raise RuntimeError(
+            "tesseract failed (rc=%d): %s" % (
+                cp.returncode,
+                cp.stderr.decode("utf-8", "replace").strip()[:200]))
+    return cp.stdout.decode("utf-8", "replace").strip()
 
 
 def band_text(img, y0: int, y1: int, psm: int, scale: int) -> str:
@@ -434,10 +447,22 @@ def main(argv: list[str]) -> int:
         cards.append(brand)
 
     results, defects = [], []
+    scratch = SITE / ".ocr-tmp"
+    existed = scratch.exists()
     for spec in cards:
-        r = check_card(site, spec)
+        try:
+            r = check_card(site, spec)
+        except Exception as e:  # site-0486: an instrument failure is a REFUSAL, never a traceback
+            r = dict(slug=spec["slug"], bands=0, title_cov=None, title_sim=None,
+                     foot_cov=None, foot_sim=None, eyebrow_ink=None, eyebrow_ocr="",
+                     defects=["%s: card check raised %s: %s" % (spec["slug"], type(e).__name__, e)])
         results.append(r)
         defects += r["defects"]
+    if not existed:
+        try:
+            scratch.rmdir()   # leave the tree exactly as found (proof.py hashes the file set)
+        except OSError:
+            pass
 
     live_defects: list[str] = []
     checked_route_count = 0
