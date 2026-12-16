@@ -1,7 +1,7 @@
 {
  "schema": "ol.control.proof/1",
- "build": "ea4f6539dd2a",
- "generated": "2026-12-16T08:21:21Z",
+ "build": "aecb0ddd1025",
+ "generated": "2026-12-16T10:16:28Z",
  "algorithm": "sha256",
  "note": "Recomputed in the visitor's browser and in CI. A mismatch is a refusal, not a warning.",
  "files": [
@@ -312,8 +312,8 @@
   },
   {
    "path": "assets/v2/division.css",
-   "sha256": "f78070427242d38f8ab6936afd50e03ee7615e2ce723e9f7d8d78e1423415a95",
-   "bytes": 8635
+   "sha256": "3d2cd21001c5c8b2ea54a494198b15a3b24fad32d1e67749d635b089042bce64",
+   "bytes": 9504
   },
   {
    "path": "assets/v2/fonts/instrument-sans-latin.woff2",
@@ -562,7 +562,7 @@
   },
   {
    "path": "en/status.html",
-   "sha256": "989b77f5a904341275b496d5ec5848dd69a55dcecc65b9ae01e15abf62b5b253",
+   "sha256": "19c4c1984cad487831efb91ec11c6e6ea8924b3a03c926cf24fc338ec56392a1",
    "bytes": 23630
   },
   {
@@ -817,12 +817,12 @@
   },
   {
    "path": "status.html",
-   "sha256": "fc432c9fc377ceda99741610999a1aec7ec0ad9fc522a4f718311048b96a1aad",
+   "sha256": "4caeeda8bcf19d986f066288f5172ec9ee51681880f0177cf0c424f3658d758a",
    "bytes": 24324
   },
   {
    "path": "status.json",
-   "sha256": "8b8288b92cfb4b1fe3f1626a4ca7ecc453373f76cf85c8f607b8f8ca29461897",
+   "sha256": "0771562d1829575fd4cd4f05fdc9f0fc913a8e341f5f28435571b0802253146f",
    "bytes": 1696
   },
   {
@@ -922,8 +922,8 @@
   },
   {
    "path": "tools/contrast-pixels.py",
-   "sha256": "917d16341cae5e74f17af776ba3b8c80cfb3ff76207e425c66f0cf0e72765627",
-   "bytes": 25290
+   "sha256": "75c015fd4d08e96cda23f56148eff949d5874f118ebcc9f9ba115e3523cd91dd",
+   "bytes": 31556
   },
   {
    "path": "tools/enrich-org-jsonld.py",

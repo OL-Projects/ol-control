@@ -108,6 +108,16 @@ body.division .lg-sec h2 {
 }
 .lg-body tbody th { font-weight: 600; }
 .lg-num, .lg-time, .lg-amt { text-align: right; font-family: var(--font-mono); font-size: 12px; white-space: nowrap; }
+/* site-0497: a `<td class="num">` is not the home-page division-card index number.
+   styles.css declares `.division .num` (mono 11px, letter-spacing .14em, --signal red,
+   margin-bottom 22px) for `<div class="num">01 · DEMANDE</div>` inside the .division
+   cards; a specimen page is `<body class="division">`, so that rule also matched every
+   table cell and painted the cells' own text signal red at 11px — 4.398:1 on --wash
+   (need 4.5).  The cells below restore the table vocabulary: right-aligned mono at the
+   body table size, normal ink, no margin.  `td.num` beats `.division .num` on
+   specificity for anything it sets, and only for table cells (the card's div is untouched). */
+.lg-body table td.num { text-align: right; font-family: var(--font-mono); font-size: 12px;
+  letter-spacing: 0; color: var(--ink); margin-bottom: 0; white-space: nowrap; }
 /* An open line is not a zero: specimen pages mark it with an em dash in .lg-open — a class used since
    the Chambly specimen (2026-12-12) but defined in no stylesheet, so "—" and a blank cell looked alike.
    Muted, never hidden. revenue-0349, 2026-12-14. */

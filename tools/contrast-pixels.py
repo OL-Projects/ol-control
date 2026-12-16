@@ -86,11 +86,32 @@ AXE_RUN_JS = """
 # Geometry + colour of one node. The opacity chain matters: text rendered inside
 # an element with opacity .6 is composited with the backdrop and a computed
 # `color` read alone would over-state contrast.
+#
+# Measured 2026-12-16 (site-0497): the previous probe read
+# `cs.webkitTextFillColor || cs.color` unconditionally, and in Chrome that
+# property can report rgba(0,0,0,0) on an element mid colour-transition (the
+# theme flip re-var()s every token and `.btn` transitions background/colour
+# .18s) -> 5 nodes classified `text-fill-not-solid` although their computed
+# `color` was a solid rgb(). It now uses `-webkit-text-fill-color` only when
+# `background-clip: text` actually paints the glyph (the one case `color` is
+# not the ink), and reads `fill` for SVG <text>, whose ink is a fill attribute
+# (44 nodes axe leaves incomplete on / and /en/ and the old probe could never
+# hide: setting `color:transparent` does not change an SVG fill).
+# An empty <input> has no glyphs to sample (12 nodes); it is given a probe value
+# so the contrast of the text a user types is what gets measured.
 NODE_PROBE_JS = r"""
 (() => {
   const sel = %s;
   const el = document.querySelector(sel);
   if (!el) return JSON.stringify({error: 'selector-no-match'});
+  const tag = el.tagName.toLowerCase();
+  const svgText = el.namespaceURI === 'http://www.w3.org/2000/svg' && (tag === 'text' || tag === 'tspan');
+  let typed = false;
+  const inputType = (el.getAttribute('type') || 'text').toLowerCase();
+  if (!svgText && !el.value && (tag === 'textarea' ||
+      (tag === 'input' && !['hidden','file','checkbox','radio','submit','button','range','color','image'].includes(inputType)))) {
+    el.value = 'Aa 01'; typed = true;
+  }
   el.scrollIntoView({block: 'center', inline: 'nearest'});
   const r = el.getBoundingClientRect();
   const cs = getComputedStyle(el);
@@ -100,13 +121,14 @@ NODE_PROBE_JS = r"""
     if (!isNaN(o)) op *= o;
     node = node.parentElement;
   }
-  const fill = cs.webkitTextFillColor || cs.color;
+  const clip = cs.backgroundClip || cs.webkitBackgroundClip || '';
+  const clipText = /text/.test(clip);
+  const fill = svgText ? cs.fill : (clipText ? (cs.webkitTextFillColor || cs.color) : cs.color);
   return JSON.stringify({
     rect: {x: r.x + window.scrollX, y: r.y + window.scrollY, w: r.width, h: r.height},
-    color: cs.color, fill: fill,
+    color: cs.color, fill: fill, tag: tag, svgText: svgText, typed: typed,
     fontSize: parseFloat(cs.fontSize), fontWeight: parseInt(cs.fontWeight, 10) || 400,
-    opacity: op, visibility: cs.visibility, display: cs.display,
-    clip: cs.backgroundClip || cs.webkitBackgroundClip || ''
+    opacity: op, visibility: cs.visibility, display: cs.display, clip: clip
   });
 })()
 """
@@ -121,7 +143,9 @@ HIDE_ON = """
                   'caret-color:transparent !important}' +
                   '[data-cp-hide] *{color:transparent !important;' +
                   '-webkit-text-fill-color:transparent !important;text-shadow:none !important}' +
-                  '[data-cp-hide]::placeholder{color:transparent !important}';
+                  '[data-cp-hide]::placeholder{color:transparent !important}' +
+                  /* SVG <text> ink is `fill`, not `color` (site-0497: 44 nodes) */
+                  '[data-cp-hide],[data-cp-hide] *{fill:transparent !important}';
   const el = document.querySelector(%s);
   if (!el) return 'no-match';
   el.setAttribute('data-cp-hide', '1');
@@ -136,6 +160,49 @@ HIDE_OFF = """
   const s = document.getElementById('__cp_hide');
   if (s) s.remove();
   return 'ok';
+})()
+"""
+
+# Measured 2026-12-16 (site-0497) under loadavg 45-80: setting data-theme starts
+# the .btn `transition: background .18s, color .18s` and the `.reveal` keyframes,
+# and on a starved compositor those "0.18s" transitions were still mid-flight
+# seconds later -> one run read the hero arrow as rgba(255,255,255,0.263)
+# (min_ratio 1.63 -> FAIL) and another read its colour as rgba(0,0,0,0)
+# (text-fill-not-solid) while a re-run a minute later was clean. The criterion
+# is about the settled page a reader sees, not an animation frame, so the
+# transitions/animations are time-collapsed before the theme is switched.
+SETTLE_JS = """
+(() => {
+  let s = document.getElementById('__cp_settle');
+  if (!s) { s = document.createElement('style'); s.id = '__cp_settle'; document.head.appendChild(s); }
+  s.textContent = '*,*::before,*::after{transition:none !important;' +
+                  'animation-duration:0s !important;animation-delay:0s !important}';
+  void document.documentElement.offsetHeight;
+  return 'ok';
+})()
+"""
+
+# When a text node has no glyph pixels after hiding it, the honest question is
+# whether it is drawn at all. Measured 2026-12-16: 4 SVG <text> room labels on
+# / and /en/ (CHAMBRE 01, CHAMBRE 02, SDB, CHAMBRE 03) sit under the absolutely
+# positioned .mc-data panel -- `elementFromPoint` returns div.row/div.mc-data,
+# not the <text>. WCAG 1.4.3 exempts text "not visible to anyone", so that is
+# classified occluded (exempt), never counted as a pass and never as a failure.
+OCCLUSION_JS = r"""
+(() => {
+  const sel = %s;
+  const el = document.querySelector(sel);
+  if (!el) return JSON.stringify({visible: false, why: 'no-match'});
+  const r = el.getBoundingClientRect();
+  if (r.width < 1 || r.height < 1) return JSON.stringify({visible: false, why: 'zero-box'});
+  const cx = Math.min(Math.max(r.x + r.width / 2, 0), window.innerWidth - 1);
+  const cy = Math.min(Math.max(r.y + r.height / 2, 0), window.innerHeight - 1);
+  const top = document.elementFromPoint(cx, cy);
+  if (!top) return JSON.stringify({visible: false, why: 'no-hit'});
+  const covered = top !== el && !el.contains(top) && !top.contains(el);
+  const cls = top.className && top.className.baseVal !== undefined ? top.className.baseVal : (top.className || '');
+  return JSON.stringify({visible: !covered,
+                         occluded_by: covered ? (top.tagName.toLowerCase() + (cls ? '.' + String(cls).split(' ')[0] : '')) : null});
 })()
 """
 
@@ -282,9 +349,19 @@ def resolve_node(cdp, sess, node, sel_js):
         row.update(verdict="unresolved", reason=cmp["error"])
         return row
     row.update(glyph_pixels=cmp["glyph_pixels"], min_ratio=cmp["min_ratio"],
-               worst_bg=cmp.get("worst_bg"), below_need=cmp["below_need"])
-    if cmp["glyph_pixels"] < 20:
-        row.update(verdict="unresolved", reason=f"no-glyph-pixels ({cmp['glyph_pixels']})")
+               worst_bg=cmp.get("worst_bg"), below_need=cmp["below_need"],
+               typed=bool(probe.get("typed")))
+    # 20 px was a floor for a paragraph of text; a single decorative arrow is
+    # 16-18 glyph pixels at 11.5px (site-0497: 32 nodes read unresolved for it).
+    # 8 is still a real mask of a glyph, and every glyph pixel is judged.
+    if cmp["glyph_pixels"] < 8:
+        occ = json.loads(cdp.send("Runtime.evaluate", {
+            "expression": OCCLUSION_JS % json.dumps(sel_js), "returnByValue": True},
+            session=sess)["result"]["value"])
+        if occ.get("occluded_by"):
+            row.update(verdict="occluded", reason=f"occluded by {occ['occluded_by']}")
+        else:
+            row.update(verdict="unresolved", reason=f"no-glyph-pixels ({cmp['glyph_pixels']})")
     elif cmp["min_ratio"] is None:
         row.update(verdict="unresolved", reason="no-ratio")
     elif cmp["min_ratio"] + 0.005 < need:
@@ -320,6 +397,7 @@ A11Y_LABEL_JS = """
 
 
 def audit_page(cdp, sess, route, axe_src, theme, extra_probes=None):
+    cdp.send("Runtime.evaluate", {"expression": SETTLE_JS, "returnByValue": True}, session=sess)
     cdp.send("Runtime.evaluate", {
         "expression": f"document.documentElement.setAttribute('data-theme','{theme}');'ok'",
         "returnByValue": True}, session=sess)
@@ -422,7 +500,7 @@ def run(routes, themes, base_override=None, repo=None, extra_probes=None):
 
 
 def summarise(doc):
-    fails, unresolved, passes, labelled = [], [], 0, []
+    fails, unresolved, passes, labelled, occluded = [], [], 0, [], []
     for p in doc["pages"]:
         for n in p["nodes"]:
             v = n["verdict"]
@@ -430,32 +508,37 @@ def summarise(doc):
                 passes += 1
             elif v == "fail":
                 fails.append({**n, "route": p["route"], "theme": p["theme"]})
+            elif v == "occluded":
+                occluded.append({**n, "route": p["route"], "theme": p["theme"]})
             else:
                 unresolved.append({**n, "route": p["route"], "theme": p["theme"]})
         if p["labels_without_role"]:
             labelled.append({"route": p["route"], "theme": p["theme"], "nodes": p["labels_without_role"]})
-    return passes, fails, unresolved, labelled
+    return passes, fails, unresolved, labelled, occluded
 
 
 def report(doc, verbose=True):
-    passes, fails, unresolved, labelled = summarise(doc)
+    passes, fails, unresolved, labelled, occluded = summarise(doc)
     print(f"generated {doc['generated']}  base {doc['meta']['base']}  axe sha {doc['meta']['axe_sha256'][:12]}")
     for p in doc["pages"]:
         row = [f"{p['route']:<15} {p['theme']:<5} resolved_pass={sum(1 for n in p['nodes'] if n['verdict']=='pass'):2d}"
                f" fail={sum(1 for n in p['nodes'] if n['verdict']=='fail'):2d}"
                f" unresolved={sum(1 for n in p['nodes'] if n['verdict']=='unresolved'):2d}"
+               f" occluded={sum(1 for n in p['nodes'] if n['verdict']=='occluded'):2d}"
                f" | violations={p['violations'] or '{}'}"
                f" noncontrast_incomplete={p['axe_incomplete_noncontrast'] or '{}'}"
                f" labels_without_role={len(p['labels_without_role'])}"]
         print("  " + "".join(row))
     print(f"TOTAL resolved_pass={passes} fail={len(fails)} unresolved={len(unresolved)} "
-          f"labels_without_role_rows={len(labelled)}")
+          f"occluded={len(occluded)} labels_without_role_rows={len(labelled)}")
     for f in fails:
         print(f"  FAIL {f['route']} [{f['theme']}] {f['target']} min={f['min_ratio']} need={f['need']} "
               f"below={f['below_need']}/{f['glyph_pixels']}px bg={f['worst_bg']['rgb'] if f.get('worst_bg') else '?'}"
               f"\n       {f['html'][:130]}")
     for u in unresolved:
         print(f"  UNRESOLVED {u['route']} [{u['theme']}] {u['target']} :: {u.get('reason')}")
+    for o in occluded:
+        print(f"  OCCLUDED {o['route']} [{o['theme']}] {o['target']} :: {o.get('reason')}")
     for l in labelled:
         for n in l["nodes"]:
             print(f"  LABEL-NO-ROLE {l['route']} [{l['theme']}] <{n['tag']} class=\"{n['cls']}\"> "
@@ -472,12 +555,22 @@ SELFTEST_PAGE = """<!doctype html><html lang="fr"><head><meta charset="utf-8"><t
  #fail-gradient{background:linear-gradient(180deg,#ffffff,#f2f2f2);color:#8a8a8a} /* 3.45:1 */
  #fail-large{background:linear-gradient(180deg,#ffffff,#fafafa);color:#a5a5a5;font-size:26px} /* 2.4:1 < 3.0 */
  #hidden{display:none;color:#eeeeee;background:#ffffff}
+ #svgwrap{background:#0b0f12}
+ #emptyin{color:#111111;background:#ffffff;font:16px sans-serif}
 </style></head><body>
 <section><p id="pass-gradient">Contraste élevé sur dégradé sombre.</p></section>
 <section><p id="pass-borderline">Cas limite 4,54 pour 1 — ne doit pas être refusé.</p></section>
 <section><p id="fail-gradient">Texte gris sur dégradé clair, sous 4,5 pour 1.</p></section>
 <section><p id="fail-large">Grand texte sous le seuil de 3 pour 1.</p></section>
 <section><p id="hidden">Jamais rendu.</p></section>
+<section id="svgwrap"><svg width="320" height="80" viewBox="0 0 320 80">
+ <text id="svgpass" x="8" y="30" fill="#ffffff" font-family="sans-serif" font-size="18">SVG texte clair</text>
+ <text id="svgfail" x="8" y="62" fill="#6f6f6f" font-family="sans-serif" font-size="18">SVG texte sombre</text>
+ <text id="svgcovered" x="200" y="30" fill="#6f6f6f" font-family="sans-serif" font-size="18">SVG couvert</text>
+ <rect x="190" y="10" width="130" height="30" fill="#0b0f12"/>
+ </svg></section>
+<section><label for="emptyin">Champ vide</label>
+<input id="emptyin" type="text"></section>
 </body></html>"""
 
 
@@ -488,8 +581,11 @@ def selftest():
     # `#hidden` is display:none, so axe never reports it at all — which is why
     # the refusal path is exercised directly: a resolver that cannot paint a
     # node must REFUSE it, never pass it.
-    doc = run(["/fixture.html"], ["light"], repo=tmpd, extra_probes=["#hidden"])
-    passes, fails, unresolved, labelled = summarise(doc)
+    # #svgpass/#svgfail/#emptyin exercise the three resolutions added site-0497
+    # (SVG fill ink, empty <input> given a probe value); all three are probes.
+    doc = run(["/fixture.html"], ["light"], repo=tmpd,
+              extra_probes=["#hidden", "#svgpass", "#svgfail", "#emptyin", "#svgcovered"])
+    passes, fails, unresolved, labelled, occluded = summarise(doc)
     by_target = {}
     for p in doc["pages"]:
         for n in p["nodes"] + p.get("refusal_probes", []):
@@ -507,12 +603,16 @@ def selftest():
         verdict("fail-gradient", "fail"),
         verdict("fail-large", "fail"),
         verdict("hidden", "unresolved"),
+        verdict("svgpass", "pass"),
+        verdict("svgfail", "fail"),
+        verdict("emptyin", "pass"),
+        verdict("svgcovered", "occluded"),
     ]
     ok = all(l.endswith("-> PASS") for l in lines)
     print("selftest fixture:", tmpd)
     for l in lines:
         print("  " + l)
-    print(f"  totals: pass={passes} fail={len(fails)} unresolved={len(unresolved)}")
+    print(f"  totals: pass={passes} fail={len(fails)} unresolved={len(unresolved)} occluded={len(occluded)}")
     print("SELFTEST " + ("PASS" if ok else "FAIL"))
     shutil.rmtree(tmpd, ignore_errors=True)
     return 0 if ok else 3
