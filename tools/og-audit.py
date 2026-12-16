@@ -111,6 +111,9 @@ ARTICLES = {
     # for the three earlier specimens. Each specimen gets its own card family.
     "en/specimens/jasper-cultural-use-area-takeoff-5p468-26-0343.html": "spec-jasper-en",
     "specimens/prise-de-quantites-jasper-0433.html": "spec-jasper-fr",
+    # revenue-0504: DFO Blocking Wharf Repairs 30008647 (Eastern Passage NS) specimen.
+    "specimens/prise-de-quantites-eastern-passage-0504.html": "spec-eastern-passage-fr",
+    "en/specimens/eastern-passage-blocking-wharf-takeoff-30008647.html": "spec-eastern-passage-en",
 }
 
 

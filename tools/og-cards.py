@@ -175,6 +175,17 @@ CARDS = [
          eyebrow="OL / SPECIMEN", lang="en-CA", locale="en_CA",
          title=["Three shelters.", "36 lines.", "27 closed."],
          foot="Parks Canada 5P468-26-0343/A · 36 lines · 27 closed · 9 open"),
+    # revenue-0504: the DFO Blocking Wharf Repairs specimen (30008647, Eastern Passage NS).
+    # Same defect class site-0475 fixed: a new specimen with no card entry of its own
+    # falls through to the shared guides-takeoff card and advertises the guide.
+    dict(slug="spec-eastern-passage-fr", division="specimen", url="olcontrol.com/specimens/prise-de-quantites-eastern-passage-0504.html",
+         eyebrow="OL / SPÉCIMEN", lang="fr-CA", locale="fr_CA",
+         title=["35 lignes.", "12 fermées.", "23 déclarées ouvertes."],
+         foot="MPO 30008647 · 35 lignes · 12 fermées · 23 ouvertes"),
+    dict(slug="spec-eastern-passage-en", division="specimen", url="olcontrol.com/en/specimens/eastern-passage-blocking-wharf-takeoff-30008647.html",
+         eyebrow="OL / SPECIMEN", lang="en-CA", locale="en_CA",
+         title=["35 lines.", "12 closed.", "23 declared open."],
+         foot="DFO 30008647 · 35 lines · 12 closed · 23 open"),
 ]
 
 MARK = (

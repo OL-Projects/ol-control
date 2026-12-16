@@ -14,8 +14,8 @@
   <url><loc>https://olcontrol.com/en/privacy.html</loc><lastmod>2026-12-14</lastmod><changefreq>weekly</changefreq><priority>0.3</priority></url>
   <url><loc>https://olcontrol.com/contact.html</loc><lastmod>2026-12-14</lastmod><changefreq>monthly</changefreq><priority>0.6</priority></url>
   <url><loc>https://olcontrol.com/en/contact.html</loc><lastmod>2026-12-14</lastmod><changefreq>monthly</changefreq><priority>0.5</priority></url>
-  <url><loc>https://olcontrol.com/status.html</loc><lastmod>2026-12-15</lastmod><changefreq>daily</changefreq><priority>0.4</priority></url>
-  <url><loc>https://olcontrol.com/en/status.html</loc><lastmod>2026-12-15</lastmod><changefreq>daily</changefreq><priority>0.3</priority></url>
+  <url><loc>https://olcontrol.com/status.html</loc><lastmod>2026-12-16</lastmod><changefreq>daily</changefreq><priority>0.4</priority></url>
+  <url><loc>https://olcontrol.com/en/status.html</loc><lastmod>2026-12-16</lastmod><changefreq>daily</changefreq><priority>0.3</priority></url>
   <url><loc>https://olcontrol.com/preuves.html</loc><lastmod>2026-12-15</lastmod><changefreq>daily</changefreq><priority>0.6</priority></url>
   <url><loc>https://olcontrol.com/en/proof.html</loc><lastmod>2026-12-15</lastmod><changefreq>daily</changefreq><priority>0.5</priority></url>
   <url><loc>https://olcontrol.com/start.html</loc><lastmod>2026-12-15</lastmod><changefreq>monthly</changefreq><priority>0.6</priority></url>
@@ -74,4 +74,6 @@
   <url><loc>https://olcontrol.com/en/guides/estimating.html</loc><lastmod>2026-12-15</lastmod><changefreq>monthly</changefreq><priority>0.6</priority></url>
   <url><loc>https://olcontrol.com/guides/donnees-de-prix.html</loc><lastmod>2026-12-15</lastmod><changefreq>monthly</changefreq><priority>0.7</priority></url>
   <url><loc>https://olcontrol.com/en/guides/price-data.html</loc><lastmod>2026-12-15</lastmod><changefreq>monthly</changefreq><priority>0.6</priority></url>
+  <url><loc>https://olcontrol.com/specimens/prise-de-quantites-eastern-passage-0504.html</loc><lastmod>2026-12-16</lastmod><changefreq>monthly</changefreq><priority>0.7</priority></url>
+  <url><loc>https://olcontrol.com/en/specimens/eastern-passage-blocking-wharf-takeoff-30008647.html</loc><lastmod>2026-12-16</lastmod><changefreq>monthly</changefreq><priority>0.7</priority></url>
 </urlset>
