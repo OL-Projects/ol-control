@@ -493,6 +493,14 @@ jobs:
           # independently of axe, every sitemap URL, both themes.
           python3 tools/reflow-gate.py --selftest
           python3 tools/reflow-gate.py
+          # site-0527: WCAG 2.4.11 Focus Not Obscured (Minimum) has no axe rule
+          # either -- the sticky 73px topbar painted over links that the browser
+          # scrolled to y=0 on Shift+Tab (measured 120 landings over the 14
+          # division routes x 2 viewports x 2 themes before the scroll-padding-top
+          # fix, 0 after). This traverses Tab and Shift+Tab for real and judges
+          # the visible client rects, not a union bounding box.
+          python3 tools/focus-obscured-gate.py --selftest
+          python3 tools/focus-obscured-gate.py
 
       - name: Verify the analytics rail from outside
         run: |

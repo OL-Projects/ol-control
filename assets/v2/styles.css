@@ -104,7 +104,14 @@
 }
 
 *, *::before, *::after { box-sizing: border-box; }
-html { -webkit-text-size-adjust: 100%; scroll-behavior: smooth; }
+/* The sticky .topbar is 73 px high (72 min-height + 1 border) at >620 px and 63 px
+   at <=620 px (measured at 320..1440 in evidence/site/site-0527/topbar-widths.json).
+   Without scroll-padding-top, a keyboard-focused link scrolled into view by the
+   browser lands at y=0 and is painted under the bar: WCAG 2.4.11 Focus Not Obscured
+   (Minimum) — 126 obscured landings across 14 shell routes x 2 viewports x 2 themes
+   before, 0 after. */
+html { -webkit-text-size-adjust: 100%; scroll-behavior: smooth; scroll-padding-top: 73px; }
+@media (max-width: 620px) { html { scroll-padding-top: 63px; } }
 @media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } }
 
 body {

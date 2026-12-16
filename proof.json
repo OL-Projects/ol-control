@@ -1,7 +1,7 @@
 {
  "schema": "ol.control.proof/1",
- "build": "aecb0ddd1025",
- "generated": "2026-12-16T10:16:28Z",
+ "build": "c265980f2a88",
+ "generated": "2026-12-16T17:17:16Z",
  "algorithm": "sha256",
  "note": "Recomputed in the visitor's browser and in CI. A mismatch is a refusal, not a warning.",
  "files": [
@@ -337,8 +337,8 @@
   },
   {
    "path": "assets/v2/styles.css",
-   "sha256": "81384360b1452b5187b88c4570f201459cacb851c56a041c605263770cbcc489",
-   "bytes": 32734
+   "sha256": "534763a431a85cfe70a4602f9034c110c3a8af46603036e391f09b1cb73781fc",
+   "bytes": 33271
   },
   {
    "path": "assets/v2/vendor/umami.js",
@@ -562,7 +562,7 @@
   },
   {
    "path": "en/status.html",
-   "sha256": "19c4c1984cad487831efb91ec11c6e6ea8924b3a03c926cf24fc338ec56392a1",
+   "sha256": "c7feb7b2ddbe900937d8fbfdae3d815df711b8fca034d4cedcb49049fb3b3c20",
    "bytes": 23630
   },
   {
@@ -817,12 +817,12 @@
   },
   {
    "path": "status.html",
-   "sha256": "4caeeda8bcf19d986f066288f5172ec9ee51681880f0177cf0c424f3658d758a",
+   "sha256": "1da70042076e82a0a09b57a2a78d51af2a71a779b02fd1f32a48637caff8b5dc",
    "bytes": 24324
   },
   {
    "path": "status.json",
-   "sha256": "0771562d1829575fd4cd4f05fdc9f0fc913a8e341f5f28435571b0802253146f",
+   "sha256": "5d37318a9a4d271b2753728387c563eac4558e8f39a6eb0a2463bc520101e12f",
    "bytes": 1696
   },
   {
@@ -934,6 +934,11 @@
    "path": "tools/fix-subpage-og.py",
    "sha256": "14052a297c13fb5e0a479c45cd7029cf62c92bd0c0612365af0bbb8ae2cf7419",
    "bytes": 4598
+  },
+  {
+   "path": "tools/focus-obscured-gate.py",
+   "sha256": "57a833c68dc2f44d09bfd3f8f146eada43e60c4a19ac470611de308d4327933c",
+   "bytes": 17361
   },
   {
    "path": "tools/guides-content-en.py",
